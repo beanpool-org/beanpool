@@ -166,7 +166,7 @@ export function ReportModal({
                         onClick={close}
                         disabled={submitting}
                         aria-label={t('Close report dialog')}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted hover:text-nature-700 dark:hover:text-white bg-transparent border-none text-lg cursor-pointer p-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-none text-lg cursor-pointer p-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
                         ✕
                     </button>
@@ -191,7 +191,7 @@ export function ReportModal({
                     </>
                 ) : (<>
                 {error && (
-                    <div ref={outcomeRef} tabIndex={-1} role="alert" data-testid="report-error" className="flex flex-col gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs text-red-600 dark:text-red-400 font-medium outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+                    <div ref={outcomeRef} tabIndex={-1} role="alert" data-testid="report-error" className="flex flex-col gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs text-bp-ink-danger dark:text-red-400 font-medium outline-none focus-visible:ring-2 focus-visible:ring-red-500">
                         {urgent.map((line) => <p key={line} className="m-0 font-bold">{line}</p>)}
                         <p className="m-0">{error}</p>
                     </div>

@@ -214,7 +214,7 @@ export const EnterpriseLocationPicker: React.FC<EnterpriseLocationPickerProps> =
                     type="button"
                     onClick={handleApproximate}
                     disabled={lat == null || lng == null}
-                    className="min-h-[44px] px-3 py-1 rounded-md bg-terra-100 dark:bg-terra-900/40 hover:bg-terra-200 dark:hover:bg-terra-900/70 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-terra-700 dark:text-terra-300 border border-terra-300 dark:border-terra-700/60 transition-colors"
+                    className="min-h-[44px] px-3 py-1 rounded-md bg-terra-100 dark:bg-terra-900/40 hover:bg-terra-200 dark:hover:bg-terra-900/70 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-terra-700 hover:text-terra-900 dark:text-terra-300 dark:hover:text-terra-300 border border-terra-300 dark:border-terra-700/60 transition-colors"
                 >
                     {t('Approximate (~100m)')}
                 </button>

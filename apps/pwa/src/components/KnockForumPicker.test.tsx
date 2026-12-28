@@ -136,7 +136,32 @@ describe('the send rule behind the form: picks that are not on the list never go
     });
 });
 
+/**
+ * What a class string is short of for the dark looks, or null. A role ink (text-text-*, text-bp-*) carries its own dark value;
+ * a raw nature-* shade needs a dark: partner.
+ */
+function darkPairFault(className: string): string | null {
+    const classes = className.split(/\s+/);
+    const shades = classes.filter((c) => /^(bg|text|border)-nature-/.test(c)).length;
+    const roles = classes.filter((c) => /^text-(text|bp)-/.test(c)).length;
+    const pairs = classes.filter((c) => /^dark:(bg|text|border)-/.test(c)).length;
+    if (shades + roles === 0) return 'no ink';
+    return pairs < shades ? 'a shade without its dark pair' : null;
+}
+
 describe('the picker at 320 px, light and dark', () => {
+    it.each([
+        ['text-text-muted', null],
+        ['text-bp-ink-warning', null],
+        ['text-nature-900 dark:text-white', null],
+        ['text-nature-600', 'a shade without its dark pair'],
+        ['text-text-muted bg-nature-50', 'a shade without its dark pair'],
+        ['bg-nature-50 text-nature-900 border-nature-300 dark:bg-nature-900 dark:text-white', 'a shade without its dark pair'],
+        ['text-xs break-words', 'no ink'],
+    ])('the dark-pair rule: "%s" -> %s', (className, fault) => {
+        expect(darkPairFault(className)).toBe(fault);
+    });
+
     it('lists the posts under the form, the forum’s title whole, and where each post is in its topic', async () => {
         await openForm();
         const group = box()!;
@@ -154,10 +179,7 @@ describe('the picker at 320 px, light and dark', () => {
         expect(first.className).toContain('min-w-0');
         // Each colour has its dark pair (the shop's tick, the same tokens).
         for (const el of [first, title, within(group).getByText(t(FORUM_ASK_PICKER_WORDS.about))]) {
-            const light = el.className.split(/\s+/).filter((c) => /^(bg|text|border)-nature-/.test(c));
-            const dark = el.className.split(/\s+/).filter((c) => /^dark:(bg|text|border)-/.test(c));
-            expect(light.length).toBeGreaterThan(0);
-            expect(dark.length).toBeGreaterThanOrEqual(light.length);
+            expect(darkPairFault(el.className), el.className).toBeNull();
         }
         // Under the words about yourself, above Send.
         const form = screen.getByTestId('ask-to-join-r-form');

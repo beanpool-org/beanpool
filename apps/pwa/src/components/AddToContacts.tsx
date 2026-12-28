@@ -38,7 +38,7 @@ export function AddToContacts({ identity, pubkey, callsign, open, onClose, focus
     const here = useContactFor(identity, key);
     if (!here) return null;
     const { contacts, held } = here;
-    if (held) return <p data-testid="in-your-contacts" className="mt-3 text-xs text-nature-600 dark:text-nature-300 m-0">{t('In your contacts as {name}', { name: held.name })}</p>;
+    if (held) return <p data-testid="in-your-contacts" className="mt-3 text-xs text-text-muted dark:text-nature-300 m-0">{t('In your contacts as {name}', { name: held.name })}</p>;
     return open ? <AddSheet identity={identity} pubkey={key} callsign={callsign} contacts={contacts} onClose={onClose} focusBack={focusBack} /> : null;
 }
 

@@ -64,7 +64,7 @@ export function LearnRow({ row, onOpen, fresh, testId = 'learn-row' }: { row: Kn
                 {/* Two lines at most (the row card, §3.1): line-clamp sets its own display, so no `block` beside it. */}
                 <span dir="auto" className="m-0 text-sm font-extrabold leading-snug text-nature-950 dark:text-white line-clamp-2 break-words">{row.title}</span>
                 {row.line && <span dir="auto" className="block min-w-0 truncate text-xs leading-snug text-nature-700 dark:text-nature-200">{row.line}</span>}
-                <span className="block text-[11px] leading-snug text-nature-600 dark:text-nature-300">
+                <span className="block text-[11px] leading-snug text-text-muted dark:text-nature-300">
                     <span data-testid="learn-row-checked" className={checked.old ? 'font-bold text-bp-ink-warning' : undefined}>{checked.text}</span>
                     {row.helped > 0 && <><span aria-hidden="true"> · </span><span data-testid="learn-row-helped">{t('Helped {n}', { n: row.helped })}</span></>}
                 </span>

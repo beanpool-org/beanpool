@@ -20,7 +20,7 @@ export interface InviteBillFoldProps {
 
 const INPUT = 'w-full min-h-[44px] p-3 rounded-xl border border-nature-200 dark:border-nature-500 bg-white dark:bg-nature-900 text-nature-950 dark:text-white text-[15px] font-medium mb-3 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none';
 const LABEL = 'block mb-1 text-[14px] font-bold text-nature-950 dark:text-white';
-const LINE = 'm-0 mb-1 text-[13px] leading-snug text-nature-600 dark:text-nature-300 break-words';
+const LINE = 'm-0 mb-1 text-[13px] leading-snug text-text-muted dark:text-nature-300 break-words';
 
 export function InviteBillFold({ open, onOpen, whatFor, onWhatFor, beans, onBeans }: InviteBillFoldProps) {
     const read = inviteBillFromForm(whatFor, beans);

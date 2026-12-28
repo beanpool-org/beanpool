@@ -232,7 +232,7 @@ export function ShowOnGlobalHostRow({ post, identity, enabled, listing = false }
                     : t("It comes down while you're on holiday, and goes back up when you're back.")}</p>
                 : <p className="m-0 text-sm text-nature-950 dark:text-nature-100 leading-snug break-words">{listing ? listingCopyHint(post.type === 'need') : showOnGlobalHint()}</p>}
             <button type="button" onClick={() => void act()} disabled={busy} data-testid="show-on-global-act"
-                className={`min-h-[44px] text-left text-sm font-bold text-nature-800 dark:text-oat-50 underline break-words cursor-pointer ${busy ? 'opacity-60' : ''}`}>
+                className={`min-h-[44px] text-left text-sm font-bold text-nature-800 dark:text-oat-50 underline break-words ${busy ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}>
                 {shown ? t('Stop showing') : showOnGlobalLabel()}
             </button>
             {listing && shown && <TakeQuestionsTick checked={questions} onChange={(on) => void takeTheQuestions(on)} busy={busy} />}

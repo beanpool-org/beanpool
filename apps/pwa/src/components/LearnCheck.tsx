@@ -40,7 +40,7 @@ import { LearnForm } from './LearnForm';
 import { LearnRow } from './LearnRow';
 import { CHIP, PAGE_BOX, BOX_LABEL } from './market-card-shell';
 
-const MUTED = 'text-nature-600 dark:text-nature-300';
+const MUTED = 'text-text-muted dark:text-nature-300';
 const TOPIC_CHIP = `${CHIP} bg-bp-chip-learn-tint text-bp-chip-learn-ink`;
 const BUTTON = 'w-full min-h-[48px] rounded-xl px-4 py-2.5 font-bold disabled:opacity-60 disabled:cursor-not-allowed';
 const SECOND = `${BUTTON} border border-nature-300 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white`;

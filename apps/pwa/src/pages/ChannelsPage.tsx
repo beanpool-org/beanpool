@@ -216,7 +216,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                 <button
                     type="button"
                     onClick={onBack}
-                    className="flex items-center gap-1 text-sm font-bold text-nature-600 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer p-1 transition-colors"
+                    className="flex items-center gap-1 text-sm font-bold text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer p-1 transition-colors"
                     aria-label={t('Go back')}
                 >
                     {t('‹ Back')}
@@ -229,7 +229,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                 <button
                     type="button"
                     onClick={onViewFeed}
-                    className="text-xs sm:text-sm font-bold text-terra-600 dark:text-terra-400 hover:text-terra-700 dark:hover:text-terra-300 bg-transparent border-none cursor-pointer p-1 transition-colors min-w-0 text-right break-words"
+                    className="text-xs sm:text-sm font-bold text-bp-ink-terra hover:text-terra-900 dark:hover:text-terra-300 bg-transparent border-none cursor-pointer p-1 transition-colors min-w-0 text-right break-words"
                     aria-label={t('View The Pulse community feed')}
                 >
                     {t('View Feed ↗')}
@@ -405,7 +405,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                             onClick={() => setChannelToRemove(channel)}
                                             disabled={busy !== null}
                                             aria-busy={busy?.id === channel.id && busy.what === 'remove'}
-                                            className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/30 bg-transparent border-none cursor-pointer transition-colors ml-auto disabled:opacity-50"
+                                            className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-bp-ink-danger hover:bg-red-50 dark:hover:bg-red-950/30 bg-transparent border-none cursor-pointer transition-colors ml-auto disabled:opacity-50"
                                         >
                                             {busy?.id === channel.id && busy.what === 'remove' ? t('Removing…') : t('Remove')}
                                         </button>

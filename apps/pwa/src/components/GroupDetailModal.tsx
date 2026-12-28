@@ -410,11 +410,11 @@ export function GroupDetailModal({
                                 <button
                                     type="button"
                                     onClick={() => setPickingPicture((p) => !p)}
-                                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                                    className="text-xs font-bold text-bp-ink-success hover:underline cursor-pointer"
                                 >
                                     {t('Change the picture')}
                                 </button>
-                                <label className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
+                                <label className="text-xs font-bold text-bp-ink-success hover:underline cursor-pointer">
                                     {t('Choose a photo')}
                                     <input
                                         type="file"
@@ -439,7 +439,7 @@ export function GroupDetailModal({
 
                     {/* Group info names the lead convenor. Never "owner" — that is the owner of a node. */}
                     {roster.leadCallsign && (
-                        <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
+                        <p className="text-xs text-text-muted leading-relaxed">
                             <Sentence
                                 text={roster.viewerIsLead
                                     ? t('Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.')
@@ -503,7 +503,7 @@ export function GroupDetailModal({
 
                             {/* Set Join Policy */}
                             <div className="flex items-center justify-between text-xs">
-                                <span className="text-nature-600 dark:text-nature-400">
+                                <span className="text-text-muted">
                                     <Sentence text={t('Join Policy: {policy}')} parts={{ policy: <strong className="text-nature-900 dark:text-white capitalize">{policyWords(groupData.joinPolicy)}</strong> }} />
                                 </span>
                                 <select
@@ -549,7 +549,7 @@ export function GroupDetailModal({
                                                             onClick={() => handleRemoveMember(p.memberPubkey, p.callsign)}
                                                             disabled={actionLoading}
                                                             aria-label={t('Decline join request from {name}', { name: p.callsign || t('A member') })}
-                                                            className="px-2 py-1 rounded border border-red-300 dark:border-red-800 text-red-600 dark:text-red-300 text-[11px] font-bold hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                                            className="px-2 py-1 rounded border border-red-300 dark:border-red-800 text-bp-ink-danger text-[11px] font-bold hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                                         >
                                                             {t('Decline')}
                                                         </button>
@@ -581,12 +581,12 @@ export function GroupDetailModal({
 
                     {/* Member Roster */}
                     <div>
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-2">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {rosterRefused
                                 ? (typeof groupData.memberCount === 'number' ? tn(groupData.memberCount, '{n} member', '{n} members') : t('Members'))
                                 : t('Roster ({n})', { n: roster.rows.length || groupData.memberCount || 0 })}
                         </h3>
-                        {rosterRefused && <p className="text-sm text-nature-600 dark:text-nature-300">{t('Join the group to see who is here')}</p>}
+                        {rosterRefused && <p className="text-sm text-text-muted dark:text-nature-300">{t('Join the group to see who is here')}</p>}
                         {canInvite && !rosterRefused && (
                             <button
                                 type="button"
@@ -625,7 +625,7 @@ export function GroupDetailModal({
                                                 <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                                                     highlight
                                                         ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-bp-chip-ok-ink'
-                                                        : 'bg-nature-100 dark:bg-nature-800 text-nature-600 dark:text-nature-300'
+                                                        : 'bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-300'
                                                 }`}>
                                                     {row.isLead ? t('Lead', undefined, 'group role badge') : roleBadge(m.role)}
                                                 </span>
@@ -666,7 +666,7 @@ export function GroupDetailModal({
                                                                 onClick={() => handleRemoveMember(m.memberPubkey, m.callsign)}
                                                                 disabled={actionLoading}
                                                                 aria-label={t('Remove {name} from group', { name: m.callsign || t('A member') })}
-                                                                className="p-1 rounded text-red-500 dark:text-red-400 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40 dark:hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                                                className="p-1 rounded text-bp-ink-danger dark:text-red-400 hover:text-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 dark:hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                                                 title={t('Remove member')}
                                                             >
                                                                 ✕
@@ -716,7 +716,7 @@ export function GroupDetailModal({
                                 type="button"
                                 onClick={handleLeave}
                                 disabled={actionLoading}
-                                className="w-full py-2.5 px-4 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                                className="w-full py-2.5 px-4 rounded-xl border border-red-300 dark:border-red-800 text-bp-ink-danger dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                             >
                                 {t('Leave Group')}
                             </button>

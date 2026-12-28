@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 const SRC = __dirname;
@@ -27,12 +28,32 @@ const FIXED_GROUND: [string, string, string][] = [
 
 /** Marks in `dark:text-nature-500`, which need 3:1 and not 4.5: [file, a piece of its line]. */
 const DARK_500_MARKS: [string, string][] = [
-    ['pages/PublicProfilePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
-    ['pages/MarketplacePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
+    ['pages/PublicProfilePage.tsx', '"text-text-muted dark:text-nature-500"}>{star <= reviewStars'],
+    ['pages/MarketplacePage.tsx', '"text-text-muted dark:text-nature-500"}>{star <= reviewStars'],
 ];
 
-/** Raw Tailwind shade classes in screens, counted 28 Dec 2026. It may only fall: lower it when a change removes some. */
-const RAW_SHADE_CEILING = 2609;
+/** Raw Tailwind shade classes in screens, counted 29 Dec 2026. It may only fall: lower it when a change removes some. */
+const RAW_SHADE_CEILING = 2340;
+
+const POINTER = /(?<![\w:-])cursor-pointer(?![\w-])/;
+/** The cursors the stylesheet writes before .cursor-pointer, so it beats them on one element. */
+const BEATEN_CURSOR = /(?<![\w:-])cursor-(?:auto|default|not-allowed)(?![\w-])/;
+
+/** Class strings that always hold cursor-pointer and choose a cursor it beats, as `rel:line`. */
+function deadCursors(rel: string, text: string): string[] {
+    const source = ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const out: string[] = [];
+    const visit = (node: ts.Node) => {
+        if (ts.isTemplateExpression(node)) {
+            const always = [node.head.text, ...node.templateSpans.map((s) => s.literal.text)].join(' ');
+            const chosen = node.templateSpans.map((s) => s.expression.getText(source)).join(' ');
+            if (POINTER.test(always) && BEATEN_CURSOR.test(chosen)) out.push(`${rel}:${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}`);
+        }
+        ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return out;
+}
 
 /** A class in one of the pale steps: its variants, and its step. */
 const GREY = /(?<![\w-])((?:[\w\-[\]=&]+:)*)text-nature-(300|400|500)(?![\d])/g;
@@ -40,6 +61,8 @@ const GREY = /(?<![\w-])((?:[\w\-[\]=&]+:)*)text-nature-(300|400|500)(?![\d])/g;
 const STATUS_HEX = /#(?:ef4444|dc2626|b91c1c|991b1b|f87171|fca5a5|ff6b6b|f59e0b|d97706|b45309|fbbf24|eab308|f97316|10b981|059669|047857|22c55e|16a34a|15803d|34d399)(?![0-9a-f])/i;
 /** `/NN` on a class whose colour is a variable compiles to nothing. */
 const STRENGTH_ON_A_ROLE = /(?<![\w-])(?:text|bg|border|ring|fill|stroke|from|via|to|decoration|outline|accent|caret|divide|placeholder|shadow)-(?:bp-[a-z-]+|text-(?:primary|secondary|muted)|bg-(?:primary|secondary|card|input|hover)|border-(?:primary|secondary|input))\/(?:\d|\[)/;
+/** A hover ink that leaves a muted word as it was. */
+const FLAT_HOVER = /(?<![\w:-])hover:text-nature-(?:600|700)(?!\d)/;
 const RAW_SHADE = /(?<![\w-])(?:text|bg|border(?:-[trblxyse])?|ring(?:-offset)?|from|via|to|fill|stroke|decoration|outline|accent|caret|divide|placeholder|shadow)-(?:emerald|red|amber|zinc|violet|blue|slate|gray|stone|neutral|green|yellow|orange|purple|indigo|sky|cyan|teal|rose|pink|fuchsia|lime)-(?:50|[1-9]00|950)(?!\d)/g;
 
 const files = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -85,6 +108,22 @@ describe("the web's screens name a colour role for quiet words and states", () =
         expect(at("style={{ color: '#ef4444' }}")).toBe(1);
         expect(at('className="text-text-muted dark:text-nature-300 dark:hover:text-nature-400 text-nature-600"')).toBe(0);
         expect(at("style={{ color: 'var(--bp-ink-danger)' }}")).toBe(0);
+    });
+
+    it('a quiet word darkens under the pointer: not nature-600 or -700, which are no darker than the muted ink', () => {
+        expect('text-text-muted hover:text-nature-700').toMatch(FLAT_HOVER);
+        expect('text-text-muted hover:text-nature-900 dark:hover:text-nature-700').not.toMatch(FLAT_HOVER);
+        expect(SOURCES.flatMap((s) => s.text.split('\n')
+            .flatMap((line, i) => (line.includes('text-text-muted') && FLAT_HOVER.test(line) ? [`${s.rel}:${i + 1}`] : [])))).toEqual([]);
+    });
+
+    it('no cursor-pointer beside a chosen not-allowed or default cursor: Tailwind writes .cursor-pointer later, so it wins', () => {
+        const at = (line: string) => deadCursors('x.tsx', line).length;
+        expect(at("<a className={`underline cursor-pointer ${busy ? 'cursor-not-allowed' : ''}`} />")).toBe(1);
+        expect(at("<a className={`${busy ? 'cursor-default' : ''} underline\n cursor-pointer`} />")).toBe(1);
+        expect(at("<a className={`underline ${busy ? 'cursor-not-allowed' : 'cursor-pointer'}`} />")).toBe(0);
+        expect(at("<a className={`cursor-pointer disabled:cursor-default ${busy ? 'cursor-wait' : ''}`} />")).toBe(0);
+        expect(SOURCES.filter((s) => s.rel.endsWith('.tsx')).flatMap((s) => deadCursors(s.rel, s.text))).toEqual([]);
     });
 
     it('no /NN strength on a bp- or text role class: it compiles to nothing', () => {

@@ -140,7 +140,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                     )}
 
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-2">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {t('Picture')}
                         </label>
                         <div className="flex items-center gap-3">
@@ -184,7 +184,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                             {t('Group Name *')}
                         </label>
                         <input
@@ -199,7 +199,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                             {t('Purpose / Description')}
                         </label>
                         <textarea
@@ -213,7 +213,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-2">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {t('Category')}
                         </label>
                         <div className="space-y-2">
@@ -241,7 +241,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(cat.label)}</div>
                                             <div className="text-xs text-text-muted">{t(cat.desc)}</div>
                                         </div>
-                                        {active && <span className="text-emerald-600 font-bold">✓</span>}
+                                        {active && <span className="text-bp-ink-success dark:text-emerald-600 font-bold">✓</span>}
                                     </button>
                                 );
                             })}
@@ -253,13 +253,13 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                                 className="w-full mt-3 p-3 border border-dashed border-nature-300 dark:border-nature-700 hover:border-emerald-500 rounded-xl text-left text-xs text-nature-700 dark:text-nature-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 <span className="font-semibold">{t(START_ENTERPRISE_BRIDGE.lead)}</span>{' '}
-                                <span className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">{t(START_ENTERPRISE_BRIDGE.link)}</span>
+                                <span className="text-bp-ink-success font-bold hover:underline">{t(START_ENTERPRISE_BRIDGE.link)}</span>
                             </button>
                         )}
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-2">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {t('Join Policy')}
                         </label>
                         <div className="space-y-2">
@@ -282,7 +282,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(pol.label)}</div>
                                             <div className="text-xs text-text-muted">{t(pol.desc)}</div>
                                         </div>
-                                        {active && <span className="text-emerald-600 font-bold">✓</span>}
+                                        {active && <span className="text-bp-ink-success dark:text-emerald-600 font-bold">✓</span>}
                                     </button>
                                 );
                             })}

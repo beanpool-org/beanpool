@@ -48,9 +48,9 @@ export function PollOtherAnswers({ postId }: { postId: string }) {
             {open && (
                 <div className="mt-1 pt-2 border-t border-bp-chip-poll-tint space-y-1.5 text-xs">
                     <p className="text-[11px] text-text-muted break-words">{pollOtherLines.wordsWho()}</p>
-                    {error && <p className="text-red-600 dark:text-red-400 break-words" role="alert">{error}</p>}
-                    {read?.state === 'held' && <p className="font-semibold text-nature-600 dark:text-nature-300 break-words" data-testid="poll-other-held">{pollOtherLines.wordsHeld()}</p>}
-                    {read?.state === 'open' && read.answers.length === 0 && <p className="font-semibold text-nature-600 dark:text-nature-300 break-words">{pollOtherLines.wordsNone()}</p>}
+                    {error && <p className="text-bp-ink-danger dark:text-red-400 break-words" role="alert">{error}</p>}
+                    {read?.state === 'held' && <p className="font-semibold text-text-muted dark:text-nature-300 break-words" data-testid="poll-other-held">{pollOtherLines.wordsHeld()}</p>}
+                    {read?.state === 'open' && read.answers.length === 0 && <p className="font-semibold text-text-muted dark:text-nature-300 break-words">{pollOtherLines.wordsNone()}</p>}
                     {read?.answers.map(answer => (
                         <div key={answer.id} data-testid="poll-other-line" className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-1 px-2 rounded bg-nature-50 dark:bg-nature-900/40">
                             <span className="min-w-0 flex-1 basis-3/5 text-nature-900 dark:text-white break-words" style={{ overflowWrap: 'anywhere' }}>{answer.words}</span>

@@ -68,7 +68,7 @@ describe("an event's page: the host is a box like a listing's \"Posted by\"", ()
         }
         const label = within(box).getByText('Hosted by');
         expect(label.className).toBe(BOX_LABEL.muted);
-        for (const c of ['uppercase', 'tracking-[1.5px]', 'font-extrabold', 'text-nature-600', 'dark:text-nature-300']) {
+        for (const c of ['uppercase', 'tracking-[1.5px]', 'font-extrabold', 'text-text-muted', 'dark:text-nature-300']) {
             expect(label.className.split(/\s+/), c).toContain(c);
         }
         const name = within(hostButton()).getByText('Hazel');

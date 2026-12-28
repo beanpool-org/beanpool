@@ -81,7 +81,7 @@ export function CommunityShapeModal({ isOpen, onClose, features, onOpenGuide }: 
                             onClose();
                             onOpenGuide?.();
                         }}
-                        className="w-full min-h-[48px] py-3 px-4 rounded-xl border border-nature-300 dark:border-nature-700 hover:border-emerald-500 font-bold text-sm text-emerald-600 dark:text-emerald-400 bg-transparent cursor-pointer transition-colors mt-2"
+                        className="w-full min-h-[48px] py-3 px-4 rounded-xl border border-nature-300 dark:border-nature-700 hover:border-emerald-500 font-bold text-sm text-bp-ink-success bg-transparent cursor-pointer transition-colors mt-2"
                         data-testid="community-shape-read-more"
                     >
                         {t(COMMUNITY_SHAPE_CARD_WORDS.readMoreInGuide)}

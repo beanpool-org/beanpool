@@ -263,8 +263,8 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             expect(cardOf('Help moving a couch').className).not.toContain('bg-emerald-50/10');
 
             // The buyer's amount is red, the seller's emerald
-            expect(screen.getByText('−20').parentElement).toHaveClass('text-red-500', 'dark:text-red-300');
-            expect(screen.getByText('+10').parentElement).toHaveClass('text-emerald-500', 'dark:text-emerald-400');
+            expect(screen.getByText('−20').parentElement).toHaveClass('text-bp-ink-danger');
+            expect(screen.getByText('+10').parentElement).toHaveClass('text-bp-ink-success');
 
             // Partner line is present on In Progress with bold callsign
             expect(screen.getAllByText(/Bought from/).length).toBeGreaterThanOrEqual(1);
@@ -294,8 +294,8 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             // A cancelled deal moved nothing (W19): its figure has no sign and no loss colour.
             expect(screen.queryByText('−8')).toBeNull();
             expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8 Beans$/);
-            expect(screen.getByTestId('deal-amount-tx-cancelled').className).not.toMatch(/text-(red|emerald)/);
-            expect(screen.getByText('+15').parentElement).toHaveClass('text-emerald-500');
+            expect(screen.getByTestId('deal-amount-tx-cancelled').className).not.toMatch(/text-(red|emerald|bp-ink-danger|bp-ink-success)/);
+            expect(screen.getByText('+15').parentElement).toHaveClass('text-bp-ink-success');
         });
 
         it('local mode, a member with nothing yet: each tab\'s empty state as before, My Posts\' "+ Create a Post" button too', () => {
@@ -550,8 +550,8 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
         buyerPublicKey: bought ? ME : 'other', buyerCallsign: 'Bea', sellerPublicKey: bought ? 'other' : ME, sellerCallsign: 'Vic',
     });
     const cases: Array<[MarketplaceTransaction['status'], boolean, string, RegExp | null]> = [
-        ['completed', true, '−2 Beans', /text-red/],
-        ['completed', false, '+2 Beans', /text-emerald/],
+        ['completed', true, '−2 Beans', /text-bp-ink-danger/],
+        ['completed', false, '+2 Beans', /text-bp-ink-success/],
         ['cancelled', true, '2 Beans', null],
         ['cancelled', false, '2 Beans', null],
         ['rejected', true, '2 Beans', null],
@@ -563,7 +563,7 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
             const amount = screen.getByTestId('deal-amount-tx-one');
             expect(amount.textContent).toBe(figure);
             if (colour) expect(amount.className).toMatch(colour);
-            else expect(amount.className).not.toMatch(/text-(red|emerald)/);
+            else expect(amount.className).not.toMatch(/text-(red|emerald|bp-ink-danger|bp-ink-success)/);
         });
     }
 });

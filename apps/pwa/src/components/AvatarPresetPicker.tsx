@@ -16,7 +16,7 @@ export function AvatarPresetPicker({
     onSelect,
     label,
     className = '',
-    headingClassName = 'text-nature-600 dark:text-nature-400',
+    headingClassName = 'text-text-muted',
 }: AvatarPresetPickerProps) {
     const heading = label ?? t('Or choose an avatar:');
     return (

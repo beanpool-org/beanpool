@@ -159,7 +159,7 @@ export function RecoveryAlertBanner({ onStopSuccess, onActionTaken }: RecoveryAl
                             <p className="text-xs sm:text-sm text-red-800 dark:text-red-300 mt-1 leading-relaxed">
                                 {t('A device is trying to restore access to your account. If this is not you, stop it immediately.')}
                             </p>
-                            <div className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-medium">
+                            <div className="text-[11px] text-bp-ink-danger dark:text-red-400 mt-1 font-medium">
                                 {sessions[0].createdAt
                                     ? tn(liveCount, '{n} active session • Started {when}', '{n} active sessions • Started {when}', { when: momentWords(new Date(sessions[0].createdAt)) })
                                     : tn(liveCount, '{n} active session', '{n} active sessions')}

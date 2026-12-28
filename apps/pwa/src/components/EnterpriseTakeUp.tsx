@@ -129,7 +129,7 @@ export function EnterpriseTakeUp({ listing, postId, title, sellerName, buttons, 
             {refusal && <p data-testid="take-up-refusal" role="alert" className="m-0 mb-3 text-[13px] leading-snug text-bp-ink-danger font-semibold break-words">{refusal}</p>}
             <div className="flex gap-2">
                 <button type="button" data-testid="take-up-cancel" onClick={close} disabled={busy}
-                    className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
+                    className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
                     {t('Cancel')}
                 </button>
                 <button type="button" data-testid="take-up-confirm" onClick={confirm} disabled={!canSend}

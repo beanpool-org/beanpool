@@ -71,7 +71,7 @@ function RowBody({ page, by }: { page: PulseKnowledgePost; by: string | null }) 
             <span className="min-w-0 flex-1 flex flex-col justify-center gap-0.5">
                 <span dir="auto" className="text-sm font-extrabold leading-snug text-nature-950 dark:text-white line-clamp-2 break-words">{page.title}</span>
                 {page.line && <span dir="auto" className="block min-w-0 truncate text-xs leading-snug text-nature-700 dark:text-nature-200">{page.line}</span>}
-                {by && <span dir="auto" className="block min-w-0 truncate text-[11px] leading-snug text-nature-600 dark:text-nature-300">{by}</span>}
+                {by && <span dir="auto" className="block min-w-0 truncate text-[11px] leading-snug text-text-muted dark:text-nature-300">{by}</span>}
             </span>
         </>
     );

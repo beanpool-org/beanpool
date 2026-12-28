@@ -1273,7 +1273,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 type="button"
                 onClick={handleCancelInitiative}
                 disabled={cancelling}
-                className="w-full py-2.5 px-4 rounded-xl border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 font-bold text-xs hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/30 text-bp-ink-danger dark:text-red-400 font-bold text-xs hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
             >
                 <span aria-hidden="true">🛑</span>
                 {cancelling ? t('Cancelling & Refunding Backers…') : t('Cancel Initiative & Refund Backers')}
@@ -1317,7 +1317,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 <div className="p-4 flex items-center justify-between gap-2">
                     <button
                         onClick={onBack}
-                        className="shrink-0 min-h-[48px] text-nature-600 dark:text-nature-400 font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1.5"
+                        className="shrink-0 min-h-[48px] text-text-muted font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1.5"
                         aria-label={t('Go back')}
                     >
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1360,7 +1360,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 {loading ? (
                     <div className="py-20 text-center text-text-muted font-medium">{t('Loading…')}</div>
                 ) : error ? (
-                    <div className="p-6 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-center">
+                    <div className="p-6 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-bp-ink-danger dark:text-red-400 text-center">
                         <p className="font-bold mb-2">{t("Couldn't load this group")}</p>
                         <p className="text-sm">{error}</p>
                         <button
@@ -1411,7 +1411,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {req.callsign || t('A member')}
                                                             </div>
                                                             <div className="text-[11px] text-text-muted">
-                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
+                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-bp-ink-success">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
                                                             </div>
                                                             {applicantBackingText(req.canBackPledge) && (
                                                                 <div className={req.canBackPledge === false
@@ -1591,7 +1591,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             <span>📍</span>
                                                             <span>{t('Map Pin')}</span>
                                                         </div>
-                                                        <div className="text-xs text-nature-600 dark:text-nature-400 mt-0.5 break-words">
+                                                        <div className="text-xs text-text-muted mt-0.5 break-words">
                                                             {/* Coordinates keep their dot in every language: a comma decimal would run into the comma between them. */}
                                                             {hasMapPin
                                                                 ? t('On the map at {lat}, {lng}', { lat: Number(detail.lat).toFixed(3), lng: Number(detail.lng).toFixed(3) })
@@ -1639,7 +1639,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <div className="font-bold text-sm text-nature-900 dark:text-white leading-snug">
                                                                     {b.post_title}
                                                                 </div>
-                                                                <span className="text-emerald-600 dark:text-emerald-400 font-black text-sm shrink-0">
+                                                                <span className="text-bp-ink-success font-black text-sm shrink-0">
                                                                     {formatHundredths(b.amount_c)} 🫘
                                                                 </span>
                                                             </div>
@@ -1660,7 +1660,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     disabled={actionState?.id === b.id}
                                                                     onClick={() => handleRejectBid(b.id)}
                                                                     aria-label={t('Decline the bid on {title}', { title: b.post_title })}
-                                                                    className="min-h-[44px] py-2 px-3 rounded-lg border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-300 font-bold text-xs hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors disabled:opacity-50 flex items-center justify-center"
+                                                                    className="min-h-[44px] py-2 px-3 rounded-lg border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/30 text-bp-ink-danger font-bold text-xs hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors disabled:opacity-50 flex items-center justify-center"
                                                                 >
                                                                     {actionState?.id === b.id && actionState?.type === 'reject' ? t('Declining…') : t('Decline')}
                                                                 </button>
@@ -1690,7 +1690,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <div className="font-bold text-sm text-nature-900 dark:text-white leading-snug">
                                                                     {d.post_title}
                                                                 </div>
-                                                                <span className="text-emerald-600 dark:text-emerald-400 font-black text-sm shrink-0">
+                                                                <span className="text-bp-ink-success font-black text-sm shrink-0">
                                                                     {t('{amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
                                                                 </span>
                                                             </div>
@@ -2208,7 +2208,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             type="button"
                                             onClick={() => bannerFileInputRef.current?.click()}
                                             disabled={savingBanner}
-                                            className={`min-h-[44px] px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold shadow-sm transition-colors cursor-pointer ${savingBanner ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                            className={`min-h-[44px] px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold shadow-sm transition-colors ${savingBanner ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                                         >
                                             {t('Choose a banner photo, or keep this one')}
                                         </button>
@@ -2216,7 +2216,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             type="button"
                                             onClick={handleDismissBanner}
                                             disabled={savingBanner}
-                                            className={`min-h-[44px] px-4 py-2 rounded-xl border border-nature-300 dark:border-nature-700 hover:bg-nature-50 dark:hover:bg-nature-800 text-nature-700 dark:text-nature-200 text-sm font-semibold transition-colors cursor-pointer ${savingBanner ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            className={`min-h-[44px] px-4 py-2 rounded-xl border border-nature-300 dark:border-nature-700 hover:bg-nature-50 dark:hover:bg-nature-800 text-nature-700 dark:text-nature-200 text-sm font-semibold transition-colors ${savingBanner ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                                         >
                                             {t('Not now')}
                                         </button>
@@ -2604,7 +2604,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         <div className="text-xs font-bold uppercase tracking-wider text-text-muted">
                                             {project ? t('Project Balance') : t('Enterprise Balance')}
                                         </div>
-                                        <div className={`text-4xl font-black mt-2 ${balance < 0 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                                        <div className={`text-4xl font-black mt-2 ${balance < 0 ? 'text-bp-ink-warning' : 'text-emerald-600 dark:text-emerald-400'}`}>
                                             {formatHundredths(balance)} 🫘
                                         </div>
 
@@ -2663,7 +2663,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     <span className="font-bold uppercase tracking-wider text-text-muted dark:text-nature-300">
                                                         {t('Pending Wage Claims ({n})', { n: pendingClaims.length })}
                                                     </span>
-                                                    <span className="font-black text-amber-500 dark:text-amber-400 text-sm">
+                                                    <span className="font-black text-bp-ink-warning text-sm">
                                                         {formatHundredths(pendingClaimsTotal)} 🫘
                                                     </span>
                                                 </div>
@@ -2713,7 +2713,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         className={`px-3 py-2.5 text-xs font-bold rounded-lg transition-colors ${
                                                             ledgerPeriod === period
                                                                 ? 'bg-white dark:bg-nature-700 text-nature-900 dark:text-white shadow-xs'
-                                                                : 'text-nature-600 dark:text-nature-300 hover:text-nature-900 dark:hover:text-white'
+                                                                : 'text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-white'
                                                         }`}
                                                     >
                                                         {t(LEDGER_PERIOD_WORDS[period])}
@@ -2746,8 +2746,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                                 <div className={`text-lg font-black mt-1 ${
                                                     (ledgerData?.summary?.netChange ?? 0) >= 0
-                                                        ? 'text-emerald-600 dark:text-emerald-400'
-                                                        : 'text-amber-600 dark:text-amber-400'
+                                                        ? 'text-bp-ink-success'
+                                                        : 'text-bp-ink-warning'
                                                 }`}>
                                                     {(ledgerData?.summary?.netChange ?? 0) > 0 ? '+' : ''}
                                                     {formatHundredths(ledgerData?.summary?.netChange ?? 0)} 🫘
@@ -2772,7 +2772,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 {t('The full income and spend record is visible to members.')}
                                             </div>
                                         ) : ledgerError ? (
-                                            <div className="py-4 text-center text-xs text-red-500 dark:text-red-300 font-medium space-y-2">
+                                            <div className="py-4 text-center text-xs text-bp-ink-danger font-medium space-y-2">
                                                 <p>{ledgerError}</p>
                                                 <button
                                                     type="button"
@@ -2817,10 +2817,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     <td className="order-3 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:px-3 text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere] sm:max-w-[110px] sm:truncate" title={said.who}>
                                                                         {said.who}
                                                                     </td>
-                                                                    <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap`}>
+                                                                    <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-success whitespace-nowrap`}>
                                                                         {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
-                                                                    <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap`}>
+                                                                    <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-warning whitespace-nowrap`}>
                                                                         {entry.direction === 'spend' ? `−${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className="order-4 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pl-3 text-right font-extrabold text-nature-900 dark:text-white whitespace-nowrap">
@@ -2871,7 +2871,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {formatTimestamp(tx.timestamp)}
                                                             </div>
                                                         </div>
-                                                        <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                        <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-bp-ink-warning dark:text-amber-500' : 'text-bp-ink-success'}`}>
                                                             {isOut ? '−' : '+'}{formatHundredths(tx.amount_c)} 🫘
                                                         </div>
                                                     </div>
@@ -2996,7 +2996,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             <button
                                                 type="button"
                                                 onClick={() => setShowReportModal(true)}
-                                                className="text-xs text-red-600 dark:text-red-400 font-semibold hover:underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
+                                                className="text-xs text-bp-ink-danger dark:text-red-400 font-semibold hover:underline flex items-center gap-1 bg-transparent border-none cursor-pointer"
                                             >
                                                 <span aria-hidden="true">🛡️</span> {project ? t('Report Project') : t('Report Enterprise')}
                                             </button>
@@ -3008,7 +3008,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     aria-label={t('More options')}
                                                     aria-haspopup="menu"
                                                     aria-expanded={showMoreMenu}
-                                                    className="shrink-0 min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center text-lg font-bold text-nature-600 dark:text-nature-300 hover:bg-nature-200/60 dark:hover:bg-nature-800 bg-transparent border-none cursor-pointer"
+                                                    className="shrink-0 min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center text-lg font-bold text-text-muted dark:text-nature-300 hover:bg-nature-200/60 dark:hover:bg-nature-800 bg-transparent border-none cursor-pointer"
                                                 >
                                                     <span aria-hidden="true">⋯</span>
                                                 </button>
@@ -3196,7 +3196,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         type="checkbox"
                                         checked={postRepeatable}
                                         onChange={(e) => setPostRepeatable(e.target.checked)}
-                                        className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-nature-300"
+                                        className="w-4 h-4 rounded text-bp-commit-fill focus:ring-emerald-500 border-nature-300"
                                     />
                                     <span className="text-xs font-semibold text-nature-700 dark:text-nature-300">
                                         {t('Recurring listing (stays active after purchase)')}
@@ -3206,7 +3206,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
                             {/* Why it was not posted, right above the button: at the top of this form it was scrolled out of sight. */}
                             {postError && (
-                                <div role="alert" className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
+                                <div role="alert" className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-bp-ink-danger dark:text-red-400 rounded-xl text-xs font-semibold">
                                     {postError}
                                 </div>
                             )}

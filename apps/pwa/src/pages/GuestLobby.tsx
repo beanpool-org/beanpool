@@ -249,7 +249,7 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
                 </button>
             )}
             <button type="button" data-testid="lobby-have-account" onClick={() => openJoin('restore')}
-                className="mt-1 min-h-[44px] px-2 bg-transparent border-0 text-sm font-semibold text-nature-600 dark:text-nature-300 underline cursor-pointer">
+                className="mt-1 min-h-[44px] px-2 bg-transparent border-0 text-sm font-semibold text-text-muted dark:text-nature-300 underline cursor-pointer">
                 {t('Already have BeanPool?')}
             </button>
             {/* What the global community is, in members' words (DESIGN-global-mothership-fable.md §2.5, pick 1): at the

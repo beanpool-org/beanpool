@@ -119,7 +119,7 @@ export function AskHere({ name, held, peek, onAsked, onClose, testId = 'ask-here
                 placeholder={t("Where you live, what you'd like to share or learn")}
                 data-testid={`${testId}-message`}
             />
-            <p className="m-0 mt-1 text-xs text-right text-nature-600 dark:text-nature-300" aria-hidden="true">{Array.from(message).length}/{KNOCK_MESSAGE_CHARS}</p>
+            <p className="m-0 mt-1 text-xs text-right text-text-muted dark:text-nature-300" aria-hidden="true">{Array.from(message).length}/{KNOCK_MESSAGE_CHARS}</p>
             {problem && <p role="alert" className="m-0 mt-1 text-sm text-bp-ink-danger break-words" data-testid={`${testId}-problem`}>{problem}</p>}
             <div className="flex flex-wrap gap-2 mt-2">
                 <button

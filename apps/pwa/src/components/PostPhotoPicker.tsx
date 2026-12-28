@@ -62,7 +62,7 @@ export function PostPhotoPicker({ photos, onChange, label, max = MAX_POST_PHOTOS
     return (
         <div>
             {label && (
-                <p className="block text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider mb-1">
+                <p className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
                     {label}
                 </p>
             )}

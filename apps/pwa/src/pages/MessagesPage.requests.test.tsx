@@ -653,7 +653,7 @@ describe('a request card', () => {
         render(<MessagesPage identity={idOf(ann)} />);
         fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Report' }));
         const card = await screen.findByRole('dialog');
-        expect(within(card).getByTestId('report-note')).toHaveTextContent('Reporting a request blocks its sender too.');
+        expect(within(card).getByTestId('report-note')).toHaveTextContent('Reporting a request blocks its sender too. Your moderators see how many members have blocked Bo, not who.');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
         await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey));

@@ -61,7 +61,7 @@ interface Props {
 
 const CARD = 'w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800 shadow-sm';
 // nature-600 on white is 4.9:1 and 400 on nature-900 is 4.6:1 (e2e/signin-recovery-check.mjs measured the same pair).
-const SMALL = 'text-xs font-normal text-nature-600 dark:text-nature-400';
+const SMALL = 'text-xs font-normal text-text-muted';
 const BUTTON = 'min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-colors';
 const DANGER = `${BUTTON} bg-white dark:bg-nature-900 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800 hover:bg-red-50 dark:hover:bg-red-950/40`;
 const PLAIN = `${BUTTON} bg-white dark:bg-nature-900 text-nature-900 dark:text-white border-nature-300 dark:border-nature-700 hover:bg-nature-50 dark:hover:bg-nature-800`;

@@ -21,7 +21,7 @@ export function ToolSection({ title, children, testId }: { title?: string; child
     return (
         <section className="mb-4 min-w-0" data-testid={testId}>
             {title ? (
-                <h2 className="m-0 mb-1 px-1 min-w-0 break-words text-xs font-extrabold uppercase tracking-wider text-nature-600 dark:text-nature-300">
+                <h2 className="m-0 mb-1 px-1 min-w-0 break-words text-xs font-extrabold uppercase tracking-wider text-text-muted dark:text-nature-300">
                     {title}
                 </h2>
             ) : null}
@@ -57,7 +57,7 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
                 : icon && <span aria-hidden="true" className="shrink-0 w-8 text-center text-xl leading-none">{icon}</span>}
             <span className="min-w-0 flex-1">
                 <span className={`block min-w-0 break-words ${wrap ? '' : 'line-clamp-2'} text-[0.95rem] font-semibold text-nature-900 dark:text-white`}>{title}</span>
-                {state && <span className="block min-w-0 truncate text-xs text-nature-600 dark:text-nature-300">{state}</span>}
+                {state && <span className="block min-w-0 truncate text-xs text-text-muted dark:text-nature-300">{state}</span>}
             </span>
             {onClick && <span aria-hidden="true" className="shrink-0 text-lg text-text-muted">›</span>}
         </>
@@ -76,7 +76,7 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
 export function ToolField({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="px-3 py-2 min-w-0">
-            <div className="text-xs font-bold text-nature-600 dark:text-nature-300 break-words">{label}</div>
+            <div className="text-xs font-bold text-text-muted dark:text-nature-300 break-words">{label}</div>
             <div className="text-[0.95rem] text-nature-900 dark:text-white break-words min-w-0">{children}</div>
         </div>
     );
@@ -165,7 +165,7 @@ export function ToolInput({ label, value, onChange, max, lines, numeric, hint, e
             <div aria-live="polite">
                 {error ? <p id={noteId} className="m-0 mt-1 text-xs font-semibold text-bp-ink-danger break-words">{error}</p> : null}
             </div>
-            {!error && hint ? <p id={noteId} className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-300 break-words">{hint}</p> : null}
+            {!error && hint ? <p id={noteId} className="m-0 mt-1 text-xs text-text-muted dark:text-nature-300 break-words">{hint}</p> : null}
         </div>
     );
 }
@@ -248,7 +248,7 @@ export function ToolEmpty({ icon, title, line, children, testId }: {
         <div className="px-4 py-6 text-center min-w-0" data-testid={testId}>
             {icon && <div aria-hidden="true" className="text-4xl leading-none mb-2">{icon}</div>}
             <h2 className="m-0 mb-1 text-lg font-bold text-nature-900 dark:text-white break-words">{title}</h2>
-            {line && <p className="m-0 mb-4 text-sm text-nature-600 dark:text-nature-300 break-words">{line}</p>}
+            {line && <p className="m-0 mb-4 text-sm text-text-muted dark:text-nature-300 break-words">{line}</p>}
             {children && <div className="flex flex-wrap justify-center gap-2 min-w-0">{children}</div>}
         </div>
     );

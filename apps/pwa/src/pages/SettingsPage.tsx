@@ -852,7 +852,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 <div className="flex items-center gap-2 mb-1.5">
                     <button
                         onClick={goBack}
-                        className="shrink-0 min-h-[44px] px-0 whitespace-nowrap text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
+                        className="shrink-0 min-h-[44px] px-0 whitespace-nowrap text-text-muted font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
                     >
                         {t('← Back')}
                     </button>
@@ -877,7 +877,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             words (ru "Редактировать профиль"); at most half the row on any other. */}
                         <button
                             onClick={() => setMode('profile')}
-                            className="shrink-0 w-min min-[360px]:w-auto max-w-[50%] min-h-[44px] break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-[10px] py-1 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
+                            className="shrink-0 w-min min-[360px]:w-auto max-w-[50%] min-h-[44px] break-words text-xs font-bold text-bp-ink-terra bg-terra-50 dark:bg-terra-900/30 px-[10px] py-1 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
                         >
                             {t('✏️ Edit Profile').replace(' ', '\u00a0')}
                         </button>
@@ -957,7 +957,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                         {parsed.mode === 'deep' ? t('27 Qs') : t('9 Qs')}
                                                     </span>
                                                 </div>
-                                                <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 break-words">
+                                                <div className="text-xs font-semibold text-bp-ink-success break-words">
                                                     {t(primary.tagline)}
                                                 </div>
                                             </div>
@@ -980,7 +980,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             <ul className="space-y-1.5 m-0 p-0 list-none">
                                                 {primary.superpowers.map((_, i) => (
                                                     <li key={i} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
-                                                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">•</span>
+                                                        <span className="text-bp-ink-success font-bold shrink-0">•</span>
                                                         <span>{t(primary.superpowers[i])}</span>
                                                     </li>
                                                 ))}
@@ -1338,7 +1338,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         {/* Which key and which versions this is, for whoever is helping: they stood over every page of Settings. */}
                         <div data-testid="settings-key-and-versions" className="mt-4 bg-white dark:bg-nature-900 rounded-2xl p-4 shadow-sm border border-nature-200 dark:border-nature-800">
                             <div className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">{t('Public Key')}</div>
-                            <div className="text-sm font-mono text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-2 rounded-lg border border-terra-100 dark:border-terra-800/50 transition-colors break-all mb-3 flex items-center justify-between">
+                            <div className="text-sm font-mono text-bp-ink-terra bg-terra-50 dark:bg-terra-900/30 px-3 py-2 rounded-lg border border-terra-100 dark:border-terra-800/50 transition-colors break-all mb-3 flex items-center justify-between">
                                 <span>{fingerprint}</span>
                                 <button
                                     onClick={() => {
@@ -1552,7 +1552,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
                                 <button
                                     onClick={handleForceResync}
-                                    className="w-full py-3 mb-6 rounded-xl font-bold bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 cursor-pointer text-xs"
+                                    className="w-full py-3 mb-6 rounded-xl font-bold bg-red-50 dark:bg-red-950/30 text-bp-ink-danger dark:text-red-400 border border-red-200 dark:border-red-800 cursor-pointer text-xs"
                                 >
                                     {t('⚡ Force Clear & Re-Sync Database')}
                                 </button>
@@ -1834,7 +1834,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                     type="button"
                                                     onClick={() => unblockFromList(item.pubkey)}
                                                     disabled={blockedBusy !== null}
-                                                    className="bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800 rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-default"
+                                                    className="bg-red-50 dark:bg-red-950/40 text-bp-ink-danger border border-red-200 dark:border-red-800 rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-default"
                                                 >
                                                     {blockedBusy === item.pubkey ? t('Unblocking…') : t('Unblock')}
                                                 </button>
@@ -1862,7 +1862,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     type="button"
                                     onClick={unblockEveryone}
                                     disabled={blockedBusy !== null}
-                                    className="w-full py-2.5 rounded-xl text-xs font-bold text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-default"
+                                    className="w-full py-2.5 rounded-xl text-xs font-bold text-bp-ink-danger bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-default"
                                 >
                                     {blockedBusy === 'all' ? t('Unblocking…') : t('Unblock All')}
                                 </button>
@@ -1962,8 +1962,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             </button>
                         </div>
 
-                        {error && <p className="text-red-500 dark:text-red-300 text-xs mb-3">{error}</p>}
-                        {success && <p className="text-emerald-600 dark:text-emerald-400 text-xs mb-3">{success}</p>}
+                        {error && <p className="text-bp-ink-danger text-xs mb-3">{error}</p>}
+                        {success && <p className="text-bp-ink-success text-xs mb-3">{success}</p>}
 
                         <button
                             onClick={() => setMode('menu')}

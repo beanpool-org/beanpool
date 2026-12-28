@@ -2155,7 +2155,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // The node answered a take-up for an enterprise: paid, or held with where to find it (the enterprise's page, its deals).
         const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
             readListingAgain();
-            if (answer.released) { alert(t('Payment released successfully!')); return; }
+            // A free Offer paid nobody, so it says that it was free (as the phone and the enterprise's page do).
+            if (answer.released) { alert(selectedPost.price_c === 0 ? t(DEAL_WORDS.free) : t('Payment released successfully!')); return; }
             alert(answer.held ?? '');
             onNavigate?.('enterprise', b.enterprise);
         };
@@ -2237,7 +2238,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             type="button"
                             onClick={() => cancelRow(m)}
                             disabled={accepting}
-                            className="w-full py-2 rounded-lg border border-red-300 text-red-600 dark:text-red-300 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/30"
+                            className="w-full py-2 rounded-lg border border-red-300 text-bp-ink-danger font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/30"
                         >
                             {t(DEAL_WORDS.cancel)}
                         </button>
@@ -2434,7 +2435,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                      Not once the reader has taken the listing up again (a deal of their own held or asked for: no take-up left,
                      and not its own people): that deal's box is the page, as on the phone. */}
                  {pinnedOver && (deals.own || deals.canTakeUp) && (
-                     <p data-testid="pinned-deal-over" className="mt-4 text-sm font-semibold text-center text-nature-600 dark:text-nature-400">{pinnedOver}</p>
+                     <p data-testid="pinned-deal-over" className="mt-4 text-sm font-semibold text-center text-text-muted">{pinnedOver}</p>
                  )}
 
                  {/* A standing deal running on it, one panel for each the reader stands on (design §3): Stop and Message. */}
@@ -2458,7 +2459,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  {/* The taker's line (design §3.2): never the author's (on a Need the author pays), and only with the
                                      deal's own date, never the post's while the deals are still loading. */}
                                  {!isOwnPost && activeTx?.createdAt && (
-                                     <p data-testid="taker-line" className="text-emerald-600 dark:text-emerald-400 text-sm font-bold text-center mb-1">
+                                     <p data-testid="taker-line" className="text-bp-ink-success text-sm font-bold text-center mb-1">
                                          {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
                                          {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.createdAt), 'day-month'))
                                              ?? (held_c ? tn(held_c / 100, '✅ You took this up on {date} · {n} Bean held in trust', '✅ You took this up on {date} · {n} Beans held in trust', {
@@ -2584,7 +2585,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                          {listingDealLines.helping(held_c)}
                                      </p>
                                  )}
-                                 <p className="text-amber-700 dark:text-amber-400 text-sm font-semibold text-center mt-2 mb-2">
+                                 <p className="text-bp-ink-warning text-sm font-semibold text-center mt-2 mb-2">
                                      {held_c === 0 ? t('Waiting on {name} to mark it done', { name: targetPeerCallsign }) : t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                  </p>
                                  <p className="text-xs text-text-muted text-center mb-2 px-4 shadow-sm">
@@ -2614,7 +2615,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                              }}
                              disabled={accepting}
                              className={`w-full py-3 mt-2 rounded-xl border font-bold text-sm transition-colors ${
-                                 accepting ? 'border-red-200 text-red-300 cursor-not-allowed' : 'border-red-300 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300'
+                                 accepting ? 'border-red-200 text-red-300 cursor-not-allowed' : 'border-red-300 text-bp-ink-danger dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300'
                              }`}
                          >
                              {t(DEAL_WORDS.cancel)}
@@ -2625,7 +2626,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  setDealsInitialTab('pending');
                                  setShowDealsModal(true);
                              }}
-                             className="text-xs text-nature-600 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white font-medium text-center mt-1 py-1 transition-colors"
+                             className="text-xs text-text-muted hover:text-nature-900 dark:hover:text-white font-medium text-center mt-1 py-1 transition-colors"
                          >
                              {t('All your deals ›')}
                          </button>
@@ -2637,7 +2638,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     <div className="mt-4 flex flex-col gap-2" data-testid="deals-under-way">
                         <p className="font-bold text-nature-900 dark:text-white text-sm text-center">{listingDealLines.underWay(ownRows.length)}</p>
                         {keptAuthor && (
-                            <p className="text-xs text-nature-600 dark:text-nature-400 text-center">{listingDealLines.actingFor(selectedPost.authorCallsign)}</p>
+                            <p className="text-xs text-text-muted text-center">{listingDealLines.actingFor(selectedPost.authorCallsign)}</p>
                         )}
                         {ownRows.map(renderOwnDeal)}
                         <button
@@ -2646,7 +2647,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 setDealsInitialTab('pending');
                                 setShowDealsModal(true);
                             }}
-                            className="text-xs text-nature-600 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white font-medium text-center mt-1 py-1 transition-colors"
+                            className="text-xs text-text-muted hover:text-nature-900 dark:hover:text-white font-medium text-center mt-1 py-1 transition-colors"
                         >
                             {t('All your deals ›')}
                         </button>
@@ -2670,11 +2671,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <button 
                                             type="button"
                                             onClick={() => { if (onOpenProfile && requesterKey) onOpenProfile(requesterKey); }}
-                                            className="font-bold text-nature-900 dark:text-white text-sm text-left hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1"
+                                            className="font-bold text-nature-900 dark:text-white text-sm text-left hover:text-bp-ink-success transition-colors flex items-center gap-1"
                                         >
                                             <span className="text-amber-600 dark:text-amber-400">🤝</span> <span className="underline decoration-nature-300 underline-offset-2">{requesterCallsign}</span>
                                         </button>
-                                        <span className="text-xs text-amber-500 mt-0.5 font-semibold">
+                                        <span className="text-xs text-bp-ink-warning dark:text-amber-500 mt-0.5 font-semibold">
                                             {/* "1 review" for one, "reviews" for more; a language with more forms has them. */}
                                             {req.bidderRating?.count > 0
                                                 ? tn(req.bidderRating.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
@@ -2706,7 +2707,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 }
                                             }}
                                             disabled={accepting}
-                                            className="flex-1 py-1.5 rounded-md border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-400 font-bold text-xs hover:bg-red-50 hover:text-red-600 hover:border-red-200 dark:hover:bg-red-900/30 dark:hover:text-red-300 transition-colors"
+                                            className="flex-1 py-1.5 rounded-md border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-400 font-bold text-xs hover:bg-red-50 hover:text-bp-ink-danger hover:border-red-200 dark:hover:bg-red-900/30 transition-colors"
                                         >
                                             {t('Deny')}
                                         </button>
@@ -2751,11 +2752,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 {/* A one-off listing in someone else's deal (reached by a link); a recurring one the reader has finished (§3.2) */}
                 {deals.takenByOther && (
-                    <p className="mt-4 text-sm text-center text-nature-600 dark:text-nature-400" data-testid="taken-by-other">{listingDealLines.takenByOther()}</p>
+                    <p className="mt-4 text-sm text-center text-text-muted" data-testid="taken-by-other">{listingDealLines.takenByOther()}</p>
                 )}
                 {deals.lastDone && selectedPost.status === 'active' && (
                     <div className="mt-4 flex flex-col items-center gap-1" data-testid="had-before">
-                        <p className="text-xs text-nature-600 dark:text-nature-400 text-center">
+                        <p className="text-xs text-text-muted text-center">
                             {listingDealLines.hadBefore(formatDate(new Date(deals.lastDone.tx.completedAt || deals.lastDone.tx.createdAt), 'day-month'))}
                         </p>
                         {deals.lastDone.step.state === 'done-to-review' && !deals.lastDone.asKeeper && (
@@ -2816,7 +2817,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 }
                                             }}
                                             disabled={accepting}
-                                            className="w-full py-2.5 rounded-lg border border-red-200 text-red-600 dark:text-red-300 font-bold hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-sm"
+                                            className="w-full py-2.5 rounded-lg border border-red-200 text-bp-ink-danger font-bold hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-sm"
                                         >
                                             {accepting ? t('Canceling...') : isLoan ? t('Withdraw request') : t('Cancel Offer')}
                                         </button>
@@ -2844,7 +2845,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     onState={(next) => { setEachState(next); setEachRefusal(null); }} />
                                 <div className="flex gap-2">
                                     <button type="button" onClick={() => { setShowAcceptConfirm(false); setEachRefusal(null); }} disabled={accepting}
-                                        className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
+                                        className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
                                         {t('Cancel')}
                                     </button>
                                     <button type="button" data-testid="each-confirm-btn" onClick={() => takeUpEach(eachTakeUp.send)}
@@ -2913,7 +2914,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <button
                                         onClick={() => setShowAcceptConfirm(false)}
                                         disabled={accepting}
-                                        className="flex-1 py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
+                                        className="flex-1 py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
                                     >
                                         {t('Cancel')}
                                     </button>
@@ -3089,7 +3090,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 }}
                                                 disabled={commissioning}
                                                 className={`w-full py-2.5 rounded-lg font-bold text-white text-sm transition-all shadow-sm min-h-[44px] ${
-                                                    commissioning ? 'bg-sky-500 cursor-not-allowed opacity-60' : 'bg-sky-700 hover:bg-sky-600'
+                                                    commissioning ? 'bg-bp-info-fill cursor-not-allowed opacity-60' : 'bg-bp-info-fill hover:bg-bp-info-hover'
                                                 }`}
                                             >
                                                 {commissioning
@@ -3139,7 +3140,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             </div>
                         ) : eachTakeUp && perItemCard(selectedPost)?.stockOut ? (
                             // None can be taken just now (all held in deals under way): the listing says so, and there is nothing to accept.
-                            <p data-testid="each-all-taken" className="text-sm text-center text-nature-600 dark:text-nature-400">{perItemCard(selectedPost)!.stock}</p>
+                            <p data-testid="each-all-taken" className="text-sm text-center text-text-muted">{perItemCard(selectedPost)!.stock}</p>
                         ) : (
                             <>
                             <button
@@ -3216,8 +3217,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-500' 
                                                     : 'bg-amber-100 dark:bg-amber-900/40 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-500') 
                                                 : (hasExistingRating 
-                                                    ? 'bg-white dark:bg-nature-900 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-nature-800 shadow-sm' 
-                                                    : 'bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-nature-800 shadow-sm')
+                                                    ? 'bg-white dark:bg-nature-900 border-emerald-200 dark:border-emerald-800 text-bp-ink-success hover:bg-emerald-50 dark:hover:bg-nature-800 shadow-sm' 
+                                                    : 'bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-bp-ink-warning hover:bg-amber-50 dark:hover:bg-nature-800 shadow-sm')
                                         }`}
                                     >
                                         {hasExistingRating
@@ -3244,7 +3245,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                         onClick={() => setMyRating(star)}
                                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                                         className={`text-4xl leading-none transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg ${
-                                                            star <= myRating ? 'text-amber-400 scale-110 drop-shadow-sm' : 'text-text-muted dark:text-nature-300 scale-100'
+                                                            star <= myRating ? 'text-bp-ink-warning scale-110 drop-shadow-sm' : 'text-text-muted dark:text-nature-300 scale-100'
                                                         }`}
                                                     >
                                                         {star <= myRating ? '★' : '☆'}
@@ -3323,8 +3324,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         disabled={toggling}
                                         className={`w-full py-3 rounded-xl border font-bold text-sm transition-colors ${
                                             selectedPost.status === 'paused'
-                                                ? 'border-emerald-300 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300'
-                                                : 'border-amber-300 text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 dark:hover:text-amber-300'
+                                                ? 'border-emerald-300 text-bp-ink-success dark:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300'
+                                                : 'border-amber-300 text-bp-ink-warning dark:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 dark:hover:text-amber-300'
                                         }`}
                                     >
                                         {toggling ? t('Updating…') : selectedPost.status === 'paused' ? t('▶️ Activate Offer') : t('⏸️ Pause Offer')}
@@ -3449,7 +3450,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     }}
                                     disabled={deleting === selectedPost.id}
                                     className={`w-full py-3 rounded-xl border font-bold text-sm transition-colors mt-2 ${
-                                        deleting === selectedPost.id ? 'border-red-200 text-red-300 cursor-not-allowed' : 'border-red-300 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300'
+                                        deleting === selectedPost.id ? 'border-red-200 text-red-300 cursor-not-allowed' : 'border-red-300 text-bp-ink-danger dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300'
                                     }`}
                                 >
                                     {deleting === selectedPost.id ? t('Deleting...') : t('🗑️ Delete Post')}
@@ -3832,7 +3833,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 {/* What went wrong with a step above, under the action it came from rather than at the foot of the page. */}
                 {error && (
-                    <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mt-4 text-red-600 dark:text-red-300 text-sm text-center shadow-sm">
+                    <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mt-4 text-bp-ink-danger text-sm text-center shadow-sm">
                         {error}
                     </div>
                 )}
@@ -3908,7 +3909,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 </p>
                             )}
                             {bodyError?.at === 'message' && (
-                                <p data-testid="listing-message-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-red-600 dark:text-red-300 text-sm text-center">{bodyError.words}</p>
+                                <p data-testid="listing-message-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-bp-ink-danger text-sm text-center">{bodyError.words}</p>
                             )}
                         </div>
 
@@ -3933,7 +3934,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             onOpen={() => { if (onOpenProfile) onOpenProfile(selectedPost.authorPublicKey); }}
                             details={<>
                                 {authorProfile?.bio && (
-                                    <p dir="auto" className="text-sm text-nature-600 dark:text-nature-400 leading-snug mb-0">
+                                    <p dir="auto" className="text-sm text-text-muted leading-snug mb-0">
                                         {authorProfile.bio}
                                     </p>
                                 )}
@@ -3960,7 +3961,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md
                                 §4): said here, so a pin on the map is never taken for the door. */}
                             {placeShownRoughly(selectedPost, identity?.publicKey, openMembership) && (
-                                <p data-testid="rough-place-line" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300 leading-snug break-words">
+                                <p data-testid="rough-place-line" className="m-0 mt-2 text-sm text-text-muted dark:text-nature-300 leading-snug break-words">
                                     {t(PLACE_WORDS.roughPlace, { name: selectedPost.authorCallsign })}
                                 </p>
                             )}
@@ -4002,14 +4003,14 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         }
                                     }}
                                     disabled={deleting === selectedPost.id}
-                                    className={`w-full py-3 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors ${
+                                    className={`w-full py-3 rounded-xl border border-red-300 dark:border-red-800 text-bp-ink-danger dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors ${
                                         deleting === selectedPost.id ? 'opacity-50 cursor-not-allowed' : ''
                                     }`}
                                 >
                                     {deleting === selectedPost.id ? t('Deleting...') : t('🗑️ Delete Group Post (Convenor)')}
                                 </button>
                                 {bodyError?.at === 'convenor' && (
-                                    <p data-testid="listing-convenor-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-red-600 dark:text-red-300 text-sm text-center">{bodyError.words}</p>
+                                    <p data-testid="listing-convenor-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-bp-ink-danger text-sm text-center">{bodyError.words}</p>
                                 )}
                             </div>
                         )}
@@ -4383,7 +4384,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
             {/* Error */}
             {error && (
-                <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mb-4 text-red-600 dark:text-red-300 text-sm text-center shadow-sm">
+                <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mb-4 text-bp-ink-danger text-sm text-center shadow-sm">
                     {error}
                 </div>
             )}
@@ -4469,7 +4470,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 // Where the list was read from, on a node that reads by area (lib/listings-near): one line, and always a
                 // way to the rest (DESIGN-global-sync-by-area §5, never a dead end). Under Events the list is not cut.
                 const nearLine = !isVisitor && nearbyListings && nearKnown && typeFilter !== 'event' ? (
-                    <p data-testid="market-near-line" className="m-0 mb-2 px-1 text-sm text-nature-600 dark:text-nature-300 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <p data-testid="market-near-line" className="m-0 mb-2 px-1 text-sm text-text-muted dark:text-nature-300 flex flex-wrap items-center gap-x-2 gap-y-1">
                         {near?.from === 'area' ? (
                             <>
                                 <span>{t('Newest within {distance} of your area.', { distance: formatDistance(near.circle.radiusKm) })}</span>
@@ -4517,7 +4518,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     // is ordered first: a full-width line after the first card would start row 2 and leave that card
                     // alone on row 1, so there it sits on a row of its own above the cards.
                     const note = (
-                        <p data-testid="visitor-list-note" className="col-span-full sm:order-first m-0 px-1 text-sm font-semibold text-nature-600 dark:text-nature-300">
+                        <p data-testid="visitor-list-note" className="col-span-full sm:order-first m-0 px-1 text-sm font-semibold text-text-muted dark:text-nature-300">
                             {/* lib/visitor-lobby.ts VISITOR_LIST_NOTE's words, in the visitor's language. */}
                             {t('Names, photos of people and exact places appear when you join.')}
                         </p>
@@ -5066,7 +5067,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                         className="text-4xl hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg"
                                     >
-                                        <span className={star <= reviewStars ? "text-amber-400" : "text-nature-200 dark:text-nature-500"}>★</span>
+                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>{star <= reviewStars ? '★' : '☆'}</span>
                                     </button>
                                 ))}
                             </div>
@@ -5083,7 +5084,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 <button
                                     type="button"
                                     onClick={() => setPromptReviewForTx(null)}
-                                    className="flex-1 py-3 text-nature-600 dark:text-nature-300 text-sm font-bold bg-nature-100 hover:bg-nature-200 dark:bg-nature-800 dark:hover:bg-nature-700 dark:hover:text-nature-200 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
+                                    className="flex-1 py-3 text-text-secondary dark:text-nature-300 text-sm font-bold bg-nature-100 hover:bg-nature-200 dark:bg-nature-800 dark:hover:bg-nature-700 dark:hover:text-nature-200 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
                                 >
                                     {t('Skip for now')}
                                 </button>

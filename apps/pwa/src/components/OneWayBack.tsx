@@ -245,7 +245,7 @@ export function AddSignIn({ identity, label, navigate, origin, onLeaving, autoSt
                 <p role="alert" className="text-sm text-nature-700 dark:text-nature-200 m-0 break-words">{t('This community has no sign-in a browser can use yet.')}</p>
             ) : (
                 <div className="space-y-2">
-                    <p className="text-xs font-semibold text-nature-600 dark:text-nature-300 m-0">{t('Add a sign-in with')}</p>
+                    <p className="text-xs font-semibold text-text-muted dark:text-nature-300 m-0">{t('Add a sign-in with')}</p>
                     {offered.map((provider) => (
                         <button key={provider} type="button" data-testid={`add-sign-in-${provider}`} disabled={busy} onClick={() => void choose(provider)}
                             className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold bg-transparent text-nature-900 dark:text-white border border-nature-300 dark:border-nature-700 cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
@@ -257,7 +257,7 @@ export function AddSignIn({ identity, label, navigate, origin, onLeaving, autoSt
             {message && (
                 <p role="alert" data-testid="add-sign-in-problem" className="text-sm text-red-800 dark:text-red-300 mt-2 mb-0 break-words">{saidWords(message)}</p>
             )}
-            <p className="text-xs text-nature-600 dark:text-nature-300 mt-2 mb-0 leading-relaxed break-words">
+            <p className="text-xs text-text-muted dark:text-nature-300 mt-2 mb-0 leading-relaxed break-words">
                 {keepsNoCopies ? t(ONE_WAY_BACK_WORDS.whyNoCopies) : t(ONE_WAY_BACK_WORDS.why)}
             </p>
         </div>

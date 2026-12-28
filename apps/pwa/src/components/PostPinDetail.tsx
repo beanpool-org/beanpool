@@ -191,7 +191,7 @@ export function PostPinDetail({
                                     onClick={handleUnpin}
                                     disabled={unpinning}
                                     data-testid="menu-unpin-post"
-                                    className="w-full text-left px-4 py-2.5 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:bg-red-50 dark:focus-visible:bg-red-950/30 min-h-[44px] disabled:opacity-50"
+                                    className="w-full text-left px-4 py-2.5 text-sm font-semibold text-bp-ink-danger dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:bg-red-50 dark:focus-visible:bg-red-950/30 min-h-[44px] disabled:opacity-50"
                                 >
                                     <span>✕</span>
                                     <span>{unpinning ? t('Updating…') : t('Take the pin off')}</span>

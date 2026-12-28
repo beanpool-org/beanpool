@@ -360,7 +360,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                         disabled={isClosing}
                         aria-label={isClosing ? t('Closing poll...') : t('Close poll')}
                         aria-busy={isClosing}
-                        className="text-xs font-bold text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 border border-red-200 dark:border-red-900/40 rounded-lg px-3 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="text-xs font-bold text-bp-ink-danger hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 border border-red-200 dark:border-red-900/40 rounded-lg px-3 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
                         {isClosing ? t('Closing...') : t('Close Poll')}
                     </button>
@@ -378,7 +378,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                         className="flex items-center gap-2 cursor-pointer group bg-transparent border-0 p-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
                     >
                         <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
-                        <span className="text-xs font-bold text-nature-600 dark:text-nature-300 group-hover:text-nature-900 dark:group-hover:text-white transition-colors">
+                        <span className="text-xs font-bold text-text-muted dark:text-nature-300 group-hover:text-nature-900 dark:group-hover:text-white transition-colors">
                             {authorName} {isAuthor && <span className="text-blue-600 dark:text-blue-400 font-extrabold">{t('(You)')}</span>}
                         </span>
                     </button>
@@ -387,7 +387,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                     // poster's profile (Marty, 4 Nov). The poll's own page passes `onOpenProfile`, and there the poster is a button.
                     <div data-testid="poll-author" className="flex items-center gap-2 text-left">
                         <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
-                        <span className="text-xs font-bold text-nature-600 dark:text-nature-300">
+                        <span className="text-xs font-bold text-text-muted dark:text-nature-300">
                             {authorName} {isAuthor && <span className="text-blue-600 dark:text-blue-400 font-extrabold">{t('(You)')}</span>}
                         </span>
                     </div>
@@ -404,7 +404,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             {/* In the grid two lines at most, so the poll fits its 2 x 2 square (DESIGN-market-grid-sizes-fable.md §2.3); the
                 whole of it is on the poll's page. */}
             {livePost.description && (
-                <p data-testid="poll-description" className={`text-[13px] text-nature-600 dark:text-nature-400 mb-3 whitespace-pre-wrap leading-relaxed${isGrid ? ' line-clamp-2' : ''}`}>
+                <p data-testid="poll-description" className={`text-[13px] text-text-muted mb-3 whitespace-pre-wrap leading-relaxed${isGrid ? ' line-clamp-2' : ''}`}>
                     {livePost.description}
                 </p>
             )}
@@ -493,11 +493,11 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                             aria-pressed={isVoted}
                             disabled={isClosed || Boolean(votingOptionId) || answered}
                             onClick={() => (opt.other ? setTypingOther(v => !v) : handleVote(opt.id))}
-                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll focus-visible:ring-offset-1 ${
+                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll focus-visible:ring-offset-1 ${
                                 isVoted
                                     ? 'border-bp-ink-poll ring-1 ring-bp-ink-poll bg-white dark:bg-nature-900'
                                     : 'border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 hover:border-bp-ink-poll'
-                            } ${isClosed ? 'cursor-default' : ''}`}
+                            } ${isClosed ? 'cursor-default' : 'cursor-pointer'}`}
                         >
                             {row}
                         </button>
@@ -568,7 +568,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             {/* Where its votes came from, once it has closed, where the node says: all of them still count. In rem, so a
                 larger text setting makes it larger too. */}
             {originsLine && (
-            <p className="mb-1 text-[0.6875rem] font-semibold text-nature-600 dark:text-nature-300 break-words" data-testid="poll-vote-origins">
+            <p className="mb-1 text-[0.6875rem] font-semibold text-text-muted dark:text-nature-300 break-words" data-testid="poll-vote-origins">
                 <span aria-hidden="true">🌱 </span>{originsLine}
             </p>
             )}
@@ -586,7 +586,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
 
             {/* Error Message */}
             {error && (
-                <div className="mb-2 p-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg text-xs text-red-600 dark:text-red-400 text-center">
+                <div className="mb-2 p-2 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg text-xs text-bp-ink-danger dark:text-red-400 text-center">
                     {error}
                 </div>
             )}

@@ -95,7 +95,7 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
         if (!view.outcomeLine) return null;
         return (
             <section aria-labelledby="group-lead-vote-heading" className="border border-nature-200 dark:border-nature-800 rounded-2xl p-4 space-y-2">
-                <h3 id="group-lead-vote-heading" className="text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-400">
+                <h3 id="group-lead-vote-heading" className="text-xs font-bold uppercase tracking-wider text-text-muted">
                     {t('Lead convenor', undefined, 'group role')}
                 </h3>
                 <p className="text-xs text-nature-700 dark:text-nature-300 leading-relaxed">{view.outcomeLine}</p>

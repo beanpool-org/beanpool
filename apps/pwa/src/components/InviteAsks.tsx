@@ -23,9 +23,9 @@ const QUIET = 'min-h-[44px] px-4 rounded-xl border border-nature-300 dark:border
 const STRONG = 'min-h-[44px] px-[18px] rounded-xl border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-[15px] font-extrabold cursor-pointer disabled:cursor-default disabled:opacity-60';
 const FIELD = 'w-full min-h-[44px] mt-1.5 mb-3 p-3 rounded-xl border border-nature-300 dark:border-nature-600 bg-white dark:bg-nature-950 text-nature-950 dark:text-white text-[15px] outline-none focus:ring-2 focus:ring-emerald-500';
 const CARD = 'mb-3 p-3.5 rounded-2xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900';
-const META = 'm-0 text-xs text-nature-600 dark:text-nature-300 break-words';
+const META = 'm-0 text-xs text-text-muted dark:text-nature-300 break-words';
 const LABEL = 'block text-sm font-bold text-nature-950 dark:text-white';
-const REFUSAL = 'm-0 mb-3 text-sm leading-relaxed text-amber-700 dark:text-amber-400';
+const REFUSAL = 'm-0 mb-3 text-sm leading-relaxed text-bp-ink-warning';
 
 /** Words a person typed, set apart: never read as the app's own, never as markup. */
 function Fenced({ name, line }: { name?: string; line: string }) {
@@ -226,7 +226,7 @@ export function InviteAsksToAnswer() {
     return (
         <section className="mb-6" data-testid="invite-asks-to-answer" aria-label={t(INVITE_ASK_WORDS.toAnswer)}>
             <h2 className="text-xl font-bold mb-2 text-nature-950 dark:text-white">{t(INVITE_ASK_WORDS.toAnswer)}</h2>
-            <p className="m-0 mb-3 text-[13px] leading-relaxed text-nature-600 dark:text-nature-300">{t(INVITE_ASK_WORDS.toAnswerHelp)}</p>
+            <p className="m-0 mb-3 text-[13px] leading-relaxed text-text-muted dark:text-nature-300">{t(INVITE_ASK_WORDS.toAnswerHelp)}</p>
             {note && <p role="status" className="m-0 mb-3 text-sm leading-relaxed text-nature-800 dark:text-nature-100">{note}</p>}
             {refusal && <p role="alert" className={REFUSAL}>{refusal}</p>}
             {asks?.map(ask => (

@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { KNOWLEDGE_DECLINE_REASONS, formatDate, t, type KnowledgeDraftMine } from '@beanpool/core';
 import { getMyLearnDrafts, learnRefusalText, topicEmoji, withdrawLearnDraft } from '../lib/learn';
 
-const MUTED = 'text-nature-600 dark:text-nature-300';
+const MUTED = 'text-text-muted dark:text-nature-300';
 const ROW = 'rounded-[14px] border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900 p-3 flex flex-col gap-1';
 const LINK = 'min-h-[44px] self-start inline-flex items-center px-1 bg-transparent border-0 cursor-pointer font-bold text-bp-ink-learn hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-learn rounded';
 

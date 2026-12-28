@@ -91,7 +91,7 @@ function PageBar({ onBack, title, icon, line, end }: { onBack: () => void; title
                 {icon && <span aria-hidden="true" className="shrink-0 text-2xl leading-none">{icon}</span>}
                 <div className="min-w-0">
                     <h1 className="m-0 min-w-0 break-words line-clamp-2 text-base font-bold text-nature-900 dark:text-white">{title}</h1>
-                    {line && <p data-testid="tool-state-line" className="m-0 min-w-0 truncate text-xs text-nature-600 dark:text-nature-300">{line}</p>}
+                    {line && <p data-testid="tool-state-line" className="m-0 min-w-0 truncate text-xs text-text-muted dark:text-nature-300">{line}</p>}
                 </div>
             </div>
             {end}
@@ -128,7 +128,7 @@ function ToolsList({ identity, onOpen, onClose, onShop, tools = TOOLS, apps = TO
                     </div>
                 )}
                 {shelves.length === 0 && (
-                    <p data-testid="tools-none" className="m-0 text-sm text-nature-600 dark:text-nature-300 break-words">
+                    <p data-testid="tools-none" className="m-0 text-sm text-text-muted dark:text-nature-300 break-words">
                         {t('No tools in this version of the app yet.')}
                     </p>
                 )}
@@ -380,7 +380,7 @@ function ToolView({ id, open, identity, onBack, onComposer, onGuide, onAddHomeCa
                 )}
                 {panel === 'about' && <ToolAbout manifest={manifest} onGuide={onGuide} />}
                 {panel === 'tool' && !ready && (
-                    <p className="m-0 text-sm text-nature-600 dark:text-nature-300 break-words" role="status">{t('Loading...')}</p>
+                    <p className="m-0 text-sm text-text-muted dark:text-nature-300 break-words" role="status">{t('Loading...')}</p>
                 )}
                 {panel === 'tool' && ready && showDoors && (
                     <EmptyDoors manifest={manifest} owner={owner} onIn={() => setPastDoors(true)} onGuide={onGuide} onAddHomeCard={onAddHomeCard} />
@@ -420,7 +420,7 @@ function ToolMenu({ name, onPick }: { name: string; onPick: (panel: Panel) => vo
         <div className="relative shrink-0">
             <button ref={button} type="button" aria-haspopup="true" aria-expanded={open} data-testid="tool-menu"
                 aria-label={t('Options for {tool}', { tool: name })} onClick={() => setOpen((o) => !o)}
-                className="min-h-[48px] min-w-[48px] flex items-center justify-center bg-transparent border-0 rounded-full cursor-pointer text-lg font-black text-nature-600 dark:text-nature-300 hover:text-nature-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-brand">
+                className="min-h-[48px] min-w-[48px] flex items-center justify-center bg-transparent border-0 rounded-full cursor-pointer text-lg font-black text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-brand">
                 <span aria-hidden="true">…</span>
             </button>
             {open && (

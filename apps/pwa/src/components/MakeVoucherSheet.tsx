@@ -70,7 +70,7 @@ export function MakeVoucherSheet({ candidates, defaultBudget, onClose, onMade }:
         );
     };
     const heading = (text: string, testId: string) => (
-        <h3 className="m-0 mt-3 mb-1 text-xs font-bold text-nature-600 dark:text-nature-300" data-testid={testId}>{text}</h3>
+        <h3 className="m-0 mt-3 mb-1 text-xs font-bold text-text-muted dark:text-nature-300" data-testid={testId}>{text}</h3>
     );
 
     return (

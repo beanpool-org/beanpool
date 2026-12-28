@@ -27,7 +27,7 @@ const SECTION_ROWS = 5;
 
 const card = 'bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm';
 const heading = 'm-0 mb-2 text-base font-extrabold text-nature-900 dark:text-white';
-const muted = 'text-sm text-nature-600 dark:text-nature-300';
+const muted = 'text-sm text-text-muted dark:text-nature-300';
 const linkButton = 'min-h-[44px] px-1 -mx-1 bg-transparent border-none cursor-pointer text-sm font-bold text-bp-ink-brand hover:underline';
 
 /** "More" / "Less" under a text that runs past its lines. */
@@ -87,7 +87,7 @@ export function ShopfrontHeader({ name, logoUrl, bannerUrl, category, fallbackEm
             {/* Wraps rather than truncating: at 320px with 1.3x text "Community Eggs" needs two lines. */}
             <h1 data-testid="shopfront-name" className="m-0 mt-2 text-2xl font-black text-nature-900 dark:text-white leading-tight break-words">{name}</h1>
             {lines.filter((l): l is string => !!l).map((l, i) => (
-                <p key={i} data-testid={`shopfront-line-${i}`} className="m-0 mt-0.5 text-sm text-nature-600 dark:text-nature-300 break-words">{l}</p>
+                <p key={i} data-testid={`shopfront-line-${i}`} className="m-0 mt-0.5 text-sm text-text-muted dark:text-nature-300 break-words">{l}</p>
             ))}
         </div>
     );

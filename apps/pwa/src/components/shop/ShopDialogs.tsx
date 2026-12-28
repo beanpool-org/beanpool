@@ -223,7 +223,7 @@ export function ShopTextDialog({
                         className="w-full min-w-0 min-h-[48px] px-3 py-2 rounded-xl border border-nature-300 dark:border-nature-700 bg-nature-50 dark:bg-nature-900 text-nature-900 dark:text-white text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-brand"
                     />
                 )}
-                <p className="m-0 text-xs text-nature-600 dark:text-nature-300 break-words">{w.note}</p>
+                <p className="m-0 text-xs text-text-muted dark:text-nature-300 break-words">{w.note}</p>
                 <button
                     type="button"
                     disabled={busy}
@@ -490,7 +490,7 @@ export function ShopAddOffersDialog({
     return (
         <BaseShopDialog open={open} title={t('Add my live Offers')} onClose={onClose} testId="shop-add-sheet">
             {offers === undefined ? (
-                <p className="m-0 text-sm text-nature-600 dark:text-nature-300 break-words">{t('Reading your Offers…')}</p>
+                <p className="m-0 text-sm text-text-muted dark:text-nature-300 break-words">{t('Reading your Offers…')}</p>
             ) : null}
             {offers === null ? (
                 <p data-testid="shop-add-unread" className="m-0 text-sm text-bp-ink-danger break-words">
@@ -498,7 +498,7 @@ export function ShopAddOffersDialog({
                 </p>
             ) : null}
             {offers && offers.length === 0 ? (
-                <p data-testid="shop-add-empty" className="m-0 text-sm text-nature-600 dark:text-nature-300 break-words">
+                <p data-testid="shop-add-empty" className="m-0 text-sm text-text-muted dark:text-nature-300 break-words">
                     {t('Every live Offer of yours for everyone here is in your shop already.')}
                 </p>
             ) : null}

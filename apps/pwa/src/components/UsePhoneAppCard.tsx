@@ -76,7 +76,7 @@ export function ApkDownloadLink() {
                 href="https://beanpool.org/android"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-nature-600 dark:text-nature-400 hover:underline min-h-[44px] inline-flex items-center"
+                className="text-xs text-text-muted hover:underline min-h-[44px] inline-flex items-center"
             >
                 {t('No Google Play? Download the app')}
             </a>

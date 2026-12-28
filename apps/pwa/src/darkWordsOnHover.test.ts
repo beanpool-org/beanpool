@@ -41,10 +41,10 @@ describe('the three places', () => {
         for (const cls of withHover) expect(cls).toContain('dark:text-bp-chip-quiet-ink');
     });
 
-    it('the chat\'s drop hint keeps the accent fill in Light and takes the quiet ink in a dark look', () => {
+    it('the chat\'s drop hint keeps the accent in Light and takes the quiet ink in a dark look', () => {
         const src = read('pages/MessagesPage.tsx');
         const hint = src.slice(src.indexOf('data-testid="chat-drop-hint"'), src.indexOf('Drop the picture to send it'));
-        expect(hint).toContain('text-bp-accent-fill dark:text-bp-chip-quiet-ink');
+        expect(hint).toContain('text-bp-ink-accent dark:text-bp-chip-quiet-ink');
         expect(hint).not.toMatch(/color:\s*'var\(--bp-accent-fill\)'/);
     });
 });

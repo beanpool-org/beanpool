@@ -123,7 +123,7 @@ export const POP_UP = 'rounded-[14px] shadow-[0_10px_20px_rgba(0,0,0,0.15)]';
 export const POP_UP_CLOSE = 'absolute top-0 end-0 z-10 min-w-[44px] min-h-[44px] p-1.5 flex items-start justify-end rounded-[14px] bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500';
 
 /** The ✕'s circle: 28 across, the quiet ground and ink. */
-export const POP_UP_CLOSE_DOT = 'w-7 h-7 rounded-full bg-nature-100 dark:bg-nature-800 text-nature-600 dark:text-nature-300 flex items-center justify-center text-xs font-extrabold';
+export const POP_UP_CLOSE_DOT = 'w-7 h-7 rounded-full bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-300 flex items-center justify-center text-xs font-extrabold';
 
 /**
  * The room a pop-up card's first row keeps for the ✕'s circle: at its end, so its chips and price stop short of it, and in
@@ -222,7 +222,7 @@ export const GRID_POLL_PCT_SHOWN = '[grid-area:1/1]';
  * red. While it shows, the tile's head, then its question, then its footer give way to it, only as far as the rows still need
  * to be a finger's press tall (PollGridTile).
  */
-export const GRID_POLL_REFUSAL = 'm-0 shrink-0 min-w-0 whitespace-normal break-words text-[11px] font-semibold leading-snug text-red-600 dark:text-red-400';
+export const GRID_POLL_REFUSAL = 'm-0 shrink-0 min-w-0 whitespace-normal break-words text-[11px] font-semibold leading-snug text-bp-ink-danger dark:text-red-400';
 
 /** The global community's note ("An informal poll; it decides nothing"), the card's own words on one line, in the poll ink. */
 export const GRID_POLL_NOTE = 'm-0 shrink-0 min-w-0 truncate text-[11px] font-semibold leading-snug text-bp-chip-poll-ink';
@@ -434,7 +434,7 @@ export const CARD_INK = {
     /** The event violet: an event's when, its repeat line, the viewer's mark. */
     event: 'text-bp-tile-event-ink',
     /** The place, the distance, a price's unit, the counts. */
-    secondary: 'text-nature-600 dark:text-nature-300',
+    secondary: 'text-text-muted dark:text-nature-300',
 } as const;
 
 /*
@@ -456,7 +456,7 @@ export const PAGE_BOX = `rounded-[14px] border ${BORDER} ${GROUND} p-3 shadow-sm
  */
 const BOX_LABEL_TYPE = 'm-0 mb-2 text-[0.625rem] font-extrabold tracking-[1.5px] uppercase leading-normal';
 export const BOX_LABEL = {
-    muted: `${BOX_LABEL_TYPE} text-nature-600 dark:text-nature-300`,
+    muted: `${BOX_LABEL_TYPE} text-text-muted dark:text-nature-300`,
     /** The note for people who are going: an event's own words, in the event ink. */
     event: `${BOX_LABEL_TYPE} text-bp-ink-event`,
 } as const;

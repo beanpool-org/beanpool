@@ -195,7 +195,7 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
                         type="button"
                         onClick={onClose}
                         aria-label={t('Close menu')}
-                        className={`shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center p-1 rounded-xl text-text-muted hover:text-nature-700 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${view ? '' : 'md:hidden'}`}
+                        className={`shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center p-1 rounded-xl text-text-muted hover:text-nature-900 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${view ? '' : 'md:hidden'}`}
                     >
                         ✕
                     </button>

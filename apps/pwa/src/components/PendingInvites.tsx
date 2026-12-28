@@ -43,7 +43,7 @@ function InviteLines({ inv, now, contactName }: { inv: InviteRowSource; now: num
     return (
         <div className="flex-1 min-w-0 flex flex-col gap-0.5">
             <span className="text-[15px] font-bold text-nature-950 dark:text-white break-words" data-testid="invite-who">{inviteWho(inv, { nameOnPhone: true, contactName })}</span>
-            <span className="text-[13px] leading-snug text-nature-600 dark:text-nature-300 break-words" data-testid="invite-carries">{inviteCarries(inv)}</span>
+            <span className="text-[13px] leading-snug text-text-muted dark:text-nature-300 break-words" data-testid="invite-carries">{inviteCarries(inv)}</span>
             {left && (
                 <span
                     className={`text-[12px] font-bold ${left.urgent ? 'text-bp-ink-danger' : 'text-text-muted dark:text-nature-300'}`}
@@ -88,7 +88,7 @@ export function RevokeInvite({ inv, onRevoke, testId = 'invite-revoke' }: { inv:
     return (
         <div role="group" aria-label={words.title} className="w-full flex flex-col gap-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 text-left" data-testid={`${testId}-ask`}>
             <p className="m-0 text-[15px] font-bold text-nature-950 dark:text-white break-words">{words.title}</p>
-            <p className="m-0 text-[13px] leading-snug text-nature-600 dark:text-nature-300 break-words">{words.body}</p>
+            <p className="m-0 text-[13px] leading-snug text-text-muted dark:text-nature-300 break-words">{words.body}</p>
             {refused && <p role="alert" className="m-0 text-[13px] font-bold text-bp-ink-danger break-words" data-testid={`${testId}-refused`}>{refused}</p>}
             <div className="flex gap-2 flex-wrap">
                 <button
@@ -224,11 +224,11 @@ export function PendingInvites({ invites, now, linkFor, shareFor, onRevoke, cont
                         return (
                             <div
                                 key={inv.code}
-                                className="mb-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50 dark:bg-nature-950 opacity-90 flex flex-col gap-0.5"
+                                className="mb-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50 dark:bg-nature-950 dark:opacity-90 flex flex-col gap-0.5"
                                 data-testid="invite-joined-row"
                             >
                                 <span className="text-[15px] font-bold text-nature-950 dark:text-white break-words">{inv.usedByCallsign ? `${who} · @${inv.usedByCallsign}` : who}</span>
-                                {inv.usedAt && <span className="text-[13px] text-nature-600 dark:text-nature-300">{t('Joined {date}', { date: dayWords(inv.usedAt) })}</span>}
+                                {inv.usedAt && <span className="text-[13px] text-text-muted dark:text-nature-300">{t('Joined {date}', { date: dayWords(inv.usedAt) })}</span>}
                             </div>
                         );
                     })}

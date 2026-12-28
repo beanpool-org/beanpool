@@ -206,7 +206,7 @@ export function ArchetypeQuizModal({
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                            <span className="text-[15px] font-bold text-nature-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors min-w-0">
+                                            <span className="text-[15px] font-bold text-nature-950 dark:text-white group-hover:text-bp-ink-success transition-colors min-w-0">
                                                 {t('Quick Spark')}
                                             </span>
                                             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent shrink-0">
@@ -238,7 +238,7 @@ export function ArchetypeQuizModal({
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                            <span className="text-[15px] font-bold text-nature-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors min-w-0">
+                                            <span className="text-[15px] font-bold text-nature-950 dark:text-white group-hover:text-bp-ink-success transition-colors min-w-0">
                                                 {t('Deep Resonance')}
                                             </span>
                                             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent shrink-0">
@@ -321,7 +321,7 @@ export function ArchetypeQuizModal({
                                                 {t(opt.text)}
                                             </span>
                                             {isSelected && (
-                                                <span className="text-emerald-600 dark:text-emerald-400 font-bold text-lg shrink-0">
+                                                <span className="text-bp-ink-success font-bold text-lg shrink-0">
                                                     ✓
                                                 </span>
                                             )}
@@ -342,7 +342,7 @@ export function ArchetypeQuizModal({
                                 <h3 className="text-2xl font-black text-nature-950 dark:text-white m-0 tracking-tight">
                                     {t(primaryInfo.name)}
                                 </h3>
-                                <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1 mb-3">
+                                <div className="text-sm font-bold text-bp-ink-success mt-1 mb-3">
                                     {t(primaryInfo.tagline)}
                                 </div>
                                 <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-300 leading-relaxed m-0 text-center">
@@ -364,7 +364,7 @@ export function ArchetypeQuizModal({
                                 <ul className="space-y-2 m-0 p-0 list-none">
                                     {primaryInfo.superpowers.map((_, i) => (
                                         <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-nature-700 dark:text-nature-300 leading-normal">
-                                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">•</span>
+                                            <span className="text-bp-ink-success font-bold shrink-0">•</span>
                                             <span>{t(primaryInfo.superpowers[i])}</span>
                                         </li>
                                     ))}
@@ -431,7 +431,7 @@ export function ArchetypeQuizModal({
                                             setAnswers([]);
                                             setStep('quiz');
                                         }}
-                                        className="w-full py-3 px-4 rounded-xl font-bold bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 text-emerald-600 dark:text-emerald-400 transition-all cursor-pointer text-xs sm:text-sm border border-emerald-300 dark:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                        className="w-full py-3 px-4 rounded-xl font-bold bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 text-bp-ink-success transition-all cursor-pointer text-xs sm:text-sm border border-emerald-300 dark:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                                     >
                                         {t('🎯 Deepen with 27 Questions (~3 min)')}
                                     </button>

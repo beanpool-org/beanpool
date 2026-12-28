@@ -137,13 +137,13 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                 <div className="flex items-center gap-2 p-4 border-b border-nature-200 dark:border-nature-800">
                     <div className="flex-1 min-w-0">
                         <h2 id="invite-people-title" tabIndex={-1} className="text-lg font-black text-nature-950 dark:text-white truncate focus:outline-none">{t('Invite people')}</h2>
-                        <p className="text-xs text-nature-600 dark:text-nature-400 truncate">{t('to {group}', { group: groupName })}</p>
+                        <p className="text-xs text-text-muted truncate">{t('to {group}', { group: groupName })}</p>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label={t('Close')}
-                        className="shrink-0 min-w-[44px] min-h-[44px] rounded-lg text-nature-600 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="shrink-0 min-w-[44px] min-h-[44px] rounded-lg text-text-secondary dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         <span aria-hidden="true">✕</span>
                     </button>
@@ -160,8 +160,8 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                     />
                 </div>
                 <ul className="flex-1 overflow-y-auto min-h-[120px] px-2" aria-label={t('People')}>
-                    {waitingForList && <li className="p-4 text-center text-sm text-nature-600 dark:text-nature-400">{t('Loading people…')}</li>}
-                    {emptyNote && <li className="p-4 text-center text-sm text-nature-600 dark:text-nature-300">{emptyNote}</li>}
+                    {waitingForList && <li className="p-4 text-center text-sm text-text-muted">{t('Loading people…')}</li>}
+                    {emptyNote && <li className="p-4 text-center text-sm text-text-muted dark:text-nature-300">{emptyNote}</li>}
                     {!waitingForList && shown.map(p => {
                         const isActive = activeSet.has(p.publicKey);
                         const isInvited = !!invitedSet.has(p.publicKey);
@@ -205,9 +205,9 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                                     )}
                                     <MemberAvatar avatarUrl={p.avatarUrl} pubkey={p.publicKey} callsign={p.callsign} size={32} alt="" />
                                     <span className="flex-1 min-w-0 truncate text-sm font-semibold text-nature-900 dark:text-white">{p.callsign}</span>
-                                    {isActive && <span className="shrink-0 text-xs text-nature-600 dark:text-nature-400">{t('In the group')}</span>}
-                                    {isInvited && <span className="shrink-0 text-xs text-nature-600 dark:text-nature-400">{t('Invited')}</span>}
-                                    {isPending && <span className="shrink-0 text-xs text-nature-600 dark:text-nature-400">{t('Asked to join')}</span>}
+                                    {isActive && <span className="shrink-0 text-xs text-text-muted">{t('In the group')}</span>}
+                                    {isInvited && <span className="shrink-0 text-xs text-text-muted">{t('Invited')}</span>}
+                                    {isPending && <span className="shrink-0 text-xs text-text-muted">{t('Asked to join')}</span>}
                                 </label>
                             </li>
                         );

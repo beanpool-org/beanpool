@@ -214,7 +214,7 @@ export function ListingLocationField({
             </div>
 
             {geoError && (
-                <p role="alert" className="m-0 mb-2 text-xs font-semibold text-amber-700 dark:text-amber-300 break-words">{geoError}</p>
+                <p role="alert" className="m-0 mb-2 text-xs font-semibold text-bp-ink-warning dark:text-amber-300 break-words">{geoError}</p>
             )}
 
             {pinDropOpen && (
@@ -238,7 +238,7 @@ export function ListingLocationField({
 
             {openMembership && hasPin && (
                 <div data-testid={`${testId}-precision`} className="mb-2 flex items-center gap-2 flex-wrap">
-                    <p className="m-0 flex-1 min-w-0 text-xs text-nature-600 dark:text-nature-300 break-words">
+                    <p className="m-0 flex-1 min-w-0 text-xs text-text-muted dark:text-nature-300 break-words">
                         {approximate
                             ? t('Saved to about 100 m. Other members see about 1 km.')
                             : t('Saved at the exact spot. Other members see about 1 km.')}

@@ -106,7 +106,7 @@ const opensStraight = (target: LearnTarget | null) => !!target && target.kind !=
 
 const TOPIC_CHIP = `${CHIP} bg-bp-chip-learn-tint text-bp-chip-learn-ink`;
 const LINK_BUTTON = 'min-h-[44px] inline-flex items-center gap-1 px-1 text-start font-bold text-bp-ink-learn bg-transparent border-0 cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-learn rounded';
-const MUTED = 'text-nature-600 dark:text-nature-300';
+const MUTED = 'text-text-muted dark:text-nature-300';
 /** "3 to check ›": amber, never by colour alone (a ▲ leads it). */
 const WARN_LINK = LINK_BUTTON.replace('text-bp-ink-learn', 'text-bp-ink-warning');
 /** A page carries no library tags (Learn's tags are free tags only): the chips' library tap is never reached. */

@@ -93,7 +93,7 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
 
     const header = (
         <div className="flex items-center mb-4">
-            <button type="button" onClick={back} className="min-h-[48px] min-w-[48px] px-2 text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <button type="button" onClick={back} className="min-h-[48px] min-w-[48px] px-2 text-text-muted font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                 {t('← Back')}
             </button>
             <h2 className="flex-1 text-center text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0">{t('BeanPool')}</h2>
@@ -111,7 +111,7 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
         ) : (
             <>
                 <h1 className="text-2xl font-extrabold text-nature-950 dark:text-white m-0">{section.title}</h1>
-                <p className="text-nature-600 dark:text-nature-300 mt-2 mb-4">{section.summary}</p>
+                <p className="text-text-muted dark:text-nature-300 mt-2 mb-4">{section.summary}</p>
                 <div className={card}>
                     {sectionPages(guide, section).map(p => <Row key={p.slug} title={p.title} sub={p.summary} onClick={() => openPage(p.slug)} />)}
                 </div>
@@ -246,23 +246,23 @@ function GuidePageView({ slug, openPage, openSection }: { slug: string; openPage
                 </button>
             )}
             <h1 className="text-2xl font-extrabold text-nature-950 dark:text-white m-0">{page.title}</h1>
-            <p className="text-nature-600 dark:text-nature-300 mt-2">{page.summary}</p>
-            {bodyInEnglish && <p data-testid="guide-english-note" className="text-sm text-nature-600 dark:text-nature-300 mt-1 mb-0">{t('This page is in English for now.')}</p>}
+            <p className="text-text-muted dark:text-nature-300 mt-2">{page.summary}</p>
+            {bodyInEnglish && <p data-testid="guide-english-note" className="text-sm text-text-muted dark:text-nature-300 mt-1 mb-0">{t('This page is in English for now.')}</p>}
             {newerInEnglish && (
                 <div className="mt-1 mb-2">
-                    <p data-testid="guide-newer-note" className="text-sm text-nature-600 dark:text-nature-300 m-0">{t('This page is newer in English.')}</p>
+                    <p data-testid="guide-newer-note" className="text-sm text-text-muted dark:text-nature-300 m-0">{t('This page is newer in English.')}</p>
                     <button
                         type="button"
                         data-testid="guide-toggle-english"
                         onClick={() => setShowEnglish(!showEnglish)}
-                        className="mt-1 min-h-[48px] p-0 bg-transparent border-none cursor-pointer text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+                        className="mt-1 min-h-[48px] p-0 bg-transparent border-none cursor-pointer text-sm font-semibold text-bp-ink-success hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
                     >
                         {showEnglish ? t('Show translation') : t('Read in English')}
                     </button>
                 </div>
             )}
             {showDraftNote && (
-                <p data-testid="guide-draft-note" className="text-sm text-nature-600 dark:text-nature-300 mt-1 mb-2">
+                <p data-testid="guide-draft-note" className="text-sm text-text-muted dark:text-nature-300 mt-1 mb-2">
                     {t('Translated by machine: some words may be wrong.')}
                 </p>
             )}

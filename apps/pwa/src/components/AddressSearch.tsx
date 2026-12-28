@@ -58,7 +58,7 @@ export function AddressSearch({ onPick, words = eventWords() }: AddressSearchPro
 
     return (
         <div className="mb-3" data-testid="event-address-search">
-            <label htmlFor="event-address" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">
+            <label htmlFor="event-address" className="block text-xs font-bold text-text-muted dark:text-nature-300 uppercase tracking-wider mb-1">
                 {words.label}
             </label>
             <div className="relative">
@@ -104,12 +104,12 @@ export function AddressSearch({ onPick, words = eventWords() }: AddressSearchPro
             <p role="status" aria-live="polite" className="m-0">
                 {state.status === 'searching' && <span className="sr-only">{t('Searching…')}</span>}
                 {state.status === 'error' && (
-                    <span className="block mt-1 text-xs font-semibold text-red-600 dark:text-red-400">
+                    <span className="block mt-1 text-xs font-semibold text-bp-ink-danger dark:text-red-400">
                         {words.unavailable}
                     </span>
                 )}
                 {state.status === 'done' && open && results.length === 0 && (
-                    <span className="block mt-1 text-xs text-nature-600 dark:text-nature-300">
+                    <span className="block mt-1 text-xs text-text-muted dark:text-nature-300">
                         {words.noMatches}
                     </span>
                 )}

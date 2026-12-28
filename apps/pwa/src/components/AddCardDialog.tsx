@@ -92,7 +92,7 @@ export function AddCardDialog({ groups, full, onAdd, onClose, returnFocus, hasPo
             <p data-testid="home-add-note" className="m-0 mb-3 text-sm text-nature-700 dark:text-nature-200">{full ? t(NOTES.full) : t(NOTES.pick)}</p>
             {groups.map((g) => (
                 <section key={g.id} aria-labelledby={`home-add-group-${g.id}`} className="mb-3">
-                    <h3 id={`home-add-group-${g.id}`} className="m-0 mb-1 text-[0.7rem] font-extrabold uppercase tracking-wider text-nature-600 dark:text-nature-300">{g.name}</h3>
+                    <h3 id={`home-add-group-${g.id}`} className="m-0 mb-1 text-[0.7rem] font-extrabold uppercase tracking-wider text-text-muted dark:text-nature-300">{g.name}</h3>
                     <ul className="list-none m-0 p-0 rounded-xl border border-nature-200 dark:border-nature-800">
                         {g.rows.map((r) => (
                             <li key={r.type} data-testid={`home-add-row-${r.type}`}
@@ -105,8 +105,8 @@ export function AddCardDialog({ groups, full, onAdd, onClose, returnFocus, hasPo
                                         <span className="min-w-0 text-sm font-bold text-nature-900 dark:text-white">{r.name}</span>
                                     </span>
                                     <span className="block text-xs text-nature-700 dark:text-nature-200">{r.line}</span>
-                                    {r.count && <span data-testid={`home-add-count-${r.type}`} className="block text-xs text-nature-600 dark:text-nature-300">{r.count}</span>}
-                                    {r.status && <span className="block text-xs text-nature-600 dark:text-nature-300">{r.status}</span>}
+                                    {r.count && <span data-testid={`home-add-count-${r.type}`} className="block text-xs text-text-muted dark:text-nature-300">{r.count}</span>}
+                                    {r.status && <span className="block text-xs text-text-muted dark:text-nature-300">{r.status}</span>}
                                 </span>
                                 {r.state === 'add' ? (
                                     <button type="button" data-testid={`home-add-${r.type}`} aria-label={t('Add {card} to Home', { card: r.name })} className={`shrink-0 ${primary}`}
@@ -115,7 +115,7 @@ export function AddCardDialog({ groups, full, onAdd, onClose, returnFocus, hasPo
                                     </button>
                                 ) : r.state === 'on-home' ? (
                                     // Words, not an aria-label: a plain span's label isn't reliably read (review of #1701, 7a).
-                                    <span data-testid={`home-add-on-${r.type}`} className="shrink-0 text-xs font-semibold text-nature-600 dark:text-nature-300">
+                                    <span data-testid={`home-add-on-${r.type}`} className="shrink-0 text-xs font-semibold text-text-muted dark:text-nature-300">
                                         <span aria-hidden="true">{t('On Home')}</span><span className="sr-only">{t('{card} is already on Home', { card: r.name })}</span>
                                     </span>
                                 ) : null}
@@ -228,7 +228,7 @@ function ChatPickList({ chats, current, onPick }: { chats: ChatPick; current?: s
                             {on ? (
                                 <div className="flex items-center gap-2 px-3 py-1 min-h-[48px] min-w-0">
                                     {inner}
-                                    <span data-testid="home-chat-on" className="shrink-0 text-xs font-semibold text-nature-600 dark:text-nature-300">{t('On Home')}</span>
+                                    <span data-testid="home-chat-on" className="shrink-0 text-xs font-semibold text-text-muted dark:text-nature-300">{t('On Home')}</span>
                                 </div>
                             ) : (
                                 <button type="button" data-testid="home-chat-choose" onClick={() => onPick(r)}

@@ -334,7 +334,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
             </div>
 
             {postError && (
-                <p role="alert" className="flex-shrink-0 m-0 px-3 pb-1 text-xs text-red-600 dark:text-red-400">{chatLineWords(postError)}</p>
+                <p role="alert" className="flex-shrink-0 m-0 px-3 pb-1 text-xs text-bp-ink-danger dark:text-red-400">{chatLineWords(postError)}</p>
             )}
 
             {imageNotice && (
@@ -343,7 +343,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
                     data-testid="event-chat-image-notice"
                     className="flex-shrink-0 flex items-center gap-2 px-3 pb-1 min-w-0"
                 >
-                    <span className="flex-1 min-w-0 text-xs text-nature-600 dark:text-nature-300 break-words">
+                    <span className="flex-1 min-w-0 text-xs text-text-muted dark:text-nature-300 break-words">
                         {chatLineWords(imageNotice)}
                     </span>
                     <button
@@ -399,7 +399,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
                         maxLength={EVENT_CHAT_MESSAGE_MAX}
                         placeholder={t('Message everyone going…')}
                         aria-label={t('Message everyone going')}
-                        className="flex-1 min-w-0 min-h-[48px] resize-none placeholder:truncate rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 px-3 py-3 text-sm text-nature-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                        className="flex-1 min-w-0 min-h-[48px] resize-none placeholder:truncate placeholder:text-text-muted dark:placeholder:text-gray-400 rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 px-3 py-3 text-sm text-nature-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                     />
                     <button
                         type="submit"

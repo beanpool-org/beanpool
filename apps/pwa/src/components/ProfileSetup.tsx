@@ -195,7 +195,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                     >
                         {t('Try again')}
                     </button>
-                    <button onClick={onDone} className="w-full min-h-[44px] mt-3 py-2 bg-transparent border-none text-text-muted hover:text-nature-700 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                    <button onClick={onDone} className="w-full min-h-[44px] mt-3 py-2 bg-transparent border-none text-text-muted hover:text-nature-900 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
                         {t('Cancel')}
                     </button>
                 </div>
@@ -239,7 +239,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             className="w-full py-3 px-4 rounded-xl border border-terra-400 dark:border-terra-600 bg-terra-50/40 dark:bg-terra-950/30 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 font-semibold transition-all"
                         />
                         <NameLine id="setup-callsign-line" line={nameLine} />
-                        {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
+                        {error && <p className="text-bp-ink-danger text-sm mt-3">{error}</p>}
                         <button
                             onClick={() => { if (nameReady) { setError(null); setStep('avatar'); } }}
                             disabled={!nameReady}
@@ -298,7 +298,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             />
                             {cropper.dialog}
                         </div>
-                        {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
+                        {error && <p className="text-bp-ink-danger text-sm mt-3">{error}</p>}
                         {/* Why Done waits: only while it does. */}
                         {photoWaits && (
                             <p data-testid="photo-step-wait" aria-live="polite" className="text-sm text-center font-semibold text-nature-700 dark:text-nature-200 mb-3 leading-relaxed">

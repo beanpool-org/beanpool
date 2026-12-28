@@ -54,7 +54,7 @@ export function ForumVisitorHome({ features, onNavigate, frame }: {
     }, []);
     // Until the forum answers, the guide's page holds the card's place (never an empty box), as it does for no answer.
     const shows = visitorForumShows('visitor', features, read?.answer ?? 'unreachable').card;
-    const line = 'block text-xs text-nature-600 dark:text-nature-300 break-words';
+    const line = 'block text-xs text-text-muted dark:text-nature-300 break-words';
     const row = 'w-full min-h-[48px] py-2 text-left flex flex-col gap-0.5 bg-transparent border-0 cursor-pointer';
     if (shows === 'topics' && read) {
         return frame(

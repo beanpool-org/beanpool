@@ -47,7 +47,7 @@ export function PerItemFields({ text, onCount, onLot, edit = false, refusal = nu
     const staleLine = lotForOtherLine && text.lot.trim() === '' ? lotForOtherLine : null;
     const hint = free || bad('lot') || staleLine ? null : perItemLotHint(text);
     const label = 'block text-xs font-bold text-text-muted dark:text-nature-300 uppercase tracking-widest mb-1 mt-2';
-    const line = 'text-[13px] leading-snug text-nature-600 dark:text-nature-300 mt-1';
+    const line = 'text-[13px] leading-snug text-text-muted dark:text-nature-300 mt-1';
     return (
         <div className="mb-3" data-testid="per-item-fields">
             <div data-field="itemCount">

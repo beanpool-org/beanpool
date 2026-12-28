@@ -19,9 +19,9 @@
  *   - Each look as the app sets it: Light with no class on <html>, Classic html.dark.dark-theme, Dark that and
  *     data-bp-theme="night" (in code `dark` is Classic and `night` is Dark), 320 px wide, on that look's page colour.
  *     One build, three measurements.
- *   - A look fails when its count of places under AA is above the one recorded for it in e2e/class-check-ceiling.json
- *     (a look with none recorded, Classic, allows none). A recorded count may only fall: when it has, lower the number
- *     there in the same change. What is left in Light and Dark belongs to the looks' later slices (S2, S4).
+ *   - A look fails when its count of places under AA is above the one recorded for it in e2e/class-check-ceiling.json.
+ *     All three are at 0 (Light since slice S4's end): no look allows any. Words that sit on a picture, or on a ground an
+ *     inline style paints, cannot be drawn here: FIXED_GROUNDS names each with its ground, for Light.
  *   - States: at rest; under the pointer (:hover forced through the DevTools protocol on the element and every parent
  *     that has a hover class or is a `group`, as a pointer over the element hovers them all); with keyboard focus
  *     (:focus and :focus-visible) when the string has a focus class. `disabled:` never applies (WCAG exempts disabled
@@ -85,6 +85,24 @@ const ALLOWED = [
     ['components/ProfileSetup.tsx', 'dark:bg-nature-700 text-white/70 cursor-not-allowed', 'Continue while the name or photo is not ready (disabled)'],
     ['pages/MapPage.tsx', 'dark:bg-nature-800 dark:text-nature-400 cursor-not-allowed', 'Post while the form is incomplete (disabled)'],
 ];
+/**
+ * [file, a piece of the class string, what the words really sit on]. The check draws each place inside the classNames of its
+ * parents, so it cannot see a picture or an inline style: it draws these on Light's page. Each sits on a ground that is the
+ * same in every look (DESIGN-looks-colour-roles §2, point 5). Only Light needs them: the dark looks' page is dark enough to
+ * pass. A new entry needs such a ground, not only a failing pair; one that matches no place any more fails the check.
+ */
+const FIXED_GROUNDS = [
+    ['App.tsx', 'text-rainbow text-dark-aura', "the tab you are on: white on the bottom bar's chip over the banner picture"],
+    ['components/AppHeader.tsx', 'text-rainbow', 'the logo word on the banner picture'],
+    ['components/HeaderControls.tsx', 'text-rainbow', "the header's title on the banner picture"],
+    ['components/LobbyHeader.tsx', 'text-rainbow', "the lobby's title on the banner picture"],
+    ['pages/GuestLobby.tsx', 'text-rainbow text-dark-aura', "the lobby bar's tab, on the banner picture"],
+    ['components/NeedsYouIcons.tsx', 'text-white hover:bg-white/15', "the header's bell: white on the banner picture"],
+    ['components/HeaderControls.tsx', 'group text-bp-gold-on', 'settings open: the charcoal icon is on the gold disc the button holds'],
+    ['components/ChatPhotoViewer.tsx', 'focus-visible:ring-white', "the photo viewer's close button, on its own dark disc"],
+    ['components/HomeWelcome.tsx', 'text-bp-commit-hover', 'deep green on the pale disc its style paints in every look (6.5:1)'],
+];
+
 /** White words on terra-600 (#c2583b) are 4.42:1 in light too: the brand's selected fill, a palette call deferred on #1833. */
 const ALLOWED_PAIR = { ink: '255,255,255', fill: '194,88,59', why: 'white on terra-600, the brand fill (4.42:1 in both themes)' };
 
@@ -460,6 +478,7 @@ async function measurePlaces(browser, css, places, look) {
     const big = (m) => m.size >= 24 || (m.size >= 18.66 && m.weight >= 700);
     drawn.forEach((p, i) => {
         if (ALLOWED.some(([f, piece]) => f === p.rel && p.cls.includes(piece))) return;
+        if (isLight && FIXED_GROUNDS.some(([f, piece]) => f === p.rel && p.cls.includes(piece))) return;
         if (words(p.cls).includes('cursor-not-allowed')) return; // the app's disabled look; WCAG exempts disabled controls
         const need = (m, which) => (which === 'text' && (p.tag === 'svg' || big(m)) ? 3 : 4.5);
         const states = [['rest', rest[i], restLight[i]]];
@@ -510,11 +529,11 @@ const CANARIES = [
     ['bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-oat-200', 'button', [], 'hover'], // light hover fill, no dark partner (check 2)
     ['bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-oat-200 dark:hover:bg-nature-700', 'button', [], 'hover'], // dark fill too close to the ink (check 3)
     ['bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-oat-200 dark:hover:bg-nature-700 dark:hover:text-nature-200', 'button', [], null],
-    ['text-nature-500 dark:text-nature-400 hover:text-nature-700', 'button', [], 'hover'], // hover ink, no fill (check 4 §7)
-    ['text-nature-500 dark:text-nature-400 hover:text-nature-700 dark:hover:text-nature-200', 'button', [], null],
+    ['text-nature-500 dark:text-nature-400 hover:text-nature-800', 'button', [], 'hover'], // hover ink, no fill (check 4 §7)
+    ['text-nature-500 dark:text-nature-400 hover:text-nature-800 dark:hover:text-nature-200', 'button', [], null],
     ['text-nature-500 dark:text-nature-400', 'span', ['bg-white'], 'rest'], // a light parent left in dark
-    ['text-nature-900 dark:text-white group-hover:text-terra-600', 'span', ['group'], 'hover'], // group-hover
-    ['text-nature-900 dark:text-nature-200 group-hover:text-terra-600', 'span', ['group bg-white dark:bg-nature-900 hover:bg-oat-50'], 'hover'], // a row that flashes light (check 3)
+    ['text-nature-900 dark:text-white group-hover:text-nature-900', 'span', ['group'], 'hover'], // group-hover
+    ['text-nature-900 dark:text-nature-200 group-hover:text-nature-900', 'span', ['group bg-white dark:bg-nature-900 hover:bg-oat-50'], 'hover'], // a row that flashes light (check 3)
     ['dark:text-nature-300 focus-visible:bg-nature-100', 'button', [], 'focus'], // a light focus fill
     ['dark:text-nature-300 focus-visible:bg-nature-100 dark:focus-visible:bg-nature-800', 'button', [], null],
     ['bg-white dark:bg-nature-800 text-nature-900 dark:text-white placeholder:text-nature-400', 'input', [], 'rest placeholder'],
@@ -555,6 +574,8 @@ try {
         if (!unique.has(key)) unique.set(key, p);
     }
     const places = [...unique.values()];
+    const stale = FIXED_GROUNDS.filter(([f, piece]) => !places.some((p) => p.rel === f && p.cls.includes(piece)));
+    if (stale.length) throw new Error(`FIXED_GROUNDS names no place any more, so delete it: ${stale.map(([f, piece]) => `${f} "${piece}"`).join(', ')}`);
     const json = {};
     for (const look of LOOKS) await measureLook(browser, places, look, json);
     if (process.env.DARK_CLASSES_JSON) fs.writeFileSync(process.env.DARK_CLASSES_JSON, JSON.stringify(json, null, 1));

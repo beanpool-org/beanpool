@@ -178,7 +178,7 @@ function PulseChip({
                 <span className="pulse-chip-sizer">{short}</span>
                 <span className="pulse-chip-track" ref={trackRef}>{full}</span>
             </span>
-            <span className="text-zinc-400 text-[10px] ml-0.5" aria-hidden="true">{timeStr}</span>
+            <span className="text-text-muted dark:text-zinc-400 text-[10px] ml-0.5" aria-hidden="true">{timeStr}</span>
         </>
     );
 
@@ -319,7 +319,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
 
     if (loading && feed.length === 0) {
         return isFullView ? (
-            <div className="py-12 flex flex-col items-center justify-center text-zinc-400">
+            <div className="py-12 flex flex-col items-center justify-center text-text-muted dark:text-zinc-400">
                 <div className="animate-spin text-2xl mb-2" aria-hidden="true">⏳</div>
                 <p className="text-xs font-semibold">{t('Tuning into community pulse...')}</p>
             </div>
@@ -348,7 +348,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
                         {t('Community Pulse')}
                     </div>
                     <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">{t('Recent Community Life')}</h3>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs text-text-muted dark:text-zinc-400">
                         {t('Live activity across members and trades')}
                     </p>
                 </div>
@@ -384,7 +384,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
                                     <p className="text-xs text-zinc-800 dark:text-zinc-200">
                                         <Sentence text={t('{actor} completed a trade with {target}')} parts={{ actor, target }} />
                                         {item.metadata?.amount_c && (
-                                            <span className="ml-1 font-bold text-emerald-600 dark:text-emerald-400">
+                                            <span className="ml-1 font-bold text-bp-ink-success">
                                                 (🫘 {beansAmount(item.metadata.amount_c)})
                                             </span>
                                         )}
@@ -397,7 +397,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
                                 badgeBg = 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
                                 const stars = (
                                     <span
-                                        className="font-bold text-amber-500"
+                                        className="font-bold text-bp-ink-warning dark:text-amber-500"
                                         role="img"
                                         aria-label={tn(starCount, '{n} out of 5 stars', '{n} out of 5 stars')}
                                     >
@@ -408,7 +408,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
                                     <p className="text-xs text-zinc-800 dark:text-zinc-200">
                                         <Sentence text={t('{actor} rated {target} {stars}')} parts={{ actor, target, stars }} />
                                         {item.metadata?.comment && (
-                                            <span dir="auto" className="italic text-zinc-500 dark:text-zinc-400 block text-[11px] mt-0.5">
+                                            <span dir="auto" className="italic text-text-muted dark:text-zinc-400 block text-[11px] mt-0.5">
                                                 "{item.metadata.comment}"
                                             </span>
                                         )}
@@ -450,7 +450,7 @@ export function ActivityWaterfall({ isFullView = false, isMember = true, onOpenP
                                 <span className="block flex-1 min-w-0">
                                     {content}
                                 </span>
-                                <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-400 flex-shrink-0">
+                                <span className="text-[11px] font-medium text-text-muted dark:text-zinc-400 flex-shrink-0">
                                     {timeStr}
                                 </span>
                             </>

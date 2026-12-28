@@ -76,10 +76,10 @@ export function WebPushRow({ identity, env }: { identity: BeanPoolIdentity; env?
                 <div className="min-w-0">
                     <div className="text-sm font-bold text-nature-900 dark:text-white">{t(WEB_PUSH_ROW_WORDS.name)}</div>
                     {status && <div className="text-xs text-text-muted" data-testid="web-push-status">{status}</div>}
-                    {told && <div dir="auto" className="text-xs text-nature-600 dark:text-nature-300 mt-1 break-words" data-testid="web-push-told">{told}</div>}
+                    {told && <div dir="auto" className="text-xs text-text-muted dark:text-nature-300 mt-1 break-words" data-testid="web-push-told">{told}</div>}
                     {/* The reason first, before the tap that asks: the join's own (core notifyJoinWords, slice N5a), never the
                         old "Nothing else.", which was not true. */}
-                    {state === 'off' && <div dir="auto" className="text-xs text-nature-600 dark:text-nature-300 mt-1 break-words" data-testid="web-push-reason">{reason.never} {reason.only}</div>}
+                    {state === 'off' && <div dir="auto" className="text-xs text-text-muted dark:text-nature-300 mt-1 break-words" data-testid="web-push-reason">{reason.never} {reason.only}</div>}
                 </div>
                 {state === 'off' && (
                     <button type="button" onClick={turnOn} disabled={busy}
@@ -100,7 +100,7 @@ export function WebPushRow({ identity, env }: { identity: BeanPoolIdentity; env?
                     {t(PEEK_WORDS.getApp)}
                 </a>
             )}
-            {why && <p dir="auto" className="m-0 mt-2 text-xs text-nature-600 dark:text-nature-300 break-words" data-testid="web-push-why">{why}</p>}
+            {why && <p dir="auto" className="m-0 mt-2 text-xs text-text-muted dark:text-nature-300 break-words" data-testid="web-push-why">{why}</p>}
             {failure && <p role="alert" dir="auto" data-testid="web-push-failed" className="m-0 mt-2 text-xs text-bp-ink-danger break-words">{webPushFailureMessage(failure)}</p>}
         </div>
     );

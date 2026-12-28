@@ -257,7 +257,7 @@ export function PulseIntakePage({
                 <button
                     type="button"
                     onClick={onBack}
-                    className="flex items-center gap-1 text-sm font-bold text-nature-600 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer p-1 transition-colors"
+                    className="flex items-center gap-1 text-sm font-bold text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer p-1 transition-colors"
                     aria-label={t('Go back')}
                 >
                     {t('‹ Back')}
@@ -269,7 +269,7 @@ export function PulseIntakePage({
                 <div className="w-12"></div>
             </div>
 
-            <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-400 mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-text-muted mb-6 leading-relaxed">
                 {t('Share a single post or video from your external channels to your local community feed.')}
             </p>
 
@@ -308,7 +308,7 @@ export function PulseIntakePage({
                     <button
                         type="button"
                         onClick={pasteFromClipboard}
-                        className="text-xs font-semibold px-2 py-0.5 rounded-md border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 text-terra-600 dark:text-terra-200 hover:bg-nature-100 dark:hover:bg-nature-700 cursor-pointer"
+                        className="text-xs font-semibold px-2 py-0.5 rounded-md border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 text-bp-ink-terra dark:text-terra-200 hover:bg-nature-100 dark:hover:bg-nature-700 cursor-pointer"
                     >
                         {t('Paste')}
                     </button>

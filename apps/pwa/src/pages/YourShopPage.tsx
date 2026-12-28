@@ -266,7 +266,7 @@ export function YourShopPage({
                                 <p data-testid="shop-category-line" className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">
                                     {categoryWords ?? t('No category chosen yet')}
                                 </p>
-                                <p data-testid="shop-state" className="m-0 text-xs text-nature-600 dark:text-nature-300 break-words">
+                                <p data-testid="shop-state" className="m-0 text-xs text-text-muted dark:text-nature-300 break-words">
                                     {shopStateLine(shop)}
                                 </p>
                                 {shop.blurb ? (

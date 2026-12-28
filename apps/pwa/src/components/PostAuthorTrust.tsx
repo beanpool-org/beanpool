@@ -103,7 +103,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                         {tier.emoji}
                     </span>
                 )}
-                <span data-testid="author-name" className="min-w-0 truncate text-[13px] font-semibold text-nature-600 dark:text-nature-300">
+                <span data-testid="author-name" className="min-w-0 truncate text-[13px] font-semibold text-text-muted dark:text-nature-300">
                     {callsign}
                 </span>
                 {isFounding && !(rating && rating.count > 0) && (
@@ -137,7 +137,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                     {rating && rating.count > 0 ? (
                         // Not drawn below 360 px: five stars beside the picture and the tier left a tile's name no room at all
                         // ("D"). The listing's page shows them (DESIGN-market-small-screens-2612 §3.3: the name wins the space).
-                        <span data-testid="author-stars" className="text-[9px] text-amber-400 tracking-tighter max-[359px]:hidden">
+                        <span data-testid="author-stars" className="text-[9px] text-bp-ink-warning tracking-tighter max-[359px]:hidden">
                             {'★'.repeat(Math.min(Math.round(rating.average), 5))}
                         </span>
                     ) : (
@@ -169,13 +169,13 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                     </span>
                 )}
                 {/* Callsign */}
-                <span className="text-[13px] text-nature-600 dark:text-nature-400 font-semibold truncate flex-shrink">
+                <span className="text-[13px] text-text-muted font-semibold truncate flex-shrink">
                     {callsign}
                 </span>
                 {/* Star rating / Founding badge */}
                 {rating && rating.count > 0 ? (
                     <span className="flex items-center gap-0.5 flex-shrink-0">
-                        <span className="text-[11px] text-amber-400 tracking-tighter">
+                        <span className="text-[11px] text-bp-ink-warning tracking-tighter">
                             {'★'.repeat(Math.min(Math.round(rating.average), 5))}
                             {'☆'.repeat(Math.max(0, 5 - Math.round(rating.average)))}
                         </span>

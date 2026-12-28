@@ -259,18 +259,18 @@ export function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSu
                     <input id="scoped-amount" className={input} inputMode="decimal" placeholder="40" value={amountText}
                         onChange={e => setAmountText(e.target.value)} aria-describedby="scoped-amount-help" />
                     <p id="scoped-amount-help" className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-300">{tn(Math.max(0, balance) / 100, 'It holds {n} Bean now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</p>
-                    {amountError && <p className="m-0 mt-1 text-sm text-amber-700 dark:text-amber-400 break-words">{amountError}</p>}
+                    {amountError && <p className="m-0 mt-1 text-sm text-bp-ink-warning break-words">{amountError}</p>}
                     {amount && 'amount' in amount && person && (
                         <p className="m-0 mt-1 text-sm text-nature-900 dark:text-nature-100 break-words" data-testid="scoped-fee">{payOutFeeWords(amount.amount, person.name)}</p>
                     )}
-                    <p className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-300 break-words">{wageNoteWords(wageSurplus, lifecycle)}</p>
+                    <p className="m-0 mt-1 text-xs text-text-muted dark:text-nature-300 break-words">{wageNoteWords(wageSurplus, lifecycle)}</p>
                 </>
             )}
             <label className={label} htmlFor="scoped-title">{t('Title')}</label>
             <input id="scoped-title" className={input} maxLength={120} placeholder={t('Pay Ali for the stall repairs')} value={title} onChange={e => setTitle(e.target.value)} />
             <label className={label} htmlFor="scoped-why">{t('Why?')}</label>
             <textarea id="scoped-why" className={`${input} min-h-[4.5rem]`} placeholder={t('Say why, in a sentence or two.')} value={why} onChange={e => setWhy(e.target.value)} />
-            {error && <p role="alert" className="m-0 mt-2 text-sm text-amber-700 dark:text-amber-400 break-words">{error}</p>}
+            {error && <p role="alert" className="m-0 mt-2 text-sm text-bp-ink-warning break-words">{error}</p>}
             <div className="flex flex-wrap gap-2 mt-3">
                 <button type="submit" className={`${btnYes} flex-1 min-w-[8rem]`} disabled={!ready || busy} aria-busy={busy}>
                     {busy ? t('Opening…') : t('Open the vote')}
@@ -367,7 +367,7 @@ export function ProposeGroupDecision({ groupId, me, people, joinPolicy, onClose,
             <input id="group-vote-title" className={input} maxLength={120} placeholder={t('Ada leads the guild')} value={title} onChange={e => setTitle(e.target.value)} />
             <label className={label} htmlFor="group-vote-why">{t('Why?')}</label>
             <textarea id="group-vote-why" className={`${input} min-h-[4.5rem]`} placeholder={t('Say why, in a sentence or two.')} value={why} onChange={e => setWhy(e.target.value)} />
-            {error && <p role="alert" className="m-0 mt-2 text-sm text-amber-700 dark:text-amber-400 break-words">{error}</p>}
+            {error && <p role="alert" className="m-0 mt-2 text-sm text-bp-ink-warning break-words">{error}</p>}
             <div className="flex flex-wrap gap-2 mt-3">
                 <button type="submit" className={`${btnYes} flex-1 min-w-[8rem]`} disabled={!ready || busy} aria-busy={busy}>
                     {busy ? t('Opening…') : t('Open the vote')}

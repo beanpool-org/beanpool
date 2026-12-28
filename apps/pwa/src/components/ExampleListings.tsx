@@ -34,7 +34,7 @@ export function ExampleListings({ narrow = false }: { narrow?: boolean }) {
     return (
         <section data-testid="example-listings" aria-label={t(EXAMPLE_WORDS.heading)} className="mt-3 mb-2">
             <h4 className="m-0 px-1 text-sm font-extrabold text-nature-800 dark:text-nature-100">{t(EXAMPLE_WORDS.heading)}</h4>
-            <p className="mt-0.5 mb-2 px-1 text-xs font-semibold text-nature-600 dark:text-nature-300">{t(EXAMPLE_WORDS.note)}</p>
+            <p className="mt-0.5 mb-2 px-1 text-xs font-semibold text-text-muted dark:text-nature-300">{t(EXAMPLE_WORDS.note)}</p>
             <ul className={`list-none m-0 p-0 grid ${narrow ? COLUMNS.column : COLUMNS.page} gap-3`}>
                 {EXAMPLE_LISTINGS.map((example) => (
                     <li key={example.key} className="min-w-0">

@@ -1983,7 +1983,7 @@ function AppScreens() {
 
                     {/* The tools' covered page: the Tools screen or one tool, each tool its own chunk. */}
                     {openTool && identity && (
-                        <Suspense fallback={<div className="page-overlay z-[110] flex items-center justify-center text-nature-600 dark:text-nature-300">{t('Loading...')}</div>}>
+                        <Suspense fallback={<div className="page-overlay z-[110] flex items-center justify-center text-text-muted dark:text-nature-300">{t('Loading...')}</div>}>
                             <ToolsPage
                                 identity={identity}
                                 open={openTool}

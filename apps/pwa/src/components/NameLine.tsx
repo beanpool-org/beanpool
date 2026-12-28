@@ -8,7 +8,7 @@ import type { MemberNameLine } from '@beanpool/core';
 const INK: Record<MemberNameLine['tone'], string> = {
     refused: 'text-bp-ink-danger',
     ok: 'text-bp-ink-success',
-    quiet: 'text-nature-600 dark:text-nature-300',
+    quiet: 'text-text-muted dark:text-nature-300',
 };
 
 export function NameLine({ id, line }: { id: string; line: MemberNameLine | null }) {

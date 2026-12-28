@@ -491,7 +491,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
                 {/* Only the map's pop-up asks for the buttons (and it is this list card); they keep a row of their own under the card's lines. */}
                 {rsvpOnCard && !visitor && !copy && <div className="basis-full px-3 pb-3"><RsvpButtons rsvp={rsvp} /></div>}
                 {rsvpOnCard && rsvp.error && (
-                    <p role="alert" className="basis-full m-0 px-3 pb-3 text-xs text-red-600 dark:text-red-400">{rsvp.error}</p>
+                    <p role="alert" className="basis-full m-0 px-3 pb-3 text-xs text-bp-ink-danger dark:text-red-400">{rsvp.error}</p>
                 )}
             </div>
         );
@@ -689,7 +689,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
                 {p.title}
             </span>
             {place && (
-                <span className="block w-full truncate text-sm font-semibold text-nature-600 dark:text-nature-300">
+                <span className="block w-full truncate text-sm font-semibold text-text-muted dark:text-nature-300">
                     <span aria-hidden="true">{p.eventOnline ? '🌐 ' : '📍 '}</span>{place}
                 </span>
             )}
@@ -705,7 +705,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
             )}
             {/* The counts wrap rather than cut: "interested" is the longest word on the card in most languages. */}
             {counts && (
-                <span data-testid="event-counts" className="block w-full break-words text-sm font-semibold text-nature-600 dark:text-nature-300">
+                <span data-testid="event-counts" className="block w-full break-words text-sm font-semibold text-text-muted dark:text-nature-300">
                     <span aria-hidden="true">👥 </span>{counts}
                 </span>
             )}
@@ -1007,7 +1007,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                 {letInLine && open && (
                     <p data-testid="event-let-in-line" className={`m-0 text-sm ${PAGE_INK.body} break-words`}>{letInLine}</p>
                 )}
-                {rsvp.error && <p role="alert" className="m-0 text-xs text-red-600 dark:text-red-400">{rsvp.error}</p>}
+                {rsvp.error && <p role="alert" className="m-0 text-xs text-bp-ink-danger dark:text-red-400">{rsvp.error}</p>}
             </div>
 
             {/*
@@ -1203,8 +1203,8 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                                 {cancelling ? t('Cancelling…') : t('Cancel event')}
                             </button>
                         )}
-                        {cancelError && <p role="alert" className="m-0 text-xs text-red-600 dark:text-red-400">{cancelError}</p>}
-                        {letInError && <p role="alert" className="m-0 text-xs text-red-600 dark:text-red-400">{letInError}</p>}
+                        {cancelError && <p role="alert" className="m-0 text-xs text-bp-ink-danger dark:text-red-400">{cancelError}</p>}
+                        {letInError && <p role="alert" className="m-0 text-xs text-bp-ink-danger dark:text-red-400">{letInError}</p>}
                     </div>
                 )}
 

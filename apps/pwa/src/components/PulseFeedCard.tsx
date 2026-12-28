@@ -134,7 +134,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                     </div>
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1 leading-tight">
-                            <span className="font-bold text-sm text-nature-900 dark:text-white truncate group-hover:text-terra-600 dark:group-hover:text-terra-400 transition-colors">
+                            <span className="font-bold text-sm text-nature-900 dark:text-white truncate group-hover:text-bp-ink-terra transition-colors">
                                 {authorName}
                             </span>
                             {item.isVerified && (
@@ -148,7 +148,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                             )}
                         </div>
                         <div className="flex flex-wrap items-center gap-x-1 text-xs text-text-muted mt-0.5 min-w-0">
-                            <span className={isOfficialSource(item) ? "font-bold text-terra-600 dark:text-terra-400" : "font-medium"}>
+                            <span className={isOfficialSource(item) ? "font-bold text-bp-ink-terra" : "font-medium"}>
                                 {isOfficialSource(item) ? t('\u{1F4F0} Local source') : `${platMeta.icon} ${platName}`}
                             </span>
                             {timeAgo && <span className="shrink-0 whitespace-nowrap">· {timeAgo}</span>}
@@ -172,7 +172,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                                 e.stopPropagation();
                                 setShowReport(true);
                             }}
-                            className="min-h-[48px] min-w-[48px] flex items-center justify-center text-base rounded-lg bg-transparent text-text-muted hover:text-red-600 dark:hover:text-red-300 hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                            className="min-h-[48px] min-w-[48px] flex items-center justify-center text-base rounded-lg bg-transparent text-text-muted hover:text-bp-ink-danger hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                             aria-label={t('Report this post')}
                             title={t('Report', undefined, 'button: report a post')}
                         >
@@ -196,7 +196,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                                 <button
                                     type="button"
                                     onClick={handleDeleteClick}
-                                    className="min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-900/40 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                                    className="min-h-[44px] px-3 py-2 text-xs font-semibold rounded-lg bg-red-50 dark:bg-red-950/40 text-bp-ink-danger hover:bg-red-100 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-900/40 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                                     aria-label={t('Delete this post')}
                                 >
                                     {t('Delete')}
@@ -280,11 +280,11 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
 
                     {/* Title and permalink action */}
                     <div className="p-3 sm:p-3.5">
-                        <h3 dir="auto" className="font-bold text-sm sm:text-base text-nature-950 dark:text-white line-clamp-3 leading-snug group-hover:text-terra-600 dark:group-hover:text-terra-400 transition-colors m-0">
+                        <h3 dir="auto" className="font-bold text-sm sm:text-base text-nature-950 dark:text-white line-clamp-3 leading-snug group-hover:text-bp-ink-terra transition-colors m-0">
                             {isInstagram ? titleFirstLine : postTitle}
                         </h3>
                         {!isInstagram && (
-                            <div className="flex items-center gap-1 text-xs font-semibold text-terra-600 dark:text-terra-400 mt-2">
+                            <div className="flex items-center gap-1 text-xs font-semibold text-bp-ink-terra mt-2">
                                 <span>
                                     <Sentence text={t('Open on {platform} {arrow}', { platform: platName })} parts={{ arrow: <span aria-hidden="true">↗</span> }} />
                                 </span>

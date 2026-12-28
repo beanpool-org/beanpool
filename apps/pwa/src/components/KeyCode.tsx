@@ -40,7 +40,7 @@ export function MyKeyCodeCard({ publicKey }: { publicKey?: string | null }): Rea
             </h3>
             <KeyCodeBox code={code} label={t('My key code: {code}', { code: keyCodeSpoken(code) })} testId="my-key-code-digits" />
             {/* nature-600, not the 500 of Settings' row subtitles: 500 on white is 3.3:1, under 4.5:1 for words this small. */}
-            <p className="m-0 mt-3 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">
+            <p className="m-0 mt-3 text-xs text-text-muted dark:text-nature-300 leading-relaxed">
                 {t("If a chat with you ever says your key changed, the other person can check this code against the one their phone shows. It isn't secret: it's safe to read out.")}
             </p>
         </section>

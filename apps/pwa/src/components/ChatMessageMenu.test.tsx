@@ -245,6 +245,36 @@ describe('where the menu is on a wide screen', () => {
         expect(place()).toEqual({ top: 458, right: WIDE - 300 - 336 });
     });
 
+    // The side menu is there from 768 px, 256 px wide (App.tsx, w-64), with the chat in <main> beside it. Every width × whose
+    // message × how long it is × way in.
+    const SIDE = 256, MENU = 336;
+    const WIDTHS = [768, 834, 1024, 1280, 1440, 1920];
+    it.each(WIDTHS)('at %i px it stays in the chat, never over the side menu, whoever wrote the message and however it is opened', (wide) => {
+        const out: string[] = [];
+        for (const mine of [false, true]) for (const long of [40, 120, 300, 480]) for (const [how, way] of presses) {
+            const left = mine ? wide - 16 - long : SIDE + 16;
+            layout(256, 300, 330);
+            vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(wide);
+            vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+                if (this.tagName === 'MAIN') return rect(SIDE, 0, wide - SIDE, HIGH);
+                if (this.hasAttribute('data-message-arrow')) return rect(left + long - 28, 300, 28, 28);
+                return this.dataset.testid === 'badge' ? rect(left, 330, 40, 24) : rect(0, 0, 0, 0);
+            });
+            const view = render(<main><Chat /></main>);
+            for (const x of how === 'a right-click' ? [left, left + long - 1] : [left + 10]) {
+                if (how === 'a right-click') fireEvent.contextMenu(words(), { clientX: x, clientY: 310 });
+                else if (how === 'its badge, by mouse') fireEvent.click(screen.getByTestId('badge'), { detail: 1, clientX: x, clientY: 340 });
+                else way(310);
+                const right = wide - place().right;
+                if (right - MENU < SIDE || right > wide) out.push(`${mine ? 'mine' : 'theirs'}, ${long} px, ${how} at ${x}: ${right - MENU} to ${right}`);
+                fireEvent.keyDown(window, { key: 'Escape' });
+            }
+            view.unmount();
+            vi.restoreAllMocks();
+        }
+        expect(out).toEqual([]);
+    });
+
     it('in view, it is where it was: under the arrow, under the press, or above either where there is no room under', () => {
         for (const [arrow, want] of [[100, 132], [700, 700 - 256 - 4]]) {
             layout(256, arrow);

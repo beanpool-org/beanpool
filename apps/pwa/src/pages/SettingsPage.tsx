@@ -3,7 +3,7 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { BEANS_SIGN_WORDS, DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
+import { BEANS_SIGN_WORDS, DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, DELETE_ACCOUNT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
 import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
@@ -700,7 +700,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             throw e;
         }
     };
-    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'delete'>('none');
+    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'another_account' | 'delete'>('none');
     const [isSigningOut, setIsSigningOut] = useState(false);
     const holidayRow = useRef<HTMLDivElement>(null);
     // The delete page's Holiday Mode link: the row is drawn with App settings, then brought into view with its switch in focus.
@@ -714,7 +714,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const openSection = (to: SettingsSection) => { setSection(to); setMode('menu'); };
     /** A sign-out sheet or delete page left open is put away with its section, never found open the next time; one whose delete is
      *  out stays (lib/delete-run.ts). */
-    const putAwayLeaving = () => { if (deletionMode !== 'signed_out' && !deleteIsUp()) setDeletionMode('none'); };
+    const putAwayLeaving = () => { if (deletionMode !== 'signed_out' && deletionMode !== 'another_account' && !deleteIsUp()) setDeletionMode('none'); };
     /** One step back, the way the member came: a page to its section (or the index), a section to the index, the index out. */
     const goBack = () => {
         if (mode !== 'menu') { if (straightTo.current) onBack(); else setMode('menu'); return; }
@@ -728,8 +728,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         if (deleteIsUp()) return;
         setIsSigningOut(true);
         try {
-            await signOutHere(identity);
-            setDeletionMode('signed_out');
+            // Another tab may have signed another account in since this page opened: that one is not this button's, and stays.
+            setDeletionMode(await signOutHere(identity) === 'another' ? 'another_account' : 'signed_out');
             setTimeout(() => window.location.reload(), 1500);
         } finally {
             setIsSigningOut(false);
@@ -836,7 +836,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     if (mode === 'guide') {
         // The members' sheet and manual, full screen. Its Suggest a change opens the same form as the Settings row.
         // From Home's Tips card it opens at the tip's page; Back from there walks to the guide's front page, then Settings.
-        return <MemberGuide key={opening} onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
+        // A new guide for each opening and each page asked for, as it takes its page only as it is drawn first: with the guide up,
+        // the opening's number comes a draw before the page it is for (the effect on `opening` above).
+        return <MemberGuide key={`${opening}:${guidePage ?? ''}`} onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
     }
 
     const ownHeading = mode === 'way-back' || mode === 'key-code';
@@ -1409,6 +1411,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <p className="font-bold m-0">{t(SIGN_OUT_WORDS.doneTitle)}</p>
                                 <p className="m-0 mt-1">{t(SIGN_OUT_WORDS.done)}</p>
                             </div>
+                        )}
+
+                        {deletionMode === 'another_account' && (
+                            <p role="status" className="m-0 rounded-2xl p-4 text-center text-sm font-bold bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
+                                {t(DELETE_ACCOUNT_WORDS.otherAccountKept)}
+                            </p>
                         )}
 
                         {deletionMode === 'delete' && (

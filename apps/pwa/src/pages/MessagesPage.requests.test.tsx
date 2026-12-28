@@ -717,6 +717,31 @@ describe('a request card', () => {
         expect(screen.queryByTestId('message-requests')).toBeNull();
     });
 
+    // The card closed by Back mid-send has nowhere to say it, and it went unsaid (check of #3532).
+    it.each([
+        ['did not take', () => new Error('The node refused it'), /^The node refused it$/, false],
+        ['turned away for the hourly limit, blocking its sender', () => Object.assign(new Error('You have sent a lot of reports recently.'), { status: 429 }), /so this one did not go\. They are blocked\.$/, true],
+    ] as const)('a report the node %s, answered after Back put its card away: said all the same', async (_what, refusal, says, blocks) => {
+        const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+        node.list = annListWith([requestEntry(bo, CONV)]);
+        node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);
+        let answer: (e: Error) => void = () => {};
+        vi.mocked(reportDmLineApi).mockImplementationOnce(() => new Promise((_, reject) => { answer = reject; }) as never);
+        render(<MessagesPage identity={idOf(ann)} />);
+        fireEvent.click(within(await openRequests()).getByTestId('request-card-open'));
+        fireEvent.click(within(await screen.findByTestId('request-mode')).getByRole('button', { name: 'Report' }));
+        const card = await screen.findByRole('dialog');
+        fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
+        await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 50)); });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(alert).not.toHaveBeenCalled();
+        await act(async () => { answer(refusal()); await new Promise((r) => setTimeout(r, 50)); });
+        expect(alert.mock.calls).toEqual([[expect.stringMatching(says)]]);
+        expect(vi.mocked(blockUser).mock.calls.length > 0).toBe(blocks);
+        alert.mockRestore();
+    });
+
     it('a report the node did not take blocks nobody, and says so', async () => {
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);

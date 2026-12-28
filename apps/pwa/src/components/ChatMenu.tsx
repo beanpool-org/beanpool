@@ -131,6 +131,9 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
             const el = box.current;
             if (!r || !el) return;
             const { clientWidth: wide, clientHeight: high } = document.documentElement;
+            // The chat's own column: from 768 px the side menu stands to its left, and no menu of a chat's is drawn over that.
+            const column = anchor.current?.closest('main')?.getBoundingClientRect();
+            const [from, to] = column?.width ? [column.left, column.right] : [0, wide];
             let top = r.bottom + 4;
             let right = wide - r.right;
             if (byMessage) {
@@ -143,9 +146,9 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
                 if (top > lowest && above >= 16) top = above;
                 top = Math.max(16, Math.min(top, lowest));
                 if (pressedAt) right = wide - pressedAt.x - el.offsetWidth;
-                right = Math.min(right, wide - el.offsetWidth - 8);
             }
-            setAt({ '--chat-menu-top': `${top}px`, '--chat-menu-right': `${Math.max(8, right)}px` } as CSSProperties);
+            right = Math.min(right, wide - from - el.offsetWidth - 8);
+            setAt({ '--chat-menu-top': `${top}px`, '--chat-menu-right': `${Math.max(wide - to + 8, right)}px` } as CSSProperties);
         };
         place();
         window.addEventListener('resize', place);

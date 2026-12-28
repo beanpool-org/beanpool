@@ -161,8 +161,9 @@ describe('the unfinished post kept in this browser', () => {
 
     // Review of #3435, item 2: a Need made from a forum topic waits in the store while the page is gone ("See my Offer" leaves
     // the Map), and is linked to its topic once it posts: the topic is kept with it, and goes with it.
-    // The pin the same (the walk of 6 Dec 2026): kept while the page is gone, and let go by a close, as the ✕ takes it off the map.
-    it('the topic a Need was made from comes back with it; the composer closed lets only the topic and the pin go, and only for this account', () => {
+    // The pin (the walk of 6 Dec 2026) is kept while the page is gone, and after a close too (the walk of 28 Dec 2026: ✕ then + asked
+    // for it again).
+    it('the topic a Need was made from comes back with it; the composer closed lets only the topic go, and only for this account', () => {
         keepComposerPost(KIM, post({ type: 'need', topic: 'ft-7', pin: PIN }));
         expect(readComposerPost(KIM)).toEqual(post({ type: 'need', topic: 'ft-7', pin: PIN }));
         keptPostClosed(ROB);
@@ -172,11 +173,7 @@ describe('the unfinished post kept in this browser', () => {
         expect(readComposerPost(KIM)?.topic, "another account's or community's close leaves it").toBe('ft-7');
         expect(readComposerPost(KIM)?.pin, "another account's or community's close leaves it").toEqual(PIN);
         keptPostClosed(KIM);
-        expect(readComposerPost(KIM)).toEqual(post({ type: 'need', topic: null, pin: null }));
-        // Only a pin to let go: it goes.
-        keepComposerPost(KIM, post({ pin: PIN }));
-        keptPostClosed(KIM);
-        expect(readComposerPost(KIM)).toEqual(post());
+        expect(readComposerPost(KIM)).toEqual(post({ type: 'need', topic: null, pin: PIN }));
         // Nothing to forget, or nothing kept: the store is left as it is.
         const before = localStorage.getItem(COMPOSER_DRAFT_KEY);
         keptPostClosed(KIM);

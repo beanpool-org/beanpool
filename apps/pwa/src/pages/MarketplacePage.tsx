@@ -1797,7 +1797,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setEditPhotos([]);
                             backOut?.onBack();
                         }}
-                        className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-700 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
+                        className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                     >
                         <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
@@ -1839,7 +1839,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setEditPhotos([]);
                             backOut?.onBack();
                         }}
-                        className="mb-4 flex items-center gap-2 text-text-muted hover:text-nature-700 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
+                        className="mb-4 flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                     >
                         <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
@@ -2285,7 +2285,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         setEditPhotos([]);
                         backOut?.onBack();
                     }}
-                    className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-700 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
+                    className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                 >
                     <span className="text-xl leading-none">←</span> {backLabel}
                 </button>

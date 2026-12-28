@@ -117,6 +117,26 @@ describe('Settings, up at a section, opened again', () => {
         expect(within(guide).getByRole('heading', { level: 1 }).textContent).toMatch(/block/i);
     });
 
+    // The guide up already, wherever its reader had got to (review of #3565): a way in that asks for it starts it again, at the page named.
+    const guidePage = () => within(screen.getByTestId('member-guide')).queryByRole('heading', { level: 1 })?.textContent ?? 'front page';
+    it.each([
+        ['on its front page', async () => {}],
+        ['at a page its reader went to', async () => { fireEvent.click(within(screen.getByTestId('member-guide')).getByRole('button', { name: /What's new/ })); }],
+        ['on the page a link named', async () => { await overIt(); press('Profile: a guide page'); await waitFor(() => expect(guidePage()).toMatch(/block/i)); }],
+    ] as const)('the guide open %s: a guide page named by a way in is the one shown, and Search the guide is its front page', async (_where, opened) => {
+        await openAt('app');
+        await search();
+        await screen.findByTestId('member-guide');
+        expect(guidePage()).toBe('front page');
+        await opened();
+        await search();
+        await waitFor(() => expect(guidePage()).toBe('front page'));
+        await opened();
+        await overIt();
+        press('Profile: a guide page');
+        await waitFor(() => expect(guidePage()).toMatch(/block/i));
+    });
+
     it('a sign-out sheet left open is not found open later', async () => {
         await openAt('leaving');
         press(/Sign out of this browser/);

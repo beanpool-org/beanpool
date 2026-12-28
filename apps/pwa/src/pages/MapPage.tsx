@@ -551,10 +551,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
     // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
-    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too, and
-    // the kept pin, as every close takes the pin off the map (the ✕). Only a close: the page mounting shut keeps them, for
-    // the kept post read just below. And only the topic and pin of a post the form held: a kept post a door left outside the
-    // form (`keptAside`, below) keeps its own (invariant A).
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too. Only a
+    // close: the page mounting shut keeps it, for the kept post read just below. And only the topic of a post the form held: a
+    // kept post a door left outside the form (`keptAside`, below) keeps its own (invariant A). The pin stays with the words, as
+    // the phone's draft keeps it (closeNewPost).
     const composerWasOpen = useRef(false);
     useEffect(() => {
         if (showNewPost) { composerWasOpen.current = true; return; }
@@ -572,7 +572,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (keptAside.current) return;
         if (asking) { setKeptAside(); return; }
         const pending = keptPending.current;
-        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null, pin: null } };
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null } };
         if (identity?.publicKey) keptPostClosed(identity.publicKey);
     }, [showNewPost, identity?.publicKey]);
     // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
@@ -621,7 +621,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
     const doorPrint = useRef<string | null>(null);
     const doorArm = useRef(false);
-    // A kept post's pin put back but not yet drawn on the map (the effect below putKeptIn).
+    // A pin the form holds that is not on the map: a kept post's put back, or one a close took off it (the effect below putKeptIn).
     const keptPinToDraw = useRef<KeptPost['pin']>(null);
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
@@ -647,8 +647,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }
-    // A kept pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above):
-    // drawn on the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
+    // A pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above): drawn on
+    // the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
     useEffect(() => {
         const at = keptPinToDraw.current;
         if (!showNewPost || !at || !mapRef.current) return;
@@ -893,7 +893,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         else {
             const begunHere = !!formKept.current;
             setKeptAside();
-            // Begun in this form and sent as a poll or an event: its topic and pin go with the form, as a close lets them go.
+            // Begun in this form and sent as a poll or an event: its topic goes with the form, as a close lets it go.
             if (begunHere) keptPostClosed(author);
             keptAside.current = !!readComposerPost(author);
         }
@@ -1709,7 +1709,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     /**
      * The page's own change of who the form is for, never the member's (THE AUDIENCE): what was written for a group, under any
-     * kind, goes first. Called before the form's new words are put in.
+     * kind, goes first. A host who can't host for the new audience is Me, as when the member changes it. Called before the
+     * form's new words are put in.
      */
     function audienceBecomes(next: Audience) {
         const now = audienceNow.current;
@@ -1719,10 +1720,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 blankListing();
                 resetEventWords();
                 resetPoll();
+                takeKeptPinOff(); // where it is was the group's to know, as its words were
             }
         }
         audienceNow.current = next; // before the next draw, for a door that changes it twice
         setAudience(next);
+        setEventHost(host => (hostFits(host, next) ? host : 'me'));
     }
 
     /** The member's own change of it, in the open form: the words stay. A host who can't host for the new audience is Me. */
@@ -3141,20 +3144,21 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             type="button"
             data-testid="new-post-submit"
             onClick={offerNeed?.missing && !busy ? () => goToMissing(offerNeed.missing!) : handleCreatePost}
-            // An Offer or a Need with something missing is greyed and still pressed: the press goes to it.
-            disabled={offerNeed ? busy : submitDisabled}
+            // With something missing it is greyed and still pressed: the press goes to it (a poll's and an event's through
+            // `refused`, which marks everything missing and goes to the first in the form).
+            disabled={busy}
             aria-disabled={submitDisabled}
             className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                 submitDisabled
-                    // A held Offer or Need can be pressed (it goes to what is missing), so its words are read as any button's.
-                    ? (offerNeed && !busy ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
+                    // A held button can be pressed (it goes to what is missing), so its words are read as any button's.
+                    ? (!busy ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
                     : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
             }`}
         >
             {posting ? t('Posting...') :
              waiting ? t('Still sending…') :
              audienceHeld && !offerNeed ? t('Who can see this?') :
-             newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : audienceName ? t('Post to {name}', { name: audienceName }) : t('Create Event')) :
+             newPostType === 'event' ? (!newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : !eventOnline && postLat == null ? t('📍 Map location required') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : audienceName ? t('Post to {name}', { name: audienceName }) : t('Create Event')) :
              newPostType === 'poll' ? (audienceName ? t('Post to {name}', { name: audienceName }) : t('🗳️ Create Poll')) :
              offerNeed?.label}
         </button>
@@ -3169,10 +3173,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 // What is written keeps who it is for, put away as open; an edit's or a copy's words are the event's, and go.
                 if (audienceScope === 'group' && (eventEdit || eventIsCopy || !written())) audienceBecomes(EVERYONE);
                 else setAudience({ ...audience, kept: true });
-                setPostApproximate(false);
-                setPinDropMode(false);
-                setPostLat(null);
-                setPostLng(null);
+                // The pin goes off the map. Words that wait keep it, at the precision the member chose, never the exact spot behind an
+                // Approximate one: it is drawn again as the form opens (keptPinToDraw). With no words nothing waits, nor does it.
+                const waits = !eventEdit && !eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos });
+                const pin = waits && postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null;
+                takeKeptPinOff();
+                if (pin) {
+                    setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+                    keptPinToDraw.current = pin;
+                }
                 cancelDraftShopRef.current?.();
                 setComposerShop({ kind: 'hidden' });
                 setComposerInShop(false);
@@ -3185,10 +3194,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     setNewPostDescription('');
                     putPhotosIn([]);
                     resetEventForm();
-                }
-                if (pinDropMarkerRef.current) {
-                    pinDropMarkerRef.current.remove();
-                    pinDropMarkerRef.current = null;
                 }
                 // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
                 closedBackIfDoor();

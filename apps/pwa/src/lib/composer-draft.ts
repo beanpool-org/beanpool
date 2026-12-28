@@ -54,8 +54,7 @@ export interface KeptPost {
     topic: string | null;
     /**
      * Where it is (KeptPin), so a post that comes back (a Need put back after its Offer, the page gone since: "See my Offer"
-     * leaves the Map) doesn't ask for its location again; null when no pin was placed. A composer closed lets it go
-     * ({@link keptPostClosed}), as its ✕ takes the pin off the map.
+     * leaves the Map; the composer closed and opened again) doesn't ask for its location again; null when no pin was placed.
      */
     pin: KeptPin | null;
     /** Who it was being written for, so words meant for a group never come back in a form set to Everyone. */
@@ -132,15 +131,14 @@ export function readComposerPost(author: string): KeptPost | null {
 }
 
 /**
- * The composer closed: the post kept for this community and account stays, but no longer goes to the topic it was made from,
- * as the page lets go of it (MapPage's draftTopicRef, one-shot), and its pin goes, as the ✕ takes the pin off the map. Best
- * effort, like the rest.
+ * The composer closed: the post kept for this community and account stays, its pin with it, but no longer goes to the topic it
+ * was made from, as the page lets go of it (MapPage's draftTopicRef, one-shot). Best effort, like the rest.
  */
 export function keptPostClosed(author: string): void {
     try {
         const kept = JSON.parse(localStorage.getItem(COMPOSER_DRAFT_KEY) ?? 'null') as { here?: unknown; post?: Record<string, unknown> } | null;
-        if (!kept || kept.here !== here(author) || !kept.post || typeof kept.post !== 'object' || (kept.post.topic == null && kept.post.pin == null)) return;
-        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ ...kept, post: { ...kept.post, topic: null, pin: null } }));
+        if (!kept || kept.here !== here(author) || !kept.post || typeof kept.post !== 'object' || kept.post.topic == null) return;
+        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ ...kept, post: { ...kept.post, topic: null } }));
     } catch { /* best effort */ }
 }
 

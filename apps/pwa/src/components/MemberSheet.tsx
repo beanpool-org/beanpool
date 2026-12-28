@@ -67,6 +67,9 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     // Child safety that did not go: the emergency line, over what says so.
     const [urgent, setUrgent] = useState<string[]>([]);
     const outcome = useRef<HTMLDivElement>(null);
+    // Over a chat the browser's Back takes the sheet away mid-send (lib/chat-back.ts), though its own buttons don't.
+    const up = useRef(false);
+    useEffect(() => { up.current = true; return () => { up.current = false; }; }, []);
     // Already blocked: the Report sheet offers no second block.
     const [blockedAlready] = useState(() => kind === 'report' && isUserBlocked(targetPubkey));
     const who = cleanName(name);
@@ -140,7 +143,10 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
             }
             setDone(said);
         } catch (e) {
-            if (reportAsked !== null) setUrgent(reportUrgentLines(reportAsked));
+            const emergency = reportAsked !== null ? reportUrgentLines(reportAsked) : [];
+            // The sheet has gone, so what did not go is said over whatever is there now, as ReportModal says it.
+            if (!up.current) { window.alert([...emergency, reportFailureText(e, failed)].join('\n\n')); return; }
+            setUrgent(emergency);
             setError(reportFailureText(e, failed));
         } finally {
             setSending(false);

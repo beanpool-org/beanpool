@@ -1341,11 +1341,26 @@ describe('MessagesPage: paste or drop a picture into a chat', () => {
             }, []);
             return open ? <div role="dialog" aria-modal="true" data-testid="sheet" /> : null;
         }
+        /** A page App draws over the chat, as a member's profile (held to its source below): it closes on Escape, and is no dialog, as the side menu beside it stays in use. */
+        function PageOver() {
+            const [open, setOpen] = React.useState(true);
+            React.useEffect(() => {
+                const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); } };
+                window.addEventListener('keydown', onKey);
+                return () => window.removeEventListener('keydown', onKey);
+            }, []);
+            return open ? <div className="page-overlay z-[110]" data-testid="page-over"><h2>Bob</h2></div> : null;
+        }
+        it('the pages App draws over a chat are marked so, by the class that places them', () => {
+            for (const page of ['PublicProfilePage', 'TreasuryDetailPage', 'ShopDetailPage', 'ToolsPage']) expect(readFileSync(path.join(__dirname, `${page}.tsx`), 'utf8').includes(' className="page-overlay z-[110]'), page).toBe(true);
+            expect(readFileSync(path.join(__dirname, '../App.tsx'), 'utf8')).toMatch(/data-testid="settings-overlay" className="page-overlay"/);
+        });
         const draws = () => flushSync(() => {});
         afterEach(() => window.removeEventListener('keydown', draws));
 
         for (const last of ['opened', 'page'] as const) {
-            for (const [name, front] of [...inFront, ['a sheet that marks no key', { open: () => { render(<Sheet />); }, shown: () => screen.queryByTestId('sheet') }] as const]) {
+            for (const [name, front] of [...inFront, ['a sheet that marks no key', { open: () => { render(<Sheet />); }, shown: () => screen.queryByTestId('sheet') }] as const,
+                ['a member\'s profile over the chat', { open: () => { render(<PageOver />); }, shown: () => screen.queryByTestId('page-over') }] as const]) {
                 it(`${name}, ${last === 'opened' ? 'opened last' : 'the page drawn last'}: Escape closes only that, Enter sends nothing, and the next Escape drops the photo`, async () => {
                     mockMessagesByConv['conv-1'] = [{ id: 'm-1', conversationId: 'conv-1', authorPubkey: 'my-pubkey', ciphertext: LINE, nonce: '00000', timestamp: new Date(Date.now() - 60_000).toISOString() } as ApiMessage];
                     const view = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);

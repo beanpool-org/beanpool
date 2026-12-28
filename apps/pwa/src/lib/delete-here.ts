@@ -121,9 +121,9 @@ export async function planWebDelete(publicKey: string, timeoutMs: number = MEMBE
 }
 
 /** Whether the web app still talks to the community `plan` names. An address that isn't http(s) is compared as written. */
-export function stillAt(plan: WebDeletePlan): boolean {
+export function stillAt({ here }: Pick<WebDeletePlan, 'here'>): boolean {
     const now = thisCommunity();
-    return (originOf(now) ?? now) === (originOf(plan.here) ?? plan.here);
+    return (originOf(now) ?? now) === (originOf(here) ?? here);
 }
 
 /** Whose account this browser holds now, read at the call, never from what a page loaded. Throws when the store won't open. */
@@ -177,24 +177,23 @@ export async function purgeHere(
 }
 
 /**
- * Once the node the web app is pointed at has deleted the account ({@link WebDeletePlan} 'this-one'): the web app goes
- * back to the page's own node. The key, its 12 words and the browser's settings stay. Home's kept answers go (the
+ * Once the node at `here` has deleted the account ({@link WebDeletePlan} 'this-one'): the web app goes back to the page's
+ * own node. `here` is the plan's, never the address as it stands by now: another tab may have pointed the web app at a third
+ * community while the delete was out, whose chats, tool records and address are that community's and stay.
+ * The key, its 12 words and the browser's settings stay. Home's kept answers go (the
  * deleted account's Beans, messages and groups at that community among them), and a Home still open in another tab
  * drops what it holds and reads the page's own community's afresh; the page's own Home is read again. The chats with
  * people in other communities kept for that community go too (lib/outside-chat-store.ts, its mail id and kept home among
  * them): the account there is gone, and a round still running for it stops when the address moves (lib/outside-mail.ts).
  */
-export async function leaveThisCommunity(): Promise<void> {
-    const node = getNodeApiUrl();
-    setNodeApiUrl(null);
-    if (node) {
-        const outside = clearOutsideChatsAt(node);
-        try {
-            const { clearToolRecordsFor } = await import('../tools/store');
-            await clearToolRecordsFor(node);
-        } catch { /* best effort */ }
-        await outside;
-    }
+export async function leaveThisCommunity(here: string): Promise<void> {
+    if (stillAt({ here })) setNodeApiUrl(null);
+    const outside = clearOutsideChatsAt(here);
+    try {
+        const { clearToolRecordsFor } = await import('../tools/store');
+        await clearToolRecordsFor(here);
+    } catch { /* best effort */ }
+    await outside;
     await clearHomeCache('cleared');
 }
 

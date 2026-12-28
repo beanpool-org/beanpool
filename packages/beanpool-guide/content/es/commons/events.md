@@ -3,7 +3,7 @@ slug: events
 title: Eventos
 summary: Crea un evento, presencial o en línea, único o periódico; confirma asistencia, recibe recordatorios, compártelo y gestiónalo como anfitrión.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Cómo encontrar eventos
@@ -74,7 +74,7 @@ La entrada incluye el nombre, la hora, el lugar y el enlace de vuelta al evento.
 - Coloca el pin en el mapa: toca el mapa, busca con **Buscar una dirección** o toca **Usar mi ubicación**. Toca **Aproximado (~100 m)** si no quieres que se muestre el punto exacto. Consulta «Ubicación del marcador».
 - Una **Descripción**, y al menos una **Foto** (todo evento nuevo necesita una foto).
 - **Nota para quienes van a asistir:** todas las personas que tocan Asistiré la ven, a menos que marques **Solo quienes yo admita ven la nota y el chat** (marcado de inicio en la comunidad global, donde cualquiera puede unirse en un minuto): entonces solo la ven las personas a las que das acceso, y lo mismo con el chat del evento. Es un buen lugar para la dirección exacta o un código de acceso; el nombre del lugar es para todos.
-- **Quién puede verlo:** toda tu comunidad, o un solo grupo.
+- **Quién lo ve:** **Todos**, o uno de tus grupos. La línea se muestra solo si estás en un grupo.
 - Si custodias un proyecto o emprendimiento o coordinas un grupo, **Publicar como** te permite publicar el evento en su nombre. Un grupo organiza solo para sus propios miembros; un emprendimiento organiza para toda la comunidad, así que un evento de emprendimiento nunca es solo para un grupo.
 - Toca **Crear**. Tu evento estará en el Mercado y en el Mapa.
 

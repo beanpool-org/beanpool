@@ -3,19 +3,19 @@ slug: mute
 title: Bisukan obrolan
 summary: Bisukan obrolan — perorangan, grup, atau usaha — selama 8 jam, seminggu, atau selamanya.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Membisukan obrolan
 
 Dalam obrolan apa pun dengan seseorang atau grup, dalam obrolan acara, dan dalam obrolan usaha jika kamu adalah salah satu pengurusnya:
 
-- Ketuk **⋮** di kanan atas (**⋯** dalam obrolan dengan satu orang), lalu **Bisukan pemberitahuan**.
+- Ketuk **⋮** di kanan atas (di ponsel, **⋯** dalam obrolan dengan satu orang), lalu **Bisukan pemberitahuan**.
 - Pilih **Selama 8 jam**, **Selama seminggu**, atau **Selalu**.
 
 Untuk membatalkannya, ketuk tombol yang sama, lalu **Bunyikan**.
 
-Untuk saat ini, membisukan obrolan dengan satu orang atau obrolan acara hanya bisa di ponsel; obrolan grup dapat dibisukan di kedua aplikasi.
+Untuk saat ini, membisukan obrolan usaha hanya bisa di ponsel. Di aplikasi web, obrolan acara dapat dibisukan setelah seseorang menulis di dalamnya.
 
 ## Yang dilakukan oleh pembisuan
 

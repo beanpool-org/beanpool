@@ -4,7 +4,7 @@ title: Menjelajahi pasar
 summary: Cari Penawaran dan Permintaan dengan pencarian, filter, dan jarak.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Penawaran dan Permintaan dari orang di dekatmu. Cari, filter menurut kategori atau jarak, atau ketuk + TAMBAH POSTINGAN untuk pasang sendiri.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Tab Pasar
@@ -85,7 +85,7 @@ Tombol di samping **Kesepakatan Anda** mengubah tampilan daftar: daftar, kisi, a
 - **UANG TUNAI JUGA** jika ada uang tunai yang juga berpindah tangan, untuk bahan bakar atau material: pada Penawaran, orang tersebut juga membutuhkannya; pada Permintaan, mereka akan membayarnya;
 - **🤝 DALAM JAMINAN** jika kamu memiliki kesepakatan atasnya dengan kacang yang ditahan, atau **✋ DIMINTA** jika kamu telah memintanya, atau seseorang telah meminta postinganmu. Hanya dua orang dalam kesepakatan itu yang melihat ini: tidak ada orang lain yang diberi tahu siapa yang bertransaksi;
 - ikon gembok dan nama grup jika hanya grup tersebut yang dapat melihatnya;
-- siapa yang mempostingnya, beserta lencana percaya dan bintang mereka. Anggota yang belum pernah bertransaksi menampilkan 🔑 pada baris penulisnya.
+- siapa yang mempostingnya, beserta lencana percaya dan bintang mereka (di ponsel kecil, atau dengan teks besar, daftar menampilkan lencana sebagai gambar dan menghilangkan bintangnya). Anggota yang belum pernah bertransaksi menampilkan 🔑 pada baris penulisnya.
 
 Ketuk postingan untuk membukanya. Tidak ada tombol LIHAT terpisah; mengetuk di mana saja pada kartu akan membukanya.
 

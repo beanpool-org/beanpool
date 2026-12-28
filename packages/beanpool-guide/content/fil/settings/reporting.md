@@ -3,7 +3,7 @@ slug: reporting
 title: Pag-ulat ng problema
 summary: Sabihin sa mga moderator ng komunidad mo ang tungkol sa post, event, post sa Balita, proyekto, negosyo, mensahe sa chat o post sa forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Kung ano ang maaari mong iulat
@@ -31,7 +31,7 @@ End-to-end encrypted din ang chat sa isang tao, pero wala itong susi para sa iis
 
 Iniuulat ang mensaheng boses tulad ng anumang ibang mensahe. Hindi pa mapapatugtog ng mga moderator ng iyong komunidad ang iniulat na mensaheng boses sa Mga Setting: nakikita nila na iniulat ito, kung sino ang nagpadala nito at ang iyong dahilan. Tingnan ang "Mensaheng boses".
 
-Sa web app, ang chat sa isang tao ay may button ng ulat sa itaas: isang watawat (flag), na may salitang **Iulat** sa malapad na screen. Ang profile ng isang miyembro ay may **Iulat** sa ilalim ng **⋯**, gaya ng sa telepono. Parehong gumagamit ang dalawa ng parehong mga dahilan.
+Sa web app, ang chat sa isang tao ay may **Iulat** sa menu na **⋮** sa kanang itaas. Ang profile ng isang miyembro ay may **Iulat** sa ilalim ng **⋯**, gaya ng sa telepono. Parehong gumagamit ang dalawa ng parehong mga dahilan.
 
 ## Ano ang susunod na mangyayari
 

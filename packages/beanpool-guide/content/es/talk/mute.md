@@ -3,19 +3,19 @@ slug: mute
 title: Silenciar un chat
 summary: Silencia un chat —personal, de grupo o de emprendimiento— por 8 horas, una semana o indefinidamente.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Silenciar un chat
 
 En cualquier chat con una persona o un grupo, en el chat de un evento, y en el chat de un emprendimiento si eres uno de sus custodios:
 
-- Toca **⋮** en la esquina superior derecha (**⋯** en un chat con una persona), luego **Silenciar notificaciones**.
+- Toca **⋮** en la esquina superior derecha (en el teléfono, **⋯** en un chat con una persona), luego **Silenciar notificaciones**.
 - Elige **Durante 8 horas**, **Durante una semana** o **Siempre**.
 
 Para deshacerlo, toca el mismo botón, luego **Reactivar sonido**.
 
-Silenciar un chat individual o el chat de un evento solo está disponible en el teléfono por ahora; los chats grupales se pueden silenciar en ambas apps.
+Por ahora, el chat de un emprendimiento solo se puede silenciar en el teléfono. En la app web, el chat de un evento se puede silenciar una vez que alguien haya escrito en él.
 
 ## Qué hace silenciar
 

@@ -3,7 +3,7 @@ slug: faq
 title: Questions
 summary: Réponses courtes aux questions les plus posées par les membres.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Qui gère ma communauté ?
@@ -44,7 +44,7 @@ Vous, et les personnes qui accordent du crédit dans une communauté avec des ha
 
 ## J'ai perdu mon téléphone. Mon compte est-il perdu ?
 
-Non, si vous avez conservé votre phrase de récupération de 12 mots. Installez l'application et restaurez votre compte avec ces 12 mots (ce sont des mots en anglais). Si vous avez associé un compte de connexion dans Protection du compte, vous pouvez également l'utiliser. Gardez vos 12 mots dans un endroit sûr et privé. Quiconque les possède peut utiliser votre compte.
+Non, si vous avez conservé votre phrase de récupération de 12 mots. Installez l'application et restaurez votre compte avec ces 12 mots (ce sont des mots en anglais). Si vous avez associé un compte de connexion dans **Paramètres**, **Votre accès de secours**, vous pouvez également l'utiliser. Gardez vos 12 mots dans un endroit sûr et privé. Quiconque les possède peut utiliser votre compte.
 
 Vous avez également perdu vos 12 mots ? Un administrateur de votre communauté peut transférer votre compte vers un nouveau téléphone, en personne : voir « Perte du téléphone et de vos 12 mots » dans « Récupérer votre compte ».
 
@@ -82,4 +82,4 @@ Vous pouvez supprimer votre compte dans les Paramètres. Terminez ou annulez d'a
 
 ## Quelque chose ne va pas ou pourrait être amélioré. À qui m'adresser ?
 
-Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (dans l'application web, **Signaler** en dessous). Dans l'application web, une discussion avec une personne comporte également un bouton **Signaler**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.
+Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (dans l'application web, **Signaler** en dessous). Dans l'application web, une discussion avec une personne propose également **Signaler** dans son menu **⋮**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.

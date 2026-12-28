@@ -3,7 +3,7 @@ slug: posting
 title: Kuweka Ofa au Hitaji
 summary: Weka kitu utakachotoa au kufanya kwa wengine, au kitu unachotafuta.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Ofa yako ya kwanza
@@ -88,7 +88,11 @@ Kwenye simu, programu huweka rasimu unapoandika. Ukiondoka na kurudi, inakuuliza
 
 ## Kuchapisha kwa kikundi tu
 
-Fungua **Mali za Pamoja**, kisha **Vikundi**, kisha kikundi chako, na uguse **Chapisha kwa** na jina la kikundi. Kikundi hicho tu ndicho kinacholiona. Kwenye simu fomu hii fupi haina eneo, na inahitaji angalau picha moja kama Ofa au Hitaji lolote. Kwenye programu ya wavuti inafungua fomu ya kawaida kwenye Ramani, ikiwa imewekwa kwa kikundi.
+Ikiwa umo katika kikundi, fomu ina mstari unaoitwa **Nani anaona**. Unasema **Kila mtu** hadi uubadilishe. Uguse na uchague mojawapo ya vikundi vyako, na wanachama wa kikundi hicho pekee ndio wanaoliona chapisho hilo. Kitufe kilicho chini ya Ofa au Hitaji kisha hutaja kikundi hicho, kama vile **Chapisha Ofa kwa Kikundi cha Bustani**.
+
+Au anza kutoka kwenye kikundi: fungua **Mali za Pamoja**, kisha **Vikundi**, kisha kikundi chako, na uguse **Chapisha kwa** na jina la kikundi. Fomu ileile inafunguka ikiwa na **Nani anaona** tayari imewekwa kwa kikundi hicho.
+
+Ukiondoka kwenye kikundi kabla ya kuchapisha, au kikifungwa, mstari huo unasema **Chagua moja**. Hakuna kinachochapishwa hadi uchague ni nani anayeona.
 
 ## Kubadilisha au kuondoa chapisho
 

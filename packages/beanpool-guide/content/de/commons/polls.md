@@ -4,7 +4,7 @@ title: Umfragen
 summary: Der Community eine schnelle Frage stellen. Umfragen zeigen Meinungen, ändern aber allein nichts.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Eine Umfrage stellt eine schnelle Frage an alle. Sie zeigt ein Stimmungsbild, ändert allein aber nichts.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Umfrage oder Beschluss?
@@ -32,14 +32,14 @@ Solange eine Umfrage offen ist, wird hierzu nichts angezeigt. Wäre dies der Fal
 
 In der Web-App heißt der Typ **🗳️ Umfrage**, die Notizen heißen **Hintergrund / Kontext**, die Optionsschaltfläche heißt **+ Option hinzufügen** und die letzte Schaltfläche ist **🗳️ Umfrage erstellen**. Tippe auf der Web-Karte auf das runde **+**.
 
-Du kannst jeweils eine Umfrage offen haben und pro Woche eine Umfrage für die ganze Community starten. Die Woche läuft ab dem Start deiner letzten Community-Umfrage, egal ob sie noch offen, geschlossen oder entfernt ist, sodass du durch das Entfernen einer Umfrage nicht früher eine neue starten kannst. Kannst du noch keine starten, nennt dir das Umfrageformular den Tag, an dem deine nächste starten kann. Eine Umfrage für eine deiner Gruppen ist nicht an die Woche gebunden, sodass du während des Wartens trotzdem eine starten kannst: Wähle in der Web-App über dem Formular **Gruppe**. Abstimmungen über das Entfernen einer Person und Beschlüsse sind keine Umfragen, daher bindet die Woche sie nicht. Eine Community kann 5 gleichzeitig offen haben. Um eine Umfrage zu starten, brauchst du Kredit, der nicht eingefroren ist, aber ein Einfrieren hindert dich nicht daran, eine zu beantworten. Ein Eigentümer oder Admin kann so viele offen haben, wie das **Owner and admin limit** der Eigentümer erlaubt (100, sofern ein Eigentümer es nicht ändert), innerhalb der 5 der Community, und ist nicht an die Woche gebunden.
+Du kannst jeweils eine Umfrage offen haben und pro Woche eine Umfrage für die ganze Community starten. Die Woche läuft ab dem Start deiner letzten Community-Umfrage, egal ob sie noch offen, geschlossen oder entfernt ist, sodass du durch das Entfernen einer Umfrage nicht früher eine neue starten kannst. Kannst du noch keine starten, nennt dir das Umfrageformular den Tag, an dem deine nächste starten kann. Eine Umfrage für eine deiner Gruppen ist nicht an die Woche gebunden, sodass du während des Wartens trotzdem eine starten kannst: Wähle die Gruppe über dem Formular unter **Wer es sieht**. Abstimmungen über das Entfernen einer Person und Beschlüsse sind keine Umfragen, daher bindet die Woche sie nicht. Eine Community kann 5 gleichzeitig offen haben. Um eine Umfrage zu starten, brauchst du Kredit, der nicht eingefroren ist, aber ein Einfrieren hindert dich nicht daran, eine zu beantworten. Ein Eigentümer oder Admin kann so viele offen haben, wie das **Owner and admin limit** der Eigentümer erlaubt (100, sofern ein Eigentümer es nicht ändert), innerhalb der 5 der Community, und ist nicht an die Woche gebunden.
 
 ## Umfragen finden und beantworten
 
 Umfragen befinden sich im Markt. Tippe in der oberen Zeile auf **Umfragen**, um nur Umfragen anzuzeigen. Eine Umfrage wird am Tag vor ihrem Ende noch einmal unter **Heute** aufgeführt.
 
 - Tippe auf eine Antwort, um sie auszuwählen. Tippe auf eine andere, um deine Meinung zu ändern, bis die Umfrage schließt: Die App fragt vorher nach. Tippe auf **Ändern** oder auf **Meine Stimme behalten**, um es zu lassen (in der Web-App **OK** oder **Abbrechen**).
-- Die Karte zeigt, wie viele jede Antwort gewählt haben.
+- Du siehst, wie viele jede Antwort gewählt haben, sobald du abgestimmt hast oder sobald die Umfrage geschlossen ist. Bis dahin siehst du, wie viele Stimmen es insgesamt gibt. Auf einem kleinen Telefon oder bei großer Schrift zeigt die Liste des Markts eine kurze Karte mit der Frage und **Abstimmen ›**: Tippe darauf, um die Umfrage zu öffnen, wo du abstimmst.
 - Bietet eine Umfrage **Sonstiges** an, tippe darauf, gib eine kurze Zeile ein (höchstens 140 Zeichen) und tippe auf **Meine Antwort senden**. Schreib nicht deinen Namen hinein.
 
 Bei einer anonymen Umfrage, die Sonstiges anbietet, ist deine Antwort endgültig, egal was du wählst. Nichts verbindet sie mit dir, also kann nichts sie finden, um sie zu ändern. Das Telefon, auf dem du geantwortet hast, merkt sich, was du gewählt hast. Die Web-App und jedes andere Gerät können nur sagen, dass du geantwortet hast.
@@ -48,14 +48,14 @@ Bei einer anonymen Umfrage, die Sonstiges anbietet, ist deine Antwort endgültig
 
 Jede Umfrage zeigt oberhalb der Beteiligung an, um welche Art es sich handelt:
 
-- **Anonym** (der Regelfall): Jeder sieht nur, wie viele Personen jede Antwort gewählt haben. Niemand sieht, wer was gewählt hat, auch nicht die Person, die sie gestartet hat.
-- **Offene Abstimmung:** Die Person, die die Umfrage gestartet hat, hat festgelegt, dass die Wähler angezeigt werden. Mitglieder können auf **Wähler anzeigen** (**Wähler anzeigen** in der Web-App) tippen, um zu sehen, wer was gewählt hat. Ein suspendiertes Mitglied sieht nur die Gesamtzahlen, bis die Suspendierung endet.
+- **Anonym** (der Regelfall): Jeder sieht nur, wie viele Personen jede Antwort gewählt haben, sobald man abgestimmt hat oder die Umfrage geschlossen ist. Niemand sieht, wer was gewählt hat, auch nicht die Person, die sie gestartet hat.
+- **Offene Abstimmung:** Die Person, die die Umfrage gestartet hat, hat festgelegt, dass die Wähler angezeigt werden. Sobald sie abgestimmt haben oder die Umfrage geschlossen ist, können Mitglieder auf **Wähler anzeigen** (**Wähler anzeigen** in der Web-App) tippen, um zu sehen, wer was gewählt hat. Ein suspendiertes Mitglied sieht nur die Gesamtzahlen, bis die Suspendierung endet.
 
 Die Eigentümer und Admins, die den Server deiner Community betreiben, können weiterhin jede dort gespeicherte Stimme sehen, außer bei einer anonymen Umfrage, die Sonstiges anbietet: Dort speichert der Server keine Verbindung zwischen einer Person und einer Antwort.
 
 ## Wer eine eingetippte Antwort liest
 
-Alle, die die Umfrage sehen können, sehen, wie viele **Sonstiges** gewählt haben. Nur die Person, die die Umfrage gestartet hat, und die Eigentümer der Community können die Worte lesen. Admins, Moderatoren und andere Mitglieder können das nicht.
+Alle, die die Umfrage sehen können, sehen, wie viele **Sonstiges** gewählt haben, sobald sie abgestimmt haben oder die Umfrage geschlossen ist. Nur die Person, die die Umfrage gestartet hat, und die Eigentümer der Community können die Worte lesen. Admins, Moderatoren und andere Mitglieder können das nicht.
 
 Bei einer anonymen Umfrage bleiben die Worte verborgen, bis die Umfrage schließt, und erscheinen dann ohne Namen, ohne Uhrzeit und in keiner Reihenfolge, sodass niemand eine Zeile damit abgleichen kann, wer gerade da war, als sie einging. Der Server hält sie getrennt davon, wer geantwortet hat: Er speichert, dass du geantwortet hast, und getrennt davon, was geantwortet wurde, ohne etwas, das vom einen zum anderen führt. Antwortet nur eine Person, gehört diese eine Antwort trotzdem ihr, also lass Namen und Details weg. Löschst du dein Konto, bleibt eine eingetippte Antwort bestehen, weil nichts sagt, dass sie von dir war. Ein Eigentümer kann sie entfernen.
 

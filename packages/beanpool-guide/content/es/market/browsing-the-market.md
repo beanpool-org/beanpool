@@ -4,7 +4,7 @@ title: Explorar el Mercado
 summary: Encuentra Ofertas y Necesidades con búsqueda, filtros y distancia.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofertas y Necesidades de personas cerca de ti. Busca, filtra por categoría o distancia, o toca + PUBLICAR para crear la tuya.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## La pestaña Mercado
@@ -85,7 +85,7 @@ El botón junto a **Tus tratos** cambia cómo se ve la lista: lista, cuadrícula
 - **TAMBIÉN EFECTIVO** si también cambia de manos algo de efectivo, para combustible o materiales: en una Oferta, la persona también lo necesita; en una Necesidad, lo pagará;
 - **🤝 EN CUSTODIA** si tienes un trato sobre ella con frijoles retenidos en custodia, o **✋ PEDIDO** si la pediste, o si alguien pidió la tuya. Solo las dos personas del trato ven esto: a nadie más se le dice quién intercambió;
 - un candado y el nombre de un grupo si solo ese grupo puede verla;
-- quién la publicó, con su insignia de confianza y sus estrellas. Un miembro que aún no ha intercambiado muestra 🔑 en la línea con su nombre.
+- quién la publicó, con su insignia de confianza y sus estrellas (en un teléfono pequeño, o con texto grande, la lista muestra la insignia como una imagen y omite las estrellas). Un miembro que aún no ha intercambiado muestra 🔑 en la línea con su nombre.
 
 Toca una publicación para abrirla. No hay un botón VER aparte; al tocar cualquier parte de la tarjeta, se abre.
 

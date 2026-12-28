@@ -4,14 +4,14 @@ title: Chặn một người
 summary: Ẩn bài đăng và tin nhắn của ai đó khỏi bạn và bỏ chặn bất cứ lúc nào.
 related: reporting, messages, privacy, getting-help
 help: Những người bạn đã chặn. Bài đăng và tin nhắn của họ bị ẩn; bỏ chặn tại đây.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Chặn
 
 - Trên hồ sơ của họ: nhấn **⋯** (**Tùy chọn khác**), rồi **Chặn** và tên của họ. Trong ứng dụng điện thoại cũ hơn, nhấn **Chặn**, hoặc **Chặn** và tên của họ ở phía dưới.
 - Trên một bài đăng hoặc sự kiện của họ: nhấn **Chặn** và tên của họ ở cuối trang. Ứng dụng điện thoại cũ hơn có **Chặn người dùng** trên bài đăng, và không có chặn trên sự kiện.
-- Từ một cuộc trò chuyện: nhấn vào tên của họ ở trên cùng để mở hồ sơ của họ (với một doanh nghiệp thì là trang của doanh nghiệp đó), trên điện thoại và trên web, và chặn họ ở đó. Trong ứng dụng web, cuộc trò chuyện với một người cũng có nút **Chặn** ở trên cùng.
+- Từ một cuộc trò chuyện: nhấn vào tên của họ ở trên cùng để mở hồ sơ của họ (với một doanh nghiệp thì là trang của doanh nghiệp đó), trên điện thoại và trên web, và chặn họ ở đó. Trong ứng dụng web, cuộc trò chuyện với một người cũng có **Chặn** trong menu **⋮** của nó.
 
 Một hộp yêu cầu bạn xác nhận: nhấn **Chặn**. Hộp có một ô đánh dấu, **Đồng thời báo cáo … cho điều hành viên**, ô này tắt cho đến khi bạn nhấn vào. Khi ô được bật, hãy chọn một lý do, và nút ghi **Chặn và báo cáo**. Trong ứng dụng điện thoại cũ hơn, hãy xác nhận bằng **Chặn người dùng** (**Chặn** trên trang của một doanh nghiệp).
 

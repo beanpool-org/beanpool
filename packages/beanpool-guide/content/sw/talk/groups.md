@@ -4,7 +4,7 @@ title: Vikundi
 summary: Vikundi vyako na soga zao, kuzungumza ndani yake, kuanzisha kikundi, kualika watu, kujiunga kwa mwaliko, na kura za kikundi.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vikundi vyako na soga zao. Anzisha kikundi, alika watu, au fungua ili kuzungumza na kupiga kura pamoja.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Kikundi ni nini
@@ -49,7 +49,7 @@ Unaweza kualika watu kwenye simu na kwenye programu ya wavuti. Kwenye simu, gumz
 - Gusa **Waalike watu**, weka alama ya vema kwa watu unaowataka, na uguse kitufe kilicho chini (kwa mfano **Alika watu 2**). Mwanzo mfupi wa ufunguo huonekana chini ya jina la kila mtu ili uweze kutofautisha watu wenye jina moja.
 - Au gusa **Si sasa** ili kuruka.
 
-Baadaye, mratibu anaweza kualika watu kutoka kwenye menyu ya **⋮** ya gumzo, **Waalike watu**. Kwenye programu ya wavuti, mratibu hufungua kikundi na kugusa **Alika watu**, huweka alama ya vema kwa watu hao, na kugusa kitufe kilicho chini kwa njia hiyohiyo. Kila mtu unayemwalika anaarifiwa: arifa kwenye simu yake, "Umealikwa kujiunga na kikundi.", na mstari katika **Inakuhitaji** kwenye ukurasa wake wa Nyumbani (kwenye simu na kwenye programu ya wavuti, pia aikoni juu). Hakuna mtu mwingine anayepata arifa, hata wanachama wengine wa kikundi. Pia wanaona kikundi katika **Mali za Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **AMEALIKWA** (kwenye simu, katika jumuiya isiyo na kichupo cha **Mali za Pamoja**, chini ya **Tafuta vikundi** katika **Gumzo**). Wanapojiunga, gumzo linasema hivyo.
+Baadaye, mratibu anaweza kualika watu kutoka kwenye menyu ya **⋮** ya gumzo, **Waalike watu**. Programu ya wavuti inayo hapo pia, na kwenye ukurasa wa kikundi chenyewe: mratibu huweka alama ya vema kwa watu hao na kugusa kitufe kilicho chini kwa njia hiyohiyo. Kila mtu unayemwalika anaarifiwa: arifa kwenye simu yake, "Umealikwa kujiunga na kikundi.", na mstari katika **Inakuhitaji** kwenye ukurasa wake wa Nyumbani (kwenye simu na kwenye programu ya wavuti, pia aikoni juu). Hakuna mtu mwingine anayepata arifa, hata wanachama wengine wa kikundi. Pia wanaona kikundi katika **Mali za Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **AMEALIKWA** (kwenye simu, katika jumuiya isiyo na kichupo cha **Mali za Pamoja**, chini ya **Tafuta vikundi** katika **Gumzo**). Wanapojiunga, gumzo linasema hivyo.
 
 Ukiondoa mwaliko na kumwalika mtu huyohuyo tena, hapati arifa ya pili ndani ya saa moja. Mtu aliyekuzuia bado anapata mwaliko, bila arifa.
 
@@ -69,7 +69,7 @@ Gumzo la kikundi limelindwa kwa njia fiche kutoka mwisho hadi mwisho: ni wanacha
 - Ujumbe ambao hauthibitishwi kuwa umeandikwa na mwanachama huonyeshwa kama **Haijathibitishwa**, kama wa mtu asiyejulikana, ukiwa na **Ujumbe huu haukuweza kuthibitishwa.** Ujumbe ambao ufunguo wake haujafika kwenye simu yako bado unasomeka **Inasubiri ufunguo wa ujumbe huu.**
 - Ikiwa seva ya jumuiya yako ni ya zamani na haiwezi kulinda gumzo za kikundi bado, gumzo linasema seva inaweza kulisoma, na kwamba litalindwa mara seva itakaposasishwa. Inaposasishwa, jumbe za awali za kikundi, ambazo seva ingeweza kuzisoma, zinaondolewa, na mstari katika gumzo unasema hivyo. Kila ujumbe wa awali basi unasomeka **Ujumbe wa awali uliondolewa wakati gumzo hili lilipofungwa**, na kadhaa mfululizo huonyeshwa kama mstari mmoja, kama vile **Jumbe 11 za awali ziliondolewa wakati gumzo hili lilipofungwa**.
 
-Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15, futa, ondoa, nyamazisha arifa, tafuta kwenye gumzo na uripoti ujumbe wa mtu (**Ripoti**, chini yake). Gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi; mratibu anaweza kualika watu kutoka huko. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama "Ujumbe".
+Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15, futa, ondoa, nyamazisha arifa, tafuta kwenye gumzo na uripoti ujumbe wa mtu (**Ripoti**, chini yake). Gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi. Menyu ya **⋮** ya gumzo ina **Taarifa za kikundi**, **Alika watu** (waratibu), **Nyamazisha arifa** na **Tafuta katika gumzo hili**. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama "Ujumbe".
 
 ## Kuzungumza katika gumzo la kikundi
 
@@ -144,7 +144,7 @@ Kwenye programu ya wavuti, gusa mstari katika **Inakuhitaji** kwenye Nyumbani, a
 
 ## Kuchapisha kwenye kikundi
 
-Kwenye wavuti, fungua kikundi katika **Pamoja**, chini ya **Vikundi**, na uguse **Chapisha kwa** na jina lake. Programu ya simu haiwezi kuchapisha kwenye kikundi ambacho tayari umo ndani yake bado. Wanachama wa kikundi pekee ndio wanaoona chapisho hilo. Linaonyeshwa Sokoni likiwa na kufuli na jina la kikundi.
+Fungua kikundi katika **Pamoja**, chini ya **Vikundi**, na uguse **Chapisha kwa** na jina lake. Au anza chapisho lolote na uchague kikundi chini ya **Nani anaona**. Wanachama wa kikundi pekee ndio wanaoona chapisho hilo. Linaonyeshwa Sokoni likiwa na kufuli na jina la kikundi.
 
 ## Waratibu na mratibu mkuu
 

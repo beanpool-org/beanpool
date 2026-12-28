@@ -3,7 +3,7 @@ slug: reporting
 title: Signaler un problème
 summary: Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Ce que vous pouvez signaler
@@ -31,7 +31,7 @@ Une discussion avec une personne est elle aussi chiffrée de bout en bout, mais 
 
 Un message vocal se signale comme n'importe quel autre message. Les modérateurs de votre communauté ne peuvent pas encore écouter un message vocal signalé dans les Paramètres : ils voient qu'il a été signalé, qui l'a envoyé et votre motif. Voir « Messages vocaux ».
 
-Dans l'application web, une discussion avec une personne comporte un bouton de signalement en haut : un drapeau, accompagné du mot **Signaler** sur un écran large. Le profil d'un membre propose **Signaler** sous **⋯**, comme sur le téléphone. Les deux utilisent les mêmes motifs.
+Dans l'application web, une discussion avec une personne propose **Signaler** dans le menu **⋮** en haut à droite. Le profil d'un membre propose **Signaler** sous **⋯**, comme sur le téléphone. Les deux utilisent les mêmes motifs.
 
 ## Que se passe-t-il ensuite
 

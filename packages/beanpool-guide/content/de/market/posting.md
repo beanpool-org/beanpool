@@ -3,7 +3,7 @@ slug: posting
 title: Angebot oder Gesuch aufgeben
 summary: Stelle etwas ein, das du für andere gibst oder tust, oder etwas, das du suchst.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Dein erstes Angebot
@@ -88,7 +88,11 @@ Auf dem Smartphone speichert die App beim Schreiben einen Entwurf. Wenn du das F
 
 ## Nur für eine Gruppe veröffentlichen
 
-Öffne **Gemeingut**, dann **Gruppen**, dann deine Gruppe, und tippe auf **In … posten** mit dem Namen der Gruppe. Nur diese Gruppe sieht den Beitrag. Auf dem Smartphone hat dieses kürzere Formular keinen Standort und braucht wie jedes Angebot oder Gesuch mindestens ein Foto. In der Web-App öffnet es das gewohnte Formular auf der Karte, voreingestellt auf die Gruppe.
+Wenn du in einer Gruppe bist, hat das Formular eine Zeile namens **Wer es sieht**. Dort steht **Alle**, bis du es änderst. Tippe darauf und wähle eine deiner Gruppen, und nur die Mitglieder dieser Gruppe sehen den Beitrag. Die Schaltfläche unten bei einem Angebot oder Gesuch nennt dann die Gruppe, wie etwa **Angebot in Garden Crew posten**.
+
+Oder starte in der Gruppe: Öffne **Gemeingut**, dann **Gruppen**, dann deine Gruppe, und tippe auf **In … posten** mit dem Namen der Gruppe. Dasselbe Formular öffnet sich mit **Wer es sieht** bereits auf diese Gruppe eingestellt.
+
+Wenn du die Gruppe verlässt, bevor du postest, oder sie geschlossen wird, steht in der Zeile **Bitte wählen**. Nichts wird gepostet, bis du auswählst, wer es sieht.
 
 ## Einen Beitrag ändern oder entfernen
 

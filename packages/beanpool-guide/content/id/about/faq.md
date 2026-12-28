@@ -3,7 +3,7 @@ slug: faq
 title: Pertanyaan
 summary: Jawaban singkat untuk pertanyaan yang paling sering diajukan anggota.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Siapa yang menjalankan komunitas saya?
@@ -44,7 +44,7 @@ Kamu, dan orang-orang yang memberikan kredit di komunitas dengan Kacang: pemilik
 
 ## Saya kehilangan ponsel saya. Apakah akun saya hilang?
 
-Tidak, jika kamu menyimpan frasa pemulihan 12 kata bahasa Inggrismu. Pasang aplikasi dan pulihkan akunmu dengan 12 kata tersebut. Jika kamu menghubungkan akun masuk di Perlindungan Akun, kamu juga dapat menggunakan itu. Simpan 12 katamu di tempat yang aman dan pribadi. Siapa pun yang memilikinya dapat menggunakan akunmu.
+Tidak, jika kamu menyimpan frasa pemulihan 12 kata bahasa Inggrismu. Pasang aplikasi dan pulihkan akunmu dengan 12 kata tersebut. Jika kamu menghubungkan akun masuk di **Pengaturan**, **Cara masuk kembali**, kamu juga dapat menggunakan itu. Simpan 12 katamu di tempat yang aman dan pribadi. Siapa pun yang memilikinya dapat menggunakan akunmu.
 
 Kehilangan 12 katamu juga? Admin komunitasmu dapat memindahkan akunmu ke ponsel baru, secara langsung tatap muka: lihat "Kehilangan ponsel dan 12 katamu" di "Memulihkan akunmu".
 
@@ -82,4 +82,4 @@ Kamu dapat menghapus akunmu di Pengaturan. Selesaikan atau batalkan setiap trans
 
 ## Ada yang salah atau bisa diperbaiki. Kepada siapa saya harus memberi tahu?
 
-Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu **Laporkan** untuk melaporkannya (di web app, **Laporkan** di bawahnya). Di web app, obrolan antarpribadi juga memiliki tombol **Laporkan**. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat "Melaporkan masalah". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org.
+Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu **Laporkan** untuk melaporkannya (di web app, **Laporkan** di bawahnya). Di web app, obrolan antarpribadi juga memiliki **Laporkan** di menu **⋮** miliknya. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat "Melaporkan masalah". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org.

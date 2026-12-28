@@ -3,7 +3,7 @@ slug: reporting
 title: Ein Problem melden
 summary: Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt, einen Betrieb, eine Nachricht in einem Chat oder einen Beitrag im Forum melden.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Was du melden kannst
@@ -31,7 +31,7 @@ Ein Chat mit einer Person ist ebenfalls Ende-zu-Ende-verschlüsselt, hat aber ke
 
 Eine Sprachnachricht wird wie jede andere Nachricht gemeldet. Die Moderatoren deiner Community können eine gemeldete Sprachnachricht in den Einstellungen noch nicht abspielen: Sie sehen, dass sie gemeldet wurde, wer sie gesendet hat und deinen Grund. Siehe „Sprachnachrichten“.
 
-In der Web-App hat ein Chat mit einer Person oben einen Melde-Button: eine Flagge mit dem Wort **Melden** auf einem breiten Bildschirm. Das Profil eines Mitglieds hat **Melden** unter **⋯**, genau wie auf dem Smartphone. Beide verwenden dieselben Gründe.
+In der Web-App hat ein Chat mit einer Person oben rechts im Menü **⋮** den Eintrag **Melden**. Das Profil eines Mitglieds hat **Melden** unter **⋯**, genau wie auf dem Smartphone. Beide verwenden dieselben Gründe.
 
 ## Was als Nächstes passiert
 

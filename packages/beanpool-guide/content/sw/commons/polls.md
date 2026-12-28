@@ -4,7 +4,7 @@ title: Kura za maoni
 summary: Uliza jumuiya swali la haraka. Kura za maoni huonyesha mtazamo; hazibadili chochote zenyewe.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Kura ya maoni huuliza jumuiya swali la haraka. Inaonyesha mawazo ya watu; haibadili chochote yenyewe.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Kura ya maoni au Uamuzi?
@@ -32,14 +32,14 @@ Wakati kura ya maoni ikiwa wazi haisemi chochote kuhusu hili. Kama ingefanya hiv
 
 Kwenye programu ya wavuti aina ni **🗳️ Kura ya maoni**, maelezo ni **Mandharinyuma / Muktadha**, kitufe cha chaguo ni **+ Ongeza chaguo** na kitufe cha mwisho ni **🗳️ Unda Kura ya Maoni**. Kwenye Ramani ya wavuti, gusa duara la **+**.
 
-Unaweza kuwa na kura ya maoni moja iliyo wazi kwa wakati mmoja, na unaweza kuanzisha kura ya maoni moja kwa jumuiya nzima kwa wiki. Wiki huhesabiwa tangu ulipoanzisha kura yako ya mwisho ya jumuiya, iwe bado iko wazi, imefungwa au imeondolewa, kwa hivyo kuondoa kura ya maoni hakukuruhusu kuanzisha nyingine mapema. Ikiwa huwezi kuanzisha moja bado, fomu ya kura ya maoni inakuambia siku ambayo inayofuata inaweza kuanza. Kura ya maoni kwa mojawapo ya vikundi vyako haifungwi na wiki hiyo, kwa hivyo bado unaweza kuanzisha moja unaposubiri: kwenye programu ya wavuti, chagua **Kikundi** juu ya fomu. Kura za kumuondoa mtu na Maamuzi si kura za maoni, kwa hivyo wiki hiyo haizihusu. Jumuiya inaweza kuwa na 5 zilizo wazi kwa wakati mmoja. Unahitaji mkopo ambao haujagandishwa ili kuanzisha kura ya maoni, lakini kugandishwa hakukuzuii kujibu moja. Mmiliki au msimamizi anaweza kuwa na nyingi zilizo wazi kadiri **Kikomo cha wamiliki na wasimamizi** kilichowekwa na wamiliki kinavyoruhusu (100 isipokuwa mmiliki akibadilishe), ndani ya zile 5 za jumuiya, na hawafungwi na wiki hiyo.
+Unaweza kuwa na kura ya maoni moja iliyo wazi kwa wakati mmoja, na unaweza kuanzisha kura ya maoni moja kwa jumuiya nzima kwa wiki. Wiki huhesabiwa tangu ulipoanzisha kura yako ya mwisho ya jumuiya, iwe bado iko wazi, imefungwa au imeondolewa, kwa hivyo kuondoa kura ya maoni hakukuruhusu kuanzisha nyingine mapema. Ikiwa huwezi kuanzisha moja bado, fomu ya kura ya maoni inakuambia siku ambayo inayofuata inaweza kuanza. Kura ya maoni kwa mojawapo ya vikundi vyako haifungwi na wiki hiyo, kwa hivyo bado unaweza kuanzisha moja unaposubiri: chagua kikundi chini ya **Nani anaona**, juu ya fomu. Kura za kumuondoa mtu na Maamuzi si kura za maoni, kwa hivyo wiki hiyo haizihusu. Jumuiya inaweza kuwa na 5 zilizo wazi kwa wakati mmoja. Unahitaji mkopo ambao haujagandishwa ili kuanzisha kura ya maoni, lakini kugandishwa hakukuzuii kujibu moja. Mmiliki au msimamizi anaweza kuwa na nyingi zilizo wazi kadiri **Kikomo cha wamiliki na wasimamizi** kilichowekwa na wamiliki kinavyoruhusu (100 isipokuwa mmiliki akibadilishe), ndani ya zile 5 za jumuiya, na hawafungwi na wiki hiyo.
 
 ## Kupata na kujibu kura za maoni
 
 Kura za maoni ziko Sokoni. Gusa **Kura za maoni** katika safu ya juu ili kuona kura za maoni pekee. Kura ya maoni huorodheshwa tena mara moja, chini ya **Leo**, siku moja kabla ya kufungwa.
 
 - Gusa jibu ili kulichagua. Gusa lingine ili kubadili nia yako, hadi kura ya maoni ifungwe: programu huuliza kwanza. Gusa **Badilisha**, au **Weka kura yangu** ili kuiacha ilivyo (**Sawa** au **Ghairi** kwenye programu ya wavuti).
-- Kadi huonyesha ni watu wangapi waliochagua kila jibu.
+- Unaona ni watu wangapi waliochagua kila jibu ukishapiga kura, au kura ya maoni ikishafungwa. Hadi hapo unaona kuna kura ngapi kwa jumla. Kwenye simu ndogo, au ukiwa na maandishi makubwa, orodha ya Soko huonyesha kadi fupi yenye swali na **Piga kura**: iguse ili kufungua kura ya maoni, ambapo unapiga kura.
 - Ikiwa kura ya maoni inatoa **Nyingine**, iguse, andika mstari mfupi (herufi 140 kwa kiwango cha juu) na uguse **Tuma jibu langu**. Usiweke jina lako.
 
 Kwenye kura ya maoni isiyo na majina inayotoa Nyingine, jibu lako ni la mwisho, vyovyote utakavyochagua. Hakuna kinacholiunganisha nawe, kwa hivyo hakuna kinachoweza kulipata ili kulibadilisha. Simu uliyojibu kwayo hukumbuka ulichagua lipi. Programu ya wavuti na kifaa kingine chochote vinaweza kusema tu kwamba umejibu.
@@ -48,14 +48,14 @@ Kwenye kura ya maoni isiyo na majina inayotoa Nyingine, jibu lako ni la mwisho, 
 
 Kila kura ya maoni husema ni ya aina gani, juu ya mahudhurio:
 
-- **Bila jina** (aina ya kawaida): kila mtu huona tu watu wangapi waliochagua kila jibu. Hakuna anayeona nani aliyechagua nini, ikijumuisha mtu aliyeianzisha.
-- **Kura ya wazi:** mtu aliyeianzisha alichagua kuonyesha wapiga kura. Wanachama wanaweza kugusa **Tazama wapiga kura** (**Onyesha Wapiga Kura** kwenye programu ya wavuti) ili kuona nani aliyechagua nini. Mwanachama aliyesimamishwa huona jumla tu, hadi kusimamishwa kuondolewe.
+- **Bila jina** (aina ya kawaida): kila mtu huona tu watu wangapi waliochagua kila jibu, wakishapiga kura au kura ya maoni ikishafungwa. Hakuna anayeona nani aliyechagua nini, ikijumuisha mtu aliyeianzisha.
+- **Kura ya wazi:** mtu aliyeianzisha alichagua kuonyesha wapiga kura. Wakishapiga kura, au kura ya maoni ikishafungwa, wanachama wanaweza kugusa **Tazama wapiga kura** (**Onyesha Wapiga Kura** kwenye programu ya wavuti) ili kuona nani aliyechagua nini. Mwanachama aliyesimamishwa huona jumla tu, hadi kusimamishwa kuondolewe.
 
 Wamiliki na wasimamizi wanaoendesha seva ya jumuiya yako bado wanaweza kuona kila kura iliyohifadhiwa hapo, isipokuwa kwenye kura ya maoni isiyo na majina inayotoa Nyingine, ambapo seva haihifadhi uhusiano wowote kati ya mtu na jibu.
 
 ## Nani anasoma jibu lililoandikwa
 
-Kila mtu anayeweza kuona kura ya maoni huona wangapi walichagua **Nyingine**. Mtu aliyeanzisha kura ya maoni na wamiliki wa jumuiya pekee ndio wanaoweza kusoma maneno hayo. Wasimamizi, wadhibiti wa maudhui na wanachama wengine hawawezi.
+Kila mtu anayeweza kuona kura ya maoni huona wangapi walichagua **Nyingine**, wakishapiga kura au kura ya maoni ikishafungwa. Mtu aliyeanzisha kura ya maoni na wamiliki wa jumuiya pekee ndio wanaoweza kusoma maneno hayo. Wasimamizi, wadhibiti wa maudhui na wanachama wengine hawawezi.
 
 Kwenye kura ya maoni isiyo na majina maneno hubaki yamefichwa hadi kura ya maoni ifungwe, kisha huonekana bila jina, bila wakati na bila mpangilio wowote, ili hakuna anayeweza kuoanisha mstari na nani alikuwepo ulipoingia. Seva huyahifadhi mbali na nani aliyejibu: inashikilia kwamba ulijibu, na kando kile kilichojibiwa, bila kitu chochote kinachoongoza kutoka kimoja hadi kingine. Ikiwa mtu mmoja tu anajibu, jibu hilo moja bado ni lake, kwa hivyo weka majina na maelezo binafsi nje yake. Ukifuta akaunti yako, jibu lililoandikwa hubaki, kwa sababu hakuna kinachosema lilikuwa lako. Mmiliki anaweza kuliondoa.
 

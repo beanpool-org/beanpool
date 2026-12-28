@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat do evento
 summary: Converse com o anfitrião e todos que vão ao evento.
 related: events, messages, pin-locations, reporting
-source-hash: 470a038ec48801a1
+source-hash: d816d1b3909789f2
 ---
 
 ## Quem participa
@@ -16,7 +16,7 @@ Todo evento tem sua própria conversa. O anfitrião e todos que tocaram em **Vou
 - Depois que alguém escrever nele, ele também fica em **Bate-papo**, sob **Grupos**, marcado como 📅 **Evento**. No app web, ele fica na aba **Bate-papo**, junto com suas outras conversas. Até lá, ele não aparece nessas listas: abra-o pelo evento.
 - No celular, as conversas de eventos que você pode ler nas outras comunidades em que entrou por ele também ficam em **Grupos**, cada uma com o nome da comunidade abaixo do nome do evento. Toque em uma para ler e escrever nela: seu celular continua onde está, e o que você escreve vai para aquela comunidade. Você pode silenciá-la ali, ou denunciar o evento aos moderadores daquela comunidade (toque em **⋮** e depois em **Denunciar evento**). Para abrir o próprio evento, toque em **⋮** e depois em **Abrir Riverside ›** (com o nome daquela comunidade). Se você não vai mais ou o anfitrião ainda não autorizou sua entrada, a conversa informa isso, com **Abrir Riverside ›** abaixo.
 
-No topo, uma caixa fixada mostra o **Aviso para quem vai** escrito pelo anfitrião, como o endereço exato. Toque no nome do evento bem no topo (no app web, **Ver evento**) para voltar ao evento.
+No topo, uma caixa fixada mostra o **Aviso para quem vai** escrito pelo anfitrião, como o endereço exato. Toque no nome do evento bem no topo (no app web, também **⋮** e depois **Ver evento**) para voltar ao evento.
 
 ## Escrevendo
 

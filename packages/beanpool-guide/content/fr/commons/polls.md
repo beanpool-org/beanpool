@@ -4,7 +4,7 @@ title: Sondages
 summary: Poser une question rapide à la communauté. Les sondages reflètent des avis ; ils ne changent rien à eux seuls.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Un sondage pose une question rapide à la communauté. Il donne une tendance ; il ne change rien par lui-même.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Sondage ou Décision ?
@@ -32,14 +32,14 @@ Pendant qu'un sondage est ouvert, il ne mentionne rien de tout cela. Si c'était
 
 Dans l'application web, le type est **🗳️ Sondage**, les notes sont **Background / Context**, le bouton d'option est **+ Ajouter une option** et le dernier bouton est **🗳️ Créer le sondage**. Sur la Carte web, touchez le bouton rond **+**.
 
-Vous pouvez avoir un seul sondage ouvert à la fois, et lancer un sondage pour toute la communauté par semaine. La semaine court à partir du lancement de votre dernier sondage communautaire, qu'il soit encore ouvert, clos ou retiré : retirer un sondage ne vous permet donc pas d'en lancer un autre plus tôt. Si vous ne pouvez pas encore en lancer un, le formulaire de sondage vous indique le jour où le prochain pourra commencer. Un sondage pour l'un de vos groupes n'est pas soumis à la semaine, vous pouvez donc en lancer un pendant que vous attendez : dans l'application web, choisissez **Groupe** au-dessus du formulaire. Les votes sur l'exclusion de quelqu'un et les Décisions ne sont pas des sondages, donc la semaine ne s'y applique pas. Une communauté peut avoir 5 sondages ouverts à la fois. Il vous faut un crédit non suspendu pour lancer un sondage, mais une suspension ne vous empêche pas d'y répondre. Un propriétaire ou un administrateur peut en avoir autant d'ouverts que le permet le réglage **Owner and admin limit** des propriétaires (100, sauf si un propriétaire le modifie), dans la limite des 5 de la communauté, et n'est pas soumis à la semaine.
+Vous pouvez avoir un seul sondage ouvert à la fois, et lancer un sondage pour toute la communauté par semaine. La semaine court à partir du lancement de votre dernier sondage communautaire, qu'il soit encore ouvert, clos ou retiré : retirer un sondage ne vous permet donc pas d'en lancer un autre plus tôt. Si vous ne pouvez pas encore en lancer un, le formulaire de sondage vous indique le jour où le prochain pourra commencer. Un sondage pour l'un de vos groupes n'est pas soumis à la semaine, vous pouvez donc en lancer un pendant que vous attendez : choisissez le groupe sous **Qui le voit**, au-dessus du formulaire. Les votes sur l'exclusion de quelqu'un et les Décisions ne sont pas des sondages, donc la semaine ne s'y applique pas. Une communauté peut avoir 5 sondages ouverts à la fois. Il vous faut un crédit non suspendu pour lancer un sondage, mais une suspension ne vous empêche pas d'y répondre. Un propriétaire ou un administrateur peut en avoir autant d'ouverts que le permet le réglage **Owner and admin limit** des propriétaires (100, sauf si un propriétaire le modifie), dans la limite des 5 de la communauté, et n'est pas soumis à la semaine.
 
 ## Trouver des sondages et y répondre
 
 Les sondages se trouvent sur le Marché. Touchez **Sondages** sur la ligne du haut pour n'afficher que les sondages. Un sondage est de nouveau listé une fois, sous **Aujourd'hui**, la veille de sa clôture.
 
 - Touchez une réponse pour la choisir. Touchez-en une autre pour changer d'avis, jusqu'à la clôture du sondage : l'application vous le demande d'abord. Touchez **Modifier**, ou **Garder mon vote** pour le laisser tel quel (**OK** ou **Annuler** dans l'application web).
-- La fiche indique combien de personnes ont choisi chaque réponse.
+- Vous voyez combien de personnes ont choisi chaque réponse une fois que vous avez voté, ou une fois le sondage clos. D'ici là, vous voyez le nombre total de votes. Sur un petit téléphone, ou avec un grand texte, la liste du Marché affiche une carte courte avec la question et **Voter** : touchez-la pour ouvrir le sondage, où vous votez.
 - Si un sondage propose **Autre**, touchez-le, écrivez une courte ligne (140 caractères au plus) et touchez **Envoyer ma réponse**. N'y mettez pas votre nom.
 
 Sur un sondage anonyme qui propose Autre, votre réponse est définitive, quelle qu'elle soit. Rien ne la relie à vous, donc rien ne peut la retrouver pour la modifier. Le téléphone sur lequel vous avez répondu se souvient de votre choix. L'application web et tout autre appareil peuvent seulement dire que vous avez répondu.
@@ -48,14 +48,14 @@ Sur un sondage anonyme qui propose Autre, votre réponse est définitive, quelle
 
 Chaque sondage indique son type, au-dessus de la participation :
 
-- **Anonyme** (le type habituel) : tout le monde voit uniquement le nombre de personnes ayant choisi chaque réponse. Personne ne voit qui a choisi quoi, y compris la personne qui l'a lancé.
-- **Vote ouvert :** la personne qui l'a lancé a choisi de rendre les votants visibles. Les membres peuvent toucher **Voir les votants** (**Afficher les votants** dans l'application web) pour voir qui a choisi quoi. Un membre suspendu ne voit que les totaux, jusqu'à la fin de sa suspension.
+- **Anonyme** (le type habituel) : tout le monde voit uniquement le nombre de personnes ayant choisi chaque réponse, une fois qu'il a voté ou que le sondage est clos. Personne ne voit qui a choisi quoi, y compris la personne qui l'a lancé.
+- **Vote ouvert :** la personne qui l'a lancé a choisi de rendre les votants visibles. Une fois qu'ils ont voté, ou que le sondage est clos, les membres peuvent toucher **Voir les votants** (**Afficher les votants** dans l'application web) pour voir qui a choisi quoi. Un membre suspendu ne voit que les totaux, jusqu'à la fin de sa suspension.
 
 Les propriétaires et administrateurs qui gèrent le serveur de votre communauté peuvent toujours voir chaque vote qui y est enregistré, sauf sur un sondage anonyme qui propose Autre, où le serveur ne garde aucun lien entre une personne et une réponse.
 
 ## Qui lit une réponse écrite
 
-Toute personne qui peut voir le sondage voit combien de personnes ont choisi **Autre**. Seuls la personne qui a lancé le sondage et les propriétaires de la communauté peuvent lire les mots. Les administrateurs, les modérateurs et les autres membres ne le peuvent pas.
+Toute personne qui peut voir le sondage voit combien de personnes ont choisi **Autre**, une fois qu'elle a voté ou que le sondage est clos. Seuls la personne qui a lancé le sondage et les propriétaires de la communauté peuvent lire les mots. Les administrateurs, les modérateurs et les autres membres ne le peuvent pas.
 
 Sur un sondage anonyme, les mots restent cachés jusqu'à la clôture du sondage, puis s'affichent sans nom, sans heure et sans ordre particulier, afin que personne ne puisse associer une ligne à qui était là quand elle est arrivée. Le serveur les garde à part de qui a répondu : il enregistre que vous avez répondu, et séparément ce qui a été répondu, sans rien qui mène de l'un à l'autre. Si une seule personne répond, cette unique réponse reste la sienne, alors n'y mettez ni noms ni détails. Si vous supprimez votre compte, une réponse écrite reste, car rien n'indique qu'elle était la vôtre. Un propriétaire peut la retirer.
 

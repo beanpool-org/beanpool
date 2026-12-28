@@ -3,26 +3,26 @@ slug: leaving-or-deleting
 title: Keluar atau menghapus akun
 summary: Keluar dari ponsel ini, atau hapus akunmu secara permanen, dan apa yang terjadi pada kacangmu.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 0b1f70ae4317fe59
+source-hash: ee61cee7492a8559
 ---
 
 ## Dua pilihan
 
-Buka **Pengaturan**. Di bagian bawah, di bawah **Leaving**, kamu dapat memilih:
+Buka **Pengaturan**. Di bagian bawah, di bawah **Keluar**, kamu dapat memilih:
 
-- **Sign out of this phone** (di aplikasi web, **Sign out of this browser**): akunmu lepas dari ponsel ini dan tetap berada di komunitasmu. Kamu dapat kembali dengan 12 katamu, atau dengan akun masuk yang terhubung.
+- **Keluar dari ponsel ini** (di aplikasi web, **Keluar dari browser ini**): akunmu lepas dari ponsel ini dan tetap berada di komunitasmu. Kamu dapat kembali dengan 12 katamu, atau dengan akun masuk yang terhubung.
 - **Delete my account:** menghapus akunmu di komunitas ini untuk selamanya. Ponsel menyimpan kuncimu untuk komunitasmu yang lain.
 
 Mau pergi untuk sementara? Mode Liburan mungkin yang kamu butuhkan. Lihat "Bepergian".
 
 ## Keluar
 
-Ketuk **Sign out of this phone**. Aplikasi lebih dulu memeriksa bahwa kamu punya cara untuk kembali ke akunmu: 12 katamu sudah disimpan, atau akun masuk sudah terhubung. Aplikasi tidak pernah menghalangimu keluar.
+Ketuk **Keluar dari ponsel ini**. Aplikasi lebih dulu memeriksa bahwa kamu punya cara untuk kembali ke akunmu: 12 katamu sudah disimpan, atau akun masuk sudah terhubung. Aplikasi tidak pernah menghalangimu keluar.
 
-- **Kamu punya cara untuk kembali.** Aplikasi memberi tahu caranya. Ketuk **Sign out**.
-- **Kamu belum menyatakan sudah menyimpan 12 katamu, dan tidak ada akun masuk yang terhubung.** Aplikasi menyatakan **Keep your 12 words first**. Ketuk **Tampilkan 12 kataku** dan catat kata-katanya, atau ketuk **Saya masih memiliki 12 kataku** jika kamu memilikinya.
-- **Ponsel ini tidak punya salinan 12 katamu, dan tidak ada akun masuk yang terhubung.** Aplikasi menyatakan **Keep a way back in first**. Ketuk **Hubungkan akun masuk**, jika komunitasmu menerimanya, atau ketuk **Saya masih memiliki 12 kataku** jika kamu menyimpannya di kertas.
-- **Untuk pergi tanpa cara kembali,** ketuk **Sign out without them** (atau **Tetap keluar**), lalu **Tetap keluar**. Kamu tidak akan bisa masuk kembali sendiri. Kamu harus meminta admin komunitasmu, dan mereka mungkin tidak bisa membantu.
+- **Kamu punya cara untuk kembali.** Aplikasi memberi tahu caranya. Ketuk **Keluar**.
+- **Kamu belum menyatakan sudah menyimpan 12 katamu, dan tidak ada akun masuk yang terhubung.** Aplikasi menyatakan **Simpan 12 katamu dulu**. Ketuk **Tampilkan 12 kataku** dan catat kata-katanya, atau ketuk **Saya masih memiliki 12 kataku** jika kamu memilikinya.
+- **Ponsel ini tidak punya salinan 12 katamu, dan tidak ada akun masuk yang terhubung.** Aplikasi menyatakan **Simpan jalan masuk kembali dulu**. Ketuk **Hubungkan akun masuk**, jika komunitasmu menerimanya, atau ketuk **Saya masih memiliki 12 kataku** jika kamu menyimpannya di kertas.
+- **Untuk pergi tanpa cara kembali,** ketuk **Keluar tanpanya** (atau **Tetap keluar**), lalu **Tetap keluar**. Kamu tidak akan bisa masuk kembali sendiri. Kamu harus meminta admin komunitasmu, dan mereka mungkin tidak bisa membantu.
 
 Jika aplikasi tidak bisa menjangkau komunitasmu, aplikasi tidak bisa memeriksa, dan mengatakannya. Lalu aplikasi memintamu menyimpan cara kembali dulu, meskipun kamu sudah punya.
 
@@ -32,14 +32,14 @@ Akunmu dan setiap komunitas yang kamu simpan akan dihapus dari ponsel ini. Begit
 
 ## Menghapus akunmu
 
-- Ketuk **Delete my account**. Satu layar menyebutkan apa yang hilang, dan apa yang tetap ada di ponsel ini.
+- Ketuk **Hapus akun saya**. Satu layar menyebutkan apa yang hilang, dan apa yang tetap ada di ponsel ini.
 - Aplikasi lebih dulu memeriksa komunitas lain di ponsel ini. Tunggulah.
 - Ketik namamu, seperti yang ditampilkan layar, atau ketik **DELETE**.
-- Ketuk **Delete my account**, lalu lewati pemeriksaan kunci layar ponselmu. Setelah itu tidak ada lagi yang ditanyakan.
+- Ketuk **Hapus akun saya**, lalu lewati pemeriksaan kunci layar ponselmu. Setelah itu tidak ada lagi yang ditanyakan.
 
-Aplikasi web memiliki layar yang sama. Tidak ada kunci layar untuk diminta, jadi akun dihapus saat kamu mengetuk **Delete my account**.
+Aplikasi web memiliki layar yang sama. Tidak ada kunci layar untuk diminta, jadi akun dihapus saat kamu mengetuk **Hapus akun saya**.
 
-Layar itu juga punya dua jalan yang lebih lembut: **Sign out instead**, dan **Mode Liburan**.
+Layar itu juga punya dua jalan yang lebih lembut: **Keluar saja**, dan **Mode Liburan**.
 
 Ini tidak dapat dibatalkan, bahkan dengan 12 katamu.
 
@@ -82,12 +82,12 @@ Server komunitasmu menghapus semua hal di atas secara seketika, kecuali pesan ya
 - Komunitas yang tidak dapat dijangkau oleh aplikasi tetap dihitung sebagai komunitas tempat kamu masih bergabung, sehingga koneksi yang buruk tidak akan pernah menghilangkan kuncimu.
 - **Jika ini adalah komunitas terakhir di ponsel ini tempat kamu menjadi anggota,** kunci dan 12 katamu juga akan hilang dari ponsel, seperti saat kamu keluar. Catat 12 katamu terlebih dahulu: kata-kata itu membuatmu bisa masuk kembali ke komunitas mana pun yang tidak terdaftar di ponsel ini.
 - **Jika brankas kunci BeanPool menyimpan salinan kuncimu,** dari akun masuk yang kamu hubungkan, aplikasi akan menghapusnya terlebih dahulu, saat kuncimu masih ada di ponsel. Hanya kuncimu yang dapat menghapusnya, jadi setelah itu tidak ada yang bisa. Brankas menghapusnya seketika, dan dari cadangannya dalam waktu 30 hari.
-- Jika brankas tidak mengonfirmasinya, aplikasi akan memberitahukan hal itu, dan kuncimu tetap berada di ponsel untuk saat ini. Ketuk **Coba Lagi**, atau **Tetap Hapus**: kuncimu keluar dari ponsel dan salinan di brankas tetap ada, terkunci pada akun masukmu. Untuk menghapusnya nanti, kamu memerlukan kuncimu kembali, dengan 12 katamu atau akun masuk itu, dan komunitas tempat kamu masih terdaftar: di **Perlindungan Akun**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
-- Untuk menghapus BeanPool sepenuhnya dari ponsel, gunakan **Sign out of this phone**.
+- Jika brankas tidak mengonfirmasinya, aplikasi akan memberitahukan hal itu, dan kuncimu tetap berada di ponsel untuk saat ini. Ketuk **Coba Lagi**, atau **Tetap Hapus**: kuncimu keluar dari ponsel dan salinan di brankas tetap ada, terkunci pada akun masukmu. Untuk menghapusnya nanti, kamu memerlukan kuncimu kembali, dengan 12 katamu atau akun masuk itu, dan komunitas tempat kamu masih terdaftar: di **Pengaturan**, **Cara masuk kembali**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
+- Untuk menghapus BeanPool sepenuhnya dari ponsel, gunakan **Keluar dari ponsel ini**.
 - Jika komunitas menolak penghapusan, atau tidak merespons dalam waktu 20 detik, tidak ada yang berubah di ponsel. Aplikasi menyatakan hal itu, dan kamu dapat mencoba lagi.
-- Jika tidak ada jawaban yang jelas, aplikasi tidak bisa tahu apakah akunmu di sana sudah dihapus, dan menyatakan **No clear answer**. Coba lagi: jika sudah dihapus, itu akan menyelesaikannya di ponsel.
+- Jika tidak ada jawaban yang jelas, aplikasi tidak bisa tahu apakah akunmu di sana sudah dihapus, dan menyatakan **Tidak ada jawaban jelas**. Coba lagi: jika sudah dihapus, itu akan menyelesaikannya di ponsel.
 
-Aplikasi web menyimpan kuncimu di browser untuk alamat web setiap komunitas, dan menghapus akun hanya akan menghilangkannya untuk alamat tersebut saja. Aplikasi ponsel dan alamat web komunitas lain tetap menyimpan salinannya masing-masing. Jika kamu mengarahkan aplikasi web ke komunitas lain di bawah **Tingkat Lanjut / Subsistem**, dan komunitas yang memiliki alamat web tersebut masih memiliki akunmu, kuncinya tetap ada dan aplikasi web akan kembali ke komunitas tersebut. Jika aplikasi ponsel menempatkan salinan kuncimu di brankas kunci BeanPool, menghapus di aplikasi web tidak akan menghapusnya: hapus di aplikasi ponsel terlebih dahulu: di **Perlindungan Akun**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
+Aplikasi web menyimpan kuncimu di browser untuk alamat web setiap komunitas, dan menghapus akun hanya akan menghilangkannya untuk alamat tersebut saja. Aplikasi ponsel dan alamat web komunitas lain tetap menyimpan salinannya masing-masing. Jika kamu mengarahkan aplikasi web ke komunitas lain di bawah **Tingkat Lanjut / Subsistem**, dan komunitas yang memiliki alamat web tersebut masih memiliki akunmu, kuncinya tetap ada dan aplikasi web akan kembali ke komunitas tersebut. Jika aplikasi ponsel menempatkan salinan kuncimu di brankas kunci BeanPool, menghapus di aplikasi web tidak akan menghapusnya: hapus di aplikasi ponsel terlebih dahulu: di **Pengaturan**, **Cara masuk kembali**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
 
 ### Jika komunitas tidak mengenalimu
 
@@ -96,7 +96,7 @@ Ketika komunitas yang diatur di ponsel tidak memilikimu sebagai anggota, aplikas
 - **Anda belum menjadi anggota di sini**, di komunitas global, yang dapat diikuti oleh siapa saja. Akunmu baik-baik saja: ketuk **Gabung dengan akun ini** untuk bergabung dengan kunci dan 12 kata yang sudah kamu miliki, atau beralihlah ke salah satu komunitasmu. Untuk mencoba komunitas lain, ketuk **Bukan komunitas ini? Masukkan alamat lain**.
 - **Komunitas ini tidak mengenali Anda**, pada komunitas yang menerima orang melalui undangan. Biasanya alamatnya salah, atau kamu belum bergabung dengannya. Beralihlah ke salah satu komunitasmu, masukkan alamat lain dan ketuk **Hubungkan kembali**, atau ketuk **Tempel undangan** dan **Gabung dengan undangan ini** jika kamu memilikinya. Komunitas global juga ditawarkan, dengan baris yang menyatakan apakah kamu dapat bergabung dengannya sekarang.
 - Pada komunitas dalam pratinjau pribadi, kalimatnya sendiri, **Komunitas ini sedang dalam pratinjau pribadi. Minta undangan dari pemiliknya.**, dengan tempat untuk undangan dari pemilik atau adminnya.
-- **Akun Anda di** (nama komunitas) **ditutup**, ketika kamu menghapusnya di sana atau komunitas mengeluarkannya. Komunitasmu yang lain tidak terpengaruh: beralihlah ke salah satunya atau, jika aplikasi menawarkannya, bergabunglah dengan komunitas global. Jika komunitas mengeluarkanmu, komunitas tersebut masih menyimpan profilmu: ketuk **Hapus akun saya di** (namanya) untuk menghapusnya. Itu akan membuka **Pengaturan** pada **Delete my account**, langkah-langkah di atas. Pengaturan adalah satu-satunya tempat yang masih dibuka oleh aplikasi untuk komunitas ini; layar lainnya akan membawamu kembali ke halaman ini.
+- **Akun Anda di** (nama komunitas) **ditutup**, ketika kamu menghapusnya di sana atau komunitas mengeluarkannya. Komunitasmu yang lain tidak terpengaruh: beralihlah ke salah satunya atau, jika aplikasi menawarkannya, bergabunglah dengan komunitas global. Jika komunitas mengeluarkanmu, komunitas tersebut masih menyimpan profilmu: ketuk **Hapus akun saya di** (namanya) untuk menghapusnya. Itu akan membuka **Pengaturan** pada **Hapus akun saya**, langkah-langkah di atas. Pengaturan adalah satu-satunya tempat yang masih dibuka oleh aplikasi untuk komunitas ini; layar lainnya akan membawamu kembali ke halaman ini.
 
 **Hubungkan kembali**, dan memilih salah satu komunitasmu, meminta konfirmasi ke komunitas tersebut terlebih dahulu. Ponsel hanya berpindah jika memiliki dirimu sebagai anggota (atau kamu memilih untuk berkunjung sebagai tamu). Jika tidak, tidak ada yang berubah: ponsel tetap berada di komunitas sebelumnya, daftarmu tetap seperti sediakala, dan aplikasi menampilkan halaman komunitas tersebut, yang menyatakan bahwa ponselmu masih berada di tempat semula dan tidak ada yang diubah.
 
@@ -104,7 +104,7 @@ Jika komunitas lain di ponsel ini masih memiliki akunmu, atau tidak dapat dijang
 
 ### Jika komunitasmu mengeluarkanmu
 
-Ketika komunitas mengeluarkan seorang anggota, komunitas menyimpan profil mereka, sehingga pemungutan suara dapat mengembalikan mereka. Kamu masih dapat menghapus akunmu. Di aplikasi ponsel, halaman yang menyatakan akunmu di sana telah ditutup memiliki tombol **Hapus akun saya di** (nama komunitas), yang membuka **Delete my account** di **Pengaturan**: langkah-langkah di atas. Kemudian:
+Ketika komunitas mengeluarkan seorang anggota, komunitas menyimpan profil mereka, sehingga pemungutan suara dapat mengembalikan mereka. Kamu masih dapat menghapus akunmu. Di aplikasi ponsel, halaman yang menyatakan akunmu di sana telah ditutup memiliki tombol **Hapus akun saya di** (nama komunitas), yang membuka **Hapus akun saya** di **Pengaturan**: langkah-langkah di atas. Kemudian:
 
 - Nama, foto, bio, rincian kontak, teman, dan salinan pemulihan akun masukmu akan dihapus, begitu juga kata-kata, foto, dan lokasi dari postinganmu, kecuali jajak pendapatmu.
 - Setiap pesan yang kamu tulis akan terbaca **Pesan ini telah dihapus**, dan foto yang kamu kirimkan akan dihapus.

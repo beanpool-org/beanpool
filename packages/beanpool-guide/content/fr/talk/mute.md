@@ -3,19 +3,19 @@ slug: mute
 title: Mettre en sourdine
 summary: Couper le son d'un échange — individuel, de groupe ou d'entreprise — pendant 8 heures, une semaine ou pour toujours.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Mettre une discussion en sourdine
 
 Dans toute discussion avec une personne ou un groupe, dans la discussion d'un événement, et dans la discussion d'une entreprise si vous faites partie de ses gestionnaires :
 
-- Touchez **⋮** en haut à droite (**⋯** dans une discussion avec une seule personne), puis **Mettre en sourdine**.
+- Touchez **⋮** en haut à droite (sur le téléphone, **⋯** dans une discussion avec une seule personne), puis **Mettre en sourdine**.
 - Choisissez **Pendant 8 heures**, **Pendant une semaine** ou **Toujours**.
 
 Pour l'annuler, touchez le même bouton, puis **Réactiver les notifications**.
 
-La mise en sourdine d'une discussion en tête-à-tête ou de la discussion d'un événement n'est disponible que sur le téléphone pour le moment ; les discussions de groupe peuvent être mises en sourdine dans les deux applications.
+La discussion d'une entreprise ne peut être mise en sourdine que sur le téléphone pour le moment. Dans l'application web, la discussion d'un événement peut être mise en sourdine une fois que quelqu'un y a écrit.
 
 ## Ce que fait la mise en sourdine
 

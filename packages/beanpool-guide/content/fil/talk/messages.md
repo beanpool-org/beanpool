@@ -4,7 +4,7 @@ title: Mga Mensahe
 summary: Magsimula ng chat, magpadala ng larawan, sumagot, mag-react, mag-edit, magbura, mag-mute, at ano ang pribado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Iyong mga chat. Naka-lock nang end-to-end ang chat sa isang tao. I-tap ang chat para buksan ito.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Iyong mga chat
@@ -84,7 +84,7 @@ Inaalis din ng pagbura ang mga salita sa server ng iyong komunidad, kaya hindi n
 
 ## Pag-mute ng chat
 
-I-tap ang **⋯** sa kanang itaas (**⋮** sa chat ng isang grupo), pagkatapos ay **I-mute ang mga abiso**: **Nang 8 oras**, **Nang isang linggo** o **Palagi**. I-tap ang parehong button at **I-unmute** upang bawiin ito. Maaaring i-mute ang mga group chat sa dalawang app; ang mga chat ng dalawang tao ay sa telepono lamang sa ngayon. Tingnan ang "Pag-mute ng chat".
+I-tap ang **⋮** sa kanang itaas (sa telepono, **⋯** sa isang chat sa isang tao), pagkatapos ay **I-mute ang mga abiso**: **Nang 8 oras**, **Nang isang linggo** o **Palagi**. I-tap ang parehong button at **I-unmute** upang bawiin ito. Mayroon nito sa parehong app. Tingnan ang "Pag-mute ng chat".
 
 ## Kung ano ang pribado
 
@@ -112,7 +112,7 @@ I-tap ang **⋯** sa kanang itaas (**⋮** sa chat ng isang grupo), pagkatapos a
 
 ## Pag-block sa isang tao mula sa chat
 
-I-tap ang kanilang pangalan sa itaas ng chat upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web. Sa profile ng isang tao, nasa ilalim ng **⋯** ang **I-block** (ang mas lumang app sa telepono ay nagpapakita ng **I-block** sa pahina). Pagkatapos ay kumpirmahin gamit ang **I-block**. Sa mas lumang app sa telepono, **I-block ang User** ang sinasabi. Sa web app, maaari mo ring i-tap ang **I-block** sa itaas ng chat. Tingnan ang "Pag-block sa isang tao".
+I-tap ang kanilang pangalan sa itaas ng chat upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web. Sa profile ng isang tao, nasa ilalim ng **⋯** ang **I-block** (ang mas lumang app sa telepono ay nagpapakita ng **I-block** sa pahina). Pagkatapos ay kumpirmahin gamit ang **I-block**. Sa mas lumang app sa telepono, **I-block ang User** ang sinasabi. Sa web app, maaari mo ring i-tap ang **⋮** sa kanang itaas ng chat, pagkatapos ay **I-block**. Tingnan ang "Pag-block sa isang tao".
 
 ## Mga kahilingan sa mensahe
 

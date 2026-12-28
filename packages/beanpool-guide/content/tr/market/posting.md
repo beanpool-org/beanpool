@@ -3,7 +3,7 @@ slug: posting
 title: Teklif veya İhtiyaç paylaşma
 summary: Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## İlk Teklifiniz
@@ -88,7 +88,11 @@ Telefonda uygulama siz yazarken bir taslak tutar. Ayrılıp geri gelirseniz **De
 
 ## Yalnızca bir gruba paylaşma
 
-**Ortak** sekmesini, ardından **Gruplar**'ı, ardından grubunuzu açın ve grubun adıyla birlikte **grubuna gönder** yazan düğmeye dokunun. Yalnızca o grup görür. Telefonda bu daha kısa formda konum yoktur ve her Teklif veya İhtiyaç gibi en az bir fotoğraf gerekir. Web uygulamasında gruba ayarlanmış olarak Harita üzerindeki her zamanki formu açar.
+Bir gruptaysanız formda **Kimler görür** adlı bir satır bulunur. Siz değiştirene kadar **Herkes** yazar. Ona dokunup gruplarınızdan birini seçerseniz gönderiyi yalnızca o grubun üyeleri görür. Bir Teklifin veya İhtiyacın altındaki düğme o zaman grubun adını içerir; örneğin **Bahçe Ekibi grubuna Teklif Paylaş**.
+
+Ya da gruptan başlayın: **Ortak**, ardından **Gruplar**, ardından grubunuzu açın ve grubun adıyla birlikte **Şuraya ilan ver:** seçeneğine dokunun. Aynı form **Kimler görür** zaten o gruba ayarlanmış olarak açılır.
+
+Paylaşmadan önce gruptan ayrılırsanız veya grup kapanırsa satırda **Birini seç** yazar. Kimin göreceğini seçmeden hiçbir şey paylaşılmaz.
 
 ## Bir ilanı değiştirme veya kaldırma
 

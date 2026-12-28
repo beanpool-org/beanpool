@@ -4,7 +4,7 @@ title: Recuperar sua conta
 summary: Restaure sua conta em um celular novo e proteja-a vinculando um login.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Como recuperar sua conta em um celular novo: suas 12 palavras ou um login vinculado.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Em um celular novo
@@ -44,20 +44,20 @@ Se a conta de login tiver sido vinculada a partir de um celular que continha sua
 
 ## Protegendo sua conta agora
 
-**Proteção da conta** lista suas formas de voltar: **Suas 12 palavras** primeiro, depois **Um login que você vincula**, que diz onde a cópia dele é guardada antes de você vincular um. **Quem pode abrir**, logo abaixo, diz quem pode abrir essa cópia (veja "Quem pode abrir a cópia"). **De onde sua conta pode ser trazida de volta**, abaixo deles, lista todas as cópias e permite removê-las (veja abaixo).
+Em **Configurações**, **Sua forma de voltar** reúne suas formas de voltar em uma só tela: **Suas 12 palavras** primeiro, depois **Um login que você vincula**, que diz onde a cópia dele é guardada antes de você vincular um. **Quem pode abrir**, logo abaixo, diz quem pode abrir essa cópia (veja "Quem pode abrir a cópia"). **De onde sua conta pode ser trazida de volta**, abaixo deles, lista todas as cópias e permite removê-las (veja abaixo).
 
-- Abra as **Configurações** e toque em **Proteção da conta**.
+- Abra as **Configurações** e toque em **Sua forma de voltar**.
 - Em **Um login que você vincula**, toque em **Proteger com** e escolha uma conta.
 - Passe pela verificação da tela de bloqueio do seu celular. A conta vinculada pode recuperar sua conta, por isso o app pede a verificação primeiro.
 - Com o Google em um iPhone, uma página web do Google se abre. Entre nela e escolha sua conta, e você retornará ao BeanPool.
 
-**Guarde um jeito de voltar**, quando você entra em uma comunidade, diz o mesmo, sob o mesmo título, depois que você toca em **Vincular um login**: onde um login que você vincular ali guarda a cópia dele. Um login com o qual você entrou e cuja cópia foi guardada pula essa etapa; **Proteção da conta** o mostra.
+**Guarde um jeito de voltar**, quando você entra em uma comunidade, diz o mesmo, sob o mesmo título, depois que você toca em **Vincular um login**: onde um login que você vincular ali guarda a cópia dele. Um login com o qual você entrou e cuja cópia foi guardada pula essa etapa; **Sua forma de voltar** o mostra.
 
 Para onde a cópia vai é escolha da sua comunidade (veja "Onde sua comunidade guarda cópias"). Hoje, um login que você vincula guarda a cópia dele no próprio servidor da sua comunidade, e o app diz isso abaixo dos botões de login. O cofre de chaves do BeanPool, um servidor separado, fora de qualquer comunidade, está sendo preparado para guardar essas cópias em vez disso: ele ainda não está funcionando, e esta página vai dizer quando estiver. Uma comunidade que não guarda cópias não oferece nenhum login para vincular: **Suas 12 palavras são o seu caminho de volta aqui**.
 
 Uma conta de login vinculada cobre todas as suas comunidades: você não precisa vinculá-la de novo em cada uma. Isso funciona também em um celular sem as 12 palavras.
 
-Se você entrou na comunidade global com 12 palavras, use **Adicionar um login**, perto do topo de **Proteção da conta**, em vez disso. Esse também é um caminho de volta e também elimina os limites de uma nova conta de 12 palavras. Veja "Suas 12 palavras".
+Se você entrou na comunidade global com 12 palavras, use **Adicionar um login** em **Sua forma de voltar**, em vez disso. Esse também é um caminho de volta e também elimina os limites de uma nova conta de 12 palavras. Veja "Suas 12 palavras".
 
 **Guardar também minha lista de comunidades na cópia**, abaixo dos botões de login, fica marcado a menos que você o desmarque: uma cópia que você faz com **Proteger com** ou **Conectar novamente** também lista suas comunidades (os nomes e endereços delas, no máximo 20), protegida do mesmo jeito, e um celular novo restaurado com esse login as oferece e as mantém.
 
@@ -93,7 +93,7 @@ No app, a cópia de um login só vai para onde a tela disse que iria. Se a sua c
 
 Uma cópia que você já tem é sua, onde quer que você a tenha feito: uma única chave é membro de todas as suas comunidades, e uma cópia feita por meio de uma comunidade também traz você de volta às outras. Nenhuma comunidade pode removê-la; você pode, em **De onde sua conta pode ser trazida de volta**.
 
-Quando sua comunidade muda a escolha, você recebe um aviso da comunidade e, na próxima vez que abrir o app, um cartão no **Início** diz o que isso significa para você: **Ver onde estão minhas cópias** abre **De onde sua conta pode ser trazida de volta** e, onde sua comunidade agora guarda as cópias ela mesma e o cofre de chaves tem uma das suas, **Mover as minhas** abre **Proteção da conta**, onde o cartão de transferência descrito acima faz a transferência. Nada é transferido sozinho.
+Quando sua comunidade muda a escolha, você recebe um aviso da comunidade e, na próxima vez que abrir o app, um cartão no **Início** diz o que isso significa para você: **Ver onde estão minhas cópias** abre **De onde sua conta pode ser trazida de volta** e, onde sua comunidade agora guarda as cópias ela mesma e o cofre de chaves tem uma das suas, **Mover as minhas** abre **Sua forma de voltar**, onde o cartão de transferência descrito acima faz a transferência. Nada é transferido sozinho.
 
 Uma versão mais antiga do app não conhece a escolha da sua comunidade: ela continua colocando cópias novas onde sempre colocou. Atualize o app para seguir essa escolha.
 
@@ -105,13 +105,13 @@ Enquanto seu celular não conhecer nenhuma forma de voltar para sua conta, o **I
 - uma vez 30 dias depois que você entrou;
 - depois disso, uma vez a cada 90 dias, mas só enquanto você tiver algo a perder aqui: feijões (ou feijões que você deve), um anúncio publicado, um acordo em aberto ou uma função na comunidade.
 
-Enquanto ele estiver guardado, a lista do sino termina com **Ainda sem um jeito de voltar. Guardar um ›**, que abre **Proteção da conta**. O cartão e a linha param quando você guarda uma forma de voltar: você adiciona um login, toca em **Ainda tenho minhas 12 palavras** ou marca **Já as anotei** (abaixo). Nunca nada é bloqueado enquanto você não tiver nenhuma.
+Enquanto ele estiver guardado, a lista do sino termina com **Ainda sem um jeito de voltar. Guardar um ›**, que abre **Sua forma de voltar**. O cartão e a linha param quando você guarda uma forma de voltar: você adiciona um login, toca em **Ainda tenho minhas 12 palavras** ou marca **Já as anotei** (abaixo). Nunca nada é bloqueado enquanto você não tiver nenhuma.
 
 O cartão do app web volta nos mesmos dias, com as palavras de um navegador: **Se este navegador esquecer a sua conta, é assim que você volta a entrar.** e, nos primeiros feijões, **Você agora tem 40 feijões aqui. Guarde um jeito de voltar, para que eles não se percam se este navegador esquecer a sua conta.** Para os 90 dias, lá só contam feijões (ou feijões que você deve) ou um acordo em aberto, já que o **Início** do app web não conhece seus anúncios nem sua função, e o sino dele ainda não tem essa linha. Um **✕** em qualquer um dos apps guarda o cartão nos dois. No app web, marcar a caixa em **Backup de segurança** ao entrar, ou tocar em **Ainda tenho minhas 12 palavras**, guarda uma forma de voltar; olhar suas 12 palavras não guarda (veja "Suas 12 palavras").
 
 ## De onde sua conta pode ser trazida de volta
 
-No app do celular, abra **Configurações**, **Proteção da conta** e depois **De onde sua conta pode ser trazida de volta**. Ali estão listados todos os lugares onde uma cópia da sua conta é guardada, até onde seu celular consegue perguntar:
+No app do celular, abra **Configurações**, **Sua forma de voltar** e depois **De onde sua conta pode ser trazida de volta**. Ali estão listados todos os lugares onde uma cópia da sua conta é guardada, até onde seu celular consegue perguntar:
 
 - **Suas 12 palavras**: se este celular as tem, e **Já as anotei**, que é você quem marca. O app nunca verifica isso. Depois que estiver marcado, **Sua forma de voltar** não volta mais ao **Início**.
 - **Cofre de chaves do BeanPool**, quando estiver funcionando: cada conta de login para a qual ele guarda uma cópia e **Cópia guardada desde**, o dia em que essa cópia foi feita. Vincular a mesma conta de novo cria uma cópia nova, com um dia novo. Se você vinculou mais de uma conta do mesmo login (duas contas do Google, por exemplo), cada cópia aparece abaixo desse login, e o **Remover** dele remove todas: o cofre de chaves remove as cópias de um login juntas. Se o cofre estiver pausado ou não responder, a tela avisa e não lista nada ali.
@@ -129,9 +129,9 @@ Toque em **Remover** ao lado de uma cópia, ou em **Remover tudo** abaixo de tod
 
 Antes de você remover a última cópia que seu celular conhece, o app pergunta **Mostrar minhas 12 palavras primeiro?**, a menos que você tenha marcado **Já as anotei**. Em um celular sem as 12 palavras, ele diz claramente o que resta: se você perder o celular e não tiver as 12 palavras anotadas, um administrador só pode transferir seus feijões e seu nome para uma nova chave (veja "Se perdeu o celular e as 12 palavras"). Ele nunca impede você.
 
-Nada se perde ao remover uma cópia: para ter essa forma de voltar de novo, vincule a conta de login em **Proteção da conta** (veja "Protegendo sua conta agora"). Em uma comunidade que não guarda cópias, a tela diz isso no lugar de **Vincular um login**: qualquer cópia que ela listar foi feita antes, ali ou em outra comunidade, e é sua até você removê-la.
+Nada se perde ao remover uma cópia: para ter essa forma de voltar de novo, vincule a conta de login em **Sua forma de voltar** (veja "Protegendo sua conta agora"). Em uma comunidade que não guarda cópias, a tela diz isso no lugar de **Vincular um login**: qualquer cópia que ela listar foi feita antes, ali ou em outra comunidade, e é sua até você removê-la.
 
-No app web, as **Configurações** também têm **De onde sua conta pode ser trazida de volta**. Ali aparece se esse navegador tem suas 12 palavras e as cópias que o servidor dessa comunidade guarda, incluindo a cópia para os administradores dela, cada uma com **Remover**. O app web não consegue acessar o cofre de chaves, então diz **As cópias no cofre de chaves do BeanPool são gerenciadas no app do celular**. Pelo mesmo motivo, a metade de uma cópia que você fez no celular aparece ali sem **Remover**.
+No app web, **Configurações**, **Sua forma de voltar** também tem **De onde sua conta pode ser trazida de volta**. Ali aparece se esse navegador tem suas 12 palavras e as cópias que o servidor dessa comunidade guarda, incluindo a cópia para os administradores dela, cada uma com **Remover**. O app web não consegue acessar o cofre de chaves, então diz **As cópias no cofre de chaves do BeanPool são gerenciadas no app do celular**. Pelo mesmo motivo, a metade de uma cópia que você fez no celular aparece ali sem **Remover**.
 
 ## O que o cofre de chaves guarda sobre você
 
@@ -159,7 +159,7 @@ Ele nunca guarda seu nome, e-mail, número de telefone ou endereço, o identific
 
 O BeanPool não usa mais o GitHub. O identificador de uma conta do GitHub é público, de modo que uma cópia vinculada a ela não estava protegida por algo que somente você possui. Quando o servidor da sua comunidade for atualizado, ele excluirá todas as cópias vinculadas ao GitHub. Sua conta em si não é afetada e suas 12 palavras continuam funcionando.
 
-- Se o GitHub era a única conta vinculada e suas 12 palavras estão neste celular mas não anotadas, anote-as agora (**Configurações** e depois **Ver frase de recuperação**), ou vincule Google, Facebook ou (em um iPhone) Apple, como descrito acima. Até que você faça uma dessas ações, este celular é sua única forma de entrar na sua conta.
+- Se o GitHub era a única conta vinculada e suas 12 palavras estão neste celular mas não anotadas, anote-as agora (**Configurações** e depois **Sua forma de voltar**), ou vincule Google, Facebook ou (em um iPhone) Apple, como descrito acima. Até que você faça uma dessas ações, este celular é sua única forma de entrar na sua conta.
 - Se suas 12 palavras estiverem anotadas, você não precisa fazer nada. Para ter também uma conta de login, vincule Google, Facebook ou (em um iPhone) Apple, como descrito acima.
 - Se o GitHub era a única conta que você vinculou, este celular não possui as 12 palavras e você não as tem anotadas, vincule Google, Facebook ou (em um iPhone) Apple agora. Até que faça isso, este celular é seu único meio de acessar a conta.
 
@@ -205,7 +205,7 @@ Onde sua cópia é guardada depende da escolha da sua comunidade (veja "Onde sua
 
 De qualquer forma:
 
-- Ative em **Configurações**, **Proteção da conta**, **Administração da sua comunidade**: toque em **Ativar** e passe pela verificação da tela de bloqueio do celular. No app web, fica em **Configurações**, entre suas formas de voltar. A linha então diz **Ativadas** e desde quando. Onde o cofre de chaves guarda metade, ela só diz **Ativadas** depois que sua comunidade e o cofre de chaves tiverem, cada um, a sua metade. Se só um deles tiver, ela diz **Não concluído: toque para tentar novamente**.
+- Ative em **Configurações**, **Sua forma de voltar**, **Administração da sua comunidade**: toque em **Ativar** e passe pela verificação da tela de bloqueio do celular. No app web, fica no mesmo lugar, e não há bloqueio para passar. A linha então diz **Ativadas** e desde quando. Onde o cofre de chaves guarda metade, ela só diz **Ativadas** depois que sua comunidade e o cofre de chaves tiverem, cada um, a sua metade. Se só um deles tiver, ela diz **Não concluído: toque para tentar novamente**.
 - Para voltar a entrar em um celular novo, vá pessoalmente até um administrador. A pessoa cria um **código de recuperação** (começa com BB-): toque em **Já usei o BeanPool**, depois em **Minha comunidade pode me recuperar**, e escaneie ou digite o código. Seu celular mostra 2 dígitos; o administrador os digita. **A mesma chave** volta, com seus feijões, seu nome, suas conversas e todas as comunidades de que você faz parte, com suas 12 palavras quando a cópia as tiver. Nada é transferido, e seus outros celulares continuam funcionando. Se o celular novo já tiver outra conta, o app pergunta **Substituir a conta deste celular?** primeiro.
 - Onde sua comunidade guarda a cópia inteira, sua conta volta na hora. Onde o cofre de chaves guarda metade, seu celular novo espera um dia, ou menos se outro celular seu tocar em **Sim, sou eu**. Você pode fechar o app enquanto ele espera. O código do administrador expira depois de um dia, mas a espera continua sem ele.
 - Quando um administrador cria um código para você, seus celulares são avisados ("Um administrador está trazendo sua conta de volta em um celular novo…"), e de novo quando isso é concluído. Onde o cofre de chaves guarda metade, ele os avisa, e eles podem impedir (veja "Se outra pessoa tentar"). Se não foi você, avise um proprietário imediatamente.
@@ -222,8 +222,8 @@ Sem suas 12 palavras e sem uma conta de login vinculada, um administrador da sua
 - No celular novo, abra o BeanPool, toque em **Já usei o BeanPool** e, em seguida, em **Um administrador me deu um código de troca de chave**. Escaneie o QR na tela do administrador ou digite o código (que começa com RK-) e o nome da sua comunidade. No navegador, o link do QR abre a mesma tela; ou abra o app web da sua comunidade, toque em **Já usei o BeanPool** (ou em **Já usa o BeanPool?**, onde a página mostrar isso no lugar), depois em **Um administrador me deu um código de troca de chave**, e digite o código.
 - Seu celular exibe um número de dois dígitos e, abaixo dele, o endereço da comunidade consultada. Mostre ambos ao administrador: ele digita o número na tela dele. O número garante que é o seu celular que ele está vinculando, e não o de alguém que viu o código. **Agora não** sai dessa tela de número: seu celular mantém o lugar onde estava, e o mesmo código exibe o mesmo número novamente.
 - Se o novo celular não tinha conta do BeanPool, ele exibirá as 12 palavras da sua **nova** chave (essas palavras são em inglês). Anote-as e marque **Eu anotei minhas 12 palavras**: suas palavras antigas não funcionam mais e seu celular antigo para de funcionar em definitivo. Você pode continuar sem marcar. Então o app pergunta de novo: o que você disse sobre as palavras antigas não vale para as novas, por isso **Sua forma de voltar** pode voltar a aparecer no **Início**, e ao sair da conta você é lembrado de guardá-las primeiro. Um celular que já tinha uma conta (de outra comunidade) mantém as 12 palavras dessa conta, e elas agora passam a recuperar esta conta também.
-- Se você tinha vinculado uma conta de login, seu celular pedirá para vinculá-la novamente em Proteção da conta: a que você tinha protegia a chave antiga, por isso foi removida.
+- Se você tinha vinculado uma conta de login, seu celular pedirá para vinculá-la novamente em **Sua forma de voltar**: a que você tinha protegia a chave antiga, por isso foi removida.
 - Sua lista de contatos privados foi trancada com sua chave antiga, então sua nova chave não consegue abri-la. Sua comunidade guarda essa lista antiga trancada por um ano: se você encontrar suas 12 palavras antigas, abra-a em **Contatos** no celular. Veja "Seus contatos privados".
-- As pessoas com quem você conversa verão que sua chave mudou. Diga a elas que foi você e leia para elas o seu **Meu código de chave**, em **Configurações** sob **Proteção da conta** no celular. Veja "Se a chave do chat mudou".
+- As pessoas com quem você conversa verão que sua chave mudou. Diga a elas que foi você e leia para elas o seu **Meu código de chave**, em **Configurações**. Veja "Se a chave do chat mudou".
 
 O código dura 24 horas. Se o seu administrador disser que seu celular não é o que ele viu ou se o código expirar, peça um novo a ele.

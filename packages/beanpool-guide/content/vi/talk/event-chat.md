@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat sự kiện
 summary: Trò chuyện với người tổ chức và tất cả những người tham gia sự kiện.
 related: events, messages, pin-locations, reporting
-source-hash: 470a038ec48801a1
+source-hash: d816d1b3909789f2
 ---
 
 ## Những ai có mặt trong đoạn chat
@@ -16,7 +16,7 @@ Mỗi sự kiện đều có cuộc trò chuyện riêng. Người tổ chức v
 - Khi đã có người viết trong đó, cuộc trò chuyện này cũng nằm trong mục **Chat**, dưới phần **Nhóm**, được đánh dấu 📅 **Sự kiện**. Trong ứng dụng web, mục này nằm trong tab **Chat**, cùng với các cuộc trò chuyện khác của bạn. Trước đó, nó không có trong các danh sách này: hãy mở nó từ sự kiện.
 - Trên điện thoại, các cuộc trò chuyện sự kiện mà bạn có thể đọc ở những cộng đồng khác bạn đã tham gia trên điện thoại cũng nằm dưới **Nhóm**, mỗi cuộc có tên cộng đồng nằm dưới tên sự kiện. Nhấn vào một cuộc để đọc và viết trong đó: điện thoại của bạn vẫn ở cộng đồng hiện tại, và những gì bạn viết sẽ được gửi đến cộng đồng đó. Bạn có thể tắt thông báo cuộc trò chuyện ở đó, hoặc báo cáo sự kiện với người kiểm duyệt của cộng đồng đó (nhấn **⋮**, rồi **Báo cáo sự kiện**). Để mở chính sự kiện đó, nhấn **⋮**, rồi **Mở Riverside ›** (với tên của cộng đồng đó). Nếu bạn không còn tham gia sự kiện đó nữa, hoặc người tổ chức chưa cho bạn vào, cuộc trò chuyện sẽ cho biết điều đó, với **Mở Riverside ›** bên dưới.
 
-Ở trên cùng, một hộp được ghim sẽ hiển thị **Ghi chú cho những người tham gia** của người tổ chức, chẳng hạn như địa chỉ chính xác. Nhấn vào tên sự kiện ở trên cùng (trong ứng dụng web là **Xem sự kiện**) để quay lại sự kiện.
+Ở trên cùng, một hộp được ghim sẽ hiển thị **Ghi chú cho những người tham gia** của người tổ chức, chẳng hạn như địa chỉ chính xác. Nhấn vào tên sự kiện ở trên cùng (trong ứng dụng web, cũng nhấn **⋮**, rồi **Xem sự kiện**) để quay lại sự kiện.
 
 ## Viết tin nhắn
 

@@ -3,19 +3,19 @@ slug: mute
 title: Pag-mute ng chat
 summary: Patahimikin ang chat — ng isang tao, ng grupo o ng negosyo — nang 8 oras, isang linggo, o permanente.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Pag-mute ng chat
 
 Sa anumang chat sa isang tao o sa isang grupo, sa chat ng isang event, at sa chat ng isang negosyo kung isa ka sa mga tagapangalaga nito:
 
-- I-tap ang **⋮** sa kanang itaas (**⋯** sa isang chat sa isang tao), pagkatapos ay **I-mute ang mga abiso**.
+- I-tap ang **⋮** sa kanang itaas (sa telepono, **⋯** sa isang chat sa isang tao), pagkatapos ay **I-mute ang mga abiso**.
 - Piliin ang **Nang 8 oras**, **Nang isang linggo** o **Palagi**.
 
 Upang bawiin ito, i-tap ang parehong button, pagkatapos ay **I-unmute**.
 
-Ang pag-mute ng chat sa isang tao o ng chat ng isang event ay nasa telepono lamang sa ngayon; maaaring i-mute ang mga group chat sa parehong app.
+Ang chat ng isang negosyo ay maaari lamang i-mute sa telepono sa ngayon. Sa web app, maaaring i-mute ang chat ng isang event kapag may nakapagsulat na rito.
 
 ## Ano ang ginagawa ng pag-mute
 

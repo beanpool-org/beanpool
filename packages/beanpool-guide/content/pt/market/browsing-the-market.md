@@ -4,7 +4,7 @@ title: Explorar o Mercado
 summary: Encontre Ofertas e Pedidos com busca, filtros e distância.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofertas e Pedidos de pessoas perto de você. Busque, filtre por categoria ou distância, ou toque em + PUBLICAR para criar o seu.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## A aba Mercado
@@ -85,7 +85,7 @@ O botão ao lado de **Seus acordos** muda a aparência da lista: lista, grade ou
 - **DINHEIRO TAMBÉM** se algum dinheiro também muda de mãos, para combustível ou materiais: em uma Oferta, a pessoa também precisa dele; em um Pedido, ela vai pagá-lo;
 - **🤝 EM CUSTÓDIA** se você tem um acordo nela com feijões retidos, ou **✋ PEDIDO** se você a pediu, ou se alguém pediu a sua. Só as duas pessoas do acordo veem isso: ninguém mais fica sabendo quem fez a troca;
 - um cadeado e o nome de um grupo se só aquele grupo pode vê-la;
-- quem publicou, com o emblema de confiança e as estrelas. Um membro que ainda não fez trocas mostra 🔑 na linha de autoria.
+- quem publicou, com o emblema de confiança e as estrelas (em um celular pequeno, ou com texto grande, a lista mostra o emblema como uma imagem e deixa as estrelas de fora). Um membro que ainda não fez trocas mostra 🔑 na linha de autoria.
 
 Toque em uma publicação para abri-la. Não há um botão VER separado; tocar em qualquer lugar do cartão abre a publicação.
 

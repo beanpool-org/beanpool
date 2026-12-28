@@ -4,7 +4,7 @@ title: Grupos
 summary: Seus grupos e chats, conversas, criar um grupo, convidar pessoas, entrar por convite e as votações internas do grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Seus grupos e chats. Crie um grupo, convide pessoas ou abra um para conversar e votar juntos.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## O que é um grupo
@@ -49,7 +49,7 @@ Você pode convidar pessoas no celular e no app web. No celular, a conversa de u
 - Toque em **Convidar pessoas**, marque as pessoas que deseja e toque no botão na parte inferior (por exemplo, **Convidar 2 pessoas**). Um prefixo curto da chave aparece sob o nome de cada pessoa, para que você possa distinguir pessoas com o mesmo nome.
 - Ou toque em **Agora não** para pular essa etapa.
 
-Mais tarde, um coordenador pode convidar pessoas a partir do menu **⋮** da conversa, em **Convidar pessoas**. No app web, o coordenador abre o grupo e toca em **Convidar pessoas**, marca as pessoas e toca no botão na parte inferior da mesma forma. Cada pessoa convidada é avisada: um alerta no celular, "Convidaram você para um grupo.", e uma linha em **Precisa de você** no Início (no celular e no app web, também um ícone no topo). Ninguém mais recebe alerta, nem mesmo os outros membros do grupo. A pessoa também vê o grupo em **Bens comuns**, sob **Grupos**, marcado como **CONVIDADO** (no celular, em uma comunidade sem a aba **Bens comuns**, em **Buscar grupos** em **Bate-papo**). Quando a pessoa entra, a conversa avisa.
+Mais tarde, um coordenador pode convidar pessoas a partir do menu **⋮** da conversa, em **Convidar pessoas**. O app web também tem essa opção ali e na própria página do grupo: um coordenador marca as pessoas e toca no botão na parte inferior da mesma forma. Cada pessoa convidada é avisada: um alerta no celular, "Convidaram você para um grupo.", e uma linha em **Precisa de você** no Início (no celular e no app web, também um ícone no topo). Ninguém mais recebe alerta, nem mesmo os outros membros do grupo. A pessoa também vê o grupo em **Bens comuns**, sob **Grupos**, marcado como **CONVIDADO** (no celular, em uma comunidade sem a aba **Bens comuns**, em **Buscar grupos** em **Bate-papo**). Quando a pessoa entra, a conversa avisa.
 
 Se você retirar um convite e convidar a mesma pessoa de novo, ela não recebe um segundo alerta antes de passar uma hora. Quem bloqueou você ainda recebe o convite, sem alerta.
 
@@ -69,7 +69,7 @@ A conversa de um grupo é criptografada de ponta a ponta: somente os membros do 
 - Uma mensagem que não for verificada como escrita por um membro aparece com a marca **Não verificado**, como de ninguém, acompanhada de **Esta mensagem não pôde ser verificada.** Uma mensagem cuja chave ainda não chegou ao seu celular informa **Aguardando a chave desta mensagem.**
 - Se o servidor da comunidade for mais antigo e ainda não puder proteger conversas em grupo, o bate-papo avisa que o servidor pode lê-lo e que será protegido assim que o servidor for atualizado. Quando for atualizado, as mensagens anteriores do grupo, que o servidor conseguia ler, são removidas, e uma linha na conversa avisa isso. Cada mensagem anterior passa a exibir **Uma mensagem anterior foi removida quando este bate-papo foi bloqueado**, e várias em sequência aparecem em uma única linha, como **11 mensagens anteriores removidas quando este bate-papo foi bloqueado**.
 
-No app web, suas conversas de grupo ficam em **Bate-papo**, marcadas com 👥. Você pode ler e escrever lá, com criptografia de ponta a ponta como no celular: responder, reagir, editar por 15 minutos, excluir, remover, silenciar notificações, pesquisar na conversa e denunciar a mensagem de alguém (**Denunciar**, abaixo dela). Toque no nome do grupo no topo da conversa para abrir o grupo; um coordenador pode convidar pessoas por lá. A conversa de um empreendimento não é criptografada: veja "Mensagens".
+No app web, suas conversas de grupo ficam em **Bate-papo**, marcadas com 👥. Você pode ler e escrever lá, com criptografia de ponta a ponta como no celular: responder, reagir, editar por 15 minutos, excluir, remover, silenciar notificações, pesquisar na conversa e denunciar a mensagem de alguém (**Denunciar**, abaixo dela). Toque no nome do grupo no topo da conversa para abrir o grupo. O menu **⋮** da conversa tem **Informações do grupo**, **Convidar pessoas** (coordenadores), **Silenciar notificações** e **Buscar nesta conversa**. A conversa de um empreendimento não é criptografada: veja "Mensagens".
 
 ## Falando na conversa de um grupo
 
@@ -144,7 +144,7 @@ No app web, toque na linha em **Precisa de você** no Início, ou no grupo marca
 
 ## Publicando em um grupo
 
-Na web, abra o grupo em **Bens comuns**, sob **Grupos**, e toque em **Publicar em** e no nome dele. O app de celular ainda não permite publicar em um grupo do qual você já faça parte. Apenas os membros do grupo veem a publicação. Ela aparece no Mercado com um cadeado e o nome do grupo.
+Abra o grupo em **Bens comuns**, sob **Grupos**, e toque em **Publicar em** e no nome dele. Ou comece qualquer publicação e escolha o grupo em **Quem vê**. Apenas os membros do grupo veem a publicação. Ela aparece no Mercado com um cadeado e o nome do grupo.
 
 ## Coordenadores e o coordenador principal
 

@@ -3,7 +3,7 @@ slug: reporting
 title: Denunciar problema
 summary: Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto, empreendimento, mensagem de uma conversa ou publicação do fórum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## O que você pode denunciar
@@ -31,7 +31,7 @@ Uma conversa com uma pessoa também é criptografada de ponta a ponta, mas não 
 
 Uma mensagem de voz é denunciada como qualquer outra mensagem. Os moderadores da sua comunidade ainda não conseguem ouvir uma mensagem de voz denunciada em Configurações: eles veem que ela foi denunciada, quem a enviou e o seu motivo. Veja "Mensagens de voz".
 
-No app web, uma conversa com uma pessoa tem um botão de denúncia na parte superior: uma bandeira, acompanhada da palavra **Denunciar** em telas largas. O perfil de um membro tem **Denunciar** em **⋯**, igual ao celular. Ambos usam os mesmos motivos.
+No app web, uma conversa com uma pessoa tem **Denunciar** no menu **⋮** no canto superior direito. O perfil de um membro tem **Denunciar** em **⋯**, igual ao celular. Ambos usam os mesmos motivos.
 
 ## O que acontece em seguida
 

@@ -4,7 +4,7 @@ title: Grupos
 summary: Tus grupos y sus chats, conversar en ellos, crear un grupo, invitar personas, unirse con invitación y las votaciones propias del grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Tus grupos y sus chats. Crea un grupo, invita a personas o abre uno para conversar y votar juntos.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Qué es un grupo
@@ -49,7 +49,7 @@ Puedes invitar personas en el teléfono y en la aplicación web. En el teléfono
 - Toca **Invitar personas**, marca las personas que deseas y toca el botón en la parte inferior (por ejemplo, **Invitar a 2 personas**). Debajo del nombre de cada persona aparece un prefijo corto de su clave, para que puedas distinguir a personas con el mismo nombre.
 - O toca **Ahora no** para omitirlo.
 
-Más adelante, un coordinador puede invitar personas desde el menú **⋮** del chat, **Invitar personas**. En la aplicación web, un coordinador abre el grupo y toca **Invitar personas**, marca las personas y toca el botón en la parte inferior de la misma manera. Cada persona a la que invites recibe un aviso: una notificación en su teléfono, «Te invitaron a unirte a un grupo.», y una línea en **Te necesita** en su Inicio (en el teléfono y en la aplicación web, también un ícono en la parte superior). Nadie más recibe una notificación, ni siquiera los demás miembros del grupo. Las personas invitadas también ven el grupo en **Bienes comunes**, en **Grupos**, marcado como **INVITADO** (en el teléfono, en una comunidad sin pestaña **Bienes comunes**, en **Buscar grupos** en **Chat**). Cuando se unen, el chat lo indica.
+Más adelante, un coordinador puede invitar personas desde el menú **⋮** del chat, **Invitar personas**. La aplicación web también lo tiene allí, y en la propia página del grupo: un coordinador marca las personas y toca el botón en la parte inferior de la misma manera. Cada persona a la que invites recibe un aviso: una notificación en su teléfono, «Te invitaron a unirte a un grupo.», y una línea en **Te necesita** en su Inicio (en el teléfono y en la aplicación web, también un ícono en la parte superior). Nadie más recibe una notificación, ni siquiera los demás miembros del grupo. Las personas invitadas también ven el grupo en **Bienes comunes**, en **Grupos**, marcado como **INVITADO** (en el teléfono, en una comunidad sin pestaña **Bienes comunes**, en **Buscar grupos** en **Chat**). Cuando se unen, el chat lo indica.
 
 Si retiras una invitación y vuelves a invitar a la misma persona, no recibe una segunda notificación antes de que pase una hora. Alguien que te ha bloqueado igual recibe la invitación, sin notificación.
 
@@ -69,7 +69,7 @@ El chat de un grupo está cifrado de extremo a extremo: solo los miembros del gr
 - Un mensaje que no se pueda verificar como escrito por un miembro se muestra como **Sin verificar**, como de nadie, con **Este mensaje no se pudo verificar.** Un mensaje cuya clave aún no haya llegado a tu teléfono dice **Esperando la clave de este mensaje.**
 - Si el servidor de tu comunidad es anterior y aún no puede cifrar los chats de grupo, el chat indica que el servidor puede leerlo y que se cifrará una vez que el servidor se actualice. Cuando se actualice, los mensajes anteriores del grupo, que el servidor podía leer, se eliminarán y una línea en el chat así lo indicará. Cada mensaje anterior dirá entonces **Se eliminó un mensaje anterior al bloquearse este chat**, y varios seguidos se mostrarán como una sola línea, como **Se eliminaron 11 mensajes anteriores al bloquearse este chat**.
 
-En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, debajo del mensaje). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo; un coordinador puede invitar personas desde allí. El chat de un emprendimiento no está cifrado: consulta «Mensajes».
+En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, debajo del mensaje). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo. El menú **⋮** del chat tiene **Información del grupo**, **Invitar personas** (coordinadores), **Silenciar notificaciones** y **Buscar en este chat**. El chat de un emprendimiento no está cifrado: consulta «Mensajes».
 
 ## Hablar en el chat de un grupo
 
@@ -144,7 +144,7 @@ En la aplicación web, toca la línea en **Te necesita** en Inicio, o el grupo m
 
 ## Publicar en un grupo
 
-En la web, abre el grupo en **Bienes comunes**, en **Grupos**, y toca **Publicar en** y su nombre. La app del teléfono todavía no permite publicar en un grupo en el que ya estás. Solo los miembros del grupo ven la publicación. Se muestra en el Mercado con un candado y el nombre del grupo.
+Abre el grupo en **Bienes comunes**, en **Grupos**, y toca **Publicar en** y su nombre. O empieza cualquier publicación y elige el grupo en **Quién lo ve**. Solo los miembros del grupo ven la publicación. Se muestra en el Mercado con un candado y el nombre del grupo.
 
 ## Los coordinadores y el coordinador principal
 

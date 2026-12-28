@@ -3,8 +3,16 @@ slug: whats-new
 title: Novidades
 summary: O que mudou no aplicativo, em palavras simples.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Sua forma de voltar
+
+No celular, você recebe isto com um app atualizado. O app web tem a mesma tela.
+
+- **Um só lugar nas Configurações.** **Sua forma de voltar** reúne suas 12 palavras, seu login e todas as cópias da sua conta em uma só tela, no lugar de **Proteção da conta** e **Ver frase de recuperação**. A linha abaixo do nome diz o que está guardado agora. Veja "Suas 12 palavras".
+- **Um toque para ver suas palavras.** **Mostrar minhas 12 palavras** pede o bloqueio do seu celular, e só isso. Não há nenhuma palavra para digitar antes. No app web, elas aparecem ao tocar e nunca ficam na página antes disso.
+- **Meu código de chave** tem a própria linha em **Configurações**. Veja "Se a chave do chat mudou".
 
 ## Crédito que deram a você
 
@@ -67,10 +75,10 @@ No celular, você recebe estas novidades com um app atualizado; no navegador web
 
 O cofre de chaves do BeanPool ainda não está funcionando. Até que esteja, um login que você vincula no app de celular guarda a cópia dele no próprio servidor da sua comunidade, e o app avisa isso. O que esta seção diz sobre o cofre de chaves vale quando ele estiver no ar, e "Recuperar sua conta" vai avisar.
 
-- **Dito onde é feito.** Quando você vincula Google, Apple ou Facebook no app de celular, ou entra com um deles, **Backup de segurança** e **Proteção da conta** agora dizem, em **Um login que você vincula**, onde fica guardada uma cópia protegida da sua chave e das suas 12 palavras para ele, e quem pode abrir essa cópia, com a resposta completa em **Quem pode abrir**. Veja "Recuperar sua conta".
-- **Suas 12 palavras primeiro.** **Proteção da conta** lista **Suas 12 palavras** primeiro, depois **Um login que você vincula**.
+- **Dito onde é feito.** Quando você vincula Google, Apple ou Facebook no app de celular, ou entra com um deles, **Backup de segurança** e **Sua forma de voltar** agora dizem, em **Um login que você vincula**, onde fica guardada uma cópia protegida da sua chave e das suas 12 palavras para ele, e quem pode abrir essa cópia, com a resposta completa em **Quem pode abrir**. Veja "Recuperar sua conta".
+- **Suas 12 palavras primeiro.** **Sua forma de voltar** lista **Suas 12 palavras** primeiro, depois **Um login que você vincula**.
 - **Num navegador web.** **Backup de segurança** e as Configurações dizem se o servidor da comunidade guarda uma cópia da sua conta: na comunidade global, guarda, para um login com que você entrou. O app web nunca usa o cofre de chaves do BeanPool.
-- **De onde sua conta pode ser recuperada.** Em **Proteção da conta**, uma nova tela lista todas as cópias da sua conta que seu celular consegue encontrar, nos servidores das suas comunidades e, quando estiver no ar, no cofre de chaves (com o dia em que cada uma foi feita), com **Remover** ao lado de cada uma e **Remover tudo**. Antes que a última seja removida, ele pergunta **Mostrar minhas 12 palavras primeiro?**. As Configurações do app web listam a cópia que o servidor daquela comunidade guarda. Veja "Recuperar sua conta".
+- **De onde sua conta pode ser trazida de volta.** Em **Sua forma de voltar**, uma nova tela lista todas as cópias da sua conta que seu celular consegue encontrar, nos servidores das suas comunidades e, quando estiver no ar, no cofre de chaves (com o dia em que cada uma foi feita), com **Remover** ao lado de cada uma e **Remover tudo**. Antes que a última seja removida, ele pergunta **Mostrar minhas 12 palavras primeiro?**. As Configurações do app web listam a cópia que o servidor daquela comunidade guarda. Veja "Recuperar sua conta".
 - **Sua comunidade escolhe para onde vão as cópias.** Os proprietários dela podem guardar as cópias dos membros no cofre de chaves do BeanPool, no próprio servidor da comunidade ou em lugar nenhum. O cofre de chaves ainda não está funcionando: até que esteja, as cópias destinadas a ele ficam no servidor da comunidade. O app segue a escolha quando você vincula um login, e um cartão no **Início** avisa quando ela muda. Uma cópia que você já tem continua sendo sua. Veja "Recuperar sua conta".
 
 ## A comunidade global, perto de você

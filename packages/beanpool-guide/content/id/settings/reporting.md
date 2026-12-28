@@ -3,7 +3,7 @@ slug: reporting
 title: Melaporkan masalah
 summary: Beri tahu moderator komunitasmu tentang kiriman, acara, kiriman Kabar, proyek, usaha, pesan di obrolan, atau kiriman di forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Apa yang dapat kamu laporkan
@@ -31,7 +31,7 @@ Obrolan dengan satu orang juga dienkripsi end-to-end, tetapi tidak memiliki kunc
 
 Pesan suara dilaporkan seperti pesan lainnya. Moderator komunitasmu belum dapat memutar pesan suara yang dilaporkan di Pengaturan: mereka melihat bahwa pesan itu dilaporkan, siapa yang mengirimnya, dan alasanmu. Lihat "Pesan suara".
 
-Di aplikasi web, obrolan dengan satu orang memiliki tombol laporkan di bagian atas: sebuah bendera, dengan tulisan **Laporkan** di layar yang lebar. Profil anggota punya **Laporkan** di bawah **⋯**, sama seperti di ponsel. Keduanya menggunakan alasan yang sama.
+Di aplikasi web, obrolan dengan satu orang memiliki **Laporkan** di menu **⋮** di kanan atas. Profil anggota punya **Laporkan** di bawah **⋯**, sama seperti di ponsel. Keduanya menggunakan alasan yang sama.
 
 ## Apa yang terjadi selanjutnya
 

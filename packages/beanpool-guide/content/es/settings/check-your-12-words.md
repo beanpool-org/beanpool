@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Tus 12 palabras y claves (propietarios)
 summary: Para propietarios de una comunidad. Revisar tus 12 palabras, tomar el control o restaurar el servidor con tu teléfono y la verificación automática de tu teléfono.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Para quién es
@@ -31,9 +31,9 @@ Muestra una tarjeta en la parte superior del Mercado (en la app web, en la parte
 
 Si son correctas, la app dice **Estas son las palabras correctas.** Si no: **Estas no son las palabras de esta cuenta.** No indica qué palabra es incorrecta, así que revisa el papel y escríbelas todas de nuevo.
 
-En un teléfono sin copia de tus 12 palabras (uno restaurado con una cuenta de inicio de sesión), las palabras correctas también traen **Guardarlas en este teléfono**. Tócalo y **Ver frase de recuperación** las mostrará a partir de entonces. Es la misma comprobación y el mismo guardado que **Añade tus 12 palabras a este teléfono** (consulta "Tus 12 palabras").
+En un teléfono sin copia de tus 12 palabras (uno restaurado con una cuenta de inicio de sesión), las palabras correctas también traen **Guardarlas en este teléfono**. Tócalo y **Tu forma de volver a entrar** las mostrará a partir de entonces. Es la misma comprobación y el mismo guardado que **Añade tus 12 palabras a este teléfono** (consulta "Tus 12 palabras").
 
-¿No las encuentras? Si este teléfono todavía las conserva, **Ajustes**, luego **Ver frase de recuperación**, las muestra. Escríbelas en papel de nuevo y luego compruébalas. En un teléfono sin copia, la app te lo advierte: cuando las encuentres, compruébalas aquí y luego guárdalas.
+¿No las encuentras? Si este teléfono o navegador todavía las conserva, **Ajustes**, luego **Tu forma de volver a entrar**, las muestra. Escríbelas en papel de nuevo y luego compruébalas. En un teléfono sin copia, la app te lo advierte: cuando las encuentres, compruébalas aquí y luego guárdalas. Un navegador sin copia también te lo advierte: cuando las encuentres, compruébalas aquí.
 
 ## Qué se envía y qué no
 

@@ -3,7 +3,7 @@ slug: reporting
 title: Segnalare un problema
 summary: Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto, un'impresa, un messaggio in una chat o un post nel forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Cosa puoi segnalare
@@ -31,7 +31,7 @@ Anche una chat con una persona è crittografata end-to-end, ma non ha una chiave
 
 Un messaggio vocale si segnala come qualsiasi altro messaggio. I moderatori della tua comunità non possono ancora ascoltare un messaggio vocale segnalato in Impostazioni: vedono che è stato segnalato, chi lo ha inviato e il tuo motivo. Vedi "Messaggi vocali".
 
-Nella web app, una chat con una persona ha un pulsante di segnalazione in alto: una bandierina, con la parola **Segnala** su schermi ampi. Il profilo di un membro ha **Segnala** sotto **⋯**, come sul telefono. Entrambi utilizzano gli stessi motivi.
+Nella web app, una chat con una persona ha **Segnala** nel menu **⋮** in alto a destra. Il profilo di un membro ha **Segnala** sotto **⋯**, come sul telefono. Entrambi utilizzano gli stessi motivi.
 
 ## Cosa succede dopo
 

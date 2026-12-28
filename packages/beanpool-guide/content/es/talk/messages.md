@@ -4,7 +4,7 @@ title: Mensajes
 summary: Iniciar un chat, enviar mensajes y fotos, responder, reaccionar, editar, eliminar, silenciar y qué es privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Tus chats. Un chat individual tiene cifrado de extremo a extremo. Toca un chat para abrirlo, o inicia uno desde una publicación o tus amistades.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Tus chats
@@ -84,7 +84,7 @@ Eliminar quita las palabras también del servidor de tu comunidad, por lo que un
 
 ## Silenciar un chat
 
-Toca **⋯** en la esquina superior derecha (**⋮** en el chat de un grupo), luego **Silenciar notificaciones**: **Durante 8 horas**, **Durante una semana** o **Siempre**. Toca el mismo botón y **Reactivar sonido** para deshacerlo. Los chats de grupo se pueden silenciar en ambas apps; los chats individuales, por ahora solo en el teléfono. Consulta «Silenciar un chat».
+Toca **⋮** en la esquina superior derecha (en el teléfono, **⋯** en un chat con una persona), luego **Silenciar notificaciones**: **Durante 8 horas**, **Durante una semana** o **Siempre**. Toca el mismo botón y **Reactivar sonido** para deshacerlo. Ambas apps lo tienen. Consulta «Silenciar un chat».
 
 ## Qué es privado
 
@@ -112,7 +112,7 @@ Toca **⋯** en la esquina superior derecha (**⋮** en el chat de un grupo), lu
 
 ## Bloquear a alguien desde un chat
 
-Toca su nombre en la parte superior del chat para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web. En el perfil de una persona, **Bloquear** está bajo **⋯** (una app de teléfono antigua muestra **Bloquear** en la página). Luego confirma con **Bloquear**. Una app de teléfono antigua dice **Bloquear usuario**. En la aplicación web también puedes tocar **Bloquear** en la parte superior del chat. Consulta «Bloquear a alguien».
+Toca su nombre en la parte superior del chat para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web. En el perfil de una persona, **Bloquear** está bajo **⋯** (una app de teléfono antigua muestra **Bloquear** en la página). Luego confirma con **Bloquear**. Una app de teléfono antigua dice **Bloquear usuario**. En la aplicación web también puedes tocar **⋮** en la esquina superior derecha del chat, luego **Bloquear**. Consulta «Bloquear a alguien».
 
 ## Solicitudes de mensaje
 

@@ -3,7 +3,7 @@ slug: key-changed
 title: Khi đoạn chat báo khóa của người trò chuyện đã đổi
 summary: Ý nghĩa của dòng màu xám về khóa đã thay đổi, cách kiểm tra mã khóa với người đó và tác dụng của Đánh dấu đã xác minh.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Ý nghĩa của thông báo
@@ -29,7 +29,7 @@ Không có gì bị tạm dừng, cuộc trò chuyện không có thẻ nào tro
 
 - Trong cuộc trò chuyện, nhấn **⋯** ở trên cùng, rồi nhấn **Mã khóa**. Nhấn vào dòng màu xám cũng mở được mục này.
 - Bạn sẽ thấy mã khóa của họ: 20 chữ số chia thành năm nhóm bốn chữ số.
-- Hãy nhờ người đó đọc cho bạn nghe **Mã khóa của tôi**. Trên ứng dụng điện thoại, mục này nằm trong **Cài đặt**, dưới **Bảo vệ tài khoản**. Trên ứng dụng web, mục này nằm trong **Cài đặt**, dưới **TÀI KHOẢN & DANH TÍNH**.
+- Hãy nhờ người đó đọc cho bạn nghe **Mã khóa của tôi**. Mục này có hàng riêng trong **Cài đặt**, dưới **TÀI KHOẢN & DANH TÍNH**, trên điện thoại và trong ứng dụng web.
 - Kiểm tra mã **trực tiếp, hoặc qua cuộc gọi thoại hay gọi video** nơi bạn biết chắc đó là họ. Đừng kiểm tra bằng tin nhắn trong BeanPool: nếu khóa bị sai, thì người trả lời tin nhắn cũng có thể là người khác.
 - Nếu từng chữ số đều khớp, cuộc trò chuyện này thật sự là với họ. Khi đó bạn có thể nhấn **Đánh dấu đã xác minh**.
 

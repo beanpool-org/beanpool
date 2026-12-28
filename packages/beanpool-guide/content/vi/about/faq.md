@@ -3,7 +3,7 @@ slug: faq
 title: Câu hỏi
 summary: Câu trả lời ngắn gọn cho những câu hỏi thành viên thường thắc mắc nhất.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Ai vận hành cộng đồng của tôi?
@@ -44,7 +44,7 @@ Bạn, và những người cấp tín dụng trong một cộng đồng có Đ�
 
 ## Tôi bị mất điện thoại. Tài khoản của tôi có bị mất không?
 
-Không mất, nếu bạn đã giữ lại cụm 12 từ khôi phục bằng tiếng Anh của mình. Hãy cài đặt ứng dụng và khôi phục tài khoản của bạn bằng 12 từ đó. Nếu bạn đã liên kết một tài khoản đăng nhập trong phần Bảo vệ tài khoản, bạn cũng có thể sử dụng phương thức đó. Hãy giữ 12 từ tiếng Anh của bạn ở một nơi an toàn và riêng tư. Bất kỳ ai có chúng đều có thể sử dụng tài khoản của bạn.
+Không mất, nếu bạn đã giữ lại cụm 12 từ khôi phục bằng tiếng Anh của mình. Hãy cài đặt ứng dụng và khôi phục tài khoản của bạn bằng 12 từ đó. Nếu bạn đã liên kết một tài khoản đăng nhập trong **Cài đặt**, **Cách khôi phục tài khoản**, bạn cũng có thể sử dụng phương thức đó. Hãy giữ 12 từ tiếng Anh của bạn ở một nơi an toàn và riêng tư. Bất kỳ ai có chúng đều có thể sử dụng tài khoản của bạn.
 
 Bạn cũng mất cả 12 từ? Một quản trị viên của cộng đồng bạn có thể trực tiếp chuyển tài khoản của bạn sang một chiếc điện thoại mới: xem "Mất điện thoại và 12 từ của bạn" trong "Khôi phục tài khoản của bạn".
 
@@ -82,4 +82,4 @@ Bạn có thể xóa tài khoản của mình trong Cài đặt. Trước tiên 
 
 ## Có điều gì đó không đúng hoặc có thể làm tốt hơn. Tôi nên phản ánh với ai?
 
-Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có nút **Báo cáo**. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.
+Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có **Báo cáo** trong menu **⋮** của nó. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.

@@ -4,7 +4,7 @@ title: Gruppi
 summary: I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: I tuoi gruppi e le chat. Crea un gruppo, invita persone o aprine uno per parlare e votare insieme.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Cos'è un gruppo
@@ -49,7 +49,7 @@ Puoi invitare persone sia dal telefono sia dalla web app. Sul telefono, la chat 
 - Tocca **Invita persone**, spunta le persone desiderate e tocca il pulsante in fondo (ad esempio **Invita 2 persone**). Sotto il nome di ogni persona compare un breve prefisso della sua chiave, così puoi distinguere le persone con lo stesso nome.
 - Oppure tocca **Non ora** per saltare questo passaggio.
 
-In seguito, un coordinatore può invitare persone dal menu **⋮** della chat, **Invita persone**. Nella web app, un coordinatore apre il gruppo e tocca **Invita persone**, seleziona le persone e tocca il pulsante in fondo allo stesso modo. Ciascuna persona invitata viene avvisata: una notifica sul telefono, "Hai ricevuto un invito a unirti a un gruppo.", e una riga in **Richiede il tuo intervento** nella sua Home (sul telefono e nella web app, anche un'icona in alto). Nessun altro riceve una notifica, nemmeno gli altri membri del gruppo. Vede anche il gruppo in **Beni comuni**, sotto **Gruppi**, contrassegnato con **INVITATO** (sul telefono, in una comunità senza la scheda **Beni comuni**, sotto **Trova gruppi** in **Chat**). Quando si unisce, la chat lo segnala.
+In seguito, un coordinatore può invitare persone dal menu **⋮** della chat, **Invita persone**. Nella web app c'è anche lì, e nella pagina del gruppo: un coordinatore seleziona le persone e tocca il pulsante in fondo allo stesso modo. Ciascuna persona invitata viene avvisata: una notifica sul telefono, "Hai ricevuto un invito a unirti a un gruppo.", e una riga in **Richiede il tuo intervento** nella sua Home (sul telefono e nella web app, anche un'icona in alto). Nessun altro riceve una notifica, nemmeno gli altri membri del gruppo. Vede anche il gruppo in **Beni comuni**, sotto **Gruppi**, contrassegnato con **INVITATO** (sul telefono, in una comunità senza la scheda **Beni comuni**, sotto **Trova gruppi** in **Chat**). Quando si unisce, la chat lo segnala.
 
 Se ritiri un invito e inviti di nuovo la stessa persona, entro un'ora non riceve una seconda notifica. Chi ti ha bloccato riceve comunque l'invito, senza notifica.
 
@@ -69,7 +69,7 @@ La chat di un gruppo è crittografata end-to-end: solo i membri del gruppo posso
 - Un messaggio che non risulta verificato come scritto da un membro viene mostrato come **Non verificato**, senza autore, con **Impossibile verificare questo messaggio.** Un messaggio la cui chiave non ha ancora raggiunto il tuo telefono riporta **In attesa della chiave per questo messaggio.**
 - Se il server della tua comunità è meno recente e non può ancora proteggere le chat di gruppo, la chat segnala che il server può leggerla e che verrà protetta una volta aggiornato il server. Quando viene aggiornato, i messaggi precedenti del gruppo, leggibili dal server, vengono rimossi e una riga nella chat lo comunica. Ciascun messaggio precedente indicherà quindi **Un messaggio precedente è stato rimosso quando questa chat è stata bloccata**, e più messaggi consecutivi compaiono come un'unica riga, ad esempio **11 messaggi precedenti rimossi quando questa chat è stata bloccata**.
 
-Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, sotto il messaggio). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo; un coordinatore può invitare persone da lì. La chat di un'impresa non è crittografata: vedi "Messaggi".
+Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, sotto il messaggio). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo. Il menu **⋮** della chat ha **Info del gruppo**, **Invita persone** (coordinatori), **Silenzia notifiche** e **Cerca in questa chat**. La chat di un'impresa non è crittografata: vedi "Messaggi".
 
 ## Conversare nella chat di un gruppo
 
@@ -144,7 +144,7 @@ Nella web app, tocca la riga in **Richiede il tuo intervento** nella Home, oppur
 
 ## Pubblicare in un gruppo
 
-Sul web, apri il gruppo in **Beni Comuni**, sotto **Gruppi**, e tocca **Pubblica in** seguito dal suo nome. L'app per telefono non consente ancora di pubblicare direttamente in un gruppo di cui fai già parte. Solo i membri del gruppo possono vedere il post. Compare nel Mercato con un lucchetto e il nome del gruppo.
+Apri il gruppo in **Beni comuni**, sotto **Gruppi**, e tocca **Pubblica in** seguito dal suo nome. Oppure avvia un qualsiasi post e scegli il gruppo sotto **Chi lo vede**. Solo i membri del gruppo possono vedere il post. Compare nel Mercato con un lucchetto e il nome del gruppo.
 
 ## I coordinatori e il coordinatore principale
 

@@ -3,7 +3,7 @@ slug: reporting
 title: Sorun bildirme
 summary: Bir ilan, etkinlik, Nabız paylaşımı, proje, girişim, sohbetteki bir mesaj veya forumdaki bir gönderi hakkında topluluk moderatörlerine bildirimde bulunun.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Neleri bildirebilirsiniz
@@ -31,7 +31,7 @@ Bir kişiyle yapılan sohbet de uçtan uca şifrelidir, ancak tek bir mesaj içi
 
 Sesli mesaj da diğer mesajlar gibi bildirilir. Topluluğunuzun moderatörleri, bildirilen bir sesli mesajı Ayarlar'da henüz oynatamaz: bildirildiğini, kimin gönderdiğini ve nedeninizi görürler. Bkz. "Sesli mesajlar".
 
-Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında bir bildirim düğmesi vardır: geniş bir ekranda **Bildir** sözcüğüyle birlikte bir bayrak. Bir üyenin profilinde **Bildir**, telefondaki gibi **⋯** altındadır. Her ikisi de aynı nedenleri kullanır.
+Web uygulamasında tek bir kişiyle yapılan sohbette **Bildir**, sağ üstteki **⋮** menüsündedir. Bir üyenin profilinde **Bildir**, telefondaki gibi **⋯** altındadır. Her ikisi de aynı nedenleri kullanır.
 
 ## Sonrasında ne olur
 

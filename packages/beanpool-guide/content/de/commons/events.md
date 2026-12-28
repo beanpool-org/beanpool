@@ -3,7 +3,7 @@ slug: events
 title: Veranstaltung
 summary: Events vor Ort oder online erstellen, einmalig oder wiederkehrend; Teilnahme zusagen, Erinnerungen erhalten, teilen und leiten.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Veranstaltungen finden
@@ -74,7 +74,7 @@ Der Eintrag enthält den Namen, die Uhrzeit, den Ort und den Link zurück zur Ve
 - Setze den Pin auf die Karte: Tippe auf die Karte, suche mit **Adresse suchen** oder tippe auf **Meinen Standort verwenden**. Tippe auf **Ungefähr (~100 m)**, wenn der genaue Ort nicht gezeigt werden soll. Siehe „Wo dein Pin steht“.
 - Eine **Beschreibung** und mindestens ein **Foto** (jede neue Veranstaltung braucht ein Foto).
 - **Hinweis für Teilnehmende:** Alle, die auf Dabei tippen, sehen ihn, außer du hakst **Nur Personen, die ich hereinlasse, sehen Notiz und Chat** an (in der globalen Community anfangs angehakt, da dort jeder in einer Minute beitreten kann): Dann sehen nur die Personen, die du hereinlässt, den Hinweis und den Veranstaltungs-Chat. Ein guter Ort für die genaue Adresse oder einen Torcode; der Name des Ortes ist für alle.
-- **Wer kann es sehen:** deine ganze Community oder eine Gruppe.
+- **Wer es sieht:** **Alle** oder eine deiner Gruppen. Die Zeile erscheint nur, wenn du in einer Gruppe bist.
 - Wenn du ein Projekt oder einen Betrieb verwaltest oder Koordinator einer Gruppe bist, kannst du mit **Veröffentlichen als** die Veranstaltung in deren Namen einstellen. Eine Gruppe veranstaltet nur für ihre eigenen Mitglieder; ein Betrieb veranstaltet für die ganze Community, daher ist eine Betriebs-Veranstaltung nie nur für eine Gruppe.
 - Tippe auf **Erstellen**. Deine Veranstaltung ist im Markt und auf der Karte.
 

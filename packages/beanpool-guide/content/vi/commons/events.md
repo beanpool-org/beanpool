@@ -3,7 +3,7 @@ slug: events
 title: Sự kiện
 summary: Tạo sự kiện trực tiếp hoặc trực tuyến, một lần hoặc lặp lại; xác nhận tham gia, nhận nhắc nhở, chia sẻ và chủ trì sự kiện.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Tìm kiếm sự kiện
@@ -74,7 +74,7 @@ Mục lịch chứa tên, thời gian, địa điểm và liên kết quay lại
 - Đặt ghim trên bản đồ: nhấn vào bản đồ, tìm trong **Tìm địa chỉ**, hoặc nhấn **Dùng vị trí của tôi**. Nhấn **Ước lượng (~100 m)** nếu bạn không muốn hiển thị vị trí chính xác. Xem "Vị trí ghim của bạn".
 - Một **Mô tả**, và ít nhất một **Ảnh** (mọi sự kiện mới đều cần có ảnh).
 - **Ghi chú cho những người tham gia:** mọi người nhấn Sẽ tham gia đều thấy ghi chú này, trừ khi bạn tích chọn **Chỉ những người tôi cho vào mới thấy ghi chú và đoạn chat** (được tích sẵn trên cộng đồng toàn cầu, nơi bất kỳ ai cũng có thể tham gia trong một phút): khi đó chỉ những người bạn cho vào mới thấy ghi chú, và cả đoạn chat sự kiện. Đây là nơi phù hợp để ghi địa chỉ chính xác hoặc mã mở cổng; tên địa điểm thì dành cho tất cả mọi người.
-- **Ai có thể nhìn thấy:** toàn bộ cộng đồng của bạn, hoặc một nhóm.
+- **Ai thấy bài này:** **Mọi người**, hoặc một trong các nhóm của bạn. Dòng này chỉ hiển thị nếu bạn đang ở trong một nhóm.
 - Nếu bạn quản lý một dự án hoặc doanh nghiệp, hoặc là người triệu tập của một nhóm, **Đăng với tư cách** cho phép bạn đăng sự kiện dưới danh nghĩa đó. Một nhóm chỉ tổ chức cho riêng các thành viên của mình; một doanh nghiệp tổ chức cho toàn thể cộng đồng, vì vậy sự kiện của doanh nghiệp không bao giờ chỉ dành cho một nhóm.
 - Nhấn **Tạo**. Sự kiện của bạn sẽ xuất hiện trên Chợ và trên Bản đồ.
 

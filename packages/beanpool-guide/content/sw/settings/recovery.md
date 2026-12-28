@@ -4,7 +4,7 @@ title: Kurejesha akaunti yako
 summary: Rejesha akaunti yako kwenye simu mpya, na uilinde kwa akaunti ya kuingia.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Jinsi ya kurejesha akaunti yako kwenye simu mpya: maneno yako 12, au akaunti uliyounganisha.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Kwenye simu mpya
@@ -44,20 +44,20 @@ Ikiwa akaunti ya kuingia iliunganishwa kutoka kwenye simu iliyokuwa na maneno ya
 
 ## Kulinda akaunti yako sasa
 
-**Ulinzi wa Akaunti** unaorodhesha njia zako za kurudi: **Maneno yako 12** kwanza, kisha **Njia ya kuingia unayounganisha**, ambayo inasema nakala yake inawekwa wapi kabla hujaunganisha moja. **Nani anaweza kuifungua** chini yake inasema nani anaweza kufungua nakala hiyo (tazama "Nani anayeweza kufungua nakala hiyo"). **Mahali akaunti yako inapoweza kurejeshwa**, chini ya hizo, inaorodhesha kila nakala na inakuruhusu kuziondoa (tazama hapa chini).
+Katika **Mipangilio**, **Njia yako ya kurudi** ina njia zako za kurudi kwenye skrini moja: **Maneno yako 12** kwanza, kisha **Njia ya kuingia unayounganisha**, ambayo inasema nakala yake inawekwa wapi kabla hujaunganisha moja. **Nani anaweza kuifungua** chini yake inasema nani anaweza kufungua nakala hiyo (tazama "Nani anayeweza kufungua nakala hiyo"). **Mahali akaunti yako inapoweza kurejeshwa**, chini ya hizo, inaorodhesha kila nakala na inakuruhusu kuziondoa (tazama hapa chini).
 
-- Fungua **Mipangilio** na uguse **Ulinzi wa Akaunti**.
+- Fungua **Mipangilio** na uguse **Njia yako ya kurudi**.
 - Chini ya **Njia ya kuingia unayounganisha**, gusa **Linda kupitia** na uchague akaunti.
 - Pita ukaguzi wa kufunga skrini wa simu yako. Akaunti iliyounganishwa inaweza kuirudisha akaunti yako, kwa hivyo programu huuliza kwanza.
 - Kwa kutumia Google kwenye iPhone, ukurasa wa wavuti wa Google hufunguka. Ingia huko na uchague akaunti yako, na unarudi kwenye BeanPool.
 
-**Weka njia ya kurudi**, unapojiunga na jumuiya, inasema vivyo hivyo, chini ya kichwa kilekile, mara unapogusa **Unganisha njia ya kuingia**: mahali ambapo njia ya kuingia unayounganisha huko inaweka nakala yake. Njia ya kuingia uliyojiunga nayo ambayo nakala yake iliwekwa inaruka hatua hiyo; **Ulinzi wa Akaunti** unaionyesha.
+**Weka njia ya kurudi**, unapojiunga na jumuiya, inasema vivyo hivyo, chini ya kichwa kilekile, mara unapogusa **Unganisha njia ya kuingia**: mahali ambapo njia ya kuingia unayounganisha huko inaweka nakala yake. Njia ya kuingia uliyojiunga nayo ambayo nakala yake iliwekwa inaruka hatua hiyo; **Njia yako ya kurudi** inaionyesha.
 
 Mahali nakala inapokwenda ni chaguo la jumuiya yako (tazama "Mahali jumuiya yako inapoweka nakala"). Leo njia ya kuingia unayounganisha inaweka nakala yake kwenye seva ya jumuiya yako yenyewe, na programu inasema hivyo chini ya vitufe vya kuingia. Hifadhi ya funguo ya BeanPool, seva tofauti iliyo nje ya jumuiya yoyote, inaandaliwa ili kuweka nakala hizi badala yake: bado haifanyi kazi, na ukurasa huu utasema hivyo itakapoanza. Jumuiya isiyoweka nakala yoyote haitoi njia ya kuingia ya kuunganisha: **Maneno yako 12 ndiyo njia yako ya kurudi hapa**.
 
 Akaunti moja ya kuingia iliyounganishwa inashughulikia jumuiya zako zote: huiunganishi tena katika kila moja. Hii inafanya kazi kwenye simu isiyo na maneno 12 pia.
 
-Ikiwa ulijiunga na jumuiya ya kimataifa kwa maneno 12, tumia **Ongeza njia ya kuingia**, karibu na juu ya **Ulinzi wa Akaunti**, badala yake. Ni njia ya kurudi pia, na pia huondoa vizuizi kwenye akaunti mpya ya maneno 12. Tazama "Maneno yako 12".
+Ikiwa ulijiunga na jumuiya ya kimataifa kwa maneno 12, tumia **Ongeza njia ya kuingia** katika **Njia yako ya kurudi** badala yake. Ni njia ya kurudi pia, na pia huondoa vizuizi kwenye akaunti mpya ya maneno 12. Tazama "Maneno yako 12".
 
 **Weka pia orodha ya jumuiya zangu kwenye nakala**, chini ya vitufe vya kuingia, huwa na tiki isipokuwa uiondoe: nakala unayotengeneza kwa **Linda kupitia** au **Unganisha tena** pia inaorodhesha jumuiya zako (majina na anwani zake, zisizozidi 20), zikiwa zimefungwa kwa njia ileile, na simu mpya iliyorejeshwa kwa njia hiyo ya kuingia inakuonyesha hizo kama chaguo na kuzibakiza.
 
@@ -93,7 +93,7 @@ Kwenye programu, nakala ya njia ya kuingia inakwenda pale tu skrini ilipokuambia
 
 Nakala uliyo nayo tayari ni yako, popote ulipoitengeneza: ufunguo mmoja ni mwanachama wa jumuiya zako zote, na nakala iliyotengenezwa kupitia jumuiya moja pia inakurudisha kwenye nyingine. Hakuna jumuiya inayoweza kuiondoa; wewe unaweza, katika **Mahali akaunti yako inapoweza kurejeshwa**.
 
-Jumuiya yako inapobadilisha chaguo lake, unaambiwa katika taarifa kutoka kwa jumuiya, na wakati mwingine unapofungua programu kadi kwenye **Nyumbani** inasema maana yake kwako: **Ona nakala zangu ziko wapi** inafungua **Mahali akaunti yako inapoweza kurejeshwa**, na pale jumuiya yako sasa inapoweka nakala yenyewe na hifadhi ya funguo ina nakala yako, **Hamisha yangu** inafungua **Ulinzi wa Akaunti**, ambapo kadi ya kuhamisha iliyo hapo juu inaihamisha. Hakuna kinachohama chenyewe.
+Jumuiya yako inapobadilisha chaguo lake, unaambiwa katika taarifa kutoka kwa jumuiya, na wakati mwingine unapofungua programu kadi kwenye **Nyumbani** inasema maana yake kwako: **Ona nakala zangu ziko wapi** inafungua **Mahali akaunti yako inapoweza kurejeshwa**, na pale jumuiya yako sasa inapoweka nakala yenyewe na hifadhi ya funguo ina nakala yako, **Hamisha yangu** inafungua **Njia yako ya kurudi**, ambapo kadi ya kuhamisha iliyo hapo juu inaihamisha. Hakuna kinachohama chenyewe.
 
 Toleo la zamani la programu halijui chaguo la jumuiya yako: linaendelea kuweka nakala mpya pale lilipoziweka siku zote. Sasisha programu ili ifuate chaguo hilo.
 
@@ -105,13 +105,13 @@ Wakati simu yako haijui njia yoyote ya kurudi kwa akaunti yako, **Nyumbani** ina
 - mara moja siku 30 baada ya kujiunga;
 - baada ya hapo, mara moja kila siku 90, lakini tu wakati una kitu cha kupoteza hapa: Maharagwe (au Maharagwe unayodaiwa), tangazo lililopo, makubaliano yanayoendelea, au jukumu katika jumuiya.
 
-Wakati imewekwa kando, orodha ya kengele inaishia na **Bado hakuna njia ya kurudi. Weka moja ›**, ambayo inafungua **Ulinzi wa Akaunti**. Kadi na mstari huo vinakoma mara unapoweka njia ya kurudi: unaongeza njia ya kuingia, unagusa **Bado ninayo maneno yangu 12**, au unaweka tiki kwenye **Nimeyaandika chini** (hapa chini). Hakuna kinachozuiwa kamwe wakati huna njia yoyote.
+Wakati imewekwa kando, orodha ya kengele inaishia na **Bado hakuna njia ya kurudi. Weka moja ›**, ambayo inafungua **Njia yako ya kurudi**. Kadi na mstari huo vinakoma mara unapoweka njia ya kurudi: unaongeza njia ya kuingia, unagusa **Bado ninayo maneno yangu 12**, au unaweka tiki kwenye **Nimeyaandika chini** (hapa chini). Hakuna kinachozuiwa kamwe wakati huna njia yoyote.
 
 Kadi ya programu ya wavuti inarudi siku zilezile, kwa maneno ya kivinjari: **Kivinjari hiki kikisahau akaunti yako, hivi ndivyo utakavyoingia tena.**, na kwenye Maharagwe ya kwanza **Sasa una Maharagwe 40 hapa. Weka njia ya kurudi, ili zisipotee kivinjari hiki kikisahau akaunti yako.** Kwa zile siku 90 ni Maharagwe pekee (au Maharagwe unayodaiwa) au makubaliano yanayoendelea yanayohesabiwa huko, kwa kuwa **Nyumbani** ya programu ya wavuti haijui matangazo yako wala jukumu lako, na kengele yake bado haina mstari kama huo. **✕** katika programu yoyote kati ya hizo mbili huweka kadi kando katika zote mbili. Kwenye programu ya wavuti, kuweka tiki kwenye kisanduku kwenye **Nakala Yako Salama** unapojiunga, au kugusa **Bado ninayo maneno yangu 12**, huweka njia ya kurudi; kuangalia maneno yako 12 hakufanyi hivyo (tazama "Maneno yako 12").
 
 ## Mahali akaunti yako inapoweza kurejeshwa
 
-Kwenye programu ya simu, fungua **Mipangilio**, **Ulinzi wa Akaunti**, kisha **Mahali akaunti yako inapoweza kurejeshwa**. Inaorodhesha kila mahali nakala ya akaunti yako inapowekwa, kwa kadiri simu yako inavyoweza kuuliza:
+Kwenye programu ya simu, fungua **Mipangilio**, **Njia yako ya kurudi**, kisha **Mahali akaunti yako inapoweza kurejeshwa**. Inaorodhesha kila mahali nakala ya akaunti yako inapowekwa, kwa kadiri simu yako inavyoweza kuuliza:
 
 - **Maneno yako 12**: kama simu hii inayo, na **Nimeyaandika chini**, ambayo unaweka tiki wewe mwenyewe. Programu haikagui hilo kamwe. Ikishawekwa tiki, **Njia yako ya kurudi** hairudi tena kwenye **Nyumbani**.
 - **Hifadhi ya funguo ya BeanPool**, itakapoanza kufanya kazi: kila akaunti ya kuingia inayoiwekea nakala, na **Imehifadhiwa tangu**, siku nakala hiyo ilipotengenezwa. Kuunganisha akaunti ileile tena kunatengeneza nakala mpya, yenye siku mpya. Ikiwa uliunganisha zaidi ya akaunti moja ya njia ileile ya kuingia (akaunti mbili za Google, kwa mfano), kila nakala inaorodheshwa chini ya njia hiyo ya kuingia, na **Ondoa** yake inaziondoa zote: hifadhi ya funguo inaondoa nakala za njia moja ya kuingia pamoja. Ikiwa hifadhi imesitishwa au haijibu, skrini inasema hivyo na haiorodheshi chochote hapo.
@@ -129,9 +129,9 @@ Gusa **Ondoa** karibu na nakala, au **Ondoa vyote** chini ya zote. Nakala inaony
 
 Kabla hujaondoa nakala ya mwisho ambayo simu yako inaijua, programu inauliza **Onyesha maneno yangu 12 kwanza?**, isipokuwa uliweka tiki kwenye **Nimeyaandika chini**. Kwenye simu isiyo na maneno 12, inasema wazi kile kilichobaki: ukipoteza simu na huna maneno 12 yaliyoandikwa chini, msimamizi anaweza tu kuhamisha Maharagwe yako na jina lako kwenye ufunguo mpya (tazama "Kupoteza simu yako na maneno yako 12"). Haikuzuii kamwe.
 
-Hakuna kinachopotea kwa kuondoa nakala: ili kuwa na njia hiyo ya kurudi tena, unganisha akaunti ya kuingia katika **Ulinzi wa Akaunti** (tazama "Kulinda akaunti yako sasa"). Katika jumuiya isiyoweka nakala, skrini inasema hivyo mahali pa **Unganisha njia ya kuingia**: nakala yoyote inayoorodhesha ilitengenezwa hapo awali, huko au katika jumuiya nyingine, na ni yako hadi uiondoe.
+Hakuna kinachopotea kwa kuondoa nakala: ili kuwa na njia hiyo ya kurudi tena, unganisha akaunti ya kuingia katika **Njia yako ya kurudi** (tazama "Kulinda akaunti yako sasa"). Katika jumuiya isiyoweka nakala, skrini inasema hivyo mahali pa **Unganisha njia ya kuingia**: nakala yoyote inayoorodhesha ilitengenezwa hapo awali, huko au katika jumuiya nyingine, na ni yako hadi uiondoe.
 
-Kwenye programu ya wavuti, **Mipangilio** ina **Mahali akaunti yako inapoweza kurejeshwa** pia. Inaorodhesha kama kivinjari hicho kina maneno yako 12 na nakala ambazo seva ya jumuiya hiyo inaweka, nakala ya wasimamizi wake pia, kila moja ikiwa na **Ondoa**. Programu ya wavuti haiwezi kufikia hifadhi ya funguo, kwa hivyo inasema **Nakala zilizo kwenye hifadhi ya funguo ya BeanPool husimamiwa kwenye programu ya simu**. Kwa sababu hiyohiyo, nusu ya nakala uliyotengeneza kwenye simu yako inaorodheshwa hapo bila **Ondoa**.
+Kwenye programu ya wavuti, **Mipangilio**, **Njia yako ya kurudi** ina **Mahali akaunti yako inapoweza kurejeshwa** pia. Inaorodhesha kama kivinjari hicho kina maneno yako 12 na nakala ambazo seva ya jumuiya hiyo inaweka, nakala ya wasimamizi wake pia, kila moja ikiwa na **Ondoa**. Programu ya wavuti haiwezi kufikia hifadhi ya funguo, kwa hivyo inasema **Nakala zilizo kwenye hifadhi ya funguo ya BeanPool husimamiwa kwenye programu ya simu**. Kwa sababu hiyohiyo, nusu ya nakala uliyotengeneza kwenye simu yako inaorodheshwa hapo bila **Ondoa**.
 
 ## Kile ambacho hifadhi ya funguo inaweka kukuhusu
 
@@ -159,7 +159,7 @@ Haiweki kamwe jina lako, barua pepe, nambari ya simu au anwani, kitambulisho cha
 
 BeanPool haitumii GitHub tena. Kitambulisho cha akaunti ya GitHub kiko wazi kwa umma, kwa hivyo nakala iliyofungwa kwacho haikufungwa kwa kitu ambacho ni wewe tu unacho. Seva ya jumuiya yako inaposasishwa, inafuta kila nakala iliyounganishwa na GitHub. Akaunti yako yenyewe haiguswi, na maneno yako 12 bado yanafanya kazi.
 
-- Ikiwa GitHub ndiyo akaunti pekee uliyounganisha na maneno yako 12 yako kwenye simu hii lakini hayajaandikwa chini, yaandike chini sasa (**Mipangilio**, kisha **Tazama Maneno ya Urejeshaji**), au unganisha Google, Facebook au (kwenye iPhone) Apple, kama ilivyo hapo juu. Hadi utakapofanya mojawapo ya haya, simu hii ndiyo njia yako pekee ya kuingia kwenye akaunti yako.
+- Ikiwa GitHub ndiyo akaunti pekee uliyounganisha na maneno yako 12 yako kwenye simu hii lakini hayajaandikwa chini, yaandike chini sasa (**Mipangilio**, kisha **Njia yako ya kurudi**), au unganisha Google, Facebook au (kwenye iPhone) Apple, kama ilivyo hapo juu. Hadi utakapofanya mojawapo ya haya, simu hii ndiyo njia yako pekee ya kuingia kwenye akaunti yako.
 - Ikiwa maneno yako 12 yameandikwa chini, huna la kufanya. Ili kuwa na akaunti ya kuingia pia, unganisha Google, Facebook au (kwenye iPhone) Apple, kama ilivyo hapo juu.
 - Ikiwa GitHub ndiyo akaunti pekee uliyounganisha, simu hii haina maneno 12 na huna yoyote yaliyoandikwa chini, unganisha Google, Facebook au (kwenye iPhone) Apple sasa. Hadi utakapofanya hivyo, simu hii ndiyo njia yako pekee ya kuingia kwenye akaunti yako.
 
@@ -205,7 +205,7 @@ Mahali nakala yako inapowekwa inategemea chaguo la jumuiya yako (tazama "Mahali 
 
 Kwa njia yoyote ile:
 
-- Iwashe katika **Mipangilio**, **Ulinzi wa Akaunti**, **Wasimamizi wa jumuiya yako**: gusa **Washa** na upite ukaguzi wa kufunga skrini wa simu yako. Kwenye programu ya wavuti iko katika **Mipangilio**, chini ya njia zako za kurudi. Safu hiyo kisha inasema **Washa** na tangu lini. Pale hifadhi ya funguo inapoweka nusu, inasema **Washa** pale tu jumuiya yako na hifadhi ya funguo zote mbili zina nusu yao. Ikiwa ni moja tu iliyo nayo, inasema **Haijakamilika: gusa ili ujaribu tena**.
+- Iwashe katika **Mipangilio**, **Njia yako ya kurudi**, **Wasimamizi wa jumuiya yako**: gusa **Washa** na upite ukaguzi wa kufunga skrini wa simu yako. Kwenye programu ya wavuti iko mahali pale pale, na hakuna kufuli ya kupita. Safu hiyo kisha inasema **Washa** na tangu lini. Pale hifadhi ya funguo inapoweka nusu, inasema **Washa** pale tu jumuiya yako na hifadhi ya funguo zote mbili zina nusu yao. Ikiwa ni moja tu iliyo nayo, inasema **Haijakamilika: gusa ili ujaribu tena**.
 - Ili kurudi kwenye simu mpya, nenda ukamwone msimamizi ana kwa ana. Anatengeneza **msimbo wa urejeshaji** (huanza na BB-): gusa **Nimewahi kutumia BeanPool**, kisha **Jumuiya yangu inaweza kunirudisha**, na uuchanganue au uuandike. Simu yako inaonyesha tarakimu mbili; msimamizi anaziandika. **Ufunguo uleule** unarudi, Maharagwe yako, jina lako, soga zako na kila jumuiya uliyomo, pamoja na maneno yako 12 pale nakala inapokuwa nayo. Hakuna kinachohamishwa, na simu zako nyingine zinaendelea kufanya kazi. Ikiwa simu mpya tayari ina akaunti nyingine, programu inauliza **Badilisha akaunti ya simu hii?** kwanza.
 - Pale jumuiya yako inapoweka nakala nzima, akaunti yako inarudi mara moja. Pale hifadhi ya funguo inapoweka nusu, simu yako mpya inasubiri siku moja, au chini ya hapo ikiwa simu yako nyingine inagusa **Ndiyo, ni mimi**. Unaweza kufunga programu wakati inasubiri. Msimbo wa msimamizi unaisha baada ya siku moja, lakini kusubiri kunaendelea bila msimbo huo.
 - Msimamizi anapokutengenezea msimbo, simu zako zinaambiwa ("Msimamizi anarejesha akaunti yako kwenye simu mpya…"), na tena linapokamilika. Pale hifadhi ya funguo inapoweka nusu, inaziambia, na zinaweza kulisitisha (tazama "Mtu mwingine akijaribu"). Ikiwa hukuwa wewe, mwambie mmiliki mara moja.
@@ -222,8 +222,8 @@ Bila maneno yako 12 na bila akaunti ya kuingia iliyounganishwa, msimamizi wa jum
 - Kwenye simu yako mpya, fungua BeanPool, gusa **Nimewahi kutumia BeanPool**, kisha **Msimamizi alinipa msimbo wa kubadilisha ufunguo**. Changanua QR iliyo kwenye skrini ya msimamizi, au andika msimbo huo (huanza na RK-) na jina la jumuiya yako. Kwenye kivinjari, kiungo cha QR hufungua skrini hiyohiyo; au fungua programu ya wavuti ya jumuiya yako, gusa **Nimewahi kutumia BeanPool** (au **Tayari una BeanPool?**, pale ukurasa unapoonyesha hicho badala yake), kisha **Msimamizi alinipa msimbo wa kubadilisha ufunguo**, na uandike msimbo huo.
 - Simu yako huonyesha nambari yenye tarakimu mbili, na chini yake anwani ya jumuiya iliyoiomba. Mwonyeshe msimamizi zote mbili: anaandika nambari hiyo kwenye skrini yake. Nambari hiyo inahakikisha kuwa ni simu yako wanayoifunga, na si mtu aliyeona msimbo huo. **Si sasa** huacha nambari hiyo: simu yako huweka nafasi yake, na msimbo uleule unaonyesha nambari ileile tena.
 - Ikiwa simu mpya haikuwa na akaunti ya BeanPool, basi inaonyesha maneno 12 (maneno ya Kiingereza) ya ufunguo wako **mpya**. Yaandike chini na utie tiki **Nimeandika maneno yangu 12 chini**: maneno yako ya zamani hayafanyi kazi tena, na simu yako ya zamani inaacha kufanya kazi moja kwa moja. Unaweza kuendelea bila tiki. Kisha programu inauliza tena: ulichosema kuhusu maneno yako ya zamani hakihesabiki kwa mapya, kwa hivyo **Njia yako ya kurudi** inaweza kurudi kwenye **Nyumbani**, na kuondoka kunakukumbusha kuyahifadhi kwanza. Simu ambayo tayari ilikuwa na akaunti (kwa ajili ya jumuiya nyingine) huweka maneno 12 ya akaunti hiyo, na sasa yanaleta akaunti hii pia.
-- Ikiwa ulikuwa umeunganisha akaunti ya kuingia, simu yako inakuomba uiunganishe tena katika Ulinzi wa Akaunti: ile uliyokuwa nayo ililinda ufunguo wako wa zamani, kwa hivyo iliondolewa.
+- Ikiwa ulikuwa umeunganisha akaunti ya kuingia, simu yako inakuomba uiunganishe tena katika **Njia yako ya kurudi**: ile uliyokuwa nayo ililinda ufunguo wako wa zamani, kwa hivyo iliondolewa.
 - Orodha yako ya anwani za faragha ilifungwa kwa ufunguo wako wa zamani, kwa hivyo ufunguo wako mpya hauwezi kuifungua. Jumuiya yako inaweka orodha hiyo ya zamani iliyofungwa kwa mwaka mmoja: ukipata maneno yako 12 ya zamani, ifungue kutoka **Anwani** kwenye simu. Tazama "Anwani zako za faragha".
-- Watu unaopiga nao gumzo wataona kwamba ufunguo wako umebadilika. Waambie kwamba ulikuwa ni wewe, na uwasomee **Msimbo wa ufunguo wangu**, katika **Mipangilio** chini ya **Ulinzi wa Akaunti** kwenye simu. Tazama "Soga ikisema ufunguo wa jina umebadilika".
+- Watu unaopiga nao gumzo wataona kwamba ufunguo wako umebadilika. Waambie kwamba ulikuwa ni wewe, na uwasomee **Msimbo wa ufunguo wangu**, katika **Mipangilio**. Tazama "Soga ikisema ufunguo wa jina umebadilika".
 
 Msimbo huo hudumu kwa saa 24. Ikiwa msimamizi wako atasema simu yako si ile waliyoiona, au msimbo ukiisha muda wake, waombe mwingine mpya.

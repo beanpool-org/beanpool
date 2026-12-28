@@ -4,7 +4,7 @@ title: Grup
 summary: Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Apa itu grup
@@ -49,7 +49,7 @@ Kamu dapat mengundang orang di ponsel dan di aplikasi web. Di ponsel, obrolan gr
 - Ketuk **Undang orang**, centang orang yang kamu inginkan, dan ketuk tombol di bagian bawah (misalnya **Undang 2 orang**). Awalan kunci yang pendek muncul di bawah nama setiap orang agar kamu dapat membedakan orang-orang yang bernama sama.
 - Atau ketuk **Nanti saja** untuk melewatinya.
 
-Nantinya, seorang koordinator dapat mengundang orang dari menu **⋮** obrolan, **Undang orang**. Di aplikasi web, koordinator membuka grup dan mengetuk **Undang orang**, mencentang orang-orangnya, dan mengetuk tombol di bagian bawah dengan cara yang sama. Setiap orang yang kamu undang akan diberi tahu: notifikasi di ponsel mereka, "Kamu diundang bergabung dengan sebuah grup.", dan sebuah baris di **Membutuhkanmu** di Beranda mereka (di ponsel dan di aplikasi web, juga sebuah ikon di bagian atas). Tidak ada orang lain yang mendapat notifikasi, bahkan anggota grup lainnya pun tidak. Mereka juga melihat grup tersebut di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG** (di ponsel, pada komunitas tanpa tab **Sarana Bersama**, di bawah **Cari grup** di **Obrolan**). Saat mereka bergabung, obrolan akan memberitahukannya.
+Nantinya, seorang koordinator dapat mengundang orang dari menu **⋮** obrolan, **Undang orang**. Aplikasi web juga menyediakannya di sana, dan di halaman grup itu sendiri: koordinator mencentang orang-orangnya dan mengetuk tombol di bagian bawah dengan cara yang sama. Setiap orang yang kamu undang akan diberi tahu: notifikasi di ponsel mereka, "Kamu diundang bergabung dengan sebuah grup.", dan sebuah baris di **Membutuhkanmu** di Beranda mereka (di ponsel dan di aplikasi web, juga sebuah ikon di bagian atas). Tidak ada orang lain yang mendapat notifikasi, bahkan anggota grup lainnya pun tidak. Mereka juga melihat grup tersebut di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG** (di ponsel, pada komunitas tanpa tab **Sarana Bersama**, di bawah **Cari grup** di **Obrolan**). Saat mereka bergabung, obrolan akan memberitahukannya.
 
 Jika kamu menarik kembali undangan lalu mengundang orang yang sama lagi, mereka tidak mendapat notifikasi kedua dalam satu jam itu. Orang yang telah memblokirmu tetap menerima undangan, tanpa notifikasi.
 
@@ -69,7 +69,7 @@ Obrolan grup dienkripsi dari ujung ke ujung: hanya anggota grup yang dapat memba
 - Pesan yang tidak terverifikasi ditulis oleh seorang anggota ditampilkan sebagai **Belum diverifikasi**, bukan milik siapa pun, dengan **Pesan ini tidak dapat diverifikasi.**. Pesan yang kuncinya belum sampai di ponselmu bertuliskan **Menunggu kunci untuk pesan ini.**.
 - Jika server komunitasmu lebih lama dan belum dapat mengunci obrolan grup, obrolan menyatakan bahwa server dapat membacanya, dan akan dikunci begitu server diperbarui. Ketika server diperbarui, pesan-pesan sebelumnya dari grup, yang dapat dibaca server, akan dihapus, dan sebuah baris di obrolan menyatakan hal itu. Setiap pesan sebelumnya kemudian bertuliskan **Pesan sebelumnya dihapus saat obrolan ini dikunci**, dan beberapa pesan berturut-turut ditampilkan sebagai satu baris, seperti **11 pesan sebelumnya dihapus saat obrolan ini dikunci**.
 
-Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di bawahnya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup; seorang koordinator dapat mengundang orang dari sana. Obrolan usaha tidak dienkripsi: lihat "Pesan".
+Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di bawahnya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup. Menu **⋮** obrolan berisi **Info grup**, **Undang orang** (koordinator), **Bisukan pemberitahuan**, dan **Cari di obrolan ini**. Obrolan usaha tidak dienkripsi: lihat "Pesan".
 
 ## Berbicara dalam obrolan grup
 
@@ -144,7 +144,7 @@ Di aplikasi web, ketuk baris di **Membutuhkanmu** di Beranda, atau grup bertanda
 
 ## Memposting ke grup
 
-Di web, buka grup di **Sarana Bersama**, di bawah **Grup**, dan ketuk **Posting ke** dan namanya. Aplikasi ponsel belum dapat memposting ke grup yang sudah kamu ikuti. Hanya anggota grup yang melihat postingan tersebut. Postingan muncul di Pasar dengan gembok dan nama grup.
+Buka grup di **Sarana Bersama**, di bawah **Grup**, dan ketuk **Posting ke** dan namanya. Atau mulai postingan apa saja dan pilih grup tersebut di bawah **Siapa yang melihatnya**. Hanya anggota grup yang melihat postingan tersebut. Postingan muncul di Pasar dengan gembok dan nama grup.
 
 ## Koordinator dan koordinator utama
 

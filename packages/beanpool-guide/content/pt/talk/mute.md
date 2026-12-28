@@ -3,19 +3,19 @@ slug: mute
 title: Silenciar conversa
 summary: Silencie uma conversa — individual, de grupo ou de empreendimento — por 8 horas, uma semana ou para sempre.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Silenciando uma conversa
 
 Em qualquer conversa com uma pessoa ou grupo, no chat de um evento, e na conversa de um empreendimento se você for um de seus custódios:
 
-- Toque em **⋮** no canto superior direito (**⋯** em uma conversa com uma pessoa) e depois em **Silenciar notificações**.
+- Toque em **⋮** no canto superior direito (no celular, **⋯** em uma conversa com uma pessoa) e depois em **Silenciar notificações**.
 - Escolha **Por 8 horas**, **Por uma semana** ou **Sempre**.
 
 Para desfazer, toque no mesmo botão e depois em **Reativar notificações**.
 
-Silenciar uma conversa com uma pessoa ou o chat de um evento está disponível apenas no aplicativo para celular por enquanto; conversas em grupo podem ser silenciadas nos dois aplicativos.
+A conversa de um empreendimento pode ser silenciada apenas no celular por enquanto. No aplicativo web, a conversa de um evento pode ser silenciada depois que alguém escrever nela.
 
 ## O que silenciar faz
 

@@ -353,7 +353,7 @@ export function MyDealsModal({
                             ref={closeBtnRef}
                             onClick={onClose}
                             aria-label={t('Close Your deals')}
-                            className={`${preview ? 'min-h-[44px] min-w-[44px]' : 'w-8 h-8'} rounded-full bg-nature-100 dark:bg-nature-800 flex items-center justify-center text-text-muted dark:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors font-bold focus-visible:ring-2 focus-visible:ring-nature-500`}
+                            className={`${preview ? 'min-h-[44px] min-w-[44px]' : 'w-8 h-8'} rounded-full bg-nature-100 dark:bg-nature-800 flex items-center justify-center text-text-muted dark:text-nature-200 hover:text-nature-900 dark:hover:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors font-bold focus-visible:ring-2 focus-visible:ring-nature-500`}
                         >
                             ✕
                         </button>

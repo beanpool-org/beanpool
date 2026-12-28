@@ -822,10 +822,10 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 <div className="ml-auto text-right flex flex-col items-end">
                     {/* The balance last read, or a dash when none has been (core walletFigure): never a confident 0 for a balance
                         that couldn't be read; the credit card below says it is being read, or couldn't be, with Try again. */}
-                    <span className={`text-2xl font-black font-mono ${!balanceInfo ? 'text-nature-400 dark:text-nature-300' : balance >= 0 ? 'text-emerald-500' : 'text-red-500 dark:text-red-400'}`} data-testid="ledger-balance">
+                    <span className={`text-2xl font-black font-mono ${!balanceInfo ? 'text-text-muted dark:text-nature-300' : balance >= 0 ? 'text-emerald-500' : 'text-red-500 dark:text-red-400'}`} data-testid="ledger-balance">
                         {walletFigure(balanceInfo ? balance : null)}
                     </span>
-                    <span className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</span>
+                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">{t('Beans')}</span>
                     {/* The figure above is the last one read, and a later read failed (after a send, say): said beside it, never
                         presented as current (core walletBalanceView, review of #3456). */}
                     {balanceView === 'stale' && (
@@ -925,7 +925,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 {myVouching.noLimit ? t(VOUCH_PRESET_WORDS.ledgerBudgetLineNoLimit) : t(VOUCH_PRESET_WORDS.ledgerBudgetLine)}
                             </span>
                         </span>
-                        <span aria-hidden="true" className="shrink-0 text-nature-400 font-bold ml-1">›</span>
+                        <span aria-hidden="true" className="shrink-0 text-text-muted font-bold ml-1">›</span>
                     </button>
                 </div>
             )}
@@ -1007,25 +1007,25 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         other: at 320 px with 1.3x text the pair pushed Commons Pool past the right edge. */}
                     <div className="flex flex-wrap gap-3" data-testid="ledger-wallet-tiles">
                         <div className="flex-1 basis-[9rem] min-w-0 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
-                            <p className="text-nature-500 dark:text-nature-400 text-sm font-semibold mb-2">{t(WALLET_WORDS.creditLine)}</p>
+                            <p className="text-text-muted text-sm font-semibold mb-2">{t(WALLET_WORDS.creditLine)}</p>
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <p className="text-2xl font-black font-mono text-nature-950 dark:text-white flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-credit-line">
                                 <BeansAmount amount_c={standingUnread ? null : creditLine} />
                             </p>
-                            {creditSize && <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">{creditSize}</p>}
+                            {creditSize && <p className="text-text-muted dark:text-nature-300 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">{creditSize}</p>}
                         </div>
 
                         <button
                             onClick={() => setShowCommonsInfo(true)}
                             className="flex-1 basis-[9rem] min-w-0 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 hover:border-nature-300 dark:hover:border-nature-700 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                         >
-                            <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2 flex items-center justify-center gap-1">
-                                {t(WALLET_WORDS.commons)} <span className="text-xs text-nature-400 dark:text-nature-300">ⓘ</span>
+                            <p className="text-text-muted dark:text-nature-300 text-sm font-semibold mb-2 flex items-center justify-center gap-1">
+                                {t(WALLET_WORDS.commons)} <span className="text-xs text-text-muted dark:text-nature-300">ⓘ</span>
                             </p>
                             <p className="text-2xl font-black font-mono text-amber-500 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-commons">
                                 <BeansAmount amount_c={standingUnread ? null : balanceInfo?.commonsBalance_c ?? 0} />
                             </p>
-                            <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
+                            <p className="text-text-muted dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                 {t(WALLET_WORDS.aboutCommons)}
                             </p>
                         </button>
@@ -1038,11 +1038,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 data-testid="ledger-in-escrow"
                                 className="flex-1 basis-[9rem] min-w-0 min-h-[44px] bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 hover:border-nature-300 dark:hover:border-nature-700 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                             >
-                                <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2">{t(WALLET_WORDS.heldInTrust)}</p>
+                                <p className="text-text-muted dark:text-nature-300 text-sm font-semibold mb-2">{t(WALLET_WORDS.heldInTrust)}</p>
                                 <p className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]">
                                     <BeansAmount amount_c={inTrust} />
                                 </p>
-                                <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
+                                <p className="text-text-muted dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                     {t('Your deals in progress ›')}
                                 </p>
                             </button>
@@ -1066,7 +1066,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             onClick={() => { if (showSend) closeSend(); else openSend('beans'); }}
                             disabled={sendLocked}
                             className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none cursor-pointer transition-all shadow-md ${
-                                sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-nature-500 dark:text-nature-300 cursor-not-allowed opacity-60' :
+                                sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-300 cursor-not-allowed opacity-60' :
                                 showSend ? 'bg-nature-800 text-white hover:bg-nature-900' : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover'
                             }`}
                         >
@@ -1143,7 +1143,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 className="w-full p-3 border-b border-nature-100 dark:border-nature-700 bg-transparent text-sm focus:outline-none text-nature-900 dark:text-white"
                                             />
                                             {pickerNote ? (
-                                                <div className="p-4 text-xs text-nature-400 text-center" data-testid="ledger-picker-note">{pickerNote}</div>
+                                                <div className="p-4 text-xs text-text-muted text-center" data-testid="ledger-picker-note">{pickerNote}</div>
                                             ) : (
                                                 pickable.map(m => (
                                                     <button
@@ -1205,7 +1205,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 onClick={handleGift}
                                                 disabled={off}
                                                 className={`w-full p-3.5 rounded-xl text-[15px] font-bold border-none transition-all shadow-md ${off
-                                                    ? 'bg-nature-300 dark:bg-nature-800 text-nature-500 cursor-not-allowed'
+                                                    ? 'bg-nature-300 dark:bg-nature-800 text-text-secondary dark:text-nature-400 cursor-not-allowed'
                                                     : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer'}`}
                                             >
                                                 {sending ? t('Giving…') : t('Give credit line')}
@@ -1213,7 +1213,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                         </>
                                     );
                                 })() : sendGate === 'unread' ? null : !canSend ? (
-                                    <p data-testid="send-beans-locked" className="text-xs text-nature-500 dark:text-nature-400 font-medium text-center">
+                                    <p data-testid="send-beans-locked" className="text-xs text-text-muted font-medium text-center">
                                         {cantSendWords}
                                     </p>
                                 ) : (<>
@@ -1256,7 +1256,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     aria-describedby={overHeld ? 'send-why' : undefined}
                                     className={`w-full p-3.5 rounded-xl text-[15px] font-bold border-none transition-all shadow-md ${
                                         sendOff
-                                            ? 'bg-nature-300 dark:bg-nature-800 text-nature-500 cursor-not-allowed'
+                                            ? 'bg-nature-300 dark:bg-nature-800 text-text-secondary dark:text-nature-400 cursor-not-allowed'
                                             : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer'
                                     }`}
                                 >
@@ -1345,7 +1345,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         <p role="status" data-testid="ledger-txns-waiting" className="px-1 py-4 text-sm text-nature-600 dark:text-nature-300">{t(WALLET_TRUTH_WORDS.txnsWaiting)}</p>
                     )}
                     {listView.empty ? (
-                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-8 text-center text-nature-500 dark:text-nature-400 text-[14px] shadow-sm font-medium">
+                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-8 text-center text-text-muted text-[14px] shadow-sm font-medium">
                             {t('No transactions yet. Start trading on the Marketplace!')}
                         </div>
                     ) : listView.rows && (
@@ -1355,8 +1355,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 const feeLine = walletRowFeeLine(fee ?? 0);
                                 // A cancelled deal's pair is drawn quiet: nothing was lost or gained.
                                 const heading = title ?? (isSent ? t('↑ Sent') : t('↓ Received'));
-                                const headingColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400';
-                                const amountColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400';
+                                const headingColour = quiet ? 'text-text-muted' : isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400';
+                                const amountColour = quiet ? 'text-text-muted' : isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400';
                                 // A hold whose deal is known is one button to it (the listing, where the member's deal shows), with no
                                 // "View Offer" link inside it: core gives a deal's row no note.
                                 if (dealPostId && onNavigate) {
@@ -1372,18 +1372,18 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 <span className={`block text-[14px] font-bold break-words ${headingColour}`}>
                                                     {heading}
                                                 </span>
-                                                <span className="block text-[11px] font-bold text-nature-400 mt-1.5 uppercase tracking-wide">{when}</span>
+                                                <span className="block text-[11px] font-bold text-text-muted mt-1.5 uppercase tracking-wide">{when}</span>
                                                 <span className="sr-only">{t('Opens the deal')}</span>
                                             </span>
                                             <span className="flex items-center gap-1 shrink-0">
                                                 <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${amountColour} flex items-center`}>
                                                     <BeansAmount amount_c={amount} sign={isSent ? '−' : '+'} />
                                                 </span>
-                                                <span aria-hidden="true" className="text-nature-400 text-lg leading-none">›</span>
+                                                <span aria-hidden="true" className="text-text-muted text-lg leading-none">›</span>
                                             </span>
                                             {/* The fee on a line of its own under the row, at its right: beside the figure its words took the
                                                 note's width, which wrapped to four short lines at 320 px (re-walk of 26 Dec 2026). */}
-                                            {feeLine && <span data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</span>}
+                                            {feeLine && <span data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-text-muted text-right">{feeLine}</span>}
                                         </button>
                                     );
                                 }
@@ -1394,7 +1394,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 {heading}
                                             </p>
                                             {note === BLOCKED_BEANS_NOTE ? (
-                                                <p className="text-[13px] italic text-nature-500 dark:text-nature-400 mt-1 leading-snug">
+                                                <p className="text-[13px] italic text-text-muted mt-1 leading-snug">
                                                     {t('Beans from a member you blocked')}
                                                 </p>
                                             ) : note && (
@@ -1402,7 +1402,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                     {renderMemoText(note, account)}
                                                 </p>
                                             )}
-                                            <p className="text-[11px] font-bold text-nature-400 mt-1.5 uppercase tracking-wide">
+                                            <p className="text-[11px] font-bold text-text-muted mt-1.5 uppercase tracking-wide">
                                                 {when}
                                             </p>
                                         </div>
@@ -1410,7 +1410,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             <BeansAmount amount_c={amount} sign={isSent ? '−' : '+'} />
                                         </p>
                                         {/* The fee under the row, at its right: beside the figure it took the note's width (as above). */}
-                                        {feeLine && <p data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</p>}
+                                        {feeLine && <p data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-text-muted text-right">{feeLine}</p>}
                                     </div>
                                 );
                             })}

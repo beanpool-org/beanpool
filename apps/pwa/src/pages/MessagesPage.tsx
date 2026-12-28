@@ -150,6 +150,11 @@ function postStatusWords(status: string): string {
     return Object.prototype.hasOwnProperty.call(POST_STATUS_WORDS, status) ? t(POST_STATUS_WORDS[status]) : status.toUpperCase();
 }
 
+/** The library chip a listing's status takes in the chat list: blue while active, green while pending, else the quiet grey. */
+function postStatusChip(status: string): 'info' | 'ok' | 'quiet' {
+    return status === 'active' ? 'info' : status === 'pending' ? 'ok' : 'quiet';
+}
+
 /**
  * The node answered and said no, so it stored nothing. No answer at all, or a proxy's 5xx, doesn't say that: the line may
  * be there.
@@ -2861,7 +2866,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             disabled={actionLoading}
                                             style={{
                                                 background: 'rgba(239, 68, 68, 0.15)',
-                                                color: '#ef4444',
+                                                color: 'var(--bp-ink-danger)',
                                                 border: '1px solid rgba(239, 68, 68, 0.3)',
                                                 borderRadius: '8px',
                                                 padding: '0.4rem 0.6rem',
@@ -2874,7 +2879,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         </button>}
                                     </div>
                                 ) : (
-                                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#f59e0b' }}>{t('⏳ Pending')}</span>
+                                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--bp-ink-warning)' }}>{t('⏳ Pending')}</span>
                                 )}
                             </div>
                         );
@@ -4152,8 +4157,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             {conv.postStatus && (
                                                 <div style={{
                                                     padding: '2px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.5px',
-                                                    background: conv.postStatus === 'active' ? '#dbeafe' : conv.postStatus === 'pending' ? '#d1fae5' : '#f3f4f6',
-                                                    color: conv.postStatus === 'active' ? '#1d4ed8' : conv.postStatus === 'pending' ? '#047857' : '#4b5563',
+                                                    background: `var(--bp-chip-${postStatusChip(conv.postStatus)}-tint)`,
+                                                    color: `var(--bp-chip-${postStatusChip(conv.postStatus)}-ink)`,
                                                 }}>
                                                     {postStatusWords(conv.postStatus)}
                                                 </div>

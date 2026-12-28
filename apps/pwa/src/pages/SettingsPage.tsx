@@ -171,7 +171,7 @@ function LanguageRow() {
                 <span className="text-xl" aria-hidden="true">🌐</span>
                 <div className="flex-1 min-w-0">
                     <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Language')}</div>
-                    <div className="text-xs text-nature-500 dark:text-nature-400">{t('The words of the app, on this device')}</div>
+                    <div className="text-xs text-text-muted">{t('The words of the app, on this device')}</div>
                 </div>
             </label>
             <select
@@ -972,7 +972,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         )}
 
                                         <div className="border-t border-nature-100 dark:border-nature-800 pt-3">
-                                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                                                 {t('🌟 What you tend to enjoy')}
                                             </div>
                                             <ul className="space-y-1.5 m-0 p-0 list-none">
@@ -1063,9 +1063,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">✨</span>
                                     <div className="flex-1 min-w-0 break-words">
                                         <div className="text-[15px] font-bold">{t('Re-run Setup')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Update your name & photo')}</div>
+                                        <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Update your name & photo')}</div>
                                     </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                    <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
                             )}
                             {/* Copy on request (Profile S4): the photo this browser kept from another community, into this one, only on the tap. */}
@@ -1087,7 +1087,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         </span>
                                     )}
                                 </span>
-                                <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                <span aria-hidden="true" className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                             </button>
                             {/* The code a chat partner checks when their app says the key behind this name changed. */}
                             <button
@@ -1100,7 +1100,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="block text-[15px] font-bold break-words">{t(MY_KEY_CODE_ROW_WORDS.title)}</span>
                                     <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(MY_KEY_CODE_ROW_WORDS.line)}</span>
                                 </span>
-                                <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                <span aria-hidden="true" className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                             </button>
                         </div>
                     </SettingsSectionPage>
@@ -1116,7 +1116,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">🌙</span>
                                     <div>
                                         <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Appearance')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('How BeanPool looks on this device')}</div>
+                                        <div className="text-xs text-text-muted">{t('How BeanPool looks on this device')}</div>
                                     </div>
                                 </div>
                                 <AppearanceChoice value={themePreference} onChange={onThemePreferenceChange} />
@@ -1131,7 +1131,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">🎨</span>
                                     <div className="flex-1 min-w-0 break-words">
                                         <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Background pattern')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Doodles behind the app, or a plain background')}</div>
+                                        <div className="text-xs text-text-muted">{t('Doodles behind the app, or a plain background')}</div>
                                     </div>
                                     <input
                                         type="checkbox"
@@ -1153,9 +1153,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <span className="text-xl">🔔</span>
                                 <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Notification Preferences')}</div>
-                                    <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Control push alerts by category')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Control push alerts by category')}</div>
                                 </div>
-                                <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                             </button>
 
                             {/* Your area: a community that syncs listings by area */}
@@ -1168,9 +1168,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">📍</span>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-[15px] font-bold">{t(AREA_STEP_WORDS.settingsRow)}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300 break-words">{areaLine}</div>
+                                        <div className="text-xs font-normal text-text-muted dark:text-nature-300 break-words">{areaLine}</div>
                                     </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                    <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
                             )}
 
@@ -1180,7 +1180,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">🗺️</span>
                                     <div className="min-w-0">
                                         <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Modern Map Pins')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Toggle custom pin markers')}</div>
+                                        <div className="text-xs text-text-muted">{t('Toggle custom pin markers')}</div>
                                     </div>
                                 </div>
                                 <ToggleSwitch
@@ -1197,7 +1197,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">🌴</span>
                                     <div className="min-w-0">
                                         <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Holiday Mode')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">
+                                        <div className="text-xs text-text-muted">
                                             {holidayMode ? t('Away — offers hidden') : t('Hide offers & pause requests')}
                                         </div>
                                     </div>
@@ -1253,7 +1253,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 className="w-full p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors bg-transparent border-none cursor-pointer text-left"
                             >
                                 <span className="flex items-center gap-3">🚫 <>{t('Manage Blocked Members')}</></span>
-                                <span className="text-nature-400 dark:text-nature-300">›</span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
                             </button>
                             {showAsConnection !== null && (
                                 <div className="p-4 flex items-center justify-between gap-3" data-testid="show-as-connection">
@@ -1291,15 +1291,15 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             )}
                             <a href="https://beanpool.org/privacy.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
                                 <span className="flex items-center gap-3">🛡️ <>{t('Privacy Policy')}</></span>
-                                <span className="text-nature-400 dark:text-nature-300">›</span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
                             </a>
                             <a href="https://beanpool.org/terms.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
                                 <span className="flex items-center gap-3">⚖️ <>{t('Terms of Service & EULA')}</></span>
-                                <span className="text-nature-400 dark:text-nature-300">›</span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
                             </a>
                             <a href="https://beanpool.org/safety.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
                                 <span className="flex items-center gap-3">🚸 <>{t('Child Safety Standards')}</></span>
-                                <span className="text-nature-400 dark:text-nature-300">›</span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
                             </a>
                         </div>
                     </SettingsSectionPage>
@@ -1316,9 +1316,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <span className="text-xl">📊</span>
                                 <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Database Health & Stats')}</div>
-                                    <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Local storage metrics & integrity checks')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Local storage metrics & integrity checks')}</div>
                                 </div>
-                                <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                             </button>
 
                             <button
@@ -1328,14 +1328,14 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <span className="text-xl">⚙️</span>
                                 <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Advanced / Subsystem')}</div>
-                                    <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Node management & cache controls')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Node management & cache controls')}</div>
                                 </div>
-                                <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                             </button>
                         </div>
                         {/* Which key and which versions this is, for whoever is helping: they stood over every page of Settings. */}
                         <div data-testid="settings-key-and-versions" className="mt-4 bg-white dark:bg-nature-900 rounded-2xl p-4 shadow-sm border border-nature-200 dark:border-nature-800">
-                            <div className="text-xs font-semibold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-1">{t('Public Key')}</div>
+                            <div className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">{t('Public Key')}</div>
                             <div className="text-sm font-mono text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-2 rounded-lg border border-terra-100 dark:border-terra-800/50 transition-colors break-all mb-3 flex items-center justify-between">
                                 <span>{fingerprint}</span>
                                 <button
@@ -1353,7 +1353,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
                             {/* Two versions, named: the node you are talking to, and the app in this
                                 browser. Collapsing them into one number hides a stale cached bundle. */}
-                            <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-1 text-xs text-nature-500 dark:text-nature-400 pt-2 border-t border-nature-100 dark:border-nature-800">
+                            <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-1 text-xs text-text-muted pt-2 border-t border-nature-100 dark:border-nature-800">
                                 <span className="min-w-0 break-words"><Sentence text={t('Node: {address}')} parts={{ address: <code className="font-mono text-nature-700 dark:text-nature-300 break-all">{window.location.host}</code> }} />{nodeVersion && <span className="font-mono ml-1">{t('v{version}', { version: nodeVersion })}</span>}</span>
                                 <span className="whitespace-nowrap" aria-label={t('App version {version}', { version: __APP_VERSION__ })}>{t('App v{version}', { version: __APP_VERSION__ })}</span>
                             </div>
@@ -1477,12 +1477,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {mode === 'diagnostics' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
                         <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('📊 Database Diagnostics & Health')}</h3>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <p className="text-xs text-text-muted mb-5 leading-relaxed">
                             {t('Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.')}
                         </p>
 
                         {diagLoading ? (
-                            <div className="py-10 text-center text-sm text-nature-500 dark:text-nature-400 animate-pulse">{t('Running Structural Integrity Check...')}</div>
+                            <div className="py-10 text-center text-sm text-text-muted animate-pulse">{t('Running Structural Integrity Check...')}</div>
                         ) : (
                             <>
                                 {/* Status Banner */}
@@ -1499,38 +1499,38 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-members">
                                             <div className="text-xl mb-1">👥</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.members}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Community Members')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Community Members')}</div>
                                         </div>
                                     )}
                                     {typeof dbStats?.posts === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-posts">
                                             <div className="text-xl mb-1">🛒</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.posts}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Active Posts')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Active Posts')}</div>
                                         </div>
                                     )}
                                     {typeof dbStats?.transactions === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-transactions">
                                             <div className="text-xl mb-1">💸</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.transactions}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Ledger Deals')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Ledger Deals')}</div>
                                         </div>
                                     )}
                                     <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
                                         <div className="text-xl mb-1">💬</div>
                                         <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.messages ?? 0}</div>
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Messages')}</div>
+                                        <div className="text-[11px] text-text-muted font-semibold">{t('Messages')}</div>
                                     </div>
                                 </div>
 
                                 {/* Storage info */}
                                 <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50 mb-5 text-xs space-y-1.5">
                                     <div className="flex flex-wrap justify-between gap-x-2">
-                                        <span className="text-nature-500 dark:text-nature-400">{t('Storage Usage:')}</span>
+                                        <span className="text-text-muted">{t('Storage Usage:')}</span>
                                         <span className="font-bold text-nature-900 dark:text-white">{storageEstimate}</span>
                                     </div>
                                     <div className="flex flex-wrap justify-between gap-x-2">
-                                        <span className="text-nature-500 dark:text-nature-400">{t('Active Node:')}</span>
+                                        <span className="text-text-muted">{t('Active Node:')}</span>
                                         <span className="min-w-0 font-mono text-nature-900 dark:text-white break-all">{window.location.origin}</span>
                                     </div>
                                 </div>
@@ -1609,7 +1609,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         <p className="m-0 mb-5 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
 
                         {notifRead === 'loading' ? (
-                            <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading preferences...')}</div>
+                            <div className="py-8 text-center text-sm text-text-muted animate-pulse">{t('Loading preferences...')}</div>
                         ) : notifRead === 'failed' ? (
                             <div className="mb-6">
                                 <p role="alert" data-testid="notif-read-failed" className="m-0 mb-4 text-sm font-semibold text-bp-ink-danger break-words">
@@ -1634,7 +1634,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Direct Messages')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Get notified when someone messages you')}</div>
+                                        <div className="text-xs text-text-muted">{t('Get notified when someone messages you')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifChat}
@@ -1647,7 +1647,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-forum">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(FORUM_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(FORUM_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(FORUM_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifForum}
@@ -1660,7 +1660,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Marketplace Activity')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Requests, approvals & rejections')}</div>
+                                        <div className="text-xs text-text-muted">{t('Requests, approvals & rejections')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifMarketplace}
@@ -1673,7 +1673,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-asked">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(ASKED_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(ASKED_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(ASKED_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifAsked}
@@ -1687,7 +1687,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-new-events">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(NEW_EVENT_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(NEW_EVENT_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(NEW_EVENT_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifNewEvents}
@@ -1700,7 +1700,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Held in Trust & System')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t(DEAL_WORDS.settingsAlerts)}</div>
+                                        <div className="text-xs text-text-muted">{t(DEAL_WORDS.settingsAlerts)}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifEscrow}
@@ -1714,7 +1714,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Requests to join')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('When someone asks to join your community')}</div>
+                                            <div className="text-xs text-text-muted">{t('When someone asks to join your community')}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifKnocks}
@@ -1731,7 +1731,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <fieldset className="m-0 p-0 border-0 flex flex-col gap-1">
                                         <legend className="text-sm font-bold text-nature-900 dark:text-white p-0">{t('Event reminders')}</legend>
-                                        <p className="m-0 mb-3 text-xs text-nature-500 dark:text-nature-400">
+                                        <p className="m-0 mb-3 text-xs text-text-muted">
                                             {t('How long before an event you are going to, or interested in, starts. You can change it on any one event.')}
                                         </p>
                                         {REMINDER_OFFSETS.map(minutes => (
@@ -1755,7 +1755,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             {t('Off', undefined, 'event reminders')}
                                         </label>
                                     </fieldset>
-                                    <p className="m-0 mt-2 text-xs text-nature-500 dark:text-nature-400">
+                                    <p className="m-0 mt-2 text-xs text-text-muted">
                                         {t('Reminders arrive with your Marketplace alerts, so they stop if you switch those off.')}
                                     </p>
                                 </div>
@@ -1780,7 +1780,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {mode === 'blocked-users' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
                         <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('🚫 Blocked Members')}</h3>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <p className="text-xs text-text-muted mb-5 leading-relaxed">
                             {t('Members you have blocked cannot message you, and their posts and profiles are hidden from your feed. Your community keeps this list with your account, so it comes back when you sign in on any browser. Its operator can see it.')}
                         </p>
 
@@ -1801,12 +1801,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         )}
 
                         {loadingBlockedList ? (
-                            <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading blocked members...')}</div>
+                            <div className="py-8 text-center text-sm text-text-muted animate-pulse">{t('Loading blocked members...')}</div>
                         ) : blockedUsersList.length === 0 && blockedListError ? null : blockedUsersList.length === 0 ? (
-                            <div className="text-center py-10 text-nature-500 dark:text-nature-400">
+                            <div className="text-center py-10 text-text-muted">
                                 <p className="text-3xl mb-2">🕊️</p>
                                 <p className="text-sm font-semibold text-nature-800 dark:text-white">{t('No blocked members')}</p>
-                                <p className="text-xs mt-1 text-nature-500 dark:text-nature-400">{t("You haven't blocked anyone yet.")}</p>
+                                <p className="text-xs mt-1 text-text-muted">{t("You haven't blocked anyone yet.")}</p>
                             </div>
                         ) : (
                             <div className="space-y-4 mb-6">
@@ -1818,7 +1818,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                     <div className="text-sm font-bold text-nature-900 dark:text-white truncate">
                                                         {item.callsign}
                                                     </div>
-                                                    <div className="text-[11px] text-nature-400 dark:text-nature-300 font-mono truncate">
+                                                    <div className="text-[11px] text-text-muted dark:text-nature-300 font-mono truncate">
                                                         {item.pubkey.slice(0, 16)}...{item.pubkey.slice(-8)}
                                                     </div>
                                                 </div>
@@ -2071,7 +2071,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{t('Help & how it works')}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('How to use every part of the app, the rules, questions')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                         </button>
                     );
                     if (entry === 'suggest') return (
@@ -2081,7 +2081,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{t('Suggest a change')}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('Ideas and problems go to the BeanPool project team')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                         </button>
                     );
                     return (
@@ -2091,7 +2091,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{BEANPOOL_DOMAIN}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('The BeanPool project website')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">↗</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">↗</span>
                         </a>
                     );
                 })}
@@ -2108,7 +2108,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 {t('The global community is one community among many. Your own community runs on its own server and never needs it.')}
                             </span>
                         </span>
-                        <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">↗</span>
+                        <span className="text-text-muted dark:text-nature-300" aria-hidden="true">↗</span>
                     </a>
                 )}
                 <button
@@ -2125,7 +2125,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             {t(COMMUNITY_SHAPE_CARD_WORDS.settingsRowSubtitle)}
                         </span>
                     </span>
-                    <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                    <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                 </button>
                 {/* BeanPool on a computer is this web app (there is no desktop app): the community's address, in any browser. For every
                     member, owners too; the phone's Settings says the same line. Text, not a link: the page is already open. */}
@@ -2174,7 +2174,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             <span className="block">{t('Use the phone app')}</span>
                             <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('Your account comes with you.')}</span>
                         </span>
-                        <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">{showPhoneApp ? '▾' : '›'}</span>
+                        <span className="text-text-muted dark:text-nature-300" aria-hidden="true">{showPhoneApp ? '▾' : '›'}</span>
                     </button>
                     {showPhoneApp && (
                         <div className="p-4 bg-nature-50 dark:bg-nature-950/50" data-testid="settings-use-phone-app-details">
@@ -2210,7 +2210,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 {/* Said before the tap: "install" reads as a separate program to download. */}
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t("It's this same web app in its own window, not a separate program.")}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">
                                 {deferredPrompt ? '↗' : (showInstallSteps ? '▾' : '›')}
                             </span>
                         </button>

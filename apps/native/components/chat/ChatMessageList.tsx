@@ -70,12 +70,19 @@ export function ChatMessageList({
 
     // Only a keyboard that comes up takes the thread to the newest line. One that goes leaves it where it is: the list grows
     // upwards over its last line, so a member reading older messages keeps their place (walk of 28 Dec 2026). The height says
-    // which way it goes. A start says it for a movement that changes no height (the cursor moves to another box); a word with
-    // neither moves nothing: Android's library repeats its last one each time a window over the chat closes (a line's menu, a
-    // report, a photo seen whole), though the keyboard has not moved (ModalAttachedWatcher.kt, on dismiss).
+    // which way it goes, and a word that changes no height moves nothing. Android's library repeats its last one each time a
+    // window over the chat closes (a line's menu, a report, a photo seen whole: ModalAttachedWatcher.kt, on dismiss). An
+    // iPhone says the keyboard is coming, at the height it has already, as a member starts to type (measured, iOS 26.5).
+    // The one exception is a start with the keyboard up because the cursor has moved to another box.
     const keyboardAt = useRef(0);
     const comingUp = useRef(false);
-    const keyboardStarts = useCallback((to: number) => { comingUp.current = to > 0 && to >= keyboardAt.current; }, []);
+    const cursorIn = useRef<number | undefined>(undefined);
+    const keyboardStarts = useCallback((to: number, box: number | undefined) => {
+        // Android says a start at the same height for a moved cursor only; an iPhone's names the box it is in.
+        const moved = Platform.OS === 'android' || box !== cursorIn.current;
+        cursorIn.current = box;
+        comingUp.current = to > keyboardAt.current || (to > 0 && to === keyboardAt.current && moved);
+    }, []);
     const followKeyboard = useCallback((height: number, ended: boolean) => {
         if (height !== keyboardAt.current) comingUp.current = height > keyboardAt.current;
         keyboardAt.current = height;
@@ -89,7 +96,7 @@ export function ChatMessageList({
     useKeyboardHandler({
         onStart: (e) => {
             'worklet';
-            scheduleOnRN(keyboardStarts, e.height);
+            scheduleOnRN(keyboardStarts, e.height, e.target);
         },
         onMove: (e) => {
             'worklet';

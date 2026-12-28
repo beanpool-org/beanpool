@@ -7,8 +7,12 @@
  * `useOpensAtTop(part, home)` returns a ref for an element at the top of the page. Each time `part` changes it scrolls the
  * box that element scrolls in to its top. Coming back to `home` (Settings' list) puts the box back where the member left
  * it, so Back lands on the row they opened. The first draw scrolls nothing: the box is where the member put it.
+ * `lists` are parts between the two (Settings' sections): each opens at its top from home, and a page opened from one comes
+ * back to where the member left it.
  */
 import { useLayoutEffect, useRef } from 'react';
+
+const NONE: readonly never[] = [];
 
 /** The nearest box above `el` that scrolls (overflow-y auto or scroll), else the page's own. */
 export function scrollBoxOf(el: Element | null): Element | null {
@@ -19,26 +23,31 @@ export function scrollBoxOf(el: Element | null): Element | null {
     return document.scrollingElement ?? document.documentElement;
 }
 
-export function useOpensAtTop<T extends HTMLElement, P>(part: P, home?: P) {
+/** `lists` must be the same array at every draw (a constant). */
+export function useOpensAtTop<T extends HTMLElement, P>(part: P, home?: P, lists: readonly P[] = NONE) {
     const top = useRef<T | null>(null);
     const was = useRef(part);
-    // Where the member had home scrolled, noted as they scroll it: by the time the new part is drawn the box has already
-    // shrunk to it, and its scroll with it.
-    const homeAt = useRef(0);
+    // Where the member had home, and each list, scrolled, noted as they scroll it: by the time the new part is drawn the box
+    // has already shrunk to it, and its scroll with it.
+    const leftAt = useRef(new Map<P, number>());
     useLayoutEffect(() => {
         if (Object.is(was.current, part)) return;
+        const from = was.current;
         was.current = part;
+        const back = home !== undefined && (Object.is(part, home) || (lists.includes(part) && !Object.is(from, home)));
+        const y = back ? leftAt.current.get(part) ?? 0 : 0;
+        leftAt.current.set(part, y);
         const box = scrollBoxOf(top.current);
-        if (box) box.scrollTop = home !== undefined && Object.is(part, home) ? homeAt.current : 0;
-    }, [part, home]);
+        if (box) box.scrollTop = y;
+    }, [part, home, lists]);
     useLayoutEffect(() => {
-        if (home === undefined || !Object.is(part, home)) return;
+        if (home === undefined || !(Object.is(part, home) || lists.includes(part))) return;
         const box = scrollBoxOf(top.current);
         if (!box) return;
         const target: EventTarget = box === document.scrollingElement ? window : box;
-        const note = () => { homeAt.current = box.scrollTop; };
+        const note = () => { leftAt.current.set(part, box.scrollTop); };
         target.addEventListener('scroll', note, { passive: true });
         return () => target.removeEventListener('scroll', note);
-    }, [part, home]);
+    }, [part, home, lists]);
     return top;
 }

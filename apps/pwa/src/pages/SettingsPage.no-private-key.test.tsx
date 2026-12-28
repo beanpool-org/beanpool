@@ -26,7 +26,7 @@ const WORDS = 'legal winner thank year wave sausage worth useful legal winner th
 const identity: any = { publicKey: 'a1'.repeat(32), privateKey: FAKE_KEY, callsign: 'Me', mnemonic: WORDS };
 type Mode = NonNullable<Parameters<typeof SettingsPage>[0]['initialMode']>;
 const MODES: Record<Mode, true> = {
-    menu: true, profile: true, advanced: true, seed: true, diagnostics: true, notifications: true, 'blocked-users': true, suggest: true, guide: true, area: true,
+    menu: true, profile: true, advanced: true, 'way-back': true, 'key-code': true, diagnostics: true, notifications: true, 'blocked-users': true, suggest: true, guide: true, area: true,
 };
 const open = (mode: Mode) => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} initialMode={mode} />);
 /** The page as it stands: its words, its attributes and what its boxes hold. */

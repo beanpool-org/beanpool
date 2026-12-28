@@ -133,7 +133,7 @@ import { readPricingGuide } from '../lib/starter-offers';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { HowBeansSheet } from '../components/HowBeansSheet';
 import { OneWayBackCard } from '../components/OneWayBack';
-import { keepWordsOnAccount, resendWordsKept } from '../lib/words-kept';
+import { keepWordsOnAccount, resendWordsKept, wordsSaidHere } from '../lib/words-kept';
 import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
 import { AddButton } from '../components/AddButton';
 import { useWideScreen } from '../lib/useWideScreen';
@@ -350,7 +350,7 @@ interface Props {
      * offer?". Nothing is posted until the member taps Post. Without it the dialog's rows open the blank composer.
      */
     onComposer?: (draft: ComposerDraft) => void;
-    /** The safety card's "See my 12 words". */
+    /** The safety card's "Show my 12 words" and First steps' line: Settings' Your way back in. */
     onSeeWords?: () => void;
     /**
      * A community the member came to ask to join (`/?ask=<host>`, front doors S15): the Find card opens on it, or, where
@@ -1631,8 +1631,10 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const [hintOpen, setHintOpen] = useState(false);
     /** The tour ended in this browser (Done or Skip) before the account's answer says so (DESIGN-getting-started-fable.md §2). */
     const [tourOver, setTourOver] = useState(false);
-    // "I still have my 12 words" said on this page, before the node's answer says so (lib/home-cards.ts wayBackOf).
-    const [wordsKeptHere, setWordsKeptHere] = useState(false);
+    // "I still have my 12 words" said in this browser, on this page or in Settings (lib/words-kept.ts), over what Home's answer
+    // says: it may be one kept from before.
+    const [, saidKeptNow] = useState(0);
+    const wordsKeptHere = !!publicKey && wordsSaidHere(publicKey);
     // Reset to defaults' Undo (DESIGN-home-default-fable.md §3): the list as it was, while Arrange stays open.
     const [resetUndo, setResetUndo] = useState<HomeLayoutV2 | null>(null);
     const tourOverRef = useRef(false);
@@ -2418,8 +2420,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
      */
     function keepWords() {
         if (!publicKey) return;
-        setWordsKeptHere(true);
         keepWordsOnAccount(publicKey, 'Home');
+        saidKeptNow(n => n + 1);
     }
     useEffect(() => { if (!inArrange) setResetUndo(null); }, [inArrange]);
     function applyTourEnd(kind: 'done' | 'skipped') {
@@ -2920,7 +2922,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 // once card (slice N5a): on a landing that card is drawn, this one waits for the next.
                 return identity && !notifyOnce.landed && (
                     <OneWayBackCard key={id} identity={identity} placement="landing" onSeeWords={onSeeWords} onDrawn={setSafetyDrawn}
-                        home={{ ...wayBackOf(a, wordsKeptHere), global: a.profile === 'global' }} onKept={keepWords}
+                        home={wayBackOf(a, wordsKeptHere)} onKept={keepWords}
                         accountPutAwayAt={layout?.dismissed?.safety ?? null}
                         onPutAway={(at) => { changeLayout(current => dismissSafety(current, at)); }}
                         keepsNoCopies={communityInfo?.recoveryCopies === 'none'} frame={(oneWayBack) => {

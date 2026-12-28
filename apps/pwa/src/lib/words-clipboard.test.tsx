@@ -1,5 +1,5 @@
 /**
- * The web app's Copy of the 12 words (Settings → View Recovery Phrase, lib/words-clipboard.ts): cleared from the
+ * The web app's Copy of the 12 words (Settings → Your way back in, lib/words-clipboard.ts): cleared from the
  * clipboard a minute later, only when nothing else can have been copied since, and without ever reading the clipboard.
  * Best effort: nothing throws, nothing is shown, and something the member copied since is never wiped.
  *
@@ -300,9 +300,13 @@ describe('Safari (every iPhone browser) and Firefox: cleared at the first tap or
     });
 });
 
-describe('Settings → View Recovery Phrase', () => {
+describe('Settings → Your way back in, its 12 words shown', () => {
     const identity = { publicKey: 'me-pk', privateKey: 'priv', callsign: 'Me', createdAt: '', mnemonic: WORDS } as BeanPoolIdentity;
-    const page = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} initialMode="seed" />);
+    const page = () => {
+        const view = render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} initialMode="way-back" />);
+        fireEvent.click(screen.getByRole('button', { name: 'Show my 12 words' }));
+        return view;
+    };
 
     it('the line next to Copy says what each kind of browser does', async () => {
         page();
@@ -316,12 +320,12 @@ describe('Settings → View Recovery Phrase', () => {
         expect(await screen.findByTestId('seed-copy-clears')).toHaveTextContent("A keyboard's clipboard history or a clipboard shared with your other devices may keep a copy BeanPool can't clear.");
     });
 
-    it('Chrome: Copy All Words copies them and clears them a minute later', async () => {
+    it('Chrome: Copy copies them and clears them a minute later', async () => {
         page();
         await screen.findByText('accident');
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Copy All Words/ })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         expect(writeText).toHaveBeenCalledWith(TEXT);
-        expect(await screen.findByText(/Copied to Clipboard/)).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
 
         await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
         expect(browser.clip).toBe('');
@@ -331,7 +335,7 @@ describe('Settings → View Recovery Phrase', () => {
         browser.needsGesture = true;
         page();
         await screen.findByText('accident');
-        const button = screen.getByRole('button', { name: /Copy All Words/ });
+        const button = screen.getByRole('button', { name: 'Copy' });
         browser.inGesture = true;
         await act(async () => { fireEvent.click(button); });
         browser.inGesture = false;
@@ -345,12 +349,16 @@ describe('Settings → View Recovery Phrase', () => {
         expect(browser.clip).toBe('');
     });
 
+    /** The Public Key is on Settings' menu, not beside the words. */
+    const toTheMenu = () => act(async () => { fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' })); });
+
     it('Chrome: the Public Key copied after the words is still there after the minute', async () => {
         vi.spyOn(window, 'alert').mockImplementation(() => {});
         page();
         await screen.findByText('accident');
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Copy All Words/ })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         await act(async () => { await vi.advanceTimersByTimeAsync(20_000); });
+        await toTheMenu();
         await act(async () => { fireEvent.click(screen.getByTitle('Copy Public Key')); });
         expect(browser.clip).toBe('me-pk');
         await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
@@ -363,12 +371,13 @@ describe('Settings → View Recovery Phrase', () => {
         page();
         await screen.findByText('accident');
         browser.inGesture = true;
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Copy All Words/ })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
+        await toTheMenu();
         await act(async () => { fireEvent.click(screen.getByTitle('Copy Public Key')); });
         browser.inGesture = false;
         expect(browser.clip).toBe('me-pk');
         await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
-        await act(async () => { tap(screen.getByText('accident')); await vi.advanceTimersByTimeAsync(0); });
+        await act(async () => { tap(document.body); await vi.advanceTimersByTimeAsync(0); });
         expect(browser.clip).toBe('me-pk');
     });
 
@@ -377,7 +386,7 @@ describe('Settings → View Recovery Phrase', () => {
         const view = page();
         await screen.findByText('accident');
         browser.inGesture = true;
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Copy All Words/ })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         browser.inGesture = false;
         await act(async () => { await vi.advanceTimersByTimeAsync(0); });
         expect(browser.clip).toBe(TEXT);

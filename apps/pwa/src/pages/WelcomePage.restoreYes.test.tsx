@@ -14,7 +14,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
 import { KnockWaitingPage } from './KnockWaitingPage';
-import { generateIdentity, loadIdentity, seedViewedKey, type BeanPoolIdentity } from '../lib/identity';
+import { generateIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { isEstablishedKey, isKnockKey, knockWaitingKey } from '../lib/knock-key';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -96,7 +97,7 @@ describe('12 words at a community that has the key as no member (slice Y0)', () 
         expect(isKnockKey(restored)).toBe(true);
         expect(isEstablishedKey(restored.publicKey)).toBe(true);
         expect((await knockWaitingKey())?.publicKey).toBe(account.publicKey);
-        expect((await loadIdentity())?.mnemonic).toEqual(account.mnemonic);
+        expect((await storedAccount())?.mnemonic).toEqual(account.mnemonic);
 
         cleanup();
         const onJoin = vi.fn();
@@ -125,7 +126,7 @@ describe('12 words at a community that has the key as no member (slice Y0)', () 
         expect(statusReads()).toHaveLength(1);
         expect(isKnockKey(restored)).toBe(false);
         expect(isEstablishedKey(restored.publicKey)).toBe(false);
-        expect((await loadIdentity())?.publicKey).toBe(account.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(account.publicKey);
     });
 
     it('a member here: in, as ever, with no status read', async () => {
@@ -146,7 +147,7 @@ describe('12 words at a community that has the key as no member (slice Y0)', () 
         });
         const restored = await restoreWithWords(vi.fn());
         expect(isKnockKey(restored)).toBe(false);
-        expect((await loadIdentity())?.publicKey).toBe(account.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(account.publicKey);
     });
 });
 
@@ -172,7 +173,8 @@ describe('the yes, joined with a restored account (slice Y0)', () => {
         expect(redeems[0].headers['X-Public-Key']).toBe(account.publicKey);
         expect(isKnockKey(account)).toBe(false);
         expect(isEstablishedKey(account.publicKey)).toBe(false);
-        expect(localStorage.getItem(seedViewedKey(account.publicKey))).toBe('true');
+        // No note that the words were seen is kept in this browser.
+        expect(Object.keys(localStorage).filter((k) => /seed/i.test(k))).toEqual([]);
         // Two dots, no way back to keep: the words came back with the account (core join-steps.ts, wayBack off).
         expect(screen.getByTestId('step-dots-steps')).toHaveTextContent('Step 2 of 2');
         // ‹ to the name: still two (review of b9a4a876: it said "Step 1 of 4" with Safety Backup).

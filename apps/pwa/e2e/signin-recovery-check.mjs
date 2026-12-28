@@ -1,16 +1,17 @@
 /**
- * MEASURES Settings' "Sign-in recovery" line (G11-c) and the recovery seal's sentence under a connected sign-in (S3) in
- * a real Chromium layout at the documented floor, 320px with 1.3x text (and a 260px stress case), light and dark:
+ * MEASURES the sign-in's block on Settings' Your way back in (G11-c) and the recovery seal's sentence under a connected
+ * sign-in (S3) in a real Chromium layout at the documented floor, 320px with 1.3x text (and a 260px stress case), light and dark:
  * nothing may reach past the viewport, the page may not scroll sideways, the sentence must be under both connected
  * sign-ins and not under the one that isn't, whole (not clipped), wrapped, and at 4.5:1 contrast or more. Photographs
  * each case to e2e/shots/.
  *
  * A browser without its 12 words (restored from a sign-in copy that carried none): the line says they aren't saved
  * here, never "as your 12 words do", "use only your 12 words" or "are the way back", and the line above the sentence
- * is at 4.5:1 too, with the words and without. Then the whole Account & Identity section of the real Settings page
- * (settings-recovery-harness), with the words and without, connected and not: the "You haven't saved your recovery
- * phrase yet" banner only with the words, View Recovery Phrase saying "Not saved in this browser" without them, and
- * the words screen without them saying so instead of asking to write down words it can't show. Photographed too.
+ * is at 4.5:1 too, with the words and without. Then the real Settings page (settings-recovery-harness), at 320px with 1.3x
+ * text and at 1280px, in Light, Classic and Dark (slice AS5): the one row and My key code's on the menu, Your way back in
+ * as it opens and with the (made-up) 12 words shown, and My key code, with the words and without, connected and not. Not
+ * one of the words is on the page before the tap; every text at 4.5:1 on what it is drawn on, every button 44px tall, no
+ * word of the twelve cut or broken. Photographed too.
  *
  * Connected at global.beanpool.org, with the lines on putting the same account on a phone (W1): both lines, whole,
  * inside the card, at 4.5:1 or more.
@@ -57,13 +58,21 @@ const MEASURE = () => {
         const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
         return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
     };
+    // The block has no ground of its own: what it is drawn on is the first thing behind it that has one.
+    const ground = (el) => {
+        for (let e = el; e; e = e.parentElement) {
+            const c = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+            if (c.length === 3 || c[3] >= 0.999) return lum(c.slice(0, 3));
+        }
+        return 1;
+    };
     const cases = {};
     for (const id of ['case-one', 'case-many', 'case-none', 'case-one-nowords', 'case-none-nowords']) {
         const box = document.querySelector(`[data-testid="${id}"]`);
         const card = box?.querySelector('[data-testid="signin-recovery"]');
         const line = box?.querySelector('[data-testid="signin-recovery-openers"]');
         const wayBack = box?.querySelector('[data-testid="signin-recovery-way-back"]');
-        const cardBg = card ? lum(rgb(getComputedStyle(card).backgroundColor)) : 0;
+        const cardBg = card ? ground(card) : 0;
         const onCard = (el) => {
             const fg = lum(rgb(getComputedStyle(el).color));
             return Math.round(((Math.max(fg, cardBg) + 0.05) / (Math.min(fg, cardBg) + 0.05)) * 100) / 100;
@@ -98,7 +107,7 @@ const MEASURE = () => {
         const pr = phoneLines.getBoundingClientRect();
         const cr = phoneCard.getBoundingClientRect();
         const fg = lum(rgb(getComputedStyle(phoneLines).color));
-        const bg = lum(rgb(getComputedStyle(phoneCard).backgroundColor));
+        const bg = ground(phoneCard);
         phone = {
             lines: phoneLines.querySelectorAll('p').length,
             text: phoneLines.textContent,
@@ -108,6 +117,52 @@ const MEASURE = () => {
         };
     }
     return { overflow: out, pageScrollsSideways: document.documentElement.scrollWidth > vw, cases, phone };
+};
+
+/** Runs in the page: what reaches past the viewport, what is too faint, buttons too small, and the 12 made-up words on it. */
+const SCREEN_MEASURE = () => {
+    const vw = document.documentElement.clientWidth;
+    const rgba = (c) => { const p = (c.match(/[\d.]+/g) || []).map(Number); return p.length >= 3 ? { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 } : null; };
+    const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+    const backdrop = (el) => {
+        const layers = [];
+        for (let e = el; e; e = e.parentElement) {
+            const c = rgba(getComputedStyle(e).backgroundColor);
+            if (c && c.a > 0) { layers.push(c); if (c.a >= 0.999) break; }
+        }
+        let base = { r: 255, g: 255, b: 255, a: 1 };
+        for (const l of layers.reverse()) base = over(l, base);
+        return base;
+    };
+    const overflow = [];
+    for (const el of document.querySelectorAll('#root *')) {
+        const r = el.getBoundingClientRect();
+        if ((r.width || r.height) && (r.right > vw + 0.5 || r.left < -0.5)) overflow.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 40)}" spans ${Math.round(r.left)}..${Math.round(r.right)} of ${vw}`);
+    }
+    // What this slice draws: the menu's two rows, the screen, My key code.
+    const boxes = [...document.querySelectorAll('[data-testid="settings-way-back"], [data-testid="settings-my-key-code"], [data-testid="way-back-screen"], [data-testid="my-key-code"]')];
+    const faint = [];
+    const short = [];
+    for (const box of boxes) {
+        for (const el of [box, ...box.querySelectorAll('*')]) {
+            if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || el.classList.contains('sr-only')) continue;
+            if (/^[\p{Extended_Pictographic}\uFE0F\s→]+$/u.test(el.textContent)) continue;
+            const cs = getComputedStyle(el);
+            const bg = backdrop(el);
+            const [a, b] = [lum(over(rgba(cs.color), bg)), lum(bg)].sort((x, y) => y - x);
+            const size = parseFloat(cs.fontSize);
+            const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+            if ((a + 0.05) / (b + 0.05) < (large ? 3 : 4.5)) faint.push(`"${el.textContent.trim().slice(0, 40)}" ${((a + 0.05) / (b + 0.05)).toFixed(2)}:1`);
+        }
+        for (const b of [...(box.matches('button') ? [box] : []), ...box.querySelectorAll('button')]) if (b.getBoundingClientRect().height < 43.5) short.push(b.textContent.trim());
+    }
+    const broken = [...document.querySelectorAll('[data-testid="seed-words"] li')].filter((li) => {
+        const w = li.lastElementChild;
+        return li.scrollWidth > li.clientWidth + 1 || w.getClientRects().length > 1 || w.getBoundingClientRect().height > parseFloat(getComputedStyle(w).lineHeight) * 1.5;
+    }).map((li) => li.lastElementChild.textContent);
+    return { overflow, faint, short, broken, pageScrollsSideways: document.documentElement.scrollWidth > vw,
+        wordsShown: new Set(document.documentElement.outerHTML.match(/madewup[a-l]/g) ?? []).size };
 };
 
 const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0 } });
@@ -192,84 +247,74 @@ try {
         }
     }
 
-    // The whole Account & Identity section of the real Settings page, and the words screen, with the words and without.
+    // The real Settings page: the menu's two rows, Your way back in as it opens and with the words shown, and My key code.
     const SETTINGS_CASES = [
-        { name: 'words-connected', words: true, enrolled: ['google'] },
-        { name: 'nowords-connected', words: false, enrolled: ['google'] },
-        { name: 'nowords-not-connected', words: false, enrolled: [] },
+        { name: 'words-kept-nothing', words: true, enrolled: [], home: { wayBack: 'words', wordsKept: false }, row: '● Not kept safe yet' },
+        { name: 'words-connected', words: true, enrolled: ['google', 'apple'], home: { wayBack: 'covered', wordsKept: true }, row: '12 words kept safe · Google sign-in · Apple sign-in' },
+        { name: 'nowords-connected', words: false, enrolled: ['google'], home: { wayBack: 'covered', wordsKept: false }, row: 'Google sign-in' },
+        { name: 'nowords-not-known', words: false, enrolled: null, home: null, row: null },
     ];
-    for (const theme of ['light', 'dark']) {
-        for (const sc of SETTINGS_CASES) {
-            for (const screenName of ['section', 'words-screen']) {
-                const context = await browser.newContext({ viewport: { width: 320, height: 900 }, colorScheme: theme });
-                await context.route('**/*', (route) => {
-                    const url = route.request().url();
-                    if (url.includes('/api/recovery/shares/status')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ enrolledSso: sc.enrolled }) });
-                    if (url.includes('/api/') || url.startsWith('ws')) { blocked++; return route.abort(); }
-                    return route.continue();
-                });
-                const page = await context.newPage();
-                const pageErrors = [];
-                page.on('pageerror', (e) => pageErrors.push(e.message));
-                const query = `words=${sc.words ? 1 : 0}${screenName === 'words-screen' ? '&mode=seed' : ''}`;
-                await page.goto(`${base}/e2e/settings-recovery-harness.html?${query}`, { waitUntil: 'networkidle' });
-                await page.evaluate((t) => {
-                    document.documentElement.classList.toggle('dark', t === 'dark');
-                    document.documentElement.classList.toggle('dark-theme', t === 'dark');
-                    document.documentElement.style.fontSize = '130%';
-                }, theme);
-                const shot = `settings-recovery-${sc.name}-${screenName}-${theme}.png`;
-                if (screenName === 'section') {
-                    await page.waitForSelector('[data-testid="signin-recovery"]');
-                    await page.evaluate(() => document.fonts.ready);
-                    // The section: its heading and everything under it (SettingsPage's "ACCOUNT & IDENTITY" block).
-                    const section = page.getByText('ACCOUNT & IDENTITY', { exact: true }).locator('xpath=..');
-                    await section.screenshot({ path: path.join(OUT_DIR, shot) });
-                } else {
-                    await page.waitForSelector('text=Recovery Phrase');
-                    await page.evaluate(() => document.fonts.ready);
-                    await page.waitForTimeout(200);
-                    await page.screenshot({ path: path.join(OUT_DIR, shot), fullPage: true });
-                }
-                const m = await page.evaluate(() => {
-                    const vw = document.documentElement.clientWidth;
-                    const out = [];
-                    for (const el of document.querySelectorAll('#root *')) {
-                        const r = el.getBoundingClientRect();
-                        if (r.width === 0 && r.height === 0) continue;
-                        if (r.right > vw + 0.5 || r.left < -0.5) out.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 40)}" spans ${Math.round(r.left)}..${Math.round(r.right)} of ${vw}`);
-                    }
-                    const text = document.getElementById('root').textContent;
-                    return {
-                        overflow: out,
-                        pageScrollsSideways: document.documentElement.scrollWidth > vw,
-                        banner: /You haven't saved your recovery phrase yet/.test(text),
-                        rowNotHere: /View Recovery PhraseNot saved in this browser/.test(text),
-                        rowSeed: /View your 12-word backup seed/.test(text),
-                        wayBack: document.querySelector('[data-testid="signin-recovery-way-back"]')?.textContent ?? null,
-                        notHere: document.querySelector('[data-testid="seed-not-here"]')?.textContent ?? null,
-                        writeThemDown: /Write these words on paper/.test(text),
-                        wordsShown: /abandon/.test(text),
-                        oldPromise: /generated without seed phrase storage/.test(text),
-                    };
-                });
-                if (m.pageScrollsSideways) failures.push(`${shot}: the page scrolls sideways`);
-                for (const o of m.overflow) failures.push(`${shot}: ${o}`);
-                if (screenName === 'section') {
-                    if (m.banner !== sc.words) failures.push(`${shot}: the "save your recovery phrase" banner is ${m.banner ? 'there' : 'missing'}`);
-                    if (sc.words ? !m.rowSeed : !m.rowNotHere) failures.push(`${shot}: View Recovery Phrase reads wrong for ${sc.words ? 'a browser with the words' : 'one without'}`);
-                    if (!sc.words && !/aren't saved in this browser/.test(m.wayBack ?? '')) failures.push(`${shot}: the sign-in line reads "${m.wayBack}"`);
-                } else if (sc.words) {
-                    if (!m.wordsShown || !m.writeThemDown || m.notHere) failures.push(`${shot}: the words screen with the words reads wrong`);
-                } else {
-                    if (!m.notHere || m.wordsShown || m.writeThemDown || m.oldPromise) failures.push(`${shot}: the words screen without the words reads wrong: ${JSON.stringify(m)}`);
-                }
-                if (pageErrors.length) failures.push(`${shot}: page errors ${JSON.stringify(pageErrors)}`);
-                console.log(`${shot}: banner ${m.banner}, row ${m.rowNotHere ? '"Not saved in this browser"' : m.rowSeed ? '"View your 12-word backup seed"' : '-'}, `
-                    + `line ${JSON.stringify(m.wayBack)}${m.notHere ? `, words screen ${JSON.stringify(m.notHere)}` : ''}, ${m.overflow.length} overflowing, sideways ${m.pageScrollsSideways}`);
-                await context.close();
+    const LOOKS = [['light', 'light'], ['classic', 'dark'], ['dark', 'night']];
+    const SIZES = [{ name: '320', width: 320, height: 900, fontScale: 1.3 }, { name: '1280', width: 1280, height: 900, fontScale: 1 }];
+    for (const [look, stored] of LOOKS) for (const size of SIZES) for (const sc of SETTINGS_CASES) {
+        const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: look === 'light' ? 'light' : 'dark' });
+        await context.addInitScript((v) => { localStorage.setItem('beanpool-theme-mode', v); }, stored);
+        await context.route('**/*', (route) => {
+            const url = route.request().url();
+            const json = (body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+            if (sc.enrolled && url.includes('/api/recovery/shares/status')) return json({ enrolledSso: sc.enrolled });
+            if (sc.home && url.includes('/api/home')) {
+                return json({ generatedAt: '', profile: 'local', features: {}, layout: null, cards: {},
+                    me: { joinedAt: '2026-11-01T00:00:00Z', isKeeper: false, interests: [], area: null, firstOffer: false, standing: 'member', probation: null, ...sc.home } });
             }
+            if (url.includes('/api/') || url.startsWith('ws')) { blocked++; return route.abort(); }
+            return route.continue();
+        });
+        const page = await context.newPage();
+        const pageErrors = [];
+        page.on('pageerror', (e) => pageErrors.push(e.message));
+        await page.goto(`${base}/e2e/settings-recovery-harness.html?words=${sc.words ? 1 : 0}`, { waitUntil: 'networkidle' });
+        await page.evaluate((scale) => { document.documentElement.style.fontSize = `${scale * 100}%`; }, size.fontScale);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => document.querySelector('[data-testid="settings-way-back-line"]')?.textContent !== 'Checking…');
+        const lineOf = () => page.evaluate(() => document.querySelector('[data-testid="settings-way-back-line"]')?.textContent ?? null);
+        const said = await lineOf();
+        const measured = async (screenName, box) => {
+            const shot = `way-back-${sc.name}-${screenName}-${size.name}-${look}.png`;
+            if (box) await box.screenshot({ path: path.join(OUT_DIR, shot) });
+            else await page.screenshot({ path: path.join(OUT_DIR, shot), fullPage: true });
+            const m = await page.evaluate(SCREEN_MEASURE);
+            for (const o of m.overflow) failures.push(`${shot}: ${o}`);
+            if (m.pageScrollsSideways) failures.push(`${shot}: the page scrolls sideways`);
+            for (const f of m.faint) failures.push(`${shot}: too faint to read: ${f}`);
+            for (const b of m.short) failures.push(`${shot}: the button "${b}" is under 44px tall`);
+            for (const w of m.broken) failures.push(`${shot}: the word "${w}" is cut or broken`);
+            console.log(`${shot}: ${m.wordsShown} words shown, ${m.faint.length} faint, ${m.short.length} short, ${m.overflow.length} overflowing`);
+            return m;
+        };
+        const none = (m, what) => { if (m.wordsShown) failures.push(`${sc.name} ${size.name} ${look}: ${m.wordsShown} of the 12 words are on the page ${what}`); };
+        const block = page.getByText('ACCOUNT & IDENTITY', { exact: true }).locator('xpath=..');
+        if (said !== sc.row) failures.push(`${sc.name} ${size.name} ${look}: the row reads ${JSON.stringify(said)}`);
+        none(await measured('menu', block), 'on the menu');
+        await page.getByTestId('settings-way-back').click();
+        await page.waitForSelector('[data-testid="way-back-screen"]');
+        none(await measured('screen'), 'before the tap');
+        if (sc.words) {
+            await page.getByTestId('way-back-show').click();
+            await page.waitForSelector('[data-testid="seed-words"]');
+            const m = await measured('shown');
+            if (m.wordsShown !== 12) failures.push(`${sc.name} ${size.name} ${look}: ${m.wordsShown} of the 12 words are shown`);
+            await page.getByTestId('way-back-hide').click();
+            none(await page.evaluate(SCREEN_MEASURE), 'after Hide');
+        } else if (!(await page.getByTestId('seed-not-here').count()) || await page.getByTestId('way-back-show').count()) {
+            failures.push(`${sc.name} ${size.name} ${look}: a browser without its words doesn't say so`);
         }
+        await page.getByRole('button', { name: '← Back to Settings' }).click();
+        await page.getByTestId('settings-my-key-code').click();
+        await page.waitForSelector('[data-testid="my-key-code"]');
+        await measured('key-code');
+        if (pageErrors.length) failures.push(`${sc.name} ${size.name} ${look}: page errors ${JSON.stringify(pageErrors)}`);
+        await context.close();
     }
     // "Where your account can be brought back from" (vault rethink VR1): the section opened on the real Settings page, and
     // for a server that keeps a copy the confirm of removing it (its last copy, so the 12 words line is in it), with the
@@ -293,7 +338,7 @@ try {
             const page = await context.newPage();
             const pageErrors = [];
             page.on('pageerror', (e) => pageErrors.push(e.message));
-            await page.goto(`${base}/e2e/settings-recovery-harness.html?words=${wc.words ? 1 : 0}`, { waitUntil: 'networkidle' });
+            await page.goto(`${base}/e2e/settings-recovery-harness.html?mode=way-back&words=${wc.words ? 1 : 0}`, { waitUntil: 'networkidle' });
             await page.evaluate((t) => {
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 document.documentElement.classList.toggle('dark-theme', t === 'dark');
@@ -403,7 +448,7 @@ try {
             const page = await context.newPage();
             const pageErrors = [];
             page.on('pageerror', (e) => pageErrors.push(e.message));
-            await page.goto(`${base}/e2e/settings-recovery-harness.html?words=1`, { waitUntil: 'networkidle' });
+            await page.goto(`${base}/e2e/settings-recovery-harness.html?mode=way-back&words=1`, { waitUntil: 'networkidle' });
             await page.evaluate((t) => {
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 document.documentElement.classList.toggle('dark-theme', t === 'dark');
@@ -513,7 +558,7 @@ try {
             const page = await context.newPage();
             const pageErrors = [];
             page.on('pageerror', (e) => pageErrors.push(e.message));
-            await page.goto(`${base}/e2e/settings-recovery-harness.html?words=1`, { waitUntil: 'networkidle' });
+            await page.goto(`${base}/e2e/settings-recovery-harness.html?mode=way-back&words=1`, { waitUntil: 'networkidle' });
             await page.evaluate((t) => {
                 document.documentElement.classList.toggle('dark', t === 'dark');
                 document.documentElement.classList.toggle('dark-theme', t === 'dark');

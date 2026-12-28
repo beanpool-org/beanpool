@@ -22,6 +22,8 @@ export type OfferNeedForm = {
     /** False where a photo is optional; left out, a photo is required. */
     photoRequired?: boolean;
     posting: boolean;
+    /** The group it is for, as the form shows its name; none for Everyone. */
+    groupName?: string | null;
 };
 
 export function offerNeedButton(f: OfferNeedForm): { disabled: boolean; label: string; missing: PostField | null } {
@@ -34,6 +36,7 @@ export function offerNeedButton(f: OfferNeedForm): { disabled: boolean; label: s
         hasLocation: f.hasLocation,
         priceMissing: !f.priceMarked && f.credits === '',
         posting: f.posting,
+        groupName: f.groupName,
     });
 }
 

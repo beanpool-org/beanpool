@@ -6,6 +6,11 @@
  *   kind, and an edit, x way of leaving x answer. What only the page's form holds is told at once, and never again after.
  * - AUDIENCE: words written for a group never stand in a form set to Everyone unless the member set it so. Every kind x who it
  *   was for x way of leaving x way back; every answer the groups' list can give; and every way the page empties the form.
+ * - SENT: the post goes to exactly who the Who sees it row showed as the button was pressed (DESIGN-market-small-screens-2612
+ *   §5.4). Read off what is sent, never off the form's state: every kind x every answer the row can show x every way to it; a
+ *   group left or closed meanwhile; a member of no group; an event's Copy and Edit; a photo that is ready late.
+ * - HOST AND AUDIENCE: after any refusal, reload, lost role, closed group or lost connection, the next press sends exactly the host
+ *   and the audience the form shows, or nothing. Who hosts x how the form was opened x what changed under it.
  * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
  *   location after each thing that can happen to the pin first.
  * - PRESSES: a live button whose press is refused goes to the first field that is wrong.
@@ -21,6 +26,7 @@ import * as api from '../lib/api';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { readComposerPost } from '../lib/composer-draft';
 import { linkForumThing } from '../lib/forum';
+import { pickedPostPhotos } from '../components/PostPhotoPicker';
 import { LOST_ANSWER_WORDS } from '@beanpool/core';
 
 vi.mock('leaflet.markercluster', () => ({}));
@@ -759,28 +765,27 @@ describe('PRESSES: a live button that is refused goes to the first field that is
 /** Two groups; the words are written for the second, so a form that falls back to the first in the list is seen to. */
 const CREW = { id: 'g1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' };
 const CHOIR = { id: 'g2', name: 'Choir', viewerRole: 'member', viewerStatus: 'active' };
+/** The Who sees it row, which one answer it shows ('ask' while it shows none), and the member's pick on it. */
+const whoRow = () => within(form()).queryByLabelText('Who sees it') as HTMLSelectElement | null;
+const whoSees = () => { const row = whoRow(); return !row ? 'no row' : row.value === '' ? 'ask' : row.selectedOptions[0].textContent!; };
+async function choose(who: string) {
+    const option = [...whoRow()!.options].find(o => o.textContent === who && !o.disabled);
+    expect(option, who).toBeTruthy();
+    await act(async () => { fireEvent.change(whoRow()!, { target: { value: option!.value } }); });
+}
 const HELD_WORDS = 'This may have been written for a group only. Pick who can see it before you post.';
 
 describe('AUDIENCE: words written for a group never stand in a form set to Everyone, unless the member set it so', () => {
     const groups = (list: unknown[]) => vi.spyOn(api, 'getGroups').mockResolvedValue(list as any);
-    const everyone = () => btn('🌍 Everyone (Public)');
-    const group = () => [...form().querySelectorAll('button')].find(b => b.textContent!.startsWith('👥 Group')) ?? null;
-    const pressed = (el: HTMLElement | null) => el?.getAttribute('aria-pressed') === 'true';
     const held = () => within(form()).queryByTestId('audience-held');
     const chooser = async () => { if (submit()) await press(btn('Back')); };
     const toKind = async (kind: Kind) => { await chooser(); await press(btn(KIND_BUTTON[kind])); };
     async function forChoir() {
-        await waitFor(() => expect(group()).toBeTruthy());
-        await press(group()!);
-        await act(async () => { fireEvent.change(within(form()).getByDisplayValue('Garden Crew'), { target: { value: 'g2' } }); });
-        expect(within(form()).getByText('Only Choir can see this')).toBeTruthy();
+        await waitFor(() => expect(whoRow()).toBeTruthy());
+        await choose('Choir');
+        expect(sees()).toBe('Choir');
     }
-    /** Who the form says will see it: exactly one answer, or the question. */
-    function sees() {
-        if (held()) { expect(pressed(everyone()) || pressed(group())).toBe(false); return 'ask'; }
-        if (pressed(everyone())) { expect(pressed(group())).toBe(false); return 'Everyone'; }
-        return /Only (.+) can see this/.exec(form().textContent!)?.[1] ?? 'nobody said';
-    }
+    const sees = () => { const shown = whoSees(); expect(shown === 'ask').toBe(!!held()); return shown; };
     /** What a post went out for. */
     const sentFor = (body: any) => (body.audienceScope === 'group' ? body.targetGroupId : body.audienceScope);
     const written = (kind: Kind) => box(TITLE_BOX[kind])!.value;
@@ -893,7 +898,7 @@ describe('AUDIENCE: words written for a group never stand in a form set to Every
         // Kept again as it stands, it is still not Everyone's.
         await act(async () => { window.dispatchEvent(new Event('pagehide')); });
         expect(readComposerPost(ME.publicKey)?.audience?.scope).toBe('group');
-        await press(everyone());
+        await choose('Everyone');
         expect(sees()).toBe('Everyone');
         await press(submit()!);
         expect(create.mock.calls.map(c => sentFor(c[0]))).toEqual(['public']);
@@ -911,7 +916,7 @@ describe('AUDIENCE: words written for a group never stand in a form set to Every
         await act(async () => { render(<MapPage identity={ME} />); });
         await plus();
         expect(sees()).toBe('ask');
-        await press(group()!);
+        await choose('Garden Crew');
         expect(sees()).toBe('Garden Crew');
         await fill('offer', 'Lemons');
         await press(submit()!);
@@ -1028,9 +1033,413 @@ describe('AUDIENCE: words written for a group never stand in a form set to Every
 
     it('only the member turns a form from a group: the page goes through audienceBecomes', () => {
         const source = fs.readFileSync(path.join(__dirname, 'MapPage.tsx'), 'utf8');
-        const sets = source.split('\n').filter(line => /\bsetAudience\(/.test(line)).map(line => line.trim());
-        // audienceBecomes itself; the ✕, which only marks it put away; Everyone, Group and which group; and an event's Post as.
-        expect(sets).toHaveLength(7);
-        expect(sets.filter(line => line.includes('EVERYONE')), "the Everyone button, and an enterprise's event").toHaveLength(2);
+        const calls = (name: string) => source.split('\n').filter(line => new RegExp(`(?<!function )\\b${name}\\(`).test(line)).map(line => line.trim());
+        // audienceBecomes itself, chooseAudience itself, and the ✕, which only marks it put away.
+        expect(calls('setAudience')).toEqual(['setAudience(next);', 'setAudience(next);', 'else setAudience({ ...audience, kept: true });']);
+        // The member's own choices: the row; an event's Post as, for a group and for an enterprise.
+        const chosen = calls('chooseAudience');
+        expect(chosen).toHaveLength(3);
+        expect(chosen.filter(line => line.includes('EVERYONE')), "the row's Everyone, and an enterprise's event").toHaveLength(2);
+    });
+});
+
+describe('SENT: a post goes to exactly who the row showed when the button was pressed', () => {
+    const NAME: Record<string, string> = { g1: 'Garden Crew', g2: 'Choir' };
+    const WHO = ['Everyone', 'Garden Crew', 'Choir'] as const;
+    type Who = (typeof WHO)[number];
+    /** Who a request is for, read as the node reads it: Everyone only when it says so and names no group. */
+    const sentTo = (body: any) => (body.audienceScope === 'group' && NAME[body.targetGroupId]) || (body.audienceScope === 'public' && !('targetGroupId' in body) && 'Everyone') || `unclear: ${body.audienceScope} ${body.targetGroupId}`;
+    const groups = (list: unknown[]) => vi.spyOn(api, 'getGroups').mockResolvedValue(list as any);
+    /** Every post asked of the node, with its answers in turn: true for one that lands (and once they run out), or the refusal. */
+    function node(...answers: Array<true | Error>) {
+        const bodies: any[] = [];
+        vi.spyOn(api, 'createMarketplacePost').mockImplementation(async (body) => {
+            bodies.push(body);
+            const next = answers.shift() ?? true;
+            if (next !== true) throw next;
+            return { success: true, post: { id: `p${bodies.length}` } } as any;
+        });
+        return bodies;
+    }
+    const REFUSED = () => Object.assign(new Error('You must be an active member of the target group.'), { status: 403 });
+    /** Presses the button, and holds what went to what the row (and, for a group, the button) said. */
+    async function post(bodies: any[], who: Who) {
+        const shown = whoSees();
+        expect(shown === 'no row' ? 'Everyone' : shown).toBe(who);
+        if (who === 'Everyone') expect(submit()!.textContent).not.toMatch(/Garden Crew|Choir/);
+        else expect(submit()).toHaveTextContent(new RegExp(` to ${who}$`));
+        const before = bodies.length;
+        await press(submit()!);
+        expect(bodies.slice(before).map(sentTo)).toEqual([who]);
+    }
+    const props = { identity: ME, onNavigate: vi.fn() };
+    let page!: ReturnType<typeof render>;
+    const show = async (door: object = {}) => { await act(async () => { page = render(<MapPage {...props} {...door} />); }); };
+    const again = async (door: object) => { await act(async () => { page.rerender(<MapPage {...props} {...door} />); }); };
+    const crewDoor = { openNewPost: true, initialGroupId: 'g1' };
+    const listed = () => waitFor(() => expect(whoRow()).toBeTruthy());
+
+    /** Every way to a filled form: the kinds it can carry, who it can be for, and the steps. */
+    const WAYS_TO: Array<[string, { kinds?: Kind[]; who?: Who[]; go: (kind: Kind, who: Who) => Promise<void> }]> = [
+        ['the +, picked on the row', { go: async (kind, who) => { await show(); await plus(); await pick(kind); await listed(); await choose(who); await fill(kind, 'Lemons'); } }],
+        ['the +, every answer tried first', { go: async (kind, who) => { await show(); await plus(); await fill(kind, 'Lemons'); await listed(); for (const w of [...WHO, who]) await choose(w); } }],
+        ['the +, picked under another kind', { go: async (kind, who) => { await show(); await plus(); await pick(kind === 'poll' ? 'offer' : 'poll'); await listed(); await choose(who); await press(btn('Back')); await fill(kind, 'Lemons'); } }],
+        ['a door without a group, the row left alone', { who: ['Everyone'], go: async (kind) => { await show({ openNewPost: true, initialPostType: kind }); await fill(kind, 'Lemons'); } }],
+        ['a door without a group, picked on the row', { go: async (kind, who) => { await show({ openNewPost: true, initialPostType: kind }); await listed(); await choose(who); await fill(kind, 'Lemons'); } }],
+        ["the group's own door, the row left alone", { who: ['Garden Crew'], go: async (kind) => { await show(crewDoor); await fill(kind, 'Lemons'); } }],
+        ["the group's own door, then picked on the row", { go: async (kind, who) => { await show(crewDoor); await pick(kind); await listed(); await choose(who); await fill(kind, 'Lemons'); } }],
+        ["the group's own door on a page already open on another audience", { who: ['Garden Crew'], go: async (kind) => { await show(); await plus(); await fill(kind, 'Limes'); await listed(); await choose('Choir'); await again(crewDoor); await fill(kind, 'Lemons'); } }],
+        ['an unfinished post, put away and opened again', { go: async (kind, who) => { await show(); await plus(); await fill(kind, 'Lemons'); await listed(); await choose(who); await CLOSE(); await plus(); await pick(kind); expect(box(TITLE_BOX[kind])!.value).toBe('Lemons'); await fill(kind, 'Lemons'); } }],
+        ['an unfinished post, back from another tab', { kinds: ['offer', 'need'], go: async (kind, who) => { await show(); await plus(); await fill(kind, 'Lemons'); await listed(); await choose(who); page.unmount(); await show(); await plus(); expect(box(TITLE_BOX[kind])!.value).toBe('Lemons'); await fill(kind, 'Lemons'); } }],
+        ["the group's unfinished post, back by the group's own door", { kinds: ['offer', 'need'], who: ['Garden Crew'], go: async (kind) => { await show(); await plus(); await fill(kind, 'Lemons'); await listed(); await choose('Garden Crew'); page.unmount(); await show(crewDoor); await screen.findByTestId('map-new-post-panel'); expect(box(TITLE_BOX[kind])?.value).toBe('Lemons'); await fill(kind, 'Lemons'); } }],
+        ["another's unfinished post, then the group's own door", { kinds: ['offer', 'need'], who: ['Garden Crew'], go: async (kind) => { await show(); await plus(); await fill(kind, 'Limes'); await listed(); await choose('Choir'); page.unmount(); await show(crewDoor); await fill(kind, 'Lemons'); } }],
+        ["started fresh from the group's own door", { kinds: ['offer', 'need'], who: ['Garden Crew'], go: async (kind) => { await show(); await plus(); await fill(kind, 'Limes'); await listed(); await choose('Garden Crew'); page.unmount(); await show(crewDoor); await press(await screen.findByRole('button', { name: 'Start fresh' })); expect(box(TITLE_BOX[kind])?.value ?? '').toBe(''); await fill(kind, 'Lemons'); } }],
+        ["an event's Copy, whoever the event was for", { kinds: ['event'], go: async (kind, who) => {
+            const id = who === 'Everyone' ? undefined : who === 'Choir' ? 'g2' : 'g1';
+            const source = { ...HOSTED, audienceScope: id ? 'group' : 'public', ...(id ? { targetGroupId: id } : {}) };
+            vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [source] : []) as any);
+            await show({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+            await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+            await fill(kind, 'Lemons');
+        } }],
+        ["an event's Copy, then picked on the row", { kinds: ['event'], go: async (kind, who) => {
+            vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, audienceScope: 'group', targetGroupId: 'g2' }] : []) as any);
+            await show({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+            await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+            await choose(who);
+            await fill(kind, 'Lemons');
+        } }],
+    ];
+    const ROWS = WAYS_TO.flatMap(([way, { kinds = KINDS, who = [...WHO], go }]) => kinds.flatMap(kind => who.map(w => ({ way, kind, who: w, go }))));
+    it.each(ROWS)('$kind for $who: $way', async ({ kind, who, go }) => {
+        groups([CREW, CHOIR]);
+        const bodies = node();
+        await go(kind, who);
+        await post(bodies, who);
+    });
+    it.each(ROWS)('$kind for $who: $way; the send fails, and is pressed again', async ({ kind, who, go }) => {
+        groups([CREW, CHOIR]);
+        const bodies = node(new TypeError('Failed to fetch'), REFUSED());
+        await go(kind, who);
+        for (let i = 0; i < 3; i++) await post(bodies, who);
+    });
+
+    // The group can't take the post any more, and the page learns it only by the node's refusal.
+    const GONE: Array<[string, unknown[]]> = [
+        ['left', [CREW]],
+        ['closed', [CREW, { ...CHOIR, closedAt: '2026-12-01T00:00:00Z' }]],
+        ['only watched now', [CREW, { ...CHOIR, viewerRole: 'observer' }]],
+        ['left, their only one', []],
+    ];
+    const MEANWHILE = GONE.flatMap(([why, list]) => KINDS.flatMap(kind => (list.length ? ['Everyone', 'Garden Crew'] as const : ['Everyone'] as const).map(then => ({ why, list, kind, then }))));
+    it.each(MEANWHILE)('$kind for Choir, $why meanwhile: refused, it asks and sends nothing until the member picks $then', async ({ list, kind, then }) => {
+        groups([CREW, CHOIR]);
+        const bodies = node(REFUSED());
+        await show();
+        await plus();
+        await fill(kind, 'Lemons');
+        await choose('Choir');
+        groups(list);
+        await post(bodies, 'Choir');
+        await waitFor(() => expect(whoSees()).toBe('ask'));
+        expect(within(form()).getByTestId('audience-held')).toHaveTextContent(HELD_WORDS);
+        expect(box(TITLE_BOX[kind])!.value, 'their words stay').toBe('Lemons');
+        await press(submit()!);
+        expect(bodies, 'asked: nothing goes').toHaveLength(1);
+        await choose(then);
+        await post(bodies, then);
+    });
+
+    it.each(KINDS)('%s from the door of a group that takes no post of theirs: it asks, and nothing goes', async (kind) => {
+        groups([CHOIR, { ...CREW, viewerRole: 'observer' }]);
+        const bodies = node();
+        await show(crewDoor);
+        await fill(kind, 'Lemons');
+        expect(whoSees()).toBe('ask');
+        await press(submit()!);
+        expect(bodies).toEqual([]);
+        await choose('Choir');
+        await post(bodies, 'Choir');
+    });
+
+    it.each(KINDS)("%s from the group's own door, before the list of groups answers: nothing is said and nothing goes; then it is the group's", async (kind) => {
+        let answer!: (list: unknown[]) => void;
+        vi.spyOn(api, 'getGroups').mockReturnValue(new Promise(resolve => { answer = resolve as any; }));
+        const bodies = node();
+        await show(crewDoor);
+        await fill(kind, 'Lemons');
+        expect(whoSees()).toBe('ask');
+        expect(within(form()).queryByTestId('audience-held')).toBeNull();
+        await press(submit()!);
+        expect(bodies).toEqual([]);
+        await act(async () => { answer([CREW, CHOIR]); });
+        await post(bodies, 'Garden Crew');
+    });
+
+    it.each(KINDS)('%s by a member of no group: no row, and it goes to Everyone', async (kind) => {
+        const bodies = node();
+        await show();
+        await plus();
+        await fill(kind, 'Lemons');
+        expect(whoRow()).toBeNull();
+        await post(bodies, 'Everyone');
+    });
+
+    it.each(['public', 'group'] as const)("an event's Edit (%s) shows no row and sends no audience: who sees it is fixed when it is made", async (audienceScope) => {
+        groups([CREW, CHOIR]);
+        const bodies = node();
+        const edit = vi.spyOn(api, 'updateMarketplacePost').mockResolvedValue({ success: true, post: HOSTED } as any);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, audienceScope, ...(audienceScope === 'group' ? { targetGroupId: 'g2' } : {}) }] : []) as any);
+        await show({ editEventPostId: HOSTED.id, onEditEventHandled: () => {} });
+        await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+        expect(whoRow()).toBeNull();
+        type(box(TITLE_BOX.event)!, 'Lemons');
+        await press(submit()!);
+        expect(edit).toHaveBeenCalledTimes(1);
+        expect(JSON.stringify(edit.mock.calls[0])).not.toMatch(/audience|targetGroup/i);
+        expect(bodies).toEqual([]);
+    });
+
+    it('a host picked for one audience never comes back with another: an enterprise is let go once a group is picked', async () => {
+        groups([CREW, { ...CHOIR, viewerRole: 'convenor' }]);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false, keeperOf: ['ent-1'] } as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [{ publicKey: 'ent-1', name: 'The hall' }] } as any);
+        const hosted = vi.spyOn(api, 'treasuryPostEvent').mockResolvedValue({ success: true, post: { id: 'e1' } } as any);
+        const bodies = node();
+        await show();
+        await plus();
+        await pick('event');
+        const host = () => within(form()).getByLabelText('Post as') as HTMLSelectElement;
+        await waitFor(() => expect(host()).toBeTruthy());
+        const hostIs = async (value: string) => { await act(async () => { fireEvent.change(host(), { target: { value } }); }); };
+        await hostIs('ent:ent-1');
+        await press(btn('Back'));
+        await pick('offer');
+        await choose('Garden Crew');
+        await choose('Everyone');
+        await press(btn('Back'));
+        await pick('event');
+        expect(host().value, 'the enterprise went with Everyone, and is not back').toBe('me');
+        await hostIs('group:g2');
+        expect(whoSees()).toBe('Choir');
+        await choose('Garden Crew');
+        expect(host().value).toBe('me');
+        await choose('Choir');
+        expect(host().value).toBe('me');
+        await choose('Everyone');
+        await fill('event', 'Lemons');
+        await post(bodies, 'Everyone');
+        expect(hosted).not.toHaveBeenCalled();
+    });
+
+    // ── HOST AND AUDIENCE (the review of #3549; the phone's table is who-sees-it-sent-render.test.ts) ──
+    const MINE = { ...CHOIR, viewerRole: 'convenor' };
+    const CHANGES: Record<string, { why: string; asks: boolean; now: () => void }> = {
+        nothing: { why: 'nothing changed', asks: false, now: () => {} },
+        closed: { why: 'Choir closed', asks: true, now: () => { groups([CREW, { ...MINE, closedAt: '2026-12-01T00:00:00Z' }]); } },
+        convenor: { why: 'they no longer convene Choir', asks: false, now: () => { groups([CREW, CHOIR]); } },
+        left: { why: 'they are no longer in Choir', asks: true, now: () => { groups([CREW]); } },
+        // The list read before stands until another is read.
+        offline: { why: 'no connection', asks: false, now: () => { vi.spyOn(api, 'getGroups').mockRejectedValue(new TypeError('Failed to fetch')); } },
+        keeper: { why: 'they no longer keep the hall', asks: false, now: () => { keeps([]); } },
+    };
+    const OF_CHOIR = ['nothing', 'closed', 'convenor', 'left', 'offline'];
+    const keeps = (keys: string[]) => {
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false, keeperOf: keys } as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: keys.map(publicKey => ({ publicKey, name: 'The hall' })) } as any);
+    };
+    const hostBox = () => within(form()).queryByLabelText('Post as') as HTMLSelectElement | null;
+    /** Who hosts, as Post as shows it; with nothing to pick, the member. */
+    const hostShown = () => hostBox()?.selectedOptions[0]?.textContent ?? 'Me';
+    const BY: Record<string, string> = { Me: 'me', Choir: 'me', 'The hall': 'ent-1', 'The enterprise': 'ent-1' };
+    /** Every post asked of the node, by the member or as an enterprise; each refused. */
+    function refusing() {
+        const sent: Array<[string, string]> = [];
+        vi.spyOn(api, 'createMarketplacePost').mockImplementation(async (body) => { sent.push(['me', sentTo(body)]); throw REFUSED(); });
+        vi.spyOn(api, 'treasuryPostEvent').mockImplementation(async (enterprise, body) => { sent.push([enterprise, sentTo(body)]); throw REFUSED(); });
+        return sent;
+    }
+    /** Presses the button: what goes is what the form shows, or nothing while it asks. */
+    async function tap(sent: Array<[string, string]>, kind: Kind) {
+        const [by, who] = [kind === 'event' ? hostShown() : 'Me', whoSees()];
+        const before = sent.length;
+        await press(submit()!);
+        expect(sent.slice(before), `the form: ${by}, ${who}`).toEqual(who === 'ask' ? [] : [[BY[by], who === 'no row' ? 'Everyone' : who]]);
+    }
+    /** From a filled form for `who`: the change, two presses the node refuses, then the member's own answers. */
+    async function throughTheChange(sent: Array<[string, string]>, kind: Kind, change: string, who: Who, reopen?: () => Promise<void>) {
+        const shows = who === 'Choir' && CHANGES[change].asks ? 'ask' : who;
+        expect(whoSees()).toBe(who);
+        CHANGES[change].now();
+        await tap(sent, kind);
+        await waitFor(() => expect(whoSees()).toBe(shows));
+        await tap(sent, kind);
+        if (reopen) { await reopen(); await tap(sent, kind); }
+        expect(whoSees(), 'nobody has picked since').toBe(shows);
+        if (shows === 'ask') expect(within(form()).getByTestId('audience-held')).toHaveTextContent(HELD_WORDS);
+        // Their own answer stands, also when the list turns round again under it: Choir is back, and theirs.
+        if (kind !== 'event' || BY[hostShown()] === 'me') {
+            await choose('Garden Crew');
+            groups([CREW, MINE]);
+            await tap(sent, kind);
+            await tap(sent, kind);
+            expect(whoSees()).toBe('Garden Crew');
+        }
+        await choose('Everyone');
+        await tap(sent, kind);
+        expect(whoSees()).toBe('Everyone');
+    }
+    /** An event's Copy, opened by its door. */
+    async function openCopy(of: object) {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, ...of }] : []) as any);
+        await show({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+        await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+    }
+    const COPIES: Record<string, { of: object; who: Who; host: string }> = {
+        'a Copy of their own for Everyone': { of: {}, who: 'Everyone', host: 'Me' },
+        "a Copy of Choir's": { of: { audienceScope: 'group', targetGroupId: 'g2' }, who: 'Choir', host: 'Choir' },
+        'a Copy of one for Garden Crew': { of: { audienceScope: 'group', targetGroupId: 'g1' }, who: 'Garden Crew', host: 'Me' },
+        "a Copy of the hall's": { of: { authorPublicKey: 'ent-1' }, who: 'Everyone', host: 'The hall' },
+    };
+    const EVENTS = ['new', ...Object.keys(COPIES)].flatMap(opened => ['left alone', 'Me', 'Choir', 'The hall'].flatMap(picked => {
+        const of = [COPIES[opened]?.host ?? 'Me', picked];
+        const changes = ['nothing', ...(of.includes('Choir') ? OF_CHOIR.slice(1) : []), ...(of.includes('The hall') ? ['keeper'] : [])];
+        return changes.map(change => ({ opened, picked, change, why: CHANGES[change].why }));
+    }));
+    it.each(EVENTS)('host and audience: an event, $opened, Post as $picked: $why', async ({ opened, picked, change }) => {
+        groups([CREW, MINE]);
+        keeps(['ent-1']);
+        const sent = refusing();
+        const copy = COPIES[opened];
+        if (copy) await openCopy(copy.of);
+        else { await show(); await plus(); await pick('event'); }
+        await waitFor(() => expect([...hostBox()!.options].map(o => o.textContent)).toEqual(['Me', 'The hall', 'Choir']));
+        await fill('event', 'Lemons');
+        if (picked !== 'left alone') await act(async () => { fireEvent.change(hostBox()!, { target: { value: [...hostBox()!.options].find(o => o.textContent === picked)!.value } }); });
+        const as = picked === 'left alone' ? copy?.host ?? 'Me' : picked;
+        expect(hostShown()).toBe(as);
+        const who = as === 'Choir' ? 'Choir' : as === 'The hall' ? 'Everyone' : copy?.who ?? 'Everyone';
+        // Put away and opened again with its words. A Copy put away is gone.
+        await throughTheChange(sent, 'event', change, who, copy ? undefined : async () => { await CLOSE(); await plus(); await pick('event'); await fill('event', 'Lemons'); });
+    });
+
+    it.each([['before the lists of theirs answer', null], ['once they no longer keep it', []]] as const)("host and audience: a Copy of the hall's, sent %s: Post as names the enterprise it goes out from", async (_when, keys) => {
+        if (keys) keeps([...keys]);
+        else vi.spyOn(api, 'getBalance').mockReturnValue(new Promise(() => {}));
+        const sent = refusing();
+        await openCopy({ authorPublicKey: 'ent-1' });
+        await fill('event', 'Lemons');
+        expect(hostShown()).toBe('The enterprise');
+        await tap(sent, 'event');
+        await tap(sent, 'event');
+        expect(sent).toHaveLength(2);
+        await act(async () => { fireEvent.change(hostBox()!, { target: { value: 'me' } }); });
+        await tap(sent, 'event');
+        expect(sent.at(-1)).toEqual(['me', 'Everyone']);
+    });
+
+    const LISTINGS = [['offer', 'new'], ['offer', 'a kept draft'], ['offer', "the List sheet's"], ['need', 'new'], ['need', 'a kept draft'], ['poll', 'new']] as Array<[Kind, string]>;
+    it.each(LISTINGS.flatMap(([kind, opened]) => OF_CHOIR.map(change => ({ kind, opened, change, why: CHANGES[change].why }))))('host and audience: $kind for Choir, $opened: $why', async ({ kind, opened, change }) => {
+        groups([CREW, MINE]);
+        const sent = refusing();
+        if (opened === "the List sheet's") await show({ openDraft: { type: 'offer', title: 'Lemons', description: 'A box', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false } });
+        else { await show(); await plus(); }
+        await fill(kind, 'Lemons');
+        await listed();
+        await choose('Choir');
+        if (opened === 'a kept draft') { page.unmount(); await show(); await plus(); expect(box(TITLE_BOX[kind])!.value).toBe('Lemons'); await fill(kind, 'Lemons'); await listed(); }
+        await throughTheChange(sent, kind, change, 'Choir');
+    });
+
+    // A tool's Offer ticked for the shop, then for a group: the tick's place says why it isn't going in, it goes without the shop, and
+    // the next Offer is no part of it (the phone's half: shop-composer-offer.test.ts).
+    it("an Offer ticked for the shop, then for a group: says why it doesn't go in, and the next Offer has no shop left over", async () => {
+        const SAYS = "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.";
+        groups([CREW, CHOIR]);
+        vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/api/shops/mine')
+            ? { ok: true, status: 200, json: async () => ({ shop: { id: 'shop-1', name: 'Wren', ownerName: 'Wren', ownerPublicKey: ME.publicKey, category: 'tools', counts: { things: 1, available: 1, toBorrow: 0, toBuy: 1, out: 0, newThisWeek: 0 }, paused: false, backOn: null, photoUrl: null } }) }
+            : { ok: false, status: 404, json: async () => ({}) }));
+        try {
+            const bodies = node();
+            await show({ openDraft: { type: 'offer', title: 'Lemons', description: 'A box', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, shop: true } });
+            await fill('offer', 'Lemons');
+            const tick = () => within(form()).queryByTestId('composer-shop-toggle');
+            const note = () => within(form()).queryByTestId('composer-shop-group-note');
+            await waitFor(() => expect(tick()).toHaveAttribute('aria-checked', 'true'));
+            await listed();
+            expect(note()).toBeNull();
+            await choose('Choir');
+            expect([tick(), note()?.textContent]).toEqual([null, SAYS]);
+            await choose('Everyone');
+            expect(note()).toBeNull();
+            expect(tick(), 'as they left it').toHaveAttribute('aria-checked', 'true');
+            // Unticked: nothing was asked for, so nothing is said.
+            await press(tick()!);
+            await choose('Choir');
+            expect(note()).toBeNull();
+            await choose('Everyone');
+            await press(tick()!);
+            await choose('Choir');
+            await post(bodies, 'Choir');
+            expect(bodies[0]).not.toHaveProperty('shopId');
+            await plus();
+            await fill('offer', 'Limes');
+            expect([tick(), note()]).toEqual([null, null]);
+            await post(bodies, 'Everyone');
+            expect(bodies[1]).not.toHaveProperty('shopId');
+        } finally { vi.unstubAllGlobals(); }
+    });
+
+    it.each(Object.keys(CHANGES))("host and audience: an event's Edit, saved again after a refusal (%s): neither is ever sent", async (change) => {
+        groups([CREW, MINE]);
+        keeps(['ent-1']);
+        const edit = vi.spyOn(api, 'updateMarketplacePost').mockRejectedValueOnce(REFUSED()).mockResolvedValue({ success: true, post: HOSTED } as any);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, audienceScope: 'group', targetGroupId: 'g2' }] : []) as any);
+        await show({ editEventPostId: HOSTED.id, onEditEventHandled: () => {} });
+        await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+        type(box(TITLE_BOX.event)!, 'Lemons');
+        CHANGES[change].now();
+        await press(submit()!);
+        expect([whoSees(), hostBox()]).toEqual(['no row', null]);
+        await press(submit()!);
+        expect(edit).toHaveBeenCalledTimes(2);
+        expect(JSON.stringify(edit.mock.calls.map(c => c[2]))).not.toMatch(/audience|targetGroup|author|ent-1|g2/i);
+    });
+
+    // A photo still being prepared as the form changes hands: `then` is the form it finds when it is ready.
+    const PHOTO = 'data:image/jpeg;base64,LATE';
+    const LATE: Array<[string, Who, boolean, () => Promise<void>]> = [
+        ['✕, then the group’s own door', 'Everyone', false, async () => { await CLOSE(); await again(crewDoor); }],
+        ['✕, then the +, then Everyone picked', 'Choir', false, async () => { await CLOSE(); await plus(); await choose('Everyone'); }],
+        ['✕, then the group’s own door, the post for another group', 'Choir', false, async () => { await CLOSE(); await again(crewDoor); }],
+        ['the group’s own door over the open form', 'Everyone', false, async () => { await again(crewDoor); }],
+        ['✕, then the +', 'Choir', true, async () => { await CLOSE(); await plus(); }],
+        ['✕, then its own door', 'Garden Crew', true, async () => { await CLOSE(); await again(crewDoor); }],
+        ['the row changed in the open form', 'Everyone', true, async () => { await choose('Choir'); }],
+    ];
+    it.each(LATE)('a photo picked in a form for its audience and ready late, after %s (it was for %s): in the form is %s', async (_what, who, lands, then) => {
+        groups([CREW, CHOIR]);
+        await show();
+        await plus();
+        await pick('offer');
+        await listed();
+        await choose(who);
+        type(box(TITLE_BOX.offer)!, 'Lemons');
+        let ready!: () => void;
+        vi.mocked(pickedPostPhotos).mockReturnValueOnce(new Promise(resolve => { ready = () => resolve({ photos: [PHOTO], leftOut: 0 }); }));
+        await act(async () => { fireEvent.change(form().querySelector('input[type="file"]')!, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } }); });
+        await then();
+        await act(async () => { ready(); });
+        expect(!!screen.queryByAltText('photo 1')).toBe(lands);
+        await act(async () => { window.dispatchEvent(new Event('pagehide')); });
+        const kept = readComposerPost(ME.publicKey);
+        if (kept?.photos.includes(PHOTO)) expect(lands).toBe(true);
+    });
+
+    it("a listing also asked for on the global community never goes there once it is a group's", async () => {
+        const source = fs.readFileSync(path.join(__dirname, 'MapPage.tsx'), 'utf8');
+        const sends = source.split('\n').filter(line => /void showEventOnGlobal\(/.test(line)).map(line => line.trim());
+        expect(sends).toHaveLength(2);
+        for (const line of sends) expect(line).toMatch(/^if \(alsoOnGlobal && (sent\.)?audienceScope === 'public' && /);
     });
 });

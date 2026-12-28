@@ -4863,9 +4863,7 @@
   "WHO CAN SEE IT": "ΠΟΙΟΣ ΜΠΟΡΕΙ ΝΑ ΤΟ ΔΕΙ",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Το ποιος μπορεί να το δει και ποιος το διοργανώνει παραμένουν όπως έχουν.",
   "POST AS": "ΔΗΜΟΣΙΕΥΣΗ ΩΣ",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Μόνο μέλη της ομάδας {name}, επειδή η ομάδα διοργανώνει.",
   "{name} hosts for the whole community, so this event is not group-only.": "Η ομάδα {name} διοργανώνει για όλη την κοινότητα, οπότε αυτή η εκδήλωση δεν είναι μόνο για την ομάδα.",
-  "This community": "Αυτή η κοινότητα",
   "Add a sign-in": "Προσθήκη σύνδεσης",
   "Show my 12 words": "Εμφάνιση των 12 λέξεών μου",
   "I still have my 12 words": "Έχω ακόμα τις 12 λέξεις μου",
@@ -7120,5 +7118,6 @@
   "Sent\u0004message status": "Απεστάλη",
   "What things usually cost here": "Τι κοστίζουν συνήθως τα πράγματα εδώ",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "Η αναφορά σας δεν στάλθηκε ακόμη. Αυτό το τηλέφωνο συνεχίζει να προσπαθεί για 7 ημέρες.",
-  "Your report has not gone yet. This phone keeps trying until it does.": "Η αναφορά σας δεν στάλθηκε ακόμη. Αυτό το τηλέφωνο συνεχίζει να προσπαθεί μέχρι να σταλεί."
+  "Your report has not gone yet. This phone keeps trying until it does.": "Η αναφορά σας δεν στάλθηκε ακόμη. Αυτό το τηλέφωνο συνεχίζει να προσπαθεί μέχρι να σταλεί.",
+  "the group": "η ομάδα"
 }

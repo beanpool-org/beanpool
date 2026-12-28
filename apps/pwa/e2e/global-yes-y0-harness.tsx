@@ -53,7 +53,7 @@ function Card() {
                 <div data-testid="card" className="mt-2 mb-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-900/40">
                     <p dir="auto" className="m-0 font-semibold text-sm text-text-primary break-words">{t('🎉 {name} said yes.', { name })}</p>
                     <p dir="auto" className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words">
-                        {t('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join. Your 12 words are under Settings → Show my 12 words.')}
+                        {t('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join. Your 12 words are under Settings → Your way back in.')}
                     </p>
                     <div className="mt-2">
                         <a href={`${url}/app?door=signin`} target="_blank" rel="noopener noreferrer"

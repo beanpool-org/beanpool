@@ -13,10 +13,11 @@
  * An Offer the composer posts here while the choice waits, that it doesn't know as its own (changed past knowing, or
  * another Offer after "Start fresh"), or its own past the day, goes up outside the shop, and the member is told so once it
  * is up ({@link sayOutsideShop}), never left to find out; the choice is then forgotten, since the composer's one draft
- * has gone with that post. In the shop, createPost forgets it too. No network here, so utils/db.ts can import it.
+ * has gone with that post. So does one for a group (the form's Who sees it), its own or not: a shop shows only what everyone
+ * can see, and the member is told that. In the shop, createPost forgets it too. No network here, so utils/db.ts can import it.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { t } from '@beanpool/core';
+import { AUDIENCE_WORDS, t } from '@beanpool/core';
 import { showAppAlert } from './app-alert';
 
 export const SHOP_CHOICE_KEY = 'beanpool_offer_shop_choice';
@@ -94,19 +95,20 @@ function isItsOffer(c: Partial<ShopChoice>, post: ComposerPost): boolean {
  * - `shop`: it is the choice's Offer, for everyone, within the day: it goes in the member's shop
  * - `say`: an Offer for everyone here goes up outside the shop while the choice waited (one it doesn't know as its own),
  *   or its own Offer past the day: the member is told, and the choice forgotten
- * - `none`: nothing to do or say: no choice, another community's, a Need, a group's or one person's Offer (another form
- *   posts those, never the sheet's composer), or a choice past its day and an Offer that isn't its own
+ * - `group`: the same, for a group (the composer's Who sees it): told that a shop shows only what everyone can see
+ * - `none`: nothing to do or say: no choice, another community's, a Need, one person's Offer (no composer posts those), or a
+ *   choice past its day and an Offer that isn't its own
  */
-export function shopChoiceFor(choice: unknown, post: ComposerPost, anchorUrl: string | null, now: number): 'shop' | 'say' | 'none' {
+export function shopChoiceFor(choice: unknown, post: ComposerPost, anchorUrl: string | null, now: number): 'shop' | 'say' | 'group' | 'none' {
     if (!choice || typeof choice !== 'object') return 'none';
     const c = choice as Partial<ShopChoice>;
     if (typeof c.title !== 'string' || !c.title.trim() || typeof c.savedAt !== 'number' || !Number.isFinite(c.savedAt)) return 'none';
     if ((c.anchorUrl ?? null) !== (anchorUrl ?? null) || post.type !== 'offer') return 'none';
-    const scope = post.audienceScope ?? post.audience_scope;
-    if (scope !== undefined && scope !== null && scope !== 'public') return 'none';
-    if (post.targetGroupId || post.target_group_id || post.targetPubkey || post.target_pubkey) return 'none';
+    if (post.targetPubkey || post.target_pubkey) return 'none';
     const waiting = now >= c.savedAt && now - c.savedAt <= SHOP_CHOICE_HOLDS_MS;
     const its = isItsOffer(c, post);
+    const scope = post.audienceScope ?? post.audience_scope ?? 'public';
+    if (scope !== 'public' || post.targetGroupId || post.target_group_id) return its || waiting ? 'group' : 'none';
     if (its && waiting) return 'shop';
     return its || waiting ? 'say' : 'none';
 }
@@ -134,10 +136,13 @@ export async function clearShopChoice(): Promise<void> {
     try { await AsyncStorage.removeItem(SHOP_CHOICE_KEY); } catch { /* nothing to forget */ }
 }
 
-/** Tells the member an Offer is up outside their shop while the List sheet's choice waited for it, and how to put it in. */
-export function sayOutsideShop(title: string): void {
+/**
+ * Tells the member an Offer is up outside their shop while the List sheet's choice waited for it: how to put it in, or, for a
+ * group's, why it can't go in.
+ */
+export function sayOutsideShop(title: string, forGroup = false): void {
     showAppAlert(
         t('Not in your shop'),
-        t('“{title}” is up, but not in your shop. To put it in, open it, tap Edit Post and tick Put this in your shop.', { title }, 'after an Offer is posted; Edit Post and Put this in your shop are the names of a button and a checkbox'),
+        forGroup ? t(AUDIENCE_WORDS.notInShop) : t('“{title}” is up, but not in your shop. To put it in, open it, tap Edit Post and tick Put this in your shop.', { title }, 'after an Offer is posted; Edit Post and Put this in your shop are the names of a button and a checkbox'),
     );
 }

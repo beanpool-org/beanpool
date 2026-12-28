@@ -4799,9 +4799,7 @@
   "WHO CAN SEE IT": "谁可见",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} 可见范围与主办者将保持不变。",
   "POST AS": "发布身份",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 仅 {name} 成员可见，因为是由该群组主办。",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} 面向全社区主办，因此此活动并非仅群组可见。",
-  "This community": "本社区",
   "No identity found.": "未找到身份凭据。",
   "Could not save your RSVP": "无法保存你的报名",
   "Could not save your reminder": "无法保存你的提醒",
@@ -6866,5 +6864,6 @@
   "Sent\u0004message status": "已发送",
   "What things usually cost here": "这里的东西通常什么价",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "你的举报尚未发出。此手机会在 7 天内持续重试。",
-  "Your report has not gone yet. This phone keeps trying until it does.": "你的举报尚未发出。此手机会一直重试，直到发出为止。"
+  "Your report has not gone yet. This phone keeps trying until it does.": "你的举报尚未发出。此手机会一直重试，直到发出为止。",
+  "the group": "该群组"
 }

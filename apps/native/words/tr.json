@@ -4877,9 +4877,7 @@
   "WHO CAN SEE IT": "KİMLER GÖREBİLİR",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Kimlerin görebileceği ve ev sahibinin kim olduğu aynı kalır.",
   "POST AS": "FARKLI PAYLAŞ",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Yalnızca {name} üyeleri, çünkü grup ev sahipliği yapıyor.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} tüm topluluk için ev sahipliği yapıyor, bu yüzden bu etkinlik yalnızca gruba özel değildir.",
-  "This community": "Bu topluluk",
   "Add a sign-in": "Oturum açma yöntemi ekle",
   "Show my 12 words": "12 kelimemi göster",
   "I still have my 12 words": "12 kelimem hâlâ duruyor",
@@ -7120,5 +7118,6 @@
   "More · {n} ▾": "Daha fazla · {n} ▾",
   "More ▾": "Daha fazla ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Bildirimin henüz gitmedi. Bu telefon gidene kadar denemeye devam eder.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Bildirimin henüz gitmedi. Bu telefon 7 gün boyunca denemeye devam eder."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Bildirimin henüz gitmedi. Bu telefon 7 gün boyunca denemeye devam eder.",
+  "the group": "grup"
 }

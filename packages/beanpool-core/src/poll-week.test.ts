@@ -42,6 +42,6 @@ describe('pollWeekNotice', () => {
 
 describe('pollWeekGroupNote', () => {
     it('says a poll for one of the member\'s groups is still open to them, and points at the Group choice', () => {
-        expect(pollWeekGroupNote()).toBe('You can still start a poll for one of your groups. Choose Group above.');
+        expect(pollWeekGroupNote()).toBe('You can still start a poll for one of your groups. Pick the group above.');
     });
 });

@@ -34,7 +34,6 @@ export function MyKeyCodeCard({ publicKey }: { publicKey?: string | null }): Rea
         <section
             data-testid="my-key-code"
             aria-labelledby="my-key-code-title"
-            className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800"
         >
             <h3 id="my-key-code-title" className="m-0 text-[15px] font-bold text-nature-900 dark:text-white">
                 <span aria-hidden="true">🔢 </span>{t('My key code')}

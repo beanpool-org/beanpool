@@ -53,7 +53,7 @@ interface Props {
     adminsHalf?: { since: string | null } | null;
     /** Whether this browser holds the 12 words. */
     hasWords: boolean;
-    /** Show the 12 words (Settings' View Recovery Phrase). */
+    /** Show the 12 words, on the screen this is on. */
     onShowWords: () => void;
     /** After a removal: read the server's list again. */
     onChanged: () => void;

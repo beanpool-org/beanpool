@@ -34,13 +34,13 @@ vi.mock('@beanpool/core', async (importOriginal) => {
 import { WebJoin, type JoinedResult } from './WebJoin';
 import {
     generateIdentity,
-    loadIdentity,
     loadPendingJoin,
     savePendingJoin,
     PENDING_JOIN_TTL_MS,
     type BeanPoolIdentity,
     type PendingJoin,
 } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { readAuthReturn, resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB, type MemoryIndexedDB } from '../lib/memory-indexeddb';
 
@@ -133,7 +133,7 @@ describe('the copy goes with the join', () => {
         expect(sent.body.recovery.shares).toHaveLength(1);
         expect(onJoined.mock.calls[0][0].recovery).toEqual({ enrolled: true, provider: 'google' });
         expect(await loadPendingJoin()).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 
     it('the node let the member in but could not store the copy: in, and not connected', async () => {
@@ -145,7 +145,7 @@ describe('the copy goes with the join', () => {
         // Nothing is shown about it; the reason goes to the log.
         expect(screen.queryByTestId('join-notice')).toBeNull();
         expect(vi.mocked(console.warn).mock.calls.flat().join(' ')).toContain('The recovery keeper could not be stored.');
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(await loadPendingJoin()).toBeNull();
     });
 
@@ -179,7 +179,7 @@ describe('a copy is never what keeps somebody out', () => {
         expect(sent.pendingAtSend).toMatchObject({ identity: { publicKey: identity.publicKey }, nonce: null, sentAt: expect.any(Number) });
         expect(sent.pendingAtSend).not.toHaveProperty('earlierSentAt');
         expect(onJoined.mock.calls[0][0]).toMatchObject({ recovery: null, restored: false });
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(await loadPendingJoin()).toBeNull();
     });
 
@@ -196,7 +196,7 @@ describe('a copy is never what keeps somebody out', () => {
         // Released through identity.ts's one guarded place (a definite refusal, then "not a member"), kept for an hour.
         await waitFor(async () => expect(await loadPendingJoin()).toMatchObject({ identity: { publicKey: identity.publicKey } }));
         expect((await loadPendingJoin())?.expiresAt).toBeGreaterThan(Date.now() + PENDING_JOIN_TTL_MS);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('the node cannot read the copy (400 recovery_invalid): the same sign-in goes again without it, once, and the member is in', async () => {
@@ -219,7 +219,7 @@ describe('a copy is never what keeps somebody out', () => {
         expect(second.pendingAtSend).toMatchObject({ sentAt: expect.any(Number), earlierSentAt: first.pendingAtSend!.sentAt });
         expect(onJoined.mock.calls[0][0].recovery).toBeNull();
         expect(screen.queryByTestId('join-notice')).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(await loadPendingJoin()).toBeNull();
     });
 

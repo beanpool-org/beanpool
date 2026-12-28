@@ -9,6 +9,7 @@
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { loadIdentity, type BeanPoolIdentity } from './lib/identity';
+import { withoutWords } from './lib/without-words';
 import { beginAccountEpoch } from './lib/account-epoch';
 import { openWithNodeName } from './lib/member-name';
 import { connectToAnchor, onSyncActivity } from './lib/sync';
@@ -255,7 +256,10 @@ function AppScreens() {
     // Every screen reads the new words the moment the language changes (lib/language.ts): App re-renders, and so does all of it.
     const [lang] = useLanguage();
     const deleteUp = !!useDeleteRun();
-    const [identity, setIdentity] = useState<BeanPoolIdentity | null>(null);
+    // The app holds the account without its 12 words, one just made or brought back too: they are read at the tap that asks for
+    // them (lib/without-words.ts, lib/identity.ts getMnemonic).
+    const [identity, holdIdentity] = useState<BeanPoolIdentity | null>(null);
+    const setIdentity = useCallback((account: BeanPoolIdentity | null) => holdIdentity(account && withoutWords(account)), []);
     const [loading, setLoading] = useState(true);
     /*
      * Waiting to be let in (DESIGN-shared-listing-door-fable.md §2.1, slice A1): the key this browser made when it asked
@@ -265,7 +269,8 @@ function AppScreens() {
      * own status. `knockYes`: a member said yes, and the welcome page redeems it with this key; `waitingDoor`: the
      * welcome page's invite form, which joins with this key too.
      */
-    const [waitingKey, setWaitingKey] = useState<BeanPoolIdentity | null>(null);
+    const [waitingKey, holdWaitingKey] = useState<BeanPoolIdentity | null>(null);
+    const setWaitingKey = useCallback((account: BeanPoolIdentity | null) => holdWaitingKey(account && withoutWords(account)), []);
     const [knockYes, setKnockYes] = useState<{ invite: string; name: string } | null>(null);
     const [waitingDoor, setWaitingDoor] = useState<'invite' | null>(null);
     /*
@@ -332,7 +337,7 @@ function AppScreens() {
     // so if they have all been answered by now, rather than showing nothing.
     const [peopleFromNotice, setPeopleFromNotice] = useState(false);
     const [showSettings, setShowSettings] = useState(false);
-    const [settingsInitialMode, setSettingsInitialMode] = useState<'menu' | 'profile' | 'seed' | 'guide' | 'area'>('menu');
+    const [settingsInitialMode, setSettingsInitialMode] = useState<'menu' | 'profile' | 'way-back' | 'guide' | 'area'>('menu');
     // The guide page Settings opens at (Home's Tips card, Read more); null: the guide's front page.
     const [settingsGuidePage, setSettingsGuidePage] = useState<string | null>(null);
     // A sign-in added to an account made with 12 words (lib/link-signin.ts): what came of it, said in Settings.
@@ -340,8 +345,8 @@ function AppScreens() {
     // "Check now" on the owners' 12-words prompt opens Settings with that card open; closing Settings resets it.
     const [ownerWordsOpen, setOwnerWordsOpen] = useState(false);
     useEffect(() => { if (!showSettings) setOwnerWordsOpen(false); }, [showSettings]);
-    // Where Settings opens is for that one open ("See my 12 words" → the words, Edit profile → the profile): closing
-    // Settings, by any way, sets it back, so the next open from the header is the menu, never the 12 words on screen.
+    // Where Settings opens is for that one open ("Show my 12 words" → Your way back in, Edit profile → the profile): closing
+    // Settings, by any way, sets it back, so the next open from the header is the menu.
     useEffect(() => { if (!showSettings) { setSettingsInitialMode('menu'); setSettingsGuidePage(null); } }, [showSettings]);
 
     // ── The tour (DESIGN-getting-started-fable.md §2) and the "?" (§4) ──
@@ -1762,6 +1767,7 @@ function AppScreens() {
                                 initialGuidePage={settingsGuidePage}
                                 linkResult={linkResult}
                                 openOwnerWordsCheck={ownerWordsOpen}
+                                covered={pageOver || helpOpen}
                                 onReRunSetup={() => { setShowSettings(false); setShowProfileSetup(true); }}
                                 nodeVersion={communityHealth?.version?.trim() || undefined}
                             />
@@ -1841,7 +1847,7 @@ function AppScreens() {
                                     onAddCardTaken={clearAddHomeCard}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
                                     onComposer={openComposerFromTool}
-                                    onSeeWords={() => { setSettingsInitialMode('seed'); setShowSettings(true); }}
+                                    onSeeWords={() => { setSettingsInitialMode('way-back'); setShowSettings(true); }}
                                     askedCommunity={askedCommunity}
                                     onAskedCommunitySeen={clearAskedCommunity}
                                     knockRow={knockRow}

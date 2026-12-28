@@ -12,7 +12,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { App } from './App';
 import * as api from './lib/api';
-import { generateIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from './lib/identity';
+import { generateIdentity, importIdentity, type BeanPoolIdentity } from './lib/identity';
+import { storedAccount } from './lib/stored-account.test-support';
 import { memoryIndexedDB } from './lib/memory-indexeddb';
 
 if (typeof window !== 'undefined') {
@@ -102,7 +103,7 @@ describe('a member whose name the node has differently: this browser takes the n
 
         await waitFor(() => expect(shownName()).toBe(node));
         // Only the name follows the node: the key, the 12 words and the rest are this browser's as they were.
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: node });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: node });
         expect(api.registerMember).not.toHaveBeenCalledWith(saved.publicKey, here);
         expect(vi.mocked(api.registerMember).mock.calls.every(([, sent]) => sent === node)).toBe(true);
     });
@@ -113,7 +114,7 @@ describe('a member whose name the node has differently: this browser takes the n
         await openApp();
 
         expect(shownName()).toBe('Sam2');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         expect(vi.mocked(api.registerMember).mock.calls.every(([, sent]) => sent === 'Sam2')).toBe(true);
     });
 
@@ -123,7 +124,7 @@ describe('a member whose name the node has differently: this browser takes the n
         await openApp();
 
         await waitFor(() => expect(shownName()).toBe('Sam'));
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Sam' });
     });
 
     it('a member the node answers without a name (a node that names a key only to its holder): nothing changes, and nothing renames them', async () => {
@@ -131,7 +132,7 @@ describe('a member whose name the node has differently: this browser takes the n
         vi.mocked(api.checkMembership).mockResolvedValue({ isMember: true, callsign: null });
         await openApp();
 
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         expect(api.registerMember).not.toHaveBeenCalled();
     });
 
@@ -140,7 +141,7 @@ describe('a member whose name the node has differently: this browser takes the n
         vi.mocked(api.checkMembership).mockRejectedValue(new Error('Failed to fetch'));
         await openApp();
 
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         expect(api.registerMember).not.toHaveBeenCalled();
     });
 });
@@ -153,7 +154,7 @@ describe('a key the node does not have as a member: the register goes as before,
         await openApp();
 
         expect(api.registerMember).toHaveBeenCalledWith(saved.publicKey, 'Sam');
-        await waitFor(async () => expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam2' }));
+        await waitFor(async () => expect(await storedAccount()).toEqual({ ...saved, callsign: 'Sam2' }));
     });
 
     it('an answer about another key changes nothing here', async () => {
@@ -163,7 +164,7 @@ describe('a key the node does not have as a member: the register goes as before,
         await openApp();
 
         expect(api.registerMember).toHaveBeenCalledWith(saved.publicKey, 'Sam');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         expect(shownName()).toBe('Sam');
     });
 
@@ -173,6 +174,6 @@ describe('a key the node does not have as a member: the register goes as before,
         vi.mocked(api.registerMember).mockResolvedValue({ success: true, member: null as any });
         await openApp();
 
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
     });
 });

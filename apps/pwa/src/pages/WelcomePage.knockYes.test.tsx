@@ -8,8 +8,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
-import { loadIdentity, type BeanPoolIdentity } from '../lib/identity';
-import { commitKnockKey, draftKnockKey, isKnockKey, knockWaitingKey } from '../lib/knock-key';
+import { getMnemonic, loadIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { commitKnockKey, draftKnockKey, forgetKnockKey, isKnockKey, knockWaitingKey } from '../lib/knock-key';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { generateMnemonic } from '../lib/mnemonic';
@@ -146,5 +146,42 @@ describe("a yes to this browser's request", () => {
         expect(r.body.publicKey).toBe(held.publicKey);
         expect((await loadIdentity())?.publicKey).toBe(held.publicKey);
         expect(screen.queryByText('This browser already has an account')).toBeNull();
+    });
+
+    it('the request forgotten in another tab after an invite was refused here: the next invite joins with a new key, and its 12 words are kept', async () => {
+        const ok = redeem;
+        redeem = () => json(400, { error: 'No more joins today.' });
+        render(<WelcomePage onComplete={vi.fn()} onBackToRequest={vi.fn()} />);
+        await screen.findByTestId('your-invite');
+        fireEvent.change(screen.getByLabelText('Invite link or code'), { target: { value: 'BP-7K3X-9M2W' } });
+        fireEvent.click(screen.getByTestId('your-invite-next'));
+        fireEvent.change(await screen.findByLabelText('What should we call you?'), { target: { value: 'Sam R' } });
+        fireEvent.click(screen.getByTestId('name-step-join'));
+        await screen.findByText('No more joins today.');
+        expect(await forgetKnockKey(held.publicKey)).toBe(true);
+
+        redeem = ok;
+        await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
+        fireEvent.click(screen.getByTestId('name-step-join'));
+        await screen.findByText('Choose your look');
+        const sent = calls.filter(c => c.path === '/api/invite/redeem').map(c => c.body.publicKey);
+        const kept = await loadIdentity();
+        expect(sent).toEqual([held.publicKey, kept!.publicKey]);
+        expect(kept!.publicKey).not.toBe(held.publicKey);
+        expect(await getMnemonic(kept)).toHaveLength(12);
+    });
+
+    it('the request forgotten in another tab as a yes is used: nothing is sent, and the way on is Back to my request', async () => {
+        const answer = vi.mocked(fetch).getMockImplementation()!;
+        vi.mocked(fetch).mockImplementation(async (input, init) => {
+            if (String(input).startsWith('/api/invite/check')) await forgetKnockKey(held.publicKey);
+            return answer(input, init);
+        });
+        render(<WelcomePage onComplete={vi.fn()} knockYes={YES} onBackToRequest={vi.fn()} />);
+        expect((await screen.findByTestId('knock-join-error')).textContent)
+            .toBe(`This yes from ${YES.name} couldn't be used. Go back to your request to see where it stands.`);
+        expect(screen.queryByTestId('knock-join-retry')).toBeNull();
+        expect(calls.filter(c => c.path === '/api/invite/redeem')).toHaveLength(0);
+        expect(await loadIdentity()).toBeNull();
     });
 });

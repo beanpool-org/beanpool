@@ -329,10 +329,18 @@ describe('"Put this in your shop" from the List sheet to the composer\'s Offer',
         // Not in the shop, and the member is told: its Offer past the day, or another Offer posted here while it waited.
         expect(shopChoiceFor(choice, offer, HERE, NOW + SHOP_CHOICE_HOLDS_MS + 1)).toBe('say');
         expect(shopChoiceFor(choice, { ...offer, title: 'Couch' }, HERE, NOW)).toBe('say');
-        // Nothing to say: another community's choice, a Need, a group's or one person's Offer (another form posts those).
+        // For a group (the composer's Who sees it): never in the shop, and said as that, for its own Offer and for another that took
+        // the composer's one draft while it waited. Past the day, another's is nothing to say.
+        for (const g of [{ audienceScope: 'group', targetGroupId: 'g1' }, { audience_scope: 'group', target_group_id: 'g1' }]) {
+            expect(shopChoiceFor(choice, { ...offer, ...g }, HERE, NOW)).toBe('group');
+            expect(shopChoiceFor(choice, { ...offer, ...g }, HERE, NOW + SHOP_CHOICE_HOLDS_MS + 1)).toBe('group');
+            expect(shopChoiceFor(choice, { ...offer, ...g, title: 'Couch' }, HERE, NOW)).toBe('group');
+            expect(shopChoiceFor(choice, { ...offer, ...g, title: 'Couch' }, HERE, NOW + SHOP_CHOICE_HOLDS_MS + 1)).toBe('none');
+            expect(shopChoiceFor(choice, { ...offer, ...g }, 'https://hillside.example', NOW)).toBe('none');
+        }
+        // Nothing to say: another community's choice, a Need, or one person's Offer (no composer posts those).
         expect(shopChoiceFor(choice, offer, 'https://castlemaine.example', NOW)).toBe('none');
         expect(shopChoiceFor(choice, { ...offer, type: 'need' }, HERE, NOW)).toBe('none');
-        expect(shopChoiceFor(choice, { ...offer, audienceScope: 'group' }, HERE, NOW)).toBe('none');
         expect(shopChoiceFor(choice, { ...offer, targetPubkey: 'someone' }, HERE, NOW)).toBe('none');
         // A choice from a clock ahead of this one puts nothing in, and is said; anything that isn't one is nothing.
         expect(shopChoiceFor({ ...choice, savedAt: NOW + 3_600_000 }, offer, HERE, NOW)).toBe('say');

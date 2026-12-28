@@ -274,9 +274,6 @@
         "Decrypted recovery seed has invalid length.",
         "This invite code has already been redeemed. If you are setting up on a new device, would you like to recover your account using your seed phrase?",
         "🔑 Recover an existing account with seed phrase →"
-      ],
-      "web": [
-        "View your 12-word backup seed"
       ]
     },
     "recovery phrase": {
@@ -285,17 +282,6 @@
         "Confirm your security to view your recovery phrase.",
         "Confirm your security to view {name}'s recovery phrase.",
         "Type your 12-word recovery phrase"
-      ],
-      "web": [
-        "Can't find them? If this browser still has them, View Recovery Phrase (below) shows them.",
-        "Can't find them? They aren't saved in this browser, so View Recovery Phrase can't show them.",
-        "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.",
-        "Reading your recovery phrase…",
-        "View & Save Recovery Phrase",
-        "View Recovery Phrase",
-        "You haven't saved your recovery phrase yet",
-        "Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account. Keep them secret and offline.",
-        "🔑 Recovery Phrase"
       ]
     },
     "recovery words": {

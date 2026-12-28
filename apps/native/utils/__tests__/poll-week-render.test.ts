@@ -62,6 +62,8 @@ const who = vi.hoisted(() => ({ identity: { publicKey: 'me'.repeat(32) } as { pu
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: who.identity }) }));
 const node = vi.hoisted(() => ({ next: null as number | null, asked: 0 }));
 vi.mock('../db', () => ({
+    // The poll form asks for the member's groups (Who sees it): none here, so no row.
+    fetchGroups: async () => [],
     createPost: vi.fn(async () => ({})),
     getPollNextStart: async () => { node.asked++; return node.next; },
     // The length picker's role read (poll-length-render.test.ts holds it): a member here, so the form is the one this test is about.

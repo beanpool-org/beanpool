@@ -161,6 +161,7 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
         postLng: null,
         postReach: 'local',
         postReachPeers: [],
+        postAudience: { scope: 'public', groupId: '' },
         savedAt: 123456789,
         source: 'tool',
         tool: 'lawn-care',
@@ -214,7 +215,7 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
             // The unit the draft names goes to the composer's PICKED unit (the one in force is derived from it, and is Total again
             // where the node does not take Each); the count and the price for all of them go with it, empty for a door's draft.
             PostCredits: '5', PickedPriceType: 'daily', PostItemCount: '', PostItemLot: '', PostRepeatable: false, PostCashAlsoNeeded: false, PostPhotos: ['data:image/jpeg;base64,abc'],
-            PostLat: null, PostLng: null, PostReach: 'local', PostReachPeers: [],
+            PostLat: null, PostLng: null, PostReach: 'local', PostReachPeers: [], PostAudience: { scope: 'public', groupId: '' },
             // The photo box's helping line (D5, DESIGN-credit-unlock-offer-fable.md §2.6): only an idea's draft carries one.
             PhotoHint: '',
         });

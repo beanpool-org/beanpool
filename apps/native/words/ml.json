@@ -4863,9 +4863,7 @@
   "WHO CAN SEE IT": "ഇത് ആർക്കൊക്കെ കാണാം",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} ഇത് ആർക്കൊക്കെ കാണാമെന്നും ആരാണ് ഹോസ്റ്റ് ചെയ്യുന്നതെന്നും മാറ്റമില്ലാതെ തുടരും.",
   "POST AS": "പോസ്റ്റ് ചെയ്യുന്നത്",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 {name} അംഗങ്ങൾക്ക് മാത്രം, കാരണം ഗ്രൂപ്പാണ് ഹോസ്റ്റ് ചെയ്യുന്നത്.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} മുഴുവൻ കമ്മ്യൂണിറ്റിക്കുമായി ഹോസ്റ്റ് ചെയ്യുന്നു, അതിനാൽ ഈ ഇവന്റ് ഗ്രൂപ്പിന് മാത്രമുള്ളതല്ല.",
-  "This community": "ഈ കമ്മ്യൂണിറ്റി",
   "Add a sign-in": "സൈൻ-ഇൻ ചേർക്കുക",
   "Show my 12 words": "എന്റെ 12 വാക്കുകൾ കാണിക്കുക",
   "I still have my 12 words": "എന്റെ 12 വാക്കുകൾ എന്റെ പക്കലുണ്ട്",
@@ -7120,5 +7118,6 @@
   "More · {n} ▾": "കൂടുതൽ · {n} ▾",
   "More ▾": "കൂടുതൽ ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "നിങ്ങളുടെ റിപ്പോർട്ട് ഇതുവരെ പോയിട്ടില്ല. പോകുന്നതുവരെ ഈ ഫോൺ വീണ്ടും ശ്രമിച്ചുകൊണ്ടിരിക്കും.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "നിങ്ങളുടെ റിപ്പോർട്ട് ഇതുവരെ പോയിട്ടില്ല. ഈ ഫോൺ 7 ദിവസം വരെ വീണ്ടും ശ്രമിച്ചുകൊണ്ടിരിക്കും."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "നിങ്ങളുടെ റിപ്പോർട്ട് ഇതുവരെ പോയിട്ടില്ല. ഈ ഫോൺ 7 ദിവസം വരെ വീണ്ടും ശ്രമിച്ചുകൊണ്ടിരിക്കും.",
+  "the group": "ഗ്രൂപ്പ്"
 }

@@ -87,7 +87,11 @@ On the phone, the app keeps a draft as you type. If you leave and come back, it 
 
 ## Posting only to a group
 
-Open **Commons**, then **Groups**, then your group, and tap **Post to** and the group's name. Only that group sees it. On the phone this shorter form has no location, and needs at least one photo like any Offer or Need. In the web app it opens the usual form on the Map, set to the group.
+If you are in a group, the form has a line called **Who sees it**. It says **Everyone** until you change it. Tap it and pick one of your groups, and only that group's members see the post. The button at the bottom of an Offer or a Need then names the group, as in **Post Offer to Garden Crew**.
+
+Or start from the group: open **Commons**, then **Groups**, then your group, and tap **Post to** and the group's name. The same form opens with **Who sees it** already set to that group.
+
+If you leave the group before you post, or it closes, the line says **Pick one**. Nothing is posted until you choose who sees it.
 
 ## Changing or removing a post
 

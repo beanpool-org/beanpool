@@ -65,6 +65,8 @@ const node = vi.hoisted(() => ({
 }));
 const alerts = vi.hoisted(() => ({ calls: [] as unknown[][] }));
 vi.mock('../db', () => ({
+    // The poll form asks for the member's groups (Who sees it): none here, so no row.
+    fetchGroups: async () => [],
     createPost: async (post: Record<string, any>) => {
         if (node.refuse) throw new Error(node.refuse);
         node.created.push(post);

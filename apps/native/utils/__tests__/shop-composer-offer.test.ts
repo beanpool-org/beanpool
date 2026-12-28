@@ -157,6 +157,46 @@ describe("the composer's Offer and the List sheet's choice", () => {
         expect(store.map.has(SHOP_CHOICE_KEY)).toBe(false);
     });
 
+    // The review of #3549: posted to a group, the choice was kept and nothing was said, so the next Offer for everyone was told it is
+    // not in the shop, or went in unasked.
+    it.each([
+        ['its own Offer', 'Cordless drill', 'In good order'], ['another that took its draft', 'Ladder', 'Steady'],
+    ])("%s, for a group: outside the shop, the member told why once it is up, and the next Offer's shop is its own affair", async (_which, title, description) => {
+        const forGroup = { description, audienceScope: 'group', targetGroupId: 'g1' };
+        await rememberShopChoice(HERE, { title: 'Cordless drill', description: 'In good order' }, true);
+        routes['POST /api/marketplace/posts'] = () => reply(403, { error: 'You must be an active member of the target group.' });
+        await expect(createPost(composerOffer(title, forGroup))).rejects.toThrow('You must be an active member of the target group.');
+        expect(told.alerts, 'refused: nothing is up, so nothing is said').toEqual([]);
+        expect(store.map.has(SHOP_CHOICE_KEY), 'kept for the retry').toBe(true);
+        routes['POST /api/marketplace/posts'] = (body) => reply(200, { success: true, post: { id: body.id } });
+        sent.length = 0;
+        await createPost(composerOffer(title, forGroup));
+        expect(shopAndPost(), 'no shop is asked about, or opened').toEqual(['POST /api/marketplace/posts']);
+        expect(postBody()).toMatchObject({ audienceScope: 'group', targetGroupId: 'g1' });
+        expect(postBody()).not.toHaveProperty('shopId');
+        expect(told.alerts).toEqual([{ title: 'Not in your shop', body: "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see." }]);
+        expect(store.map.has(SHOP_CHOICE_KEY)).toBe(false);
+        for (const next of ['Couch', 'Cordless drill']) {
+            sent.length = 0;
+            await createPost(composerOffer(next, { audienceScope: 'public' }));
+            expect(shopAndPost(), next).toEqual(['POST /api/marketplace/posts']);
+            expect(postBody(), next).not.toHaveProperty('shopId');
+        }
+        expect(told.alerts, 'nothing more is said').toHaveLength(1);
+    });
+
+    it('refused for the group, then posted for Everyone: the tick still holds, and it goes in the shop', async () => {
+        await rememberShopChoice(HERE, { title: 'Cordless drill' }, true);
+        routes['POST /api/marketplace/posts'] = () => reply(403, { error: 'This group is closed.' });
+        await expect(createPost(composerOffer('Cordless drill', { audienceScope: 'group', targetGroupId: 'g1' }))).rejects.toThrow('This group is closed.');
+        routes['POST /api/marketplace/posts'] = (body) => reply(200, { success: true, post: { id: body.id } });
+        sent.length = 0;
+        await createPost(composerOffer('Cordless drill', { audienceScope: 'public' }));
+        expect(postBody()?.shopId).toBe('shop-1');
+        expect(told.alerts).toEqual([]);
+        expect(store.map.has(SHOP_CHOICE_KEY)).toBe(false);
+    });
+
     it('a Need is never put in a shop, whatever the choice says', async () => {
         await rememberShopChoice(HERE, { title: 'Cordless drill' }, true);
         await createPost(composerOffer('Cordless drill', { type: 'need' }));

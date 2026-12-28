@@ -180,15 +180,17 @@ export function askForPostPhoto(add: (photo: string) => void, title?: string): v
  * tapped.
  *
  * `picked`, when given, hears once per pick, after `add` has been called for each, with the photos this pick handed over (none:
- * not called): a post form opens Adjust on them by itself (Marty, 28 Nov 2026, use-photo-focus-list.ts `added`).
+ * not called): a post form opens Adjust on them by itself (Marty, 28 Nov 2026, use-photo-focus-list.ts `added`). An `add` that
+ * answers false did not take the photo (the form was filled for another post while this one was being prepared): `picked` never
+ * hears of it.
  */
-export function askForPostPhotos(room: number, add: (photo: string) => void, title?: string, picked?: (photos: string[]) => void): void {
+export function askForPostPhotos(room: number, add: (photo: string) => unknown, title?: string, picked?: (photos: string[]) => void): void {
     const notAdded = (e: any) => Alert.alert(t('Photo not added'), e?.message || t('Could not open your photos.'));
     const take = (pick: (room: number) => Promise<PickedPostPhotos>) => async () => {
         try {
             const got = await pick(room);
-            for (const photo of got.photos) add(photo);
-            if (got.photos.length > 0) picked?.(got.photos.slice());
+            const taken = got.photos.filter((photo) => add(photo) !== false);
+            if (taken.length > 0) picked?.(taken);
             if (got.failed) notAdded(got.failed);
             // Short title, the words in the message (as the forum's "At most {n} photos." alert).
             else if (got.leftOut > 0) Alert.alert(t('Photos'), photosLeftOutLine(got.leftOut));
@@ -199,7 +201,7 @@ export function askForPostPhotos(room: number, add: (photo: string) => void, tit
     const camera = async () => {
         try {
             const photo = await postPhotoFromCamera();
-            if (photo) { add(photo); picked?.([photo]); }
+            if (photo && add(photo) !== false) picked?.([photo]);
         } catch (e: any) {
             Alert.alert(t('Camera Unavailable'), e?.message || t('Could not launch camera.'));
         }

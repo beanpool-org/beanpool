@@ -182,6 +182,17 @@ describe('`picked`: one call per pick with the photos it added, so a post form o
         expect(await heard(2, 'Browse files')).toEqual([`add ${photo('a')}`, `add ${photo('b')}`, `picked ${JSON.stringify([photo('a'), photo('b')])}`]);
     });
 
+    it('never the photos a form did not take: one filled for another post while they were prepared answers false', async () => {
+        pick('a', 'b', 'c');
+        const picked: string[][] = [];
+        for (const [door, takes] of [['Gallery', () => false], ['Camera', () => false], ['Gallery', (p: string) => p !== photo('b')]] as const) {
+            alerts.calls.length = 0;
+            askForPostPhotos(3, takes, undefined, (photos) => picked.push(photos));
+            await alerts.calls[0].buttons!.find((b) => b.text === door)!.onPress!();
+        }
+        expect(picked).toEqual([[photo('a'), photo('c')]]);
+    });
+
     it('the Camera: its one photo', async () => {
         expect(await heard(5, 'Camera')).toEqual(['add data:image/jpeg;base64,B64:file:///camera.jpg', `picked ${JSON.stringify(['data:image/jpeg;base64,B64:file:///camera.jpg'])}`]);
     });

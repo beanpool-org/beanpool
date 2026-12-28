@@ -102,11 +102,13 @@ describe('usePhotoFocusByPhoto: Adjust opens by itself on the photos a pick adds
     });
 
     it('each web form opens the walk only from a pick (after the photos land), never as an edit opens, and hands the dialog its step and Skip', () => {
-        for (const [form, hook] of [['../pages/MapPage.tsx', 'newPostFocus'], ['../pages/MarketplacePage.tsx', 'editFocus']] as const) {
+        // New Post first drops a pick that was made for a form since filled for another audience: neither its photos nor Adjust.
+        const LATE = 'if \\(turn !== photosTurn\\.current\\) return;\\s*if \\(session !== composerSession\\.current && !sameAudience\\(audienceThen, audienceNow\\.current\\)\\) return;\\s*';
+        for (const [form, hook, first] of [['../pages/MapPage.tsx', 'newPostFocus', LATE], ['../pages/MarketplacePage.tsx', 'editFocus', '']] as const) {
             const src = readFileSync(resolve(here, form), 'utf8');
             // `added` is named once, in the pick's handler, right after the photos are appended.
             expect(src.split(`${hook}.added(`).length - 1, form).toBe(1);
-            expect(src, form).toMatch(new RegExp(`void pickedPostPhotos\\(files, 5 - before\\)\\.then\\(\\(picked\\) => \\{\\s*if \\(picked\\.photos\\.length > 0\\) set\\w+Photos\\(prev => \\[\\.\\.\\.prev, \\.\\.\\.picked\\.photos\\]\\.slice\\(0, 5\\)\\);\\s*//[^\\n]*\\n\\s*${hook}\\.added\\(picked\\.photos\\);`));
+            expect(src, form).toMatch(new RegExp(`void pickedPostPhotos\\(files, 5 - before\\)\\.then\\(\\(picked\\) => \\{\\s*${first}if \\(picked\\.photos\\.length > 0\\) set\\w+Photos\\(prev => \\[\\.\\.\\.prev, \\.\\.\\.picked\\.photos\\]\\.slice\\(0, 5\\)\\);\\s*//[^\\n]*\\n\\s*${hook}\\.added\\(picked\\.photos\\);`));
             expect(src, form).toContain(`step={${hook}.step}`);
             expect(src, form).toContain(`onDone={${hook}.done}`);
             expect(src, form).toContain(`onSkip={${hook}.skip}`);

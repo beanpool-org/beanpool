@@ -15,7 +15,7 @@ import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as Crypto from 'expo-crypto';
-import { t, type ShopCategory, type StarterOpening, type ToolNeedDraft, type ToolOfferDraft, type ToolPhoto } from '@beanpool/core';
+import { EVERYONE, t, type ShopCategory, type StarterOpening, type ToolNeedDraft, type ToolOfferDraft, type ToolPhoto } from '@beanpool/core';
 import { keepToolPhoto, toolPhotoDataUri } from './photos';
 import { communityKey } from './community';
 import { clearShopChoice, rememberShopChoice } from '../utils/shop-choice';
@@ -75,6 +75,8 @@ export function composerDraft(
         postLng: null,
         postReach: 'local',
         postReachPeers: [],
+        // For everyone, said: a draft that doesn't say who it is for is never read as Everyone's (core keptAudience).
+        postAudience: EVERYONE,
         // The photo box's helping line (D5): empty here; the Offer an idea opens sets it (openStarterOffer).
         postPhotoHint: '',
         savedAt: now,

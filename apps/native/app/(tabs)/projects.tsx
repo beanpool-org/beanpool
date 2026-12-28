@@ -34,6 +34,7 @@ import { sampleDecisions, samplePoolVoting } from '../../components/showcase/sam
 import { LocalCommunitySheet } from '../../components/showcase/LocalCommunityMark';
 import { StartSomethingSheet } from '../../components/StartSomethingSheet';
 import { startRows, startTarget, type StartRowKey } from '../../utils/start-something';
+import { groupPostDoor } from '../../utils/compose-options';
 import { formatHundredths, formatNumber, groupNameShown, inCapitalsOf, isHundredths, openPollCount, sortCommonsEnterprises, t, tn, word, type WordKey } from '@beanpool/core';
 import { memberShelves, phoneTools } from '../../tools/index';
 import { ToolRow } from '../../tools/ui';
@@ -824,13 +825,7 @@ export default function ProjectsScreen() {
                 onMembershipChanged={() => loadData()}
                 onPostToGroup={(group) => {
                     setSelectedGroupForDetail(null);
-                    router.push({
-                        pathname: '/group-post',
-                        params: {
-                            groupId: group.id,
-                            groupName: group.name,
-                        }
-                    });
+                    router.push(groupPostDoor(group));
                 }}
             />
 

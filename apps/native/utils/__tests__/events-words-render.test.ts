@@ -431,6 +431,16 @@ describe('an event\'s page in the pseudo-locale: every word came through t() (wo
         expect(bypassing(host, MEMBERS, said())).toEqual([]);
     });
 
+    it.each([['its name known', { targetGroupName: 'Seed Savers' }, () => xx('🔒 Only {group} can see this.').replace('{group}', 'Seed Savers')], ['no name yet', {}, () => xx('🔒 Only {group} can see this.').replace('{group}', xx('the group'))]] as const)("the host's Edit of a group's event, %s: the audience line never says This community", async (_which, named, line) => {
+        const group = { audienceScope: 'group', targetGroupId: 'g1', ...named };
+        node.view = { ...base, author_pubkey: ME, authorPublicKey: ME, eventRsvps: [], ...group };
+        await renderIn('xx', createElement(EventDetail, { post: { ...base, author_pubkey: ME, authorPublicKey: ME, ...group } }));
+        await click(byLabel(xx('Edit event')), 'Edit event');
+        const modal = host.querySelector('[data-modal]')!;
+        expect(modal.textContent).toContain(xx('{audience} Who can see it and who hosts it stay as they are.').replace('{audience}', line()));
+        expect(modal.textContent).not.toContain(xx('This community.'));
+    });
+
     it('the host\'s Copy opens the form as a copy: its header and note', async () => {
         node.view = { ...base, author_pubkey: ME, authorPublicKey: ME, eventRsvps: [] };
         await renderIn('xx', createElement(EventDetail, { post: { ...base, author_pubkey: ME, authorPublicKey: ME } }));
@@ -457,7 +467,7 @@ describe('the event form in the pseudo-locale', () => {
         for (const english of ['New Event', 'TITLE *', 'STARTS *', 'ENDS (OPTIONAL)', 'Pick a date and time', '2 hours after start if blank', 'WHERE', 'At a place',
             'PLACE NAME *', 'FIND AN ADDRESS', 'PIN ON THE MAP *', 'The map is not available in this build. Use your location.', 'Tap the map to place the pin.',
             '📍 Use my location', "Anyone who opens this node's map will see this spot.", 'Approximate (~100 m)', 'DESCRIPTION', 'PHOTO *', '📷 Add a photo',
-            'NOTE FOR PEOPLE WHO ARE GOING', 'POST AS', 'WHO CAN SEE IT', 'This community', 'Addresses from OpenStreetMap. What you type here is sent to them.']) {
+            'NOTE FOR PEOPLE WHO ARE GOING', 'POST AS', 'Who sees it', 'Everyone', 'Addresses from OpenStreetMap. What you type here is sent to them.']) {
             expect(host.textContent, english).toContain(xx(english));
         }
         for (const english of ['e.g. Working bee at the hall', 'e.g. The old bowls club', 'What is happening, and who is it for?', 'Gate code, parking, what to bring', 'Street and town, or a place']) {
@@ -490,7 +500,7 @@ describe('the event form in the pseudo-locale', () => {
         alerts.said.length = 0;
         // Post as the group: who can see it, said for the group.
         await click(byLabel('Seed Savers'), 'Post as Seed Savers');
-        expect(host.textContent).toContain(xx('🔒 Only {name} members, because the group is hosting.').replace('{name}', 'Seed Savers'));
+        expect(host.querySelector('[data-testid="who-sees-it-value"]')?.textContent).toBe('Seed Savers');
         await click(byLabel(xx('Online')), 'Online');
         expect(host.textContent).toContain(xx('LINK TO JOIN'));
         expect(bypassing(host, [...MEMBERS, 'https://'], said())).toEqual([]);
@@ -559,9 +569,10 @@ describe('in English nothing is bracketed, and the words are as they were', () =
         }
         act(() => root.unmount());
         root = createRoot(host);
+        node.groups = [{ id: 'g1', name: 'Seed Savers', viewerRole: 'member', viewerStatus: 'active' }];
         await renderIn('en', createElement(NewEventModal, { visible: true, onClose() {} }));
         expect(bracketed(host)).toBe(0);
-        for (const english of ['New Event', 'TITLE *', 'Pick a date and time', 'Tap the map to place the pin.', 'Approximate (~100 m)', 'This community', '📷 Add a photo']) {
+        for (const english of ['New Event', 'TITLE *', 'Pick a date and time', 'Tap the map to place the pin.', 'Approximate (~100 m)', 'Who sees it', 'Everyone', '📷 Add a photo']) {
             expect(host.textContent, english).toContain(english);
         }
     });

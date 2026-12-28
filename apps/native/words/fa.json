@@ -4877,9 +4877,7 @@
   "WHO CAN SEE IT": "چه کسانی می‌توانند ببینند",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} چه کسانی می‌توانند ببینند و چه کسی میزبان است بدون تغییر باقی می‌مانند.",
   "POST AS": "ارسال پست به عنوان",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 فقط اعضای {name}، چون گروه میزبان است.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} برای کل جامعه میزبانی می‌کند، بنابراین این رویداد مختص گروه نیست.",
-  "This community": "این جامعه",
   "Add a sign-in": "افزودن یک ورود",
   "Show my 12 words": "نمایش ۱۲ کلمه من",
   "I still have my 12 words": "هنوز ۱۲ کلمه خود را دارم",
@@ -7124,5 +7122,6 @@
   "More · {n} ▾": "بیشتر · {n} ▾",
   "More ▾": "بیشتر ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "گزارش شما هنوز ارسال نشده است. این تلفن تا زمانی که ارسال شود به تلاش ادامه می‌دهد.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "گزارش شما هنوز ارسال نشده است. این تلفن تا ۷ روز به تلاش ادامه می‌دهد."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "گزارش شما هنوز ارسال نشده است. این تلفن تا ۷ روز به تلاش ادامه می‌دهد.",
+  "the group": "گروه"
 }

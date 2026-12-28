@@ -4863,9 +4863,7 @@
   "WHO CAN SEE IT": "কারা এটি দেখতে পারবে",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} কারা এটি দেখতে পারবে এবং কে আয়োজন করছে তা অপরিবর্তিত থাকবে।",
   "POST AS": "হিসেবে পোস্ট করুন",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 কেবল {name}-এর সদস্যরা, কারণ দলটি আয়োজন করছে।",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} পুরো কমিউনিটির জন্য আয়োজন করছে, তাই এই ইভেন্টটি কেবল দলের জন্য নয়।",
-  "This community": "এই কমিউনিটি",
   "Add a sign-in": "একটি সাইন-ইন যোগ করুন",
   "Show my 12 words": "আমার 12টি শব্দ দেখান",
   "I still have my 12 words": "আমার 12টি শব্দ এখনও আছে",
@@ -7124,5 +7122,6 @@
   "Sent\u0004message status": "পাঠানো হয়েছে",
   "What things usually cost here": "এখানে জিনিসের সাধারণ দাম কত",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "আপনার রিপোর্টটি এখনও যায়নি। এই ফোনটি 7 দিন চেষ্টা চালিয়ে যাবে।",
-  "Your report has not gone yet. This phone keeps trying until it does.": "আপনার রিপোর্টটি এখনও যায়নি। না যাওয়া পর্যন্ত এই ফোনটি চেষ্টা চালিয়ে যাবে।"
+  "Your report has not gone yet. This phone keeps trying until it does.": "আপনার রিপোর্টটি এখনও যায়নি। না যাওয়া পর্যন্ত এই ফোনটি চেষ্টা চালিয়ে যাবে।",
+  "the group": "গ্রুপটি"
 }

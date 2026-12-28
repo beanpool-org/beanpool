@@ -382,6 +382,8 @@ describe('a request waiting for this member, on the phone', () => {
         });
         await open();
         await tap('Report');
+        // It blocks them too, so it says what the moderators see of a block.
+        expect(host.querySelector('[data-modal]')!.textContent).toContain('Your moderators see how many members have blocked Kofi, not who.');
         const reasonChip = Array.from(host.querySelectorAll<HTMLElement>('[data-modal] button')).find((b) => b.textContent === 'Spam or scam');
         await act(async () => { reasonChip!.click(); });
         await tap('Submit report');

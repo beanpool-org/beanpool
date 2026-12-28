@@ -245,6 +245,7 @@ describe('a topic', () => {
         fireEvent.click(within(screen.getByTestId('forum-menu')).getByRole('button', { name: 'Block Ben' }));
         expect(blockUser).not.toHaveBeenCalled();
         expect(screen.getByTestId('forum-menu')).toHaveTextContent('Block Ben? You won’t see their posts or messages.');
+        expect(screen.getByTestId('forum-menu')).toHaveTextContent('Your moderators see how many members have blocked Ben, not who.');
         fireEvent.click(within(screen.getByTestId('forum-menu')).getByRole('button', { name: 'Block Ben' }));
         await waitFor(() => expect(blockUser).toHaveBeenCalledWith('ben-key'));
     });

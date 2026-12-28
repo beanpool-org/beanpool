@@ -527,6 +527,7 @@ describe.each(LOOKS)('a topic in %s (%s)', (_name, set) => {
         expect(menuWords()).toEqual(['Reply', 'Copy', 'Report', 'Block Dax', 'Cancel']);
         await press(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).find((b) => words(b) === 'Block Dax')!);
         expect(words(byId(host, 'forum-menu'))).toContain('Block Dax? You won’t see their posts or messages. You can unblock them in Settings.');
+        expect(words(byId(host, 'forum-menu'))).toContain('Your moderators see how many members have blocked Dax, not who.');
         await press(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).find((b) => words(b) === 'Cancel')!);
         await press(byId(host, 'forum-post-menu-2'));
         expect(menuWords()).toEqual(['Reply', 'Copy', 'Remove', 'Cancel']);

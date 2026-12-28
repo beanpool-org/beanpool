@@ -2443,6 +2443,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 isOpen={!!reportingLine}
                 photo={false}
                 blocks={!!reportingLine?.blocks}
+                blocksName={peerKnownName}
                 onSubmit={submitLineReport}
                 onClose={() => setReportingLine(null)}
             />

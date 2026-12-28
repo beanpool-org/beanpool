@@ -1348,6 +1348,13 @@ describe('an outside chat: changes to lines (X6)', () => {
         expect(outside.sent).toHaveLength(1);
     });
 
+    it('Block asks first, and says what the moderators see of a block', async () => {
+        await draw();
+        await click(host.querySelector('[aria-label="Block Sol"]'));
+        expect(alerts.said.join(' ')).toContain('Your moderators see how many members have blocked Sol, not who.');
+        expect(outside.blocked).toEqual([]);
+    });
+
     it('a request: tapping its line offers Report message and no reactions; the report goes, and blocks its sender (design §3.5)', async () => {
         outside.chat = { ...outside.chat, state: 'request' };
         outside.lines = [outside.lines[0]];
@@ -1359,6 +1366,7 @@ describe('an outside chat: changes to lines (X6)', () => {
         await click(byTest('outside-line-report')[0]);
         const sheet = host.querySelector('[data-modal="true"]') as HTMLElement;
         expect(sheet.textContent).toContain('Reporting a request blocks its sender too.');
+        expect(sheet.textContent).toContain('Your moderators see how many members have blocked Sol, not who.');
         await click(Array.from(sheet.querySelectorAll('button')).find((b) => b.textContent === 'Spam or scam'));
         await click(sheet.querySelector('[aria-label="Submit report"]'));
         expect(outside.reported).toEqual([{ lineId: THEIRS, reason: 'Spam or scam' }]);

@@ -16,6 +16,7 @@ import { TagPicker } from '../components/TagPicker';
 import { categoryEmoji, categoryLabel } from '../constants/categories';
 import { useTheme, useStyles } from './ThemeContext';
 import { useNodeProfile } from '../utils/use-node-profile';
+import { usePassingMessage } from '../utils/use-passing-message';
 import {
     amountRefusalWords, carryTotalToEach, formatNumber, inCapitalsOf, isAmbiguousAmount, isHundredths, isShopCategory, parseHundredths, perItemCreateFields,
     perItemLines, priceUnitsOffered, t, upperCase, word, type PerItemField, type PriceUnit, type WordKey,
@@ -123,7 +124,7 @@ export default function TreasuryPostScreen() {
     const [submitting, setSubmitting] = useState(false);
     const submittingRef = useRef(false);
     const [errors, setErrors] = useState<Set<string>>(new Set());
-    const [toast, setToast] = useState('');
+    const [toast, setToast] = usePassingMessage();
 
     const clearError = (field: string) => {
         if (errors.has(field)) { const n = new Set(errors); n.delete(field); setErrors(n); }
@@ -174,7 +175,6 @@ export default function TreasuryPostScreen() {
             } else {
                 setToast(!price.ok && (isAmbiguousAmount(price.refusal) || price.refusal === 'too-many-decimals') ? amountRefusalWords(price.refusal) : t('⚠️ Add a title, category and price'));
             }
-            setTimeout(() => setToast(''), 3000);
             return;
         }
 

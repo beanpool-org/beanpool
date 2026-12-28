@@ -1,5 +1,5 @@
 /**
- * The way to a main tab (`/(tabs)/…`) from any screen of the root Stack (app/_layout.tsx), and from any part drawn on one.
+ * The way to a main tab (Home, Market, Chats, People, Settings …) from any screen of the root Stack (app/_layout.tsx), and from any part drawn on one.
  *
  * Never `router.push`, `navigate` or a bare `replace` from there. The tabs are one screen of that Stack, under whatever is open
  * over them, and a push puts a SECOND set of tabs on top. iOS draws what follows a sheet inside that sheet, and the tabs take no

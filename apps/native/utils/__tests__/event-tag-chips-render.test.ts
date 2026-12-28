@@ -59,9 +59,10 @@ vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }))
 vi.mock('../../components/EventExtras', () => ({ useEventReminderChoice: () => ({ supported: true, offsets: null, defaults: [1440], marketplaceOn: true, known: false, setOffsets: () => {}, setUnsupported: () => {} }), EventReminder: () => null, EventShareAndCalendar: () => null }));
 
 import { EventDetail } from '../../components/EventDetail';
+import { openInTheRootStack } from './root-stack-stand-in';
 
 let root: Root; let host: HTMLDivElement;
-beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); push.mockClear(); });
+beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); push.mockClear(); openInTheRootStack('(tabs)', 'post/[id]'); });
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
 const event = { id: 'ev-1', type: 'event', title: 'Working bee', description: 'Bring gloves', author_pubkey: 'host'.repeat(16), eventStartAt: new Date(Date.now() + 86_400_000).toISOString(), photos: [] };

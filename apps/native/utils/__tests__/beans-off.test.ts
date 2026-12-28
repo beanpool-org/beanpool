@@ -161,9 +161,9 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         const src = read('app/public-profile.tsx');
         // Also only once the standing is read (lineKnown: re-walk of 26 Dec 2026, Also seen 1); still behind showsBeans.
         const card = block(src, '{isSelf && balanceInfo && balanceInfo.lineKnown !== false && showsBeans && (');
-        expect(card).toContain("router.push('/(tabs)/ledger')");
+        expect(card).toContain("openTab('/(tabs)/ledger')");
         expect(card).toContain('styles.trustBalance');
-        expect(src.split("router.push('/(tabs)/ledger')").length - 1).toBe(1);
+        expect(src.split("'/(tabs)/ledger'").length - 1).toBe(1);
         // The listing's figure sits in the showsBeans block that holds it (the Trust & safety panel has its own above it).
         // The figure is the listing's price in whole hundredths (price_c), written by ListingPrice, the page's only one.
         const figure = src.indexOf('<ListingPrice price_c={p.price_c ?? null}');

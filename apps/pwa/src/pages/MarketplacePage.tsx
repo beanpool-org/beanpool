@@ -3695,13 +3695,14 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             </div>
                                         ))}
                                         {editPhotos.length < 5 && (
-                                            <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 flex items-center justify-center cursor-pointer text-text-muted text-2xl hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200 hover:border-nature-400 transition-colors">
+                                            <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 relative focus-within:ring-2 focus-within:ring-nature-500 flex items-center justify-center cursor-pointer text-text-muted text-2xl hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200 hover:border-nature-400 transition-colors">
                                                 +
                                                 <input
                                                     type="file"
                                                     accept="image/*"
                                                     multiple
-                                                    className="hidden"
+                                                    aria-label={t('Add photo')}
+                                                    className="sr-only"
                                                     onChange={(e) => {
                                                         // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
                                                         const files = Array.from(e.target.files ?? []);

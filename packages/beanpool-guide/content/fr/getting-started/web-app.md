@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool sur le web
 summary: L'application web propose l'essentiel de l'application mobile. Rejoindre la communauté globale sur navigateur, y récupérer votre compte avec votre connexion, utiliser le compte sur téléphone et différences de noms des boutons.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Le même compte, un écran différent
@@ -149,7 +149,14 @@ Vous avez demandé à une autre communauté de vous accueillir, depuis la carte 
 
 ## Installer l'application web
 
-Sur un ordinateur, vous pouvez installer l'application web pour qu'elle s'ouvre dans sa propre fenêtre, comme une application, depuis votre Dock ou votre barre des tâches : cherchez l'icône d'installation dans la barre d'adresse de votre navigateur, ou utilisez **Paramètres** → **Installer sur cet ordinateur**. C'est toujours l'application web à l'adresse de votre communauté, pas une application de bureau distincte. Sur un téléphone, utilisez plutôt l'application mobile depuis Google Play, l'App Store ou beanpool.org/android : elle protège votre compte, reçoit les notifications sans autre réglage, et évite de créer un second compte ou une seconde icône.
+Sur un ordinateur, vous pouvez installer l'application web pour qu'elle s'ouvre dans sa propre fenêtre, comme une application, depuis votre Dock ou votre barre des tâches. C'est toujours l'application web à l'adresse de votre communauté, pas une application de bureau distincte. Utilisez **Paramètres** → **Installer sur cet ordinateur**, qui montre les étapes pour votre navigateur :
+
+- **Chrome, Edge et les autres navigateurs Chromium** : l'icône d'installation dans la barre d'adresse, ou le menu du navigateur.
+- **Safari sur un Mac** : dans la barre des menus, **Fichier** → **Ajouter au Dock** (macOS Sonoma 14 ou une version plus récente).
+- **Firefox sous Windows** (143 ou plus récent) : le bouton de la barre d'adresse qui ajoute ce site à votre barre des tâches.
+- **Firefox sur un Mac ou sous Linux** : Firefox ne peut pas l'y installer. Elle fonctionne de la même façon dans un onglet, et Chrome ou Edge (ou Safari sur un Mac) peuvent l'installer.
+
+Sur un téléphone, utilisez plutôt l'application mobile depuis Google Play, l'App Store ou beanpool.org/android : elle protège votre compte, reçoit les notifications sans autre réglage, et évite de créer un second compte ou une seconde icône.
 
 ## Conserver vos 12 mots
 

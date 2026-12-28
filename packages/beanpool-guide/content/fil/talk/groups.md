@@ -4,7 +4,7 @@ title: Mga Grupo
 summary: Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Iyong mga grupo at kanilang mga chat. Magsimula ng grupo, mag-imbita ng mga tao, o magbukas ng isa upang mag-usap at sama-samang bumoto.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Ano ang isang grupo
@@ -69,14 +69,14 @@ Naka-encrypt nang end-to-end ang chat ng isang grupo: ang mga miyembro lamang ng
 - Ang isang mensaheng hindi pumasa bilang isinulat ng isang miyembro ay ipinapakita bilang **Hindi Na-verify**, bilang walang nagmamay-ari, na may **Hindi ma-verify ang mensaheng ito.** Ang isang mensaheng ang susi ay hindi pa nakakarating sa iyong telepono ay mababasang **Naghihintay ng key para sa mensaheng ito.**
 - Kung mas luma ang server ng iyong komunidad at hindi pa makapag-lock ng mga group chat, sinasabi ng chat na mababasa ito ng server, at mai-lock ito kapag na-update na ang server. Kapag na-update ito, ang mga naunang mensahe ng grupo, na mababasa ng server, ay aalisin, at sinasabi ito ng isang linya sa chat. Bawat naunang mensahe ay mababasang **May naunang mensahe na inalis noong na-lock ang chat na ito**, at ang ilan na magkakasunod ay ipinapakita bilang isang linya, tulad ng **11 naunang mensahe ang inalis noong na-lock ang chat na ito**.
 
-Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, magbura, mag-alis, i-mute ang mga abiso, maghanap sa chat at i-report ang mensahe ng iba (**Iulat**, sa ilalim nito). I-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo. May **Impormasyon ng grupo**, **Mag-imbita ng mga tao** (mga tagapag-ugnay), **I-mute ang mga abiso** at **Maghanap sa chat na ito** sa menu na **⋮** ng chat. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang "Mga Mensahe".
+Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, magbura, mag-alis, i-mute ang mga abiso, maghanap sa chat at i-report ang mensahe ng iba (**I-report**, sa menu nito). I-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo. May **Impormasyon ng grupo**, **Mag-imbita ng mga tao** (mga tagapag-ugnay), **I-mute ang mga abiso** at **Maghanap sa chat na ito** sa menu na **⋮** ng chat. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang "Mga Mensahe".
 
 ## Pakikipag-usap sa chat ng grupo
 
-Ang chat ng isang grupo ay gumagana nang eksakto tulad ng isang chat sa isang tao. Sa telepono, i-tap ang isang mensahe, o pindutin ito nang matagal, at may bubukas na menu mula sa ibaba (sa web app, nasa ilalim ng bawat mensahe ang mga salita):
+Ang chat ng isang grupo ay gumagana nang eksakto tulad ng isang chat sa isang tao. I-tap ang isang mensahe, o pindutin ito nang matagal, at may bubukas na menu mula sa ibaba (kung may mouse, i-click ang maliit na arrow sa sulok nito, o i-right-click ito, at bubukas ang menu sa tabi nito):
 
 - Ang **Sumagot** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote upang lumukso pabalik sa sinasagot nito.
-- **Mag-react**: sa telepono, ang pitong emoji sa itaas ng menu. Isa para sa bawat isa; i-tap ito muli upang bawiin. Ipinapakita ang mga reaksyon bilang isang badge sa ilalim ng mensahe.
+- **Mag-react**: ang pitong emoji sa itaas ng menu. Isa para sa bawat isa; i-tap ito muli upang bawiin. Ipinapakita ang mga reaksyon bilang isang badge sa ilalim ng mensahe.
 - **Kopyahin**: inilalagay ang mga salita ng mensahe sa iyong clipboard.
 - **I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto. Ipinapakita ng mensahe pagkatapos ang **na-edit**. Hindi maaaring i-edit ang mga larawan.
 - **Burahin**, sa sarili mong mga mensahe, anumang oras. Nagtatanong ito ng **Burahin para sa lahat?** nang isang beses, at ang mensahe ay mababasang **Binura ang mensaheng ito** sa lahat sa grupo.

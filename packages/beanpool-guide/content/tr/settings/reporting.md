@@ -3,7 +3,7 @@ slug: reporting
 title: Sorun bildirme
 summary: Bir ilan, etkinlik, Nabız paylaşımı, proje, girişim, sohbetteki bir mesaj veya forumdaki bir gönderi hakkında topluluk moderatörlerine bildirimde bulunun.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Neleri bildirebilirsiniz
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Bir etkinlik:** etkinliği açın ve **Etkinliği bildir** seçeneğine dokunun.
 - **Bir Nabız gönderisi:** üzerindeki bayrağa dokunun.
 - **Bir proje veya girişim:** projeyi veya girişimi açın ve en alttaki **Projeyi Bildir** ya da **Girişimi Bildir** seçeneğine dokunun.
-- **Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, telefonda mesaja, ardından açılan menüde **Bildir** seçeneğine dokunun. Web uygulamasında mesajın altındaki **Bildir** seçeneğine dokunun. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.
+- **Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, mesaja, ardından açılan menüde **Bildir** seçeneğine dokunun. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.
 - **Forumdaki bir gönderi:** üzerindeki **⋯** simgesine, ardından **Bildir** seçeneğine dokunun. Bkz. "Forum".
 - **Bir mesaj isteği:** istekteki **Bildir** seçeneğine dokunun. Bu, isteği gönderen kişiyi de engeller. Kişi mesajı silmişse veya topluluğunuz onu almıyorsa, o kişi hakkındaki bildiriminiz mesajın kelimeleri olmadan gider. Kişi yine de engellenir.
 

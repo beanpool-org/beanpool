@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool di browser web
 summary: Web app menyediakan sebagian besar fungsi aplikasi ponsel. Bergabung ke komunitas global di browser, memulihkan akun dengan akun masuk, membuka akun di ponsel, dan letak tombol yang berbeda nama.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Akun yang sama, layar yang berbeda
@@ -149,7 +149,14 @@ Meminta komunitas lain untuk mengizinkanmu masuk, dari kartu **Temukan komunitas
 
 ## Memasangnya
 
-Di komputer, kamu bisa memasang aplikasi web agar terbuka di jendelanya sendiri, seperti aplikasi, dari dock atau taskbar-mu: cari ikon pasang di bilah alamat browsermu, atau gunakan **Pengaturan** → **Pasang di komputer ini**. Itu tetap aplikasi web di alamat komunitasmu, bukan aplikasi desktop terpisah. Di ponsel, gunakan aplikasi ponsel dari Google Play, App Store, atau beanpool.org/android sebagai gantinya: aplikasi itu menjaga akunmu tetap aman, menerima notifikasi tanpa perlu pengaturan tambahan, dan mencegah terbuatnya akun atau ikon kedua.
+Di komputer, kamu bisa memasang aplikasi web agar terbuka di jendelanya sendiri, seperti aplikasi, dari dock atau taskbar-mu. Itu tetap aplikasi web di alamat komunitasmu, bukan aplikasi desktop terpisah. Gunakan **Pengaturan** → **Pasang di komputer ini**, yang menampilkan langkah-langkah untuk browsermu:
+
+- **Chrome, Edge, dan browser Chromium lainnya**: ikon pasang di bilah alamat, atau menu browser.
+- **Safari di Mac**: di bilah menu, **File** → **Add to Dock** (macOS Sonoma 14 atau yang lebih baru).
+- **Firefox di Windows** (143 atau lebih baru): tombol di bilah alamat yang menambahkan situs ini ke taskbar-mu.
+- **Firefox di Mac atau Linux**: Firefox tidak bisa memasangnya di sana. Di tab, cara kerjanya sama, dan Chrome atau Edge (atau Safari di Mac) bisa memasangnya.
+
+Di ponsel, gunakan aplikasi ponsel dari Google Play, App Store, atau beanpool.org/android sebagai gantinya: aplikasi itu menjaga akunmu tetap aman, menerima notifikasi tanpa perlu pengaturan tambahan, dan mencegah terbuatnya akun atau ikon kedua.
 
 ## Simpan 12 katamu
 

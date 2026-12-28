@@ -4,7 +4,7 @@ title: Grup
 summary: Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Apa itu grup
@@ -69,14 +69,14 @@ Obrolan grup dienkripsi dari ujung ke ujung: hanya anggota grup yang dapat memba
 - Pesan yang tidak terverifikasi ditulis oleh seorang anggota ditampilkan sebagai **Belum diverifikasi**, bukan milik siapa pun, dengan **Pesan ini tidak dapat diverifikasi.**. Pesan yang kuncinya belum sampai di ponselmu bertuliskan **Menunggu kunci untuk pesan ini.**.
 - Jika server komunitasmu lebih lama dan belum dapat mengunci obrolan grup, obrolan menyatakan bahwa server dapat membacanya, dan akan dikunci begitu server diperbarui. Ketika server diperbarui, pesan-pesan sebelumnya dari grup, yang dapat dibaca server, akan dihapus, dan sebuah baris di obrolan menyatakan hal itu. Setiap pesan sebelumnya kemudian bertuliskan **Pesan sebelumnya dihapus saat obrolan ini dikunci**, dan beberapa pesan berturut-turut ditampilkan sebagai satu baris, seperti **11 pesan sebelumnya dihapus saat obrolan ini dikunci**.
 
-Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di bawahnya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup. Menu **⋮** obrolan berisi **Info grup**, **Undang orang** (koordinator), **Bisukan pemberitahuan**, dan **Cari di obrolan ini**. Obrolan usaha tidak dienkripsi: lihat "Pesan".
+Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di menunya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup. Menu **⋮** obrolan berisi **Info grup**, **Undang orang** (koordinator), **Bisukan pemberitahuan**, dan **Cari di obrolan ini**. Obrolan usaha tidak dienkripsi: lihat "Pesan".
 
 ## Berbicara dalam obrolan grup
 
-Obrolan grup bekerja persis seperti obrolan dengan satu orang. Di ponsel, ketuk sebuah pesan, atau tekan dan tahan, dan sebuah menu terbuka dari bawah (di aplikasi web kata-katanya ada di bawah setiap pesan):
+Obrolan grup bekerja persis seperti obrolan dengan satu orang. Ketuk sebuah pesan, atau tekan dan tahan, dan sebuah menu terbuka dari bawah (dengan mouse, klik panah kecil di sudutnya, atau klik kanan pesan itu, dan menu terbuka di sampingnya):
 
 - **Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan untuk melompat kembali ke pesan yang dijawabnya.
-- **Beri reaksi**: di ponsel, tujuh emoji di bagian atas menu. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.
+- **Beri reaksi**: tujuh emoji di bagian atas menu. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.
 - **Salin** menaruh kata-kata pesan itu di papan klipmu.
 - **Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.
 - **Hapus**, pada pesanmu sendiri, kapan saja. Aplikasi menanyakan **Hapus untuk semua orang?** sekali, dan pesan tersebut kemudian bertuliskan **Pesan ini telah dihapus** bagi semua orang di grup.

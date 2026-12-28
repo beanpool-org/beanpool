@@ -3,7 +3,7 @@ slug: faq
 title: Câu hỏi
 summary: Câu trả lời ngắn gọn cho những câu hỏi thành viên thường thắc mắc nhất.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 292be03c700fe69f
+source-hash: e17a161fa2a31221
 ---
 
 ## Ai vận hành cộng đồng của tôi?
@@ -82,4 +82,4 @@ Bạn có thể xóa tài khoản của mình trong Cài đặt. Trước tiên 
 
 ## Có điều gì đó không đúng hoặc có thể làm tốt hơn. Tôi nên phản ánh với ai?
 
-Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có **Báo cáo** trong menu **⋮** của nó. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.
+Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (dùng chuột thì nhấp chuột phải vào tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có **Báo cáo** trong menu **⋮** của nó. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.

@@ -4,7 +4,7 @@ title: Pesan
 summary: Mulai obrolan, kirim pesan dan foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Obrolanmu. Obrolan pribadi terenkripsi penuh. Ketuk obrolan untuk membukanya.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Obrolan milikmu
@@ -68,7 +68,7 @@ Gunakan tombol-tombol ini alih-alih mengetik ulang pesan: jika pesan itu sudah s
 
 ## Balas, reaksi, edit, hapus
 
-Di ponsel, ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari bawah: baris yang kamu pilih, tujuh emoji, lalu ini, masing-masing hanya jika berlaku:
+Ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari bawah: baris yang kamu pilih, tujuh emoji, lalu ini, masing-masing hanya jika berlaku. Dengan mouse, klik panah kecil di sudut pesan, atau klik kanan pesan itu, dan menu terbuka di sampingnya:
 
 - **Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan pada pesan terkirim untuk melompat kembali ke pesan yang dijawabnya.
 - **Emoji** memberi reaksi pada pesan itu. Ketuk salah satu untuk menambahkannya, ketuk yang sama lagi untuk membatalkannya. Satu reaksi untuk setiap orang; mengetuk emoji lain akan menggantinya. Reaksi muncul sebagai lencana kecil di bawah pesan.
@@ -76,9 +76,7 @@ Di ponsel, ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari ba
 - **Edit**, pada pesanmu sendiri, selama 15 menit setelah kamu mengirimnya. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.
 - **Hapus**, pada pesanmu sendiri, kapan saja — tidak ada batas waktu. Aplikasi menanyakan **Hapus untuk semua orang?** sekali. Pesan tersebut kemudian terbaca **Pesan ini telah dihapus** bagi kalian berdua, dan tidak ada yang dapat bereaksi atau membalasnya.
 
-Menu yang sama ada di obrolan grup. Lihat "Grup". Ketuk di luarnya, atau gunakan **Kembali** di ponselmu, untuk menutupnya.
-
-Kedua aplikasi memiliki **Balas**, **Beri reaksi**, **Edit**, dan **Hapus** (di aplikasi web, semuanya berupa kata-kata kecil di setiap pesan).
+Menu yang sama ada di obrolan grup. Lihat "Grup". Ketuk di luarnya, atau gunakan **Kembali** di ponsel atau browsermu, untuk menutupnya. Obrolan tetap di tempatnya semula.
 
 Menghapus pesan juga menghapus kata-katanya dari server komunitasmu, sehingga ponsel baru yang masuk kemudian tidak pernah melihatnya.
 

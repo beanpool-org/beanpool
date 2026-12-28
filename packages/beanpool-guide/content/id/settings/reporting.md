@@ -3,7 +3,7 @@ slug: reporting
 title: Melaporkan masalah
 summary: Beri tahu moderator komunitasmu tentang kiriman, acara, kiriman Kabar, proyek, usaha, pesan di obrolan, atau kiriman di forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Apa yang dapat kamu laporkan
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Acara:** buka acara tersebut dan ketuk **Laporkan acara**.
 - **Postingan Kabar:** ketuk bendera pada postingan tersebut.
 - **Proyek atau usaha:** buka dan ketuk **Laporkan Proyek** atau **Laporkan Usaha** di bagian bawah.
-- **Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, di ponsel, ketuk pesan tersebut, lalu **Laporkan** di menu yang terbuka. Di aplikasi web, ketuk **Laporkan** di bawahnya. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.
+- **Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, ketuk pesan tersebut, lalu **Laporkan** di menu yang terbuka. Dengan mouse, klik panah kecil di sudut pesan, atau klik kanan pesan itu. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.
 - **Postingan di forum:** ketuk **⋯** pada postingan tersebut, lalu **Laporkan**. Lihat "Forum".
 - **Permintaan pesan:** ketuk **Laporkan** pada permintaan tersebut. Ini juga memblokir orang yang mengirimnya. Jika mereka telah menghapus pesannya, atau komunitasmu tidak menerimanya, laporanmu tentang mereka dikirim tanpa isi pesannya. Mereka tetap terblokir.
 

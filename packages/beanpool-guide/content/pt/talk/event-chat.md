@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat do evento
 summary: Converse com o anfitrião e todos que vão ao evento.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Quem participa
@@ -25,6 +25,7 @@ Digite em **Mandar mensagem para quem vai…** e toque no botão de enviar. Voc�
 ## Bom saber
 
 - As conversas de eventos não são criptografadas de ponta a ponta. O anfitrião, todas as pessoas confirmadas (onde o anfitrião aprova entradas, aquelas que ele autorizou) e as pessoas que gerenciam o servidor da sua comunidade podem lê-las. A conversa avisa isso acima da caixa de mensagem. Como o servidor pode ler a conversa, não é possível enviar fotos em uma conversa de evento.
+- Para copiar uma mensagem, toque nela e depois em **Copiar**. Com um mouse, clique na setinha no canto dela, ou clique nela com o botão direito.
 - O anfitrião pode remover qualquer mensagem. Toque nela e, em seguida, em **Remover**. Ela passa a exibir "removido pelo anfitrião".
 - Uma conversa de evento não tem respostas, reações, edição nem exclusão da sua própria mensagem — diferente de uma conversa com uma pessoa ou do bate-papo de um grupo. Peça ao anfitrião para remover algo que você queira apagar. Se você excluir sua conta, todas as mensagens escritas por você aqui passarão a exibir **Esta mensagem foi apagada**.
 - Quando o evento termina ou é cancelado, a conversa passa a ser somente para leitura. A conversa de um evento recorrente permanece aberta entre as datas: até sua última data se o anfitrião definiu um **Até**, e até que o anfitrião cancele o evento, caso contrário. Trinta dias após o término, ela é excluída.

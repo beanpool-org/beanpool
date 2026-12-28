@@ -4,7 +4,7 @@ title: Groupes
 summary: Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Ce qu'est un groupe
@@ -69,14 +69,14 @@ La discussion d'un groupe est chiffrée de bout en bout : seuls les membres du g
 - Un message dont l'auteur ne peut pas être vérifié comme membre du groupe s'affiche comme **Non vérifié**, sans auteur identifiable, avec **Ce message n'a pas pu être vérifié.** Un message dont la clé n'est pas encore parvenue à votre téléphone indique **En attente de la clé de ce message.**
 - Si le serveur de votre communauté est plus ancien et ne gère pas encore le chiffrement des discussions de groupe, la discussion indique que le serveur peut la lire, et qu'elle sera verrouillée dès sa mise à jour. Lors de la mise à jour, les messages antérieurs lisibles par le serveur sont retirés, et une ligne dans la discussion vous en informe. Chaque message antérieur indique alors **Un message antérieur a été supprimé lors du verrouillage de cette discussion**, et plusieurs à la suite sont regroupés en une seule ligne, par exemple **11 messages antérieurs ont été supprimés lors du verrouillage de cette discussion**.
 
-Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, en dessous). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe. Le menu **⋮** de la discussion propose **Infos du groupe**, **Inviter des personnes** (coordinateurs), **Mettre en sourdine** et **Rechercher dans cette discussion**. La discussion d'une entreprise n'est pas chiffrée : voir «Messages».
+Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, dans son menu). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe. Le menu **⋮** de la discussion propose **Infos du groupe**, **Inviter des personnes** (coordinateurs), **Mettre en sourdine** et **Rechercher dans cette discussion**. La discussion d'une entreprise n'est pas chiffrée : voir «Messages».
 
 ## Échanger dans la discussion d'un groupe
 
-La discussion d'un groupe fonctionne exactement comme un échange individuel. Sur le téléphone, touchez un message, ou appuyez longuement dessus, et un menu s'ouvre depuis le bas (dans l'application web, les mots sont sous chaque message) :
+La discussion d'un groupe fonctionne exactement comme un échange individuel. Touchez un message, ou appuyez longuement dessus, et un menu s'ouvre depuis le bas (avec une souris, cliquez sur la petite flèche à son coin, ou faites un clic droit dessus, et le menu s'ouvre à côté) :
 
 - **Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation pour remonter au message source.
-- **Réagir** : sur le téléphone, les sept émojis en haut du menu. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.
+- **Réagir** : les sept émojis en haut du menu. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.
 - **Copier** met les mots du message dans votre presse-papiers.
 - **Modifier**, sur vos propres messages, pendant 15 minutes. Le message affiche alors **modifié**. Les photos ne peuvent pas être modifiées.
 - **Supprimer**, sur vos propres messages, à tout moment. L'application demande une fois **Supprimer pour tout le monde ?**, puis le message indique **Ce message a été supprimé** aux yeux de tous les membres du groupe.

@@ -3,7 +3,7 @@ slug: event-chat
 title: Soga ya tukio
 summary: Zungumza na mwenyeji na kila mtu anayeenda kwenye tukio.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Nani aliyemo
@@ -25,6 +25,7 @@ Andika kwenye **Tuma ujumbe kwa kila mtu anayekwenda…** na uguse kitufe cha ku
 ## Vyema kujua
 
 - Gumzo za matukio hazijalindwa kwa njia fiche kutoka mwisho hadi mwisho. Mwenyeji, kila mtu anayeenda (ambapo mwenyeji huwaruhusu watu kuingia, wale ambao mwenyeji amewaruhusu kuingia), na watu wanaoendesha seva ya jumuiya yako wanaweza kuzisoma. Gumzo linasema hivyo juu ya kisanduku cha ujumbe. Kwa sababu seva inaweza kusoma gumzo, picha haziwezi kutumwa katika gumzo la tukio.
+- Ili kunakili ujumbe, uguse, kisha **Nakili**. Ukiwa na kipanya, bofya mshale mdogo kwenye kona yake, au uubofye kulia.
 - Mwenyeji anaweza kuondoa ujumbe wowote. Uguse, kisha **Ondoa**. Kisha inasema "imeondolewa na mwenyeji".
 - Gumzo la tukio halina kujibu, halina hisia za emoji, halina kuhariri na halina kufuta ujumbe wako mwenyewe — tofauti na gumzo na mtu au gumzo la kikundi. Mwombe mwenyeji aondoe kitu unachojutia. Ukifuta akaunti yako, kila ujumbe ulioandika hapa unasomeka **Ujumbe huu ulifutwa**.
 - Tukio linapoisha au linapoghairiwa, gumzo linakuwa la kusoma tu. Gumzo la tukio linalojirudia hubaki wazi kati ya tarehe: hadi tarehe yake ya mwisho ikiwa mwenyeji aliweka **Hadi**, na hadi mwenyeji alighairi tukio ikiwa hakuweka. Siku thelathini baada ya mwisho linaondoka.

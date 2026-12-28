@@ -4,7 +4,7 @@ title: Der Puls
 summary: Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Beiträge, die Nachbarn erstellt oder geteilt haben, in einem Feed. Tippe darauf zum Öffnen.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Was es ist
@@ -17,6 +17,8 @@ Der Pulse sammelt, was Mitglieder deiner Community auf anderen Websites veröffe
 
 - **Nachbarn:** Beiträge aus den Kanälen der Mitglieder. Die Schaltflächen oben wählen ein Thema, wie Essen & Anbau oder Reparieren & Wiederverwenden. **Alle** zeigt alles.
 - **So funktioniert es:** Videos darüber, wie BeanPool funktioniert. Siehe „So funktioniert's: Videos“. Auf dem Smartphone haben sie ihre eigene Spur; in der Web-App stehen sie auch im Feed, und **So funktioniert es** oben zeigt nur diese an.
+
+Hat eine Person fünf oder mehr Beiträge hintereinander, werden die ersten drei angezeigt und die übrigen in einer Zeile zusammengefasst, etwa **12 weitere von Ana**. Ein Tipp darauf klappt sie auf, ein weiterer klappt sie wieder zu.
 
 Ziehe nach unten, um zu aktualisieren. Tippe in der Web-App stattdessen oben auf 🔄.
 

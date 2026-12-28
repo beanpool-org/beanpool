@@ -4,7 +4,7 @@ title: Gruppi
 summary: I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: I tuoi gruppi e le chat. Crea un gruppo, invita persone o aprine uno per parlare e votare insieme.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Cos'è un gruppo
@@ -69,14 +69,14 @@ La chat di un gruppo è crittografata end-to-end: solo i membri del gruppo posso
 - Un messaggio che non risulta verificato come scritto da un membro viene mostrato come **Non verificato**, senza autore, con **Impossibile verificare questo messaggio.** Un messaggio la cui chiave non ha ancora raggiunto il tuo telefono riporta **In attesa della chiave per questo messaggio.**
 - Se il server della tua comunità è meno recente e non può ancora proteggere le chat di gruppo, la chat segnala che il server può leggerla e che verrà protetta una volta aggiornato il server. Quando viene aggiornato, i messaggi precedenti del gruppo, leggibili dal server, vengono rimossi e una riga nella chat lo comunica. Ciascun messaggio precedente indicherà quindi **Un messaggio precedente è stato rimosso quando questa chat è stata bloccata**, e più messaggi consecutivi compaiono come un'unica riga, ad esempio **11 messaggi precedenti rimossi quando questa chat è stata bloccata**.
 
-Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, sotto il messaggio). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo. Il menu **⋮** della chat ha **Info del gruppo**, **Invita persone** (coordinatori), **Silenzia notifiche** e **Cerca in questa chat**. La chat di un'impresa non è crittografata: vedi "Messaggi".
+Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, nel suo menu). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo. Il menu **⋮** della chat ha **Info del gruppo**, **Invita persone** (coordinatori), **Silenzia notifiche** e **Cerca in questa chat**. La chat di un'impresa non è crittografata: vedi "Messaggi".
 
 ## Conversare nella chat di un gruppo
 
-La chat di un gruppo funziona esattamente come una chat a due. Sul telefono, tocca un messaggio, o tienilo premuto, e dal basso si apre un menu (nell'app web le parole sono sotto ogni messaggio):
+La chat di un gruppo funziona esattamente come una chat a due. Tocca un messaggio, o tienilo premuto, e dal basso si apre un menu (con un mouse, fai clic sulla freccetta nel suo angolo, o fai clic destro su di esso, e il menu si apre accanto):
 
 - **Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione per tornare al messaggio a cui risponde.
-- **Reagisci**: sul telefono, le sette emoji in cima al menu. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.
+- **Reagisci**: le sette emoji in cima al menu. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.
 - **Copia** mette le parole del messaggio negli appunti.
 - **Modifica**, sui tuoi messaggi, per 15 minuti. Il messaggio mostrerà poi **modificato**. Le foto non possono essere modificate.
 - **Elimina**, sui tuoi messaggi, in qualsiasi momento. Chiede conferma una volta con **Eliminare per tutti?**, e il messaggio mostrerà poi **Questo messaggio è stato eliminato** a tutti i membri del gruppo.

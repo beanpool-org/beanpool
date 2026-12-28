@@ -4,7 +4,7 @@ title: Gruppen
 summary: Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Was eine Gruppe ist
@@ -69,14 +69,14 @@ Der Chat einer Gruppe ist Ende-zu-Ende verschlüsselt: Nur die Mitglieder der Gr
 - Eine Nachricht, die sich nicht als von einem Mitglied verfasst bestätigt, erscheint als **Unverifiziert** ohne Zuordnung, mit dem Hinweis: **Diese Nachricht konnte nicht verifiziert werden.** Eine Nachricht, deren Schlüssel dein Telefon noch nicht erreicht hat, zeigt: **Warten auf den Schlüssel zu dieser Nachricht.**
 - Wenn der Server deiner Community älter ist und Gruppenchats noch nicht verschlüsseln kann, meldet der Chat, dass der Server mitlesen kann und dass er verschlüsselt wird, sobald der Server aktualisiert wird. Nach der Aktualisierung werden frühere Nachrichten, die der Server lesen konnte, entfernt, worauf eine Zeile im Chat hinweist. Jede frühere Nachricht lautet dann **Eine frühere Nachricht wurde entfernt, als dieser Chat gesperrt wurde**, und mehrere hintereinander erscheinen als eine Zeile, etwa **11 frühere Nachrichten entfernt, als dieser Chat gesperrt wurde**.
 
-In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, darunter). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen. Das Menü **⋮** des Chats hat **Gruppeninfo**, **Personen einladen** (Koordinatoren), **Benachrichtigungen stummschalten** und **Diesen Chat durchsuchen**. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“.
+In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, in ihrem Menü). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen. Das Menü **⋮** des Chats hat **Gruppeninfo**, **Personen einladen** (Koordinatoren), **Benachrichtigungen stummschalten** und **Diesen Chat durchsuchen**. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“.
 
 ## Im Gruppenchat sprechen
 
-Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf dem Smartphone auf eine Nachricht oder halte sie gedrückt, und von unten öffnet sich ein Menü (in der Web-App stehen die Wörter unter jeder Nachricht):
+Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf eine Nachricht oder halte sie gedrückt, und von unten öffnet sich ein Menü (mit der Maus klickst du auf den kleinen Pfeil an ihrer Ecke oder machst einen Rechtsklick darauf, und das Menü öffnet sich daneben):
 
 - **Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe auf das Zitat, um zur beantworteten Nachricht zu springen.
-- **Reagieren**: auf dem Smartphone die sieben Emojis oben im Menü. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
+- **Reagieren**: die sieben Emojis oben im Menü. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
 - **Kopieren** legt den Text der Nachricht in die Zwischenablage.
 - **Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.
 - **Löschen**, bei eigenen Nachrichten, jederzeit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**, und die Nachricht lautet danach für alle in der Gruppe: **Diese Nachricht wurde gelöscht**.

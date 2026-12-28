@@ -4,7 +4,7 @@ title: Mensagens
 summary: Iniciar uma conversa, enviar fotos, responder, reagir, editar, apagar, silenciar e o que é privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Suas conversas. Conversas individuais têm proteção de ponta a ponta. Toque para abrir ou inicie uma a partir de um anúncio ou amigos.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Suas conversas
@@ -68,7 +68,7 @@ Use essas opções em vez de digitar a mensagem de novo: se ela chegou ao servid
 
 ## Responder, reagir, editar, apagar
 
-No celular, toque em uma mensagem, ou toque e segure. Um menu se abre por baixo: a linha que você escolheu, sete emojis e depois estas opções, cada uma só onde se aplica:
+Toque em uma mensagem, ou toque e segure. Um menu se abre por baixo: a linha que você escolheu, sete emojis e depois estas opções, cada uma só onde se aplica. Com um mouse, clique na setinha no canto da mensagem, ou clique na mensagem com o botão direito, e o menu se abre ao lado:
 
 - **Responder** inclui uma citação dela acima do que você escrever a seguir. Toque na citação em uma mensagem enviada para voltar até o que ela responde.
 - **Os emojis** reagem à mensagem. Toque em um para adicioná-lo, toque no mesmo de novo para retirá-lo. Uma reação por pessoa; tocar em uma diferente substitui a anterior. As reações aparecem como um pequeno selo sob a mensagem.
@@ -76,9 +76,7 @@ No celular, toque em uma mensagem, ou toque e segure. Um menu se abre por baixo:
 - **Editar**, nas suas próprias mensagens, por até 15 minutos após o envio. A mensagem passa a exibir **editado**. Fotos não podem ser editadas.
 - **Excluir**, nas suas próprias mensagens, a qualquer momento — não há limite de tempo. O app pergunta **Excluir para todos?** uma vez. A mensagem passa a exibir **Esta mensagem foi apagada** para ambos, e ninguém pode reagir ou responder a ela.
 
-O mesmo menu está na conversa de um grupo. Veja "Grupos". Toque fora dele, ou use o **Voltar** do seu celular, para fechá-lo.
-
-Os dois apps têm **Responder**, **Reagir**, **Editar** e **Excluir** (no app web, são pequenas palavras em cada mensagem).
+O mesmo menu está na conversa de um grupo. Veja "Grupos". Toque fora dele, ou use o **Voltar** do seu celular ou do navegador, para fechá-lo. A conversa continua onde estava.
 
 Apagar uma mensagem retira o texto do servidor da comunidade também, para que um novo celular que se conecte mais tarde nunca a veja.
 

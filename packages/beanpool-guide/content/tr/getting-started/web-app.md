@@ -3,7 +3,7 @@ slug: web-app
 title: Web tarayıcısında BeanPool kullanımı
 summary: Web uygulaması mobil uygulamanın yaptıklarının çoğunu yapar. Tarayıcıda küresel topluluğa katılma, girişle hesabı kurtarma, aynı hesabı telefona bağlama ve farklı düğme adları.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Aynı hesap, farklı bir ekran
@@ -149,7 +149,14 @@ Web uygulaması da telefon gibi size olanları bildirebilir: aynı uyarılar, ay
 
 ## Yükleme
 
-Bilgisayarda web uygulamasını, Dock'unuzdan veya görev çubuğunuzdan bir uygulama gibi kendi penceresinde açılacak şekilde yükleyebilirsiniz: tarayıcınızın adres çubuğundaki yükleme simgesini arayın ya da **Ayarlar** → **Bu bilgisayara yükle**'yi kullanın. Bu yine de topluluğunuzun adresindeki web uygulamasıdır, ayrı bir masaüstü uygulaması değil. Telefonda bunun yerine Google Play'den, App Store'dan veya beanpool.org/android adresinden telefon uygulamasını kullanın: hesabınızı güvende tutar, başka bir ayar gerekmeden bildirim alır ve ikinci bir hesap ya da simge oluşmasını önler.
+Bilgisayarda web uygulamasını, Dock'unuzdan veya görev çubuğunuzdan bir uygulama gibi kendi penceresinde açılacak şekilde yükleyebilirsiniz. Bu yine de topluluğunuzun adresindeki web uygulamasıdır, ayrı bir masaüstü uygulaması değil. **Ayarlar** → **Bu bilgisayara yükle** seçeneğini kullanın; tarayıcınız için adımları gösterir:
+
+- **Chrome, Edge ve diğer Chromium tarayıcıları**: adres çubuğundaki yükleme simgesi veya tarayıcının menüsü.
+- **Mac'te Safari**: menü çubuğunda **Dosya** → **Dock'a Ekle** (macOS Sonoma 14 veya üstü).
+- **Windows'ta Firefox** (143 veya daha yeni): adres çubuğunda bu siteyi görev çubuğunuza ekleyen düğme.
+- **Mac veya Linux'ta Firefox**: Firefox orada yükleyemez. Bir sekmede aynı şekilde çalışır; Chrome veya Edge (ya da Mac'te Safari) yükleyebilir.
+
+Telefonda bunun yerine Google Play'den, App Store'dan veya beanpool.org/android adresinden telefon uygulamasını kullanın: hesabınızı güvende tutar, başka bir ayar gerekmeden bildirim alır ve ikinci bir hesap ya da simge oluşmasını önler.
 
 ## 12 kelimenizi saklayın
 

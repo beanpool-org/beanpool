@@ -3,7 +3,7 @@ slug: reporting
 title: Báo cáo vấn đề
 summary: Báo cho điều hành viên cộng đồng về một bài đăng, sự kiện, bài đăng Nhịp đập, dự án, doanh nghiệp, tin nhắn trong chat hoặc bài trong diễn đàn.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Những gì bạn có thể báo cáo
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Một sự kiện:** mở sự kiện và nhấn **Báo cáo sự kiện**.
 - **Một bài đăng Nhịp đập:** nhấn vào biểu tượng lá cờ trên bài đăng.
 - **Một dự án hoặc doanh nghiệp:** mở mục đó và nhấn **Báo cáo dự án** hoặc **Báo cáo doanh nghiệp** ở dưới cùng.
-- **Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, trên điện thoại, nhấn vào tin nhắn, rồi nhấn **Báo cáo** trong menu mở ra. Trong ứng dụng web, nhấn **Báo cáo** bên dưới tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.
+- **Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, nhấn vào tin nhắn, rồi nhấn **Báo cáo** trong menu mở ra. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.
 - **Một bài đăng trong diễn đàn:** nhấn **⋯** trên bài đăng, rồi nhấn **Báo cáo**. Xem "Diễn đàn".
 - **Một yêu cầu nhắn tin:** nhấn **Báo cáo** trên yêu cầu. Việc này cũng chặn người đã gửi. Nếu họ đã xóa tin nhắn, hoặc cộng đồng của bạn không nhận nội dung đó, báo cáo của bạn về họ sẽ được gửi đi mà không kèm nội dung tin nhắn. Họ vẫn bị chặn.
 

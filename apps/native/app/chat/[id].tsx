@@ -2233,6 +2233,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         styles={chat}
                         renderMessage={renderMessage}
                         keepPlaceRef={messageMenu.keepPlaceRef}
+                        covered={!!reportingLine || (!!promptReviewForTx && reviewModalReady)}
                         onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
                         // Inverted list: "end" = the oldest loaded message (visual top). Reaching it grows the
                         // history window by one page, WhatsApp-style. If the last load came back short of the

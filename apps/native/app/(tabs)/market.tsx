@@ -1148,6 +1148,7 @@ export default function MarketScreen() {
                     style={styles.searchTarget}
                     onPress={() => searchInputRef.current?.focus()}
                     accessible={false}
+                    focusable={false}
                 >
                 <View style={styles.searchWrap}>
                     <Text style={{ opacity: 0.4, fontSize: 14 }} maxFontSizeMultiplier={1.3}>🔍</Text>
@@ -1951,7 +1952,9 @@ export default function MarketScreen() {
             {/* The Pulse's door rides on the title's line, in a slot that is empty otherwise (DESIGN-pulse-home-fable.md §3.1,
                 Marty's pick 1 of 14 Nov 2026). The Market's own feed, its pills and its filters are not touched. Members only,
                 as reading the Pulse is: a visitor looking in has no door. */}
-            <QuickReturnBlock qr={qr} title={<PageTitle title={t('Market')} testID="page-title-market" right={identity ? (
+            {/* The open category panel's "tap the list to close" layer is under this block, so the title's line closes it itself
+                (walk of 1.4.12). No target of its own for TalkBack or a keyboard: the title and the Pulse's door stay their own. */}
+            <QuickReturnBlock qr={qr} title={<Pressable accessible={false} focusable={false} onPress={categoryPanel.open ? closeCategoryPanel : undefined}><PageTitle title={t('Market')} testID="page-title-market" right={identity ? (
                 <Pressable
                     testID="market-pulse-door"
                     accessibilityRole="button"
@@ -1963,7 +1966,7 @@ export default function MarketScreen() {
                         {t('📡 Pulse ›')}
                     </Text>
                 </Pressable>
-            ) : undefined} />} below={categoryPanelOverlay}>
+            ) : undefined} /></Pressable>} below={categoryPanelOverlay}>
                 {controls}
             </QuickReturnBlock>
             <Animated.FlatList

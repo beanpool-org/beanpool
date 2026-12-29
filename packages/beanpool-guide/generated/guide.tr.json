@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "tr",
-  "hash": "5319d1cd7ff53ec2b78fcb5896c4f9da8a4049c1649d6d68c0e3f92181f68cdd",
+  "hash": "642338b47ceda26697034ef5668990256efb4d8a199146fcca38bac72dc69c50",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Sorular",
       "summary": "Üyelerin en çok sorduğu sorulara kısa ve net yanıtlar.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Bir grubun sohbetinde bir mesajı bildirmek için mesaja, ardından **Bildir** seçeneğine dokunun (web uygulamasında altındaki **Bildir**). Web uygulamasında tek bir kişiyle yapılan sohbetin **⋮** menüsünde de **Bildir** bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. \"Sorun bildirme\" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin."
+          "text": "Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Bir grubun sohbetinde bir mesajı bildirmek için mesaja, ardından **Bildir** seçeneğine dokunun (fareyle, mesaja sağ tıklayın). Web uygulamasında tek bir kişiyle yapılan sohbetin **⋮** menüsünde de **Bildir** bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. \"Sorun bildirme\" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "Web tarayıcısında BeanPool kullanımı",
       "summary": "Web uygulaması mobil uygulamanın yaptıklarının çoğunu yapar. Tarayıcıda küresel topluluğa katılma, girişle hesabı kurtarma, aynı hesabı telefona bağlama ve farklı düğme adları.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Bilgisayarda web uygulamasını, Dock'unuzdan veya görev çubuğunuzdan bir uygulama gibi kendi penceresinde açılacak şekilde yükleyebilirsiniz: tarayıcınızın adres çubuğundaki yükleme simgesini arayın ya da **Ayarlar** → **Bu bilgisayara yükle**'yi kullanın. Bu yine de topluluğunuzun adresindeki web uygulamasıdır, ayrı bir masaüstü uygulaması değil. Telefonda bunun yerine Google Play'den, App Store'dan veya beanpool.org/android adresinden telefon uygulamasını kullanın: hesabınızı güvende tutar, başka bir ayar gerekmeden bildirim alır ve ikinci bir hesap ya da simge oluşmasını önler."
+          "text": "Bilgisayarda web uygulamasını, Dock'unuzdan veya görev çubuğunuzdan bir uygulama gibi kendi penceresinde açılacak şekilde yükleyebilirsiniz. Bu yine de topluluğunuzun adresindeki web uygulamasıdır, ayrı bir masaüstü uygulaması değil. **Ayarlar** → **Bu bilgisayara yükle** seçeneğini kullanın; tarayıcınız için adımları gösterir:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge ve diğer Chromium tarayıcıları**: adres çubuğundaki yükleme simgesi veya tarayıcının menüsü.",
+            "**Mac'te Safari**: menü çubuğunda **Dosya** → **Dock'a Ekle** (macOS Sonoma 14 veya üstü).",
+            "**Windows'ta Firefox** (143 veya daha yeni): adres çubuğunda bu siteyi görev çubuğunuza ekleyen düğme.",
+            "**Mac veya Linux'ta Firefox**: Firefox orada yükleyemez. Bir sekmede aynı şekilde çalışır; Chrome veya Edge (ya da Mac'te Safari) yükleyebilir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Telefonda bunun yerine Google Play'den, App Store'dan veya beanpool.org/android adresinden telefon uygulamasını kullanın: hesabınızı güvende tutar, başka bir ayar gerekmeden bildirim alır ve ikinci bir hesap ya da simge oluşmasını önler."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Mesajlar",
       "summary": "Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.",
       "help": "Sohbetleriniz. Bire bir sohbetler uçtan uca şifrelidir. Açmak için bir sohbete dokunun veya bir ilandan başlatın.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: seçtiğiniz satır, yedi emoji ve ardından her biri yalnızca geçerli olduğu yerde şunlar:"
+          "text": "Bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: seçtiğiniz satır, yedi emoji ve ardından her biri yalnızca geçerli olduğu yerde şunlar. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın; menü yanında açılır:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Aynı menü bir grubun sohbetinde de vardır. Bkz. \"Gruplar\". Kapatmak için dışına dokunun ya da telefonunuzun **Geri** düğmesini kullanın."
-        },
-        {
-          "type": "p",
-          "text": "Her iki uygulamada da **Yanıtla**, **Tepki ver**, **Düzenle** ve **Sil** bulunur (web uygulamasında bunlar her mesajda küçük sözcüklerdir)."
+          "text": "Aynı menü bir grubun sohbetinde de vardır. Bkz. \"Gruplar\". Kapatmak için dışına dokunun ya da telefonunuzun veya tarayıcınızın **Geri** düğmesini kullanın. Sohbet olduğu yerde kalır."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Gruplar",
       "summary": "Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.",
       "help": "Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (altındaki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun. Sohbetin **⋮** menüsünde **Grup bilgisi**, **Kişileri davet et** (koordinatörler), **Bildirimleri sessize al** ve **Bu sohbette ara** bulunur. Bir girişimin sohbeti şifrelenmez: bkz. \"Mesajlar\"."
+          "text": "Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (menüsündeki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun. Sohbetin **⋮** menüsünde **Grup bilgisi**, **Kişileri davet et** (koordinatörler), **Bildirimleri sessize al** ve **Bu sohbette ara** bulunur. Bir girişimin sohbeti şifrelenmez: bkz. \"Mesajlar\"."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Telefonda bir mesaja dokunun ya da basılı tutun; alttan bir menü açılır (web uygulamasında sözcükler her mesajın altındadır):"
+          "text": "Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Bir mesaja dokunun ya da basılı tutun; alttan bir menü açılır (fareyle, köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın; menü yanında açılır):"
         },
         {
           "type": "ul",
           "items": [
             "**Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için alıntıya dokunun.",
-            "**Tepki ver**: telefonda menünün üstündeki yedi emoji. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.",
+            "**Tepki ver**: menünün üstündeki yedi emoji. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.",
             "**Kopyala** mesajın sözlerini panoya kopyalar.",
             "Kendi mesajlarınızda 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.",
             "Kendi mesajlarınızda istediğiniz zaman **Sil**. Bir kez **Herkesten silinsin mi?** diye sorar ve mesaj daha sonra gruptaki herkes için **Bu mesaj silindi** olarak görünür.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Etkinlik odası",
       "summary": "Etkinliğin ev sahibi ve katılan herkesle sohbet edin.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Etkinlik sohbetleri uçtan uca şifreli değildir. Düzenleyici, katılan herkes (düzenleyicinin kişileri içeri aldığı durumlarda, düzenleyicinin içeri aldıkları) ve topluluğunuzun sunucusunu işleten kişiler bunları okuyabilir. Sohbet, mesaj kutusunun üzerinde bunu belirtir. Sunucu sohbeti okuyabildiği için etkinlik sohbetinde fotoğraf gönderilemez.",
+            "Bir mesajı kopyalamak için mesaja, ardından **Kopyala** seçeneğine dokunun. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın.",
             "Düzenleyici herhangi bir mesajı kaldırabilir. Mesaja dokunun, ardından **Kaldır** seçeneğine dokunun. Daha sonra \"düzenleyici tarafından kaldırıldı\" şeklinde görünür.",
             "Bir etkinliğin sohbetinde, bir kişiyle yapılan sohbetin veya bir grup sohbetinin aksine yanıtlama, tepki verme, düzenleme ve kendi mesajınızı silme özellikleri yoktur. Pişman olduğunuz bir şeyi kaldırmasını düzenleyiciden isteyin. Hesabınızı silerseniz burada yazdığınız her mesajda **Bu mesaj silindi** yazar.",
             "Etkinlik sona erdiğinde veya iptal edildiğinde sohbet salt okunur hale gelir. Tekrarlanan bir etkinliğin sohbeti tarihler arasında açık kalır: düzenleyici bir **Bitiş** ayarladıysa son tarihine kadar, ayarlamadıysa düzenleyici etkinliği iptal edene kadar açık kalır. Bitişten 30 gün sonra kaybolur."
@@ -7665,8 +7675,8 @@
       "title": "Nabız Akışı",
       "summary": "Komşularınızın başka yerlerde ürettikleri ve paylaştıkları tek bir akışta.",
       "help": "Komşularınızın paylaştığı bağlantılar tek bir akışta. Açmak için birine dokunun.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Komşular:** üyelerin kanallarından gönderiler. Üst kısımdaki düğmeler Yiyecek ve yetiştiricilik veya Onarım ve yeniden kullanım gibi bir konu seçer. **Tümü** her şeyi gösterir.",
             "**Nasıl çalışır:** BeanPool'un nasıl çalıştığına dair videolar. \"Nasıl çalışır videoları\" bölümüne bakın. Telefonda kendi bölümleri vardır; web uygulamasında akışın içinde de bulunurlar ve üst kısımdaki **Nasıl çalışır** yalnızca onları gösterir."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Bir kişinin art arda beş veya daha fazla gönderisi olduğunda ilk üçü görünür, kalanlar **Ana: 12 tane daha** gibi tek bir satırda toplanır; satıra dokununca açılır, tekrar dokununca kapanır."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Sorun bildirme",
       "summary": "Bir ilan, etkinlik, Nabız paylaşımı, proje, girişim, sohbetteki bir mesaj veya forumdaki bir gönderi hakkında topluluk moderatörlerine bildirimde bulunun.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Bir etkinlik:** etkinliği açın ve **Etkinliği bildir** seçeneğine dokunun.",
             "**Bir Nabız gönderisi:** üzerindeki bayrağa dokunun.",
             "**Bir proje veya girişim:** projeyi veya girişimi açın ve en alttaki **Projeyi Bildir** ya da **Girişimi Bildir** seçeneğine dokunun.",
-            "**Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, telefonda mesaja, ardından açılan menüde **Bildir** seçeneğine dokunun. Web uygulamasında mesajın altındaki **Bildir** seçeneğine dokunun. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.",
+            "**Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, mesaja, ardından açılan menüde **Bildir** seçeneğine dokunun. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.",
             "**Forumdaki bir gönderi:** üzerindeki **⋯** simgesine, ardından **Bildir** seçeneğine dokunun. Bkz. \"Forum\".",
             "**Bir mesaj isteği:** istekteki **Bildir** seçeneğine dokunun. Bu, isteği gönderen kişiyi de engeller. Kişi mesajı silmişse veya topluluğunuz onu almıyorsa, o kişi hakkındaki bildiriminiz mesajın kelimeleri olmadan gider. Kişi yine de engellenir."
           ]

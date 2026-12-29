@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "vi",
-  "hash": "0e19fda2d3e3932826decd62d165d2513946dd7a441c7a9dab463cf37409699b",
+  "hash": "7a331ea3a595e7a50cdacedeebece0c33c7f0fda70c5964cfe96c843c393d12e",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Câu hỏi",
       "summary": "Câu trả lời ngắn gọn cho những câu hỏi thành viên thường thắc mắc nhất.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có **Báo cáo** trong menu **⋮** của nó. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem \"Báo cáo vấn đề\". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org."
+          "text": "Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (dùng chuột thì nhấp chuột phải vào tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có **Báo cáo** trong menu **⋮** của nó. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem \"Báo cáo vấn đề\". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "Dùng BeanPool trên trình duyệt web",
       "summary": "Ứng dụng web làm được hầu hết những gì ứng dụng điện thoại làm. Tham gia cộng đồng toàn cầu trên trình duyệt, khôi phục tài khoản, đồng bộ sang điện thoại và các tên nút khác biệt.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở trong cửa sổ riêng, như một ứng dụng, từ dock hoặc thanh tác vụ: hãy tìm biểu tượng cài đặt trên thanh địa chỉ của trình duyệt, hoặc dùng **Cài đặt** → **Cài đặt trên máy tính này**. Đó vẫn là ứng dụng web tại địa chỉ cộng đồng của bạn, không phải một ứng dụng máy tính riêng. Trên điện thoại, hãy dùng ứng dụng điện thoại từ Google Play, App Store hoặc beanpool.org/android: ứng dụng này giữ tài khoản của bạn an toàn, nhận thông báo mà không cần thiết lập thêm gì, và tránh tạo ra tài khoản hoặc biểu tượng thứ hai."
+          "text": "Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở trong cửa sổ riêng, như một ứng dụng, từ dock hoặc thanh tác vụ. Đó vẫn là ứng dụng web tại địa chỉ cộng đồng của bạn, không phải một ứng dụng máy tính riêng. Hãy dùng **Cài đặt** → **Cài đặt trên máy tính này**, mục này chỉ các bước cho trình duyệt của bạn:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge và các trình duyệt Chromium khác**: biểu tượng cài đặt trên thanh địa chỉ, hoặc menu của trình duyệt.",
+            "**Safari trên máy Mac**: trên thanh menu, **Tệp** → **Thêm vào Dock** (macOS Sonoma 14 trở lên).",
+            "**Firefox trên Windows** (143 trở lên): nút trên thanh địa chỉ để thêm trang web này vào thanh tác vụ.",
+            "**Firefox trên máy Mac hoặc Linux**: ở đó Firefox không cài được ứng dụng web này. Ứng dụng vẫn hoạt động như vậy trong một tab, và Chrome hoặc Edge (hoặc Safari trên máy Mac) có thể cài đặt nó."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trên điện thoại, hãy dùng ứng dụng điện thoại từ Google Play, App Store hoặc beanpool.org/android: ứng dụng này giữ tài khoản của bạn an toàn, nhận thông báo mà không cần thiết lập thêm gì, và tránh tạo ra tài khoản hoặc biểu tượng thứ hai."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Tin nhắn",
       "summary": "Bắt đầu cuộc trò chuyện, gửi tin nhắn và ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.",
       "help": "Các đoạn chat. Chat 1-1 được mã hóa đầu cuối. Nhấn để mở, hoặc bắt đầu từ một bài đăng hay từ bạn bè.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, hãy nhấn vào một tin nhắn, hoặc nhấn giữ. Một menu mở ra từ phía dưới: dòng bạn đã chọn, bảy biểu tượng cảm xúc, rồi các mục sau, mỗi mục chỉ có khi phù hợp:"
+          "text": "Hãy nhấn vào một tin nhắn, hoặc nhấn giữ. Một menu mở ra từ phía dưới: dòng bạn đã chọn, bảy biểu tượng cảm xúc, rồi các mục sau, mỗi mục chỉ có khi phù hợp. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn, và menu mở ra ngay bên cạnh:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Menu tương tự cũng có trong đoạn chat của một nhóm. Xem \"Nhóm\". Nhấn ra ngoài menu, hoặc dùng nút **Quay lại** của điện thoại, để đóng nó."
-        },
-        {
-          "type": "p",
-          "text": "Cả hai ứng dụng đều có **Trả lời**, **Bày tỏ cảm xúc**, **Chỉnh sửa** và **Xóa** (trong ứng dụng web, chúng là các chữ nhỏ trên mỗi tin nhắn)."
+          "text": "Menu tương tự cũng có trong đoạn chat của một nhóm. Xem \"Nhóm\". Nhấn ra ngoài menu, hoặc dùng nút **Quay lại** của điện thoại hay trình duyệt, để đóng nó. Cuộc trò chuyện vẫn ở đúng chỗ cũ."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Nhóm",
       "summary": "Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.",
       "help": "Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, bên dưới tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm. Menu **⋮** của cuộc trò chuyện có **Thông tin nhóm**, **Mời mọi người** (điều hành viên), **Tắt thông báo** và **Tìm kiếm trong đoạn chat này**. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem \"Tin nhắn\"."
+          "text": "Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, trong menu của tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm. Menu **⋮** của cuộc trò chuyện có **Thông tin nhóm**, **Mời mọi người** (điều hành viên), **Tắt thông báo** và **Tìm kiếm trong đoạn chat này**. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem \"Tin nhắn\"."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Trên điện thoại, nhấn vào một tin nhắn, hoặc nhấn giữ, và một menu mở ra từ phía dưới (trong ứng dụng web, các từ nằm dưới mỗi tin nhắn):"
+          "text": "Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Nhấn vào một tin nhắn, hoặc nhấn giữ, và một menu mở ra từ phía dưới (dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào nó, và menu mở ra ngay bên cạnh):"
         },
         {
           "type": "ul",
           "items": [
             "**Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn để nhảy về nội dung được trả lời.",
-            "**Bày tỏ cảm xúc**: trên điện thoại, là bảy biểu tượng cảm xúc ở đầu menu. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.",
+            "**Bày tỏ cảm xúc**: là bảy biểu tượng cảm xúc ở đầu menu. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.",
             "**Sao chép** đưa chữ của tin nhắn vào bảng nhớ tạm.",
             "**Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Không thể chỉnh sửa ảnh.",
             "**Xóa**, trên các tin nhắn của chính bạn, bất cứ lúc nào. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần, và tin nhắn sau đó sẽ hiển thị **Tin nhắn này đã bị xóa** đối với mọi người trong nhóm.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Chat sự kiện",
       "summary": "Trò chuyện với người tổ chức và tất cả những người tham gia sự kiện.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Các cuộc trò chuyện sự kiện không được mã hóa đầu cuối. Người tổ chức, tất cả những người tham gia (nơi người tổ chức duyệt người vào, là những người được người tổ chức cho vào), và những người vận hành máy chủ cộng đồng của bạn đều có thể đọc được chúng. Cuộc trò chuyện sẽ thông báo điều đó phía trên ô tin nhắn. Vì máy chủ có thể đọc cuộc trò chuyện, nên không thể gửi ảnh trong cuộc trò chuyện sự kiện.",
+            "Để sao chép một tin nhắn, nhấn vào nó, rồi nhấn **Sao chép**. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn.",
             "Người tổ chức có thể gỡ bỏ bất kỳ tin nhắn nào. Nhấn vào tin nhắn, sau đó nhấn **Xóa**. Tin nhắn sau đó sẽ hiển thị \"đã bị người tổ chức gỡ\".",
             "Một cuộc trò chuyện sự kiện không có tính năng trả lời, không có biểu cảm, không có chỉnh sửa và không thể xóa tin nhắn của chính bạn — không giống như cuộc trò chuyện với một người hoặc cuộc trò chuyện của nhóm. Hãy nhờ người tổ chức gỡ bỏ điều gì đó mà bạn hối tiếc. Nếu bạn xóa tài khoản của mình, mọi tin nhắn bạn đã viết tại đây sẽ hiển thị **Tin nhắn này đã bị xóa**.",
             "Khi sự kiện kết thúc hoặc bị hủy, cuộc trò chuyện sẽ chuyển sang chế độ chỉ đọc. Cuộc trò chuyện của một sự kiện lặp lại vẫn mở giữa các ngày diễn ra: cho đến ngày cuối cùng nếu người tổ chức đặt **Đến ngày**, và cho đến khi người tổ chức hủy sự kiện nếu không đặt. Ba mươi ngày sau khi kết thúc, cuộc trò chuyện sẽ biến mất."
@@ -7665,8 +7675,8 @@
       "title": "Nhịp đập",
       "summary": "Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.",
       "help": "Liên kết hàng xóm tạo hoặc chia sẻ, trong một bảng tin. Nhấn vào một mục để mở.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Hàng xóm:** các bài đăng từ các kênh của thành viên. Các nút dọc theo phía trên cùng để chọn một chủ đề, chẳng hạn như Thực phẩm & trồng trọt hoặc Sửa chữa & tái sử dụng. **Tất cả** hiển thị mọi thứ.",
             "**Cách thức hoạt động:** các video về cách BeanPool hoạt động. Xem \"Video cách thức hoạt động\". Trên điện thoại, chúng có một mục riêng; trong ứng dụng web, chúng cũng nằm trong bảng tin, và **Cách thức hoạt động** ở dọc trên cùng chỉ hiển thị các video đó."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Khi một người có từ năm bài viết liền nhau trở lên, ba bài đầu được hiển thị và phần còn lại gộp vào một dòng, chẳng hạn **Thêm 12 bài từ Ana**; nhấn vào dòng đó để mở ra, nhấn lần nữa để đóng lại."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Báo cáo vấn đề",
       "summary": "Báo cho điều hành viên cộng đồng về một bài đăng, sự kiện, bài đăng Nhịp đập, dự án, doanh nghiệp, tin nhắn trong chat hoặc bài trong diễn đàn.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Một sự kiện:** mở sự kiện và nhấn **Báo cáo sự kiện**.",
             "**Một bài đăng Nhịp đập:** nhấn vào biểu tượng lá cờ trên bài đăng.",
             "**Một dự án hoặc doanh nghiệp:** mở mục đó và nhấn **Báo cáo dự án** hoặc **Báo cáo doanh nghiệp** ở dưới cùng.",
-            "**Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, trên điện thoại, nhấn vào tin nhắn, rồi nhấn **Báo cáo** trong menu mở ra. Trong ứng dụng web, nhấn **Báo cáo** bên dưới tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.",
+            "**Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, nhấn vào tin nhắn, rồi nhấn **Báo cáo** trong menu mở ra. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.",
             "**Một bài đăng trong diễn đàn:** nhấn **⋯** trên bài đăng, rồi nhấn **Báo cáo**. Xem \"Diễn đàn\".",
             "**Một yêu cầu nhắn tin:** nhấn **Báo cáo** trên yêu cầu. Việc này cũng chặn người đã gửi. Nếu họ đã xóa tin nhắn, hoặc cộng đồng của bạn không nhận nội dung đó, báo cáo của bạn về họ sẽ được gửi đi mà không kèm nội dung tin nhắn. Họ vẫn bị chặn."
           ]

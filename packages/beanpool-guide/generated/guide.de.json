@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "de",
-  "hash": "20bdc7e2475b69d55eb8e0305a8e0be7c323d4b684fa557f08d4765dde300b6f",
+  "hash": "e0946d592f7afc6815f03fd083036411f2862204b54aa82b637fecbd14b7b555",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Fragen",
       "summary": "Kurze Antworten auf die häufigsten Fragen der Mitglieder.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf **Melden**, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls **Melden** in seinem Menü **⋮**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org."
+          "text": "Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf **Melden**, um sie zu melden (mit der Maus: Rechtsklick darauf). In der Web-App hat ein Einzel-Chat ebenfalls **Melden** in seinem Menü **⋮**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "BeanPool im Webbrowser nutzen",
       "summary": "Die Web-App bietet fast alles wie die Smartphone-App. Beitritt im Browser, Wiederherstellung per Login, Nutzung auf dem Handy und abweichende Tastenbezeichnungen.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Auf einem Computer kannst du die Web-App installieren, sodass sie sich wie eine App in einem eigenen Fenster öffnet, aus deinem Dock oder deiner Taskleiste: Achte auf das Installationssymbol in der Adressleiste deines Browsers oder nutze **Einstellungen** → **Auf diesem Computer installieren**. Es ist weiterhin die Web-App unter der Adresse deiner Community, keine eigene Desktop-App. Nutze auf einem Smartphone stattdessen die Smartphone-App aus Google Play, dem App Store oder von beanpool.org/android: Sie hält dein Konto sicher, bekommt Benachrichtigungen ohne weitere Einrichtung und vermeidet ein zweites Konto oder Symbol."
+          "text": "Auf einem Computer kannst du die Web-App installieren, sodass sie sich wie eine App in einem eigenen Fenster öffnet, aus deinem Dock oder deiner Taskleiste. Es ist weiterhin die Web-App unter der Adresse deiner Community, keine eigene Desktop-App. Nutze **Einstellungen** → **Auf diesem Computer installieren**; dort stehen die Schritte für deinen Browser:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge und andere Chromium-Browser**: das Installationssymbol in der Adressleiste oder das Menü des Browsers.",
+            "**Safari auf einem Mac**: in der Menüleiste **Ablage** → **Zum Dock hinzufügen** (macOS Sonoma 14 oder neuer).",
+            "**Firefox unter Windows** (143 oder neuer): die Schaltfläche in der Adressleiste, die diese Website zu deiner Taskleiste hinzufügt.",
+            "**Firefox auf einem Mac oder unter Linux**: Dort kann Firefox sie nicht installieren. In einem Tab funktioniert sie genauso, und Chrome oder Edge (oder Safari auf einem Mac) können sie installieren."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nutze auf einem Smartphone stattdessen die Smartphone-App aus Google Play, dem App Store oder von beanpool.org/android: Sie hält dein Konto sicher, bekommt Benachrichtigungen ohne weitere Einrichtung und vermeidet ein zweites Konto oder Symbol."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Nachrichten",
       "summary": "Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.",
       "help": "Deine Chats. Einzelchats sind Ende-zu-Ende verschlüsselt. Tippe auf einen Chat zum Öffnen oder auf + zum Starten.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Tippe auf dem Telefon auf eine Nachricht oder halte sie gedrückt. Von unten öffnet sich ein Menü: die gewählte Zeile, sieben Emojis, dann diese Punkte, jeder nur dort, wo er passt:"
+          "text": "Tippe auf eine Nachricht oder halte sie gedrückt. Von unten öffnet sich ein Menü: die gewählte Zeile, sieben Emojis, dann diese Punkte, jeder nur dort, wo er passt. Mit der Maus klickst du auf den kleinen Pfeil an der Ecke der Nachricht oder machst einen Rechtsklick auf die Nachricht, und das Menü öffnet sich daneben:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Dasselbe Menü gibt es im Gruppenchat. Siehe „Gruppen“. Tippe daneben oder nutze **Zurück** auf deinem Smartphone, um es zu schließen."
-        },
-        {
-          "type": "p",
-          "text": "Beide Apps haben **Antworten**, **Reagieren**, **Bearbeiten** und **Löschen** (in der Web-App sind das kleine Wörter an jeder Nachricht)."
+          "text": "Dasselbe Menü gibt es im Gruppenchat. Siehe „Gruppen“. Tippe daneben oder nutze **Zurück** auf deinem Smartphone oder im Browser, um es zu schließen. Der Chat bleibt, wo er war."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Gruppen",
       "summary": "Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.",
       "help": "Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, darunter). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen. Das Menü **⋮** des Chats hat **Gruppeninfo**, **Personen einladen** (Koordinatoren), **Benachrichtigungen stummschalten** und **Diesen Chat durchsuchen**. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“."
+          "text": "In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, in ihrem Menü). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen. Das Menü **⋮** des Chats hat **Gruppeninfo**, **Personen einladen** (Koordinatoren), **Benachrichtigungen stummschalten** und **Diesen Chat durchsuchen**. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf dem Smartphone auf eine Nachricht oder halte sie gedrückt, und von unten öffnet sich ein Menü (in der Web-App stehen die Wörter unter jeder Nachricht):"
+          "text": "Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf eine Nachricht oder halte sie gedrückt, und von unten öffnet sich ein Menü (mit der Maus klickst du auf den kleinen Pfeil an ihrer Ecke oder machst einen Rechtsklick darauf, und das Menü öffnet sich daneben):"
         },
         {
           "type": "ul",
           "items": [
             "**Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe auf das Zitat, um zur beantworteten Nachricht zu springen.",
-            "**Reagieren**: auf dem Smartphone die sieben Emojis oben im Menü. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.",
+            "**Reagieren**: die sieben Emojis oben im Menü. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.",
             "**Kopieren** legt den Text der Nachricht in die Zwischenablage.",
             "**Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.",
             "**Löschen**, bei eigenen Nachrichten, jederzeit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**, und die Nachricht lautet danach für alle in der Gruppe: **Diese Nachricht wurde gelöscht**.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Event-Chat",
       "summary": "Ein Gruppenchat für alle Teilnehmenden und wie er sich von anderen Chats unterscheidet.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Event-Chats sind nicht Ende-zu-Ende-verschlüsselt. Der Gastgeber, alle Teilnehmenden (sofern der Gastgeber Teilnehmende zulässt: diejenigen, die hereingelassen wurden) sowie die Personen, die den Server deiner Community betreiben, können mitlesen. Der Chat weist über dem Eingabefeld darauf hin. Weil der Server den Chat lesen kann, können in einem Event-Chat keine Fotos gesendet werden.",
+            "Um eine Nachricht zu kopieren, tippe darauf und dann auf **Kopieren**. Mit der Maus klickst du auf den kleinen Pfeil an ihrer Ecke oder machst einen Rechtsklick darauf.",
             "Der Gastgeber kann jede Nachricht entfernen: auf die Nachricht tippen, dann auf **Entfernen**. Dort steht dann „vom Gastgeber entfernt“.",
             "Ein Event-Chat bietet keine Antworten, keine Reaktionen, kein Bearbeiten und kein Löschen eigener Nachrichten – anders als ein Chat mit einer Person oder ein Gruppenchat. Bitte den Gastgeber, etwas zu entfernen, wenn du es bereust. Wenn du dein Konto löschst, lautet jede von dir verfasste Nachricht hier **Diese Nachricht wurde gelöscht**.",
             "Wenn die Veranstaltung endet oder abgesagt wird, wird der Chat schreibgeschützt. Der Chat einer wiederkehrenden Veranstaltung bleibt zwischen den Terminen geöffnet: bis zu ihrem letzten Termin, wenn der Gastgeber ein **Bis** festgelegt hat, und ansonsten, bis der Gastgeber die Veranstaltung absagt. Dreißig Tage nach dem Ende verschwindet der Chat."
@@ -7665,8 +7675,8 @@
       "title": "Der Puls",
       "summary": "Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.",
       "help": "Beiträge, die Nachbarn erstellt oder geteilt haben, in einem Feed. Tippe darauf zum Öffnen.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Nachbarn:** Beiträge aus den Kanälen der Mitglieder. Die Schaltflächen oben wählen ein Thema, wie Essen & Anbau oder Reparieren & Wiederverwenden. **Alle** zeigt alles.",
             "**So funktioniert es:** Videos darüber, wie BeanPool funktioniert. Siehe „So funktioniert's: Videos“. Auf dem Smartphone haben sie ihre eigene Spur; in der Web-App stehen sie auch im Feed, und **So funktioniert es** oben zeigt nur diese an."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Hat eine Person fünf oder mehr Beiträge hintereinander, werden die ersten drei angezeigt und die übrigen in einer Zeile zusammengefasst, etwa **12 weitere von Ana**. Ein Tipp darauf klappt sie auf, ein weiterer klappt sie wieder zu."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Ein Problem melden",
       "summary": "Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt, einen Betrieb, eine Nachricht in einem Chat oder einen Beitrag im Forum melden.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Eine Veranstaltung:** Öffne sie und tippe auf **Veranstaltung melden**.",
             "**Ein Puls-Beitrag:** Tippe auf die Flagge darauf.",
             "**Ein Projekt oder ein Betrieb:** Öffne das Element und tippe ganz unten auf **Projekt melden** oder **Betrieb melden**.",
-            "**Eine Nachricht in einem Chat:** Tippe auf dem Smartphone in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann im Menü, das sich öffnet, auf **Melden**. In der Web-App tippe darunter auf **Melden**. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.",
+            "**Eine Nachricht in einem Chat:** Tippe in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann im Menü, das sich öffnet, auf **Melden**. Mit der Maus klickst du auf den kleinen Pfeil an der Ecke der Nachricht oder machst einen Rechtsklick auf sie. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.",
             "**Ein Beitrag im Forum:** Tippe darauf auf **⋯** und dann auf **Melden**. Siehe „Das Forum“.",
             "**Eine Nachrichtenanfrage:** Tippe bei der Anfrage auf **Melden**. Damit blockierst du auch die Person, die sie gesendet hat. Hat die Person die Nachricht gelöscht oder nimmt deine Community die Nachricht nicht an, geht deine Meldung über die Person ohne den Wortlaut der Nachricht ein. Die Person bleibt trotzdem blockiert."
           ]

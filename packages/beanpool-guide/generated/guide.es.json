@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "es",
-  "hash": "c1b1a993ef8c5543d051e9a8594a507f2ee34461103fc984d504ee948b9fe9ea",
+  "hash": "b8c5c6988a1d695ce01a130f6ef1365491a4eea3cde41ed288e8641d52f82c92",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Preguntas",
       "summary": "Respuestas breves a las preguntas más frecuentes de los miembros.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego **Reportar** para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene **Reportar** en su menú **⋮**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta \"Reportar un problema\". Para sugerencias sobre la app en sí, visita beanpool.org."
+          "text": "Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego **Reportar** para reportarlo (con un ratón, haz clic derecho sobre él). En la app web, un chat individual también tiene **Reportar** en su menú **⋮**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta \"Reportar un problema\". Para sugerencias sobre la app en sí, visita beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "BeanPool en el navegador",
       "summary": "La app web hace casi todo lo del teléfono. Unirte a la comunidad global en navegador, recuperar tu cuenta con tu inicio de sesión, tener la cuenta en tu teléfono y diferencias de nombres en botones.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "En una computadora, puedes instalar la app web para que se abra en su propia ventana, como una app, desde tu dock o tu barra de tareas: busca el ícono de instalar en la barra de direcciones de tu navegador, o usa **Ajustes** → **Instalar en esta computadora**. Sigue siendo la app web en la dirección de tu comunidad, no una app de escritorio aparte. En un teléfono, usa en su lugar la app del teléfono de Google Play, la App Store o beanpool.org/android: protege tu cuenta, recibe notificaciones sin nada más que configurar y evita crear una segunda cuenta o un segundo ícono."
+          "text": "En una computadora, puedes instalar la app web para que se abra en su propia ventana, como una app, desde tu dock o tu barra de tareas. Sigue siendo la app web en la dirección de tu comunidad, no una app de escritorio aparte. Usa **Ajustes** → **Instalar en esta computadora**, que muestra los pasos para tu navegador:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge y otros navegadores Chromium**: el ícono de instalar en la barra de direcciones, o el menú del navegador.",
+            "**Safari en una Mac**: en la barra de menús, **Archivo** → **Agregar al Dock** (macOS Sonoma 14 o posterior).",
+            "**Firefox en Windows** (143 o más reciente): el botón de la barra de direcciones que agrega este sitio a tu barra de tareas.",
+            "**Firefox en una Mac o en Linux**: ahí Firefox no puede instalarla. Funciona igual en una pestaña, y Chrome o Edge (o Safari en una Mac) pueden instalarla."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En un teléfono, usa en su lugar la app del teléfono de Google Play, la App Store o beanpool.org/android: protege tu cuenta, recibe notificaciones sin nada más que configurar y evita crear una segunda cuenta o un segundo ícono."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Mensajes",
       "summary": "Iniciar un chat, enviar mensajes y fotos, responder, reaccionar, editar, eliminar, silenciar y qué es privado.",
       "help": "Tus chats. Un chat individual tiene cifrado de extremo a extremo. Toca un chat para abrirlo, o inicia uno desde una publicación o tus amistades.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "En el teléfono, toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que elegiste, siete emojis y luego estas opciones, cada una solo donde corresponde:"
+          "text": "Toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que elegiste, siete emojis y luego estas opciones, cada una solo donde corresponde. Con un ratón, haz clic en la flechita de la esquina del mensaje, o haz clic derecho sobre el mensaje, y el menú se abre a su lado:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono, para cerrarlo."
-        },
-        {
-          "type": "p",
-          "text": "Ambas apps tienen **Responder**, **Reaccionar**, **Editar** y **Eliminar** (en la aplicación web son pequeñas palabras en cada mensaje)."
+          "text": "El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono o navegador, para cerrarlo. El chat se queda donde estaba."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Grupos",
       "summary": "Tus grupos y sus chats, conversar en ellos, crear un grupo, invitar personas, unirse con invitación y las votaciones propias del grupo.",
       "help": "Tus grupos y sus chats. Crea un grupo, invita a personas o abre uno para conversar y votar juntos.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, debajo del mensaje). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo. El menú **⋮** del chat tiene **Información del grupo**, **Invitar personas** (coordinadores), **Silenciar notificaciones** y **Buscar en este chat**. El chat de un emprendimiento no está cifrado: consulta «Mensajes»."
+          "text": "En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, en su menú). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo. El menú **⋮** del chat tiene **Información del grupo**, **Invitar personas** (coordinadores), **Silenciar notificaciones** y **Buscar en este chat**. El chat de un emprendimiento no está cifrado: consulta «Mensajes»."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "El chat de un grupo funciona exactamente como un chat con una persona. En el teléfono, toca un mensaje, o mantenlo pulsado, y se abre un menú desde abajo (en la app web las palabras están debajo de cada mensaje):"
+          "text": "El chat de un grupo funciona exactamente como un chat con una persona. Toca un mensaje, o mantenlo pulsado, y se abre un menú desde abajo (con un ratón, haz clic en la flechita de su esquina, o haz clic derecho sobre él, y el menú se abre a su lado):"
         },
         {
           "type": "ul",
           "items": [
             "**Responder** lo cita encima de lo que escribas a continuación. Toca la cita para saltar a lo que responde.",
-            "**Reaccionar**: en el teléfono, los siete emojis de la parte superior del menú. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.",
+            "**Reaccionar**: los siete emojis de la parte superior del menú. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.",
             "**Copiar** copia las palabras del mensaje al portapapeles.",
             "**Editar**, en tus propios mensajes, durante 15 minutos. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.",
             "**Eliminar**, en tus propios mensajes, en cualquier momento. Pregunta **¿Eliminar para todos?** una vez, y el mensaje pasa a decir **Este mensaje fue eliminado** para todos en el grupo.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Chat de evento",
       "summary": "Conversa con el anfitrión y todos los asistentes al evento.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Los chats de eventos no están cifrados de extremo a extremo. El anfitrión, todos los que asisten (donde el anfitrión da acceso, a quienes el anfitrión ha dado acceso) y las personas que gestionan el servidor de tu comunidad pueden leerlos. El chat lo indica encima del cuadro de mensajes. Como el servidor puede leer el chat, no se pueden enviar fotos en un chat de evento.",
+            "Para copiar un mensaje, tócalo y luego **Copiar**. Con un ratón, haz clic en la flechita de su esquina, o haz clic derecho sobre él.",
             "El anfitrión puede eliminar cualquier mensaje. Tócalo y luego selecciona **Quitar**. A continuación dice «eliminado por el anfitrión».",
             "Un chat de evento no tiene respuestas, ni reacciones, ni edición ni la opción de eliminar tu propio mensaje —a diferencia de un chat con una persona o un chat grupal. Pide al anfitrión que elimine algo de lo que te arrepientas. Si eliminas tu cuenta, cada mensaje que hayas escrito aquí muestra **Este mensaje fue eliminado**.",
             "Cuando el evento termina o se cancela, el chat pasa a ser de solo lectura. El chat de un evento repetitivo permanece abierto entre fechas: hasta su última fecha si el anfitrión configuró un **Hasta**, y hasta que el anfitrión cancele el evento si no lo hizo. Treinta días después de finalizar, desaparece."
@@ -7665,8 +7675,8 @@
       "title": "El Pulso",
       "summary": "Lo que tus vecinos crean y comparten en otros sitios, reunido en un solo muro.",
       "help": "Enlaces que tus vecinos crearon o compartieron en otros sitios, en un solo muro. Toca uno para abrirlo.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Vecinos:** publicaciones de los canales de los miembros. Los botones a lo largo de la parte superior eligen un tema, como Alimentos y cultivo o Reparación y reutilización. **Todos** muestra todo.",
             "**Cómo funciona:** videos sobre cómo funciona BeanPool. Consulta \"Videos de Cómo funciona\". En el teléfono tienen su propia sección; en la app web también están en el feed, y **Cómo funciona** en la parte superior muestra solo estos."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Cuando una persona tiene cinco o más publicaciones seguidas, se muestran las tres primeras y el resto se agrupa en una sola fila, como **12 más de Ana**, que las abre al tocarla y las cierra al tocarla de nuevo."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Reportar un problema",
       "summary": "Avisa a los moderadores de tu comunidad sobre una publicación, evento, publicación del Pulso, proyecto, emprendimiento, un mensaje de un chat o una publicación del foro.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Un evento:** ábrelo y toca **Reportar evento**.",
             "**Una publicación de Pulso:** toca la bandera en ella.",
             "**Un proyecto o un emprendimiento:** ábrelo y toca **Reportar proyecto** o **Reportar emprendimiento** en la parte inferior.",
-            "**Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, en el teléfono, toca el mensaje y luego **Reportar** en el menú que se abre. En la aplicación web, toca **Reportar** debajo de él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.",
+            "**Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, toca el mensaje y luego **Reportar** en el menú que se abre. Con un ratón, haz clic en la flechita de la esquina del mensaje, o haz clic derecho sobre él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.",
             "**Una publicación en el foro:** toca **⋯** en ella y luego **Reportar**. Consulta \"El foro\".",
             "**Una solicitud de mensaje:** toca **Reportar** en la solicitud. Esto también bloquea a la persona que la envió. Si esa persona eliminó el mensaje, o tu comunidad no lo acepta, tu reporte sobre ella se envía sin su texto. Igualmente queda bloqueada."
           ]

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "sw",
-  "hash": "a9446fed3755a8e42a54320307bc6823aa5e9c1fb23b58c5ded6ff13885d9011",
+  "hash": "384674cbf2f57ed57b4fd1379ee754673020971ab8e3d3a3a774a95cd537bddb",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Maswali",
       "summary": "Majibu mafupi kwa maswali ambayo wanachama huuliza mara nyingi.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha **Ripoti** ili kuuripoti (kwenye programu ya wavuti, **Ripoti** chini yake). Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Ripoti** kwenye menyu yake ya **⋮**. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama \"Kuripoti tatizo\". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org."
+          "text": "Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha **Ripoti** ili kuuripoti (ukiwa na kipanya, ubofye kulia). Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Ripoti** kwenye menyu yake ya **⋮**. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama \"Kuripoti tatizo\". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "Kutumia BeanPool kwenye kivinjari",
       "summary": "Programu ya wavuti hufanya mengi sawa na ya simu. Kujiunga na jumuiya ya kimataifa kwenye kivinjari, kurejesha akaunti, kuiweka kwenye simu, na tofauti za majina ya vitufe.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Kwenye kompyuta, unaweza kusakinisha programu ya wavuti ili ifunguke katika dirisha lake lenyewe, kama programu, kutoka kwenye gati (dock) au upau wa kazi wako: tafuta aikoni ya kusakinisha kwenye upau wa anwani wa kivinjari chako, au tumia **Mipangilio** → **Sakinisha kwenye kompyuta hii**. Bado ni programu ya wavuti kwenye anwani ya jumuiya yako, si programu tofauti ya kompyuta. Kwenye simu, tumia programu ya simu kutoka Google Play, App Store, au beanpool.org/android badala yake: inaweka akaunti yako salama, inapata arifa bila kuweka kitu kingine chochote, na inaepuka kutengeneza akaunti au aikoni ya pili."
+          "text": "Kwenye kompyuta, unaweza kusakinisha programu ya wavuti ili ifunguke katika dirisha lake lenyewe, kama programu, kutoka kwenye gati (dock) au upau wa kazi wako. Bado ni programu ya wavuti kwenye anwani ya jumuiya yako, si programu tofauti ya kompyuta. Tumia **Mipangilio** → **Sakinisha kwenye kompyuta hii**, ambayo inaonyesha hatua za kivinjari chako:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge na vivinjari vingine vya Chromium**: aikoni ya kusakinisha kwenye upau wa anwani, au menyu ya kivinjari.",
+            "**Safari kwenye Mac**: katika upau wa menyu, **File** → **Add to Dock** (macOS Sonoma 14 au mpya zaidi).",
+            "**Firefox kwenye Windows** (143 au mpya zaidi): kitufe kwenye upau wa anwani kinachoongeza tovuti hii kwenye upau wako wa kazi.",
+            "**Firefox kwenye Mac au Linux**: Firefox haiwezi kuisakinisha huko. Inafanya kazi vivyo hivyo katika kichupo, na Chrome au Edge (au Safari kwenye Mac) zinaweza kuisakinisha."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kwenye simu, tumia programu ya simu kutoka Google Play, App Store, au beanpool.org/android badala yake: inaweka akaunti yako salama, inapata arifa bila kuweka kitu kingine chochote, na inaepuka kutengeneza akaunti au aikoni ya pili."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Ujumbe",
       "summary": "Anzisha soga, tuma picha, jibu, toa hisia, hariri, futa, nyamazisha, na mambo ya faragha.",
       "help": "Soga zako. Mazungumzo ya mtu mmoja yamelindwa mwanzo hadi mwisho. Gusa soga kuifungua, au anza kutoka tangazo au marafiki.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chini: mstari uliouchagua, emoji saba, kisha hivi, kila kimoja pale tu kinapofaa:"
+          "text": "Gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chini: mstari uliouchagua, emoji saba, kisha hivi, kila kimoja pale tu kinapofaa. Ukiwa na kipanya, bofya mshale mdogo kwenye kona ya ujumbe, au ubofye ujumbe kulia, na menyu inafunguka kando yake:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Menyu hiyohiyo imo katika gumzo la kikundi. Tazama \"Vikundi\". Gusa nje yake, au tumia **Rudi** ya simu yako, ili kuifunga."
-        },
-        {
-          "type": "p",
-          "text": "Programu zote mbili zina **Jibu**, **Itikia**, **Hariri** na **Futa** (kwenye programu ya wavuti ni maneno madogo kwenye kila ujumbe)."
+          "text": "Menyu hiyohiyo imo katika gumzo la kikundi. Tazama \"Vikundi\". Gusa nje yake, au tumia **Rudi** ya simu au kivinjari chako, ili kuifunga. Gumzo linabaki pale lilipokuwa."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Vikundi",
       "summary": "Vikundi vyako na soga zao, kuzungumza ndani yake, kuanzisha kikundi, kualika watu, kujiunga kwa mwaliko, na kura za kikundi.",
       "help": "Vikundi vyako na soga zao. Anzisha kikundi, alika watu, au fungua ili kuzungumza na kupiga kura pamoja.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15, futa, ondoa, nyamazisha arifa, tafuta kwenye gumzo na uripoti ujumbe wa mtu (**Ripoti**, chini yake). Gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi. Menyu ya **⋮** ya gumzo ina **Taarifa za kikundi**, **Alika watu** (waratibu), **Nyamazisha arifa** na **Tafuta katika gumzo hili**. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama \"Ujumbe\"."
+          "text": "Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15, futa, ondoa, nyamazisha arifa, tafuta kwenye gumzo na uripoti ujumbe wa mtu (**Ripoti**, kwenye menyu yake). Gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi. Menyu ya **⋮** ya gumzo ina **Taarifa za kikundi**, **Alika watu** (waratibu), **Nyamazisha arifa** na **Tafuta katika gumzo hili**. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama \"Ujumbe\"."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "Gumzo la kikundi hufanya kazi sawa kabisa na gumzo na mtu mmoja. Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie, na menyu inafunguka kutoka chini (kwenye programu ya wavuti maneno yako chini ya kila ujumbe):"
+          "text": "Gumzo la kikundi hufanya kazi sawa kabisa na gumzo na mtu mmoja. Gusa ujumbe, au ubonyeze na ushikilie, na menyu inafunguka kutoka chini (ukiwa na kipanya, bofya mshale mdogo kwenye kona yake, au uubofye kulia, na menyu inafunguka kando yake):"
         },
         {
           "type": "ul",
           "items": [
             "**Jibu** hulinukuu juu ya kile utakachoandika baadaye. Gusa nukuu ili kurudi kwenye kile inachojibu.",
-            "**Itikia**: kwenye simu, emoji saba juu ya menyu. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.",
+            "**Itikia**: emoji saba juu ya menyu. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.",
             "**Nakili**: huweka maneno ya ujumbe kwenye ubao wako wa kunakili.",
             "**Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15. Ujumbe basi huonyesha **imehaririwa**. Picha haziwezi kuhaririwa.",
             "**Futa**, kwenye jumbe zako mwenyewe, wakati wowote. Huuliza **Futa kwa kila mtu?** mara moja, na ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa kila mtu katika kikundi.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Soga ya tukio",
       "summary": "Zungumza na mwenyeji na kila mtu anayeenda kwenye tukio.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Gumzo za matukio hazijalindwa kwa njia fiche kutoka mwisho hadi mwisho. Mwenyeji, kila mtu anayeenda (ambapo mwenyeji huwaruhusu watu kuingia, wale ambao mwenyeji amewaruhusu kuingia), na watu wanaoendesha seva ya jumuiya yako wanaweza kuzisoma. Gumzo linasema hivyo juu ya kisanduku cha ujumbe. Kwa sababu seva inaweza kusoma gumzo, picha haziwezi kutumwa katika gumzo la tukio.",
+            "Ili kunakili ujumbe, uguse, kisha **Nakili**. Ukiwa na kipanya, bofya mshale mdogo kwenye kona yake, au uubofye kulia.",
             "Mwenyeji anaweza kuondoa ujumbe wowote. Uguse, kisha **Ondoa**. Kisha inasema \"imeondolewa na mwenyeji\".",
             "Gumzo la tukio halina kujibu, halina hisia za emoji, halina kuhariri na halina kufuta ujumbe wako mwenyewe — tofauti na gumzo na mtu au gumzo la kikundi. Mwombe mwenyeji aondoe kitu unachojutia. Ukifuta akaunti yako, kila ujumbe ulioandika hapa unasomeka **Ujumbe huu ulifutwa**.",
             "Tukio linapoisha au linapoghairiwa, gumzo linakuwa la kusoma tu. Gumzo la tukio linalojirudia hubaki wazi kati ya tarehe: hadi tarehe yake ya mwisho ikiwa mwenyeji aliweka **Hadi**, na hadi mwenyeji alighairi tukio ikiwa hakuweka. Siku thelathini baada ya mwisho linaondoka."
@@ -7665,8 +7675,8 @@
       "title": "Mwenendo",
       "summary": "Kile ambacho majirani wako hutengeneza na kushiriki kwingine, katika mlisho mmoja.",
       "help": "Viungo ambavyo majirani wametengeneza au kushiriki, katika mlisho mmoja. Gusa kimoja kufungua.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Majirani:** machapisho kutoka kwa chaneli za wanachama. Vitufe vilivyo juu huchagua mada, kama vile Chakula na kilimo au Ukarabati na utumiaji upya. **Yote** huonyesha kila kitu.",
             "**Jinsi inavyofanya kazi:** video kuhusu jinsi BeanPool inavyofanya kazi. Tazama \"Video: Jinsi inavyofanya\". Kwenye simu zina sehemu yake yenyewe; kwenye programu ya wavuti ziko kwenye mlisho pia, na **Jinsi inavyofanya kazi** juu kabisa huonyesha hizo pekee."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Mtu mmoja akiwa na machapisho matano au zaidi mfululizo, matatu ya kwanza yanaonekana na mengine yanakunjwa kuwa mstari mmoja, kama **12 zaidi za Ana**, unaoyafungua ukiugusa na kuyafunga ukiugusa tena."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Kuripoti tatizo",
       "summary": "Waambie wasimamizi wa jumuiya yako kuhusu chapisho, tukio, chapisho la Mwenendo, mradi, biashara, ujumbe kwenye gumzo au chapisho kwenye jukwaa.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Tukio:** lifungue na uguse **Ripoti tukio**.",
             "**Chapisho la Mwenendo:** gusa bendera iliyo juu yake.",
             "**Mradi au biashara ya kijamii:** ifungue na uguse **Ripoti Mradi** au **Ripoti Biashara** chini kabisa.",
-            "**Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, kwenye simu, gusa ujumbe, kisha **Ripoti** kwenye menyu inayofunguka. Kwenye programu ya wavuti, gusa **Ripoti** chini yake. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.",
+            "**Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, gusa ujumbe, kisha **Ripoti** kwenye menyu inayofunguka. Ukiwa na kipanya, bofya mshale mdogo kwenye kona ya ujumbe, au uubofye kulia. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.",
             "**Chapisho kwenye jukwaa:** gusa **⋯** juu yake, kisha **Ripoti**. Tazama \"Jukwaa\".",
             "**Ombi la ujumbe:** gusa **Ripoti** kwenye ombi hilo. Hii pia humzuia mtu aliyelituma. Ikiwa amefuta ujumbe, au jumuiya yako haiupokei, ripoti yako kumhusu huenda bila maneno yake. Bado anabaki amezuiwa."
           ]

@@ -42,11 +42,13 @@ vi.mock('react-native', async () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', summary: 'region' };
     const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(4).filter((x) => x && typeof x === 'object'));
     const el = (tag: string) => function Host(props: Record<string, any>) {
-        const { children, onPress, accessibilityLabel, accessibilityHint, accessibilityRole, testID, placeholder, numberOfLines, adjustsFontSizeToFit, minimumFontScale, horizontal, onLayout, value, onChangeText, disabled } = props;
+        const { children, onPress, accessibilityLabel, accessibilityHint, accessibilityRole, testID, placeholder, numberOfLines, adjustsFontSizeToFit, minimumFontScale, horizontal, onLayout, value, onChangeText, disabled, focusable } = props;
         // A view that measures itself hears the panel's width once, as on a phone.
         useEffect(() => { onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, width: PANEL_WIDTH, height: 40 } } }); }, []);
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
+        // As React Native's Pressable: Android can stop on it unless `focusable` is false, whatever `accessible` says.
+        if (tag === 'button') attrs['data-focusable'] = String(focusable !== false);
         if (onPress && !disabled) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {} }); };
         if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
@@ -561,6 +563,14 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         await click(byLabel('Filter by category'), 'the category chip');
         await click(byTestId('market-pulse-door'), 'the Pulse door');
         expect(nav.pushed).toEqual(['/pulse']);
+    });
+
+    // Deciding review of #3580: `accessible={false}` alone leaves TalkBack a "Market" button that does nothing.
+    it.each(['closed', 'open'] as const)('the wrapper round the title is no target of its own, the panel %s; the Pulse door is', async (panel) => {
+        await renderIn('en');
+        if (panel === 'open') await click(byLabel('Filter by category'), 'the category chip');
+        const target = (el: Element | null | undefined) => el?.closest('button')?.getAttribute('data-focusable');
+        expect([target(byTestId('page-title-market')), target(byTestId('market-pulse-door'))]).toEqual(['false', 'true']);
     });
 
     it('the category tiles, More, the distance picker, Your deals (every tab) and the +', async () => {

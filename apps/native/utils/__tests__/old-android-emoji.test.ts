@@ -235,8 +235,9 @@ describe('the Beans sign on a phone whose font lacks it', () => {
                     } else if (ts.isBinaryExpression(at) && at.right === n && at.operatorToken.kind === ts.SyntaxKind.PlusToken) {
                         before = at.left.getText();
                     } else if (ts.isJsxExpression(at) && ts.isJsxElement(at.parent)) {
-                        const previous = at.parent.children[at.parent.children.indexOf(at) - 1];
-                        before = previous?.getText() ?? '';
+                        // The white space between two lines is a child of its own: the sign stands before it.
+                        const siblings = at.parent.children.filter((c) => !(ts.isJsxText(c) && c.containsOnlyTriviaWhiteSpaces));
+                        before = siblings[siblings.indexOf(at) - 1]?.getText() ?? '';
                     }
                     if (SIGNED.test(before)) found.push(`${path.relative(NATIVE, file)}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1}`);
                 }

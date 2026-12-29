@@ -31,7 +31,7 @@ import { usePaymentHold } from '../lib/payment-hold';
 import { PaymentHeld } from '../components/PaymentHeld';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
-import { beansAmount,
+import { beansAmount, signedBeans,
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
@@ -2729,7 +2729,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Came in')}
                                                 </div>
                                                 <div className="text-lg font-black text-emerald-700 dark:text-emerald-400 mt-1">
-                                                    +{beansAmount(ledgerData?.summary?.totalIncome ?? 0)}
+                                                    {signedBeans(ledgerData?.summary?.totalIncome ?? 0)}
                                                 </div>
                                             </div>
                                             <div className="bg-amber-50/70 dark:bg-amber-950/30 rounded-xl p-3 border border-amber-200/60 dark:border-amber-800/40">
@@ -2737,7 +2737,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Went out')}
                                                 </div>
                                                 <div className="text-lg font-black text-amber-700 dark:text-amber-400 mt-1">
-                                                    {ledgerData?.summary?.totalSpend ? `−${beansAmount(ledgerData.summary.totalSpend)}` : beansAmount(0)}
+                                                    {signedBeans(-(ledgerData?.summary?.totalSpend ?? 0))}
                                                 </div>
                                             </div>
                                             <div className="col-span-2 sm:col-span-1 bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2749,8 +2749,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         ? 'text-bp-ink-success'
                                                         : 'text-bp-ink-warning'
                                                 }`}>
-                                                    {(ledgerData?.summary?.netChange ?? 0) > 0 ? '+' : ''}
-                                                    {beansAmount(ledgerData?.summary?.netChange ?? 0)}
+                                                    {signedBeans(ledgerData?.summary?.netChange ?? 0)}
                                                 </div>
                                             </div>
                                         </div>
@@ -2818,10 +2817,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         {said.who}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-success whitespace-nowrap`}>
-                                                                        {entry.direction === 'income' ? `+${beansAmount(entry.amount_c)}` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'income' ? signedBeans(Math.abs(entry.amount_c)) : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-warning whitespace-nowrap`}>
-                                                                        {entry.direction === 'spend' ? `−${beansAmount(entry.amount_c)}` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'spend' ? signedBeans(-Math.abs(entry.amount_c)) : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className="order-4 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pl-3 text-right font-extrabold text-nature-900 dark:text-white whitespace-nowrap">
                                                                         <span className="sm:hidden font-semibold text-text-muted dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{beansAmount(entry.runningBalance)}
@@ -2872,7 +2871,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             </div>
                                                         </div>
                                                         <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-bp-ink-warning dark:text-amber-500' : 'text-bp-ink-success'}`}>
-                                                            {isOut ? '−' : '+'}{beansAmount(tx.amount_c)}
+                                                            {signedBeans(isOut ? -Math.abs(tx.amount_c) : Math.abs(tx.amount_c))}
                                                         </div>
                                                     </div>
                                                 );

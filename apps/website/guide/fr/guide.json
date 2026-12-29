@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "fr",
-  "hash": "e3029f6743d1e08b05aa97ad8ad97962a7a028f02685b2b684be1247e3dc2e91",
+  "hash": "3ecb0d809fdb0247bef48c59815bc4aba4c28ad0e107ff0fa4fd437e8684a7bb",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Questions",
       "summary": "Réponses courtes aux questions les plus posées par les membres.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (dans l'application web, **Signaler** en dessous). Dans l'application web, une discussion avec une personne propose également **Signaler** dans son menu **⋮**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org."
+          "text": "Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (avec une souris, faites un clic droit dessus). Dans l'application web, une discussion avec une personne propose également **Signaler** dans son menu **⋮**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "BeanPool sur le web",
       "summary": "L'application web propose l'essentiel de l'application mobile. Rejoindre la communauté globale sur navigateur, y récupérer votre compte avec votre connexion, utiliser le compte sur téléphone et différences de noms des boutons.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Sur un ordinateur, vous pouvez installer l'application web pour qu'elle s'ouvre dans sa propre fenêtre, comme une application, depuis votre Dock ou votre barre des tâches : cherchez l'icône d'installation dans la barre d'adresse de votre navigateur, ou utilisez **Paramètres** → **Installer sur cet ordinateur**. C'est toujours l'application web à l'adresse de votre communauté, pas une application de bureau distincte. Sur un téléphone, utilisez plutôt l'application mobile depuis Google Play, l'App Store ou beanpool.org/android : elle protège votre compte, reçoit les notifications sans autre réglage, et évite de créer un second compte ou une seconde icône."
+          "text": "Sur un ordinateur, vous pouvez installer l'application web pour qu'elle s'ouvre dans sa propre fenêtre, comme une application, depuis votre Dock ou votre barre des tâches. C'est toujours l'application web à l'adresse de votre communauté, pas une application de bureau distincte. Utilisez **Paramètres** → **Installer sur cet ordinateur**, qui montre les étapes pour votre navigateur :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge et les autres navigateurs Chromium** : l'icône d'installation dans la barre d'adresse, ou le menu du navigateur.",
+            "**Safari sur un Mac** : dans la barre des menus, **Fichier** → **Ajouter au Dock** (macOS Sonoma 14 ou une version plus récente).",
+            "**Firefox sous Windows** (143 ou plus récent) : le bouton de la barre d'adresse qui ajoute ce site à votre barre des tâches.",
+            "**Firefox sur un Mac ou sous Linux** : Firefox ne peut pas l'y installer. Elle fonctionne de la même façon dans un onglet, et Chrome ou Edge (ou Safari sur un Mac) peuvent l'installer."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur un téléphone, utilisez plutôt l'application mobile depuis Google Play, l'App Store ou beanpool.org/android : elle protège votre compte, reçoit les notifications sans autre réglage, et évite de créer un second compte ou une seconde icône."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Messages",
       "summary": "Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.",
       "help": "Vos discussions. Un échange individuel est chiffré de bout en bout. Touchez un échange pour l'ouvrir ou démarrez-en un depuis une annonce ou vos amis.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, touchez un message, ou appuyez longuement dessus. Un menu s'ouvre depuis le bas : la ligne que vous avez choisie, sept émojis, puis ces actions, chacune seulement là où elle s'applique :"
+          "text": "Touchez un message, ou appuyez longuement dessus. Un menu s'ouvre depuis le bas : la ligne que vous avez choisie, sept émojis, puis ces actions, chacune seulement là où elle s'applique. Avec une souris, cliquez sur la petite flèche au coin du message, ou faites un clic droit sur le message, et le menu s'ouvre à côté :"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Le même menu se trouve dans la discussion d'un groupe. Voir « Groupes ». Touchez en dehors, ou utilisez le **Retour** de votre téléphone, pour le fermer."
-        },
-        {
-          "type": "p",
-          "text": "Les deux applications proposent **Répondre**, **Réagir**, **Modifier** et **Supprimer** (dans l'application web, ce sont de petits libellés sur chaque message)."
+          "text": "Le même menu se trouve dans la discussion d'un groupe. Voir « Groupes ». Touchez en dehors, ou utilisez le **Retour** de votre téléphone ou de votre navigateur, pour le fermer. La discussion reste là où elle était."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Groupes",
       "summary": "Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.",
       "help": "Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, en dessous). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe. Le menu **⋮** de la discussion propose **Infos du groupe**, **Inviter des personnes** (coordinateurs), **Mettre en sourdine** et **Rechercher dans cette discussion**. La discussion d'une entreprise n'est pas chiffrée : voir «Messages»."
+          "text": "Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, dans son menu). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe. Le menu **⋮** de la discussion propose **Infos du groupe**, **Inviter des personnes** (coordinateurs), **Mettre en sourdine** et **Rechercher dans cette discussion**. La discussion d'une entreprise n'est pas chiffrée : voir «Messages»."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "La discussion d'un groupe fonctionne exactement comme un échange individuel. Sur le téléphone, touchez un message, ou appuyez longuement dessus, et un menu s'ouvre depuis le bas (dans l'application web, les mots sont sous chaque message) :"
+          "text": "La discussion d'un groupe fonctionne exactement comme un échange individuel. Touchez un message, ou appuyez longuement dessus, et un menu s'ouvre depuis le bas (avec une souris, cliquez sur la petite flèche à son coin, ou faites un clic droit dessus, et le menu s'ouvre à côté) :"
         },
         {
           "type": "ul",
           "items": [
             "**Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation pour remonter au message source.",
-            "**Réagir** : sur le téléphone, les sept émojis en haut du menu. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.",
+            "**Réagir** : les sept émojis en haut du menu. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.",
             "**Copier** met les mots du message dans votre presse-papiers.",
             "**Modifier**, sur vos propres messages, pendant 15 minutes. Le message affiche alors **modifié**. Les photos ne peuvent pas être modifiées.",
             "**Supprimer**, sur vos propres messages, à tout moment. L'application demande une fois **Supprimer pour tout le monde ?**, puis le message indique **Ce message a été supprimé** aux yeux de tous les membres du groupe.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Chat événement",
       "summary": "Échanger avec l'hôte et tous les participants à un événement.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Les discussions d'événements ne sont pas chiffrées de bout en bout. L'hôte, tous les participants (lorsque l'hôte valide les accès, ceux qu'il a acceptés), et les personnes administrant le serveur de votre communauté peuvent les lire. La discussion le précise au-dessus du champ de saisie. Comme le serveur peut lire la discussion, il est impossible d'envoyer des photos dans une discussion d'événement.",
+            "Pour copier un message, touchez-le, puis **Copier**. Avec une souris, cliquez sur la petite flèche à son coin, ou faites un clic droit dessus.",
             "L'hôte peut retirer n'importe quel message. Touchez-le, puis **Retirer**. Il indique alors « supprimé par l'hôte ».",
             "Une discussion d'événement ne permet ni réponse directe, ni réactions, ni modification, ni suppression de son propre message — à la différence d'un échange individuel ou d'une discussion de groupe. Demandez à l'hôte de retirer un message que vous regrettez. Si vous supprimez votre compte, chaque message écrit par vous ici affichera **Ce message a été supprimé**.",
             "Lorsque l'événement prend fin ou est annulé, la discussion passe en lecture seule. La discussion d'un événement récurrent reste ouverte entre les dates : jusqu'à sa dernière date si l'hôte a défini une mention **Jusqu'au**, et jusqu'à ce que l'hôte annule l'événement dans le cas contraire. Trente jours après la fin, elle disparaît."
@@ -7665,8 +7675,8 @@
       "title": "Le Pouls",
       "summary": "Ce que vos voisins créent et partagent ailleurs, réuni dans un seul flux.",
       "help": "Liens partagés ou créés par vos voisins sur le web, dans un seul flux. Touchez un lien pour l'ouvrir.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Voisins :** publications issues des canaux des membres. Les boutons situés en haut permettent de choisir un sujet, comme Alimentation et potager ou Réparation et réemploi. **Tout** affiche l'ensemble.",
             "**Comment ça marche :** des vidéos sur le fonctionnement de BeanPool. Voir « Vidéos Comment ça marche ». Sur le téléphone, elles ont leur propre espace ; dans l'application web, elles figurent aussi dans le flux, et **Comment ça marche** en haut n'affiche qu'elles."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Quand une personne a cinq publications ou plus à la suite, les trois premières s'affichent et les autres se replient en une seule ligne, comme **12 autres de Ana** ; touchez-la pour les ouvrir, et touchez-la à nouveau pour les refermer."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Signaler un problème",
       "summary": "Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Un événement :** ouvrez-le et touchez **Signaler l'événement**.",
             "**Une publication du Pouls :** touchez le petit drapeau dessus.",
             "**Un projet ou une entreprise :** ouvrez-le et touchez **Signaler le projet** ou **Signaler l'entreprise** en bas.",
-            "**Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, sur le téléphone, touchez le message, puis **Signaler** dans le menu qui s'ouvre. Dans l'application web, touchez **Signaler** en dessous. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.",
+            "**Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, touchez le message, puis **Signaler** dans le menu qui s'ouvre. Avec une souris, cliquez sur la petite flèche au coin du message, ou faites un clic droit dessus. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.",
             "**Une publication du forum :** touchez **⋯** dessus, puis **Signaler**. Voir « Le forum ».",
             "**Une demande de message :** touchez **Signaler** sur la demande. Cela bloque aussi la personne qui l'a envoyée. Si elle a supprimé le message, ou si votre communauté ne l'accepte pas, votre signalement la concernant part sans ses mots. Elle reste tout de même bloquée."
           ]

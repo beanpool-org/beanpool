@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "id",
-  "hash": "d09b5a6ab565c4e14a219edd45d25ac6f92ff90edd9835f5fe36ce37a7eff890",
+  "hash": "3cf4a14ca4786d3e6ba6975748c27a4654cab470190157dfb080405da01673d3",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Pertanyaan",
       "summary": "Jawaban singkat untuk pertanyaan yang paling sering diajukan anggota.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu **Laporkan** untuk melaporkannya (di web app, **Laporkan** di bawahnya). Di web app, obrolan antarpribadi juga memiliki **Laporkan** di menu **⋮** miliknya. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat \"Melaporkan masalah\". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org."
+          "text": "Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu **Laporkan** untuk melaporkannya (dengan mouse, klik kanan pesan itu). Di web app, obrolan antarpribadi juga memiliki **Laporkan** di menu **⋮** miliknya. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat \"Melaporkan masalah\". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "BeanPool di browser web",
       "summary": "Web app menyediakan sebagian besar fungsi aplikasi ponsel. Bergabung ke komunitas global di browser, memulihkan akun dengan akun masuk, membuka akun di ponsel, dan letak tombol yang berbeda nama.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Di komputer, kamu bisa memasang aplikasi web agar terbuka di jendelanya sendiri, seperti aplikasi, dari dock atau taskbar-mu: cari ikon pasang di bilah alamat browsermu, atau gunakan **Pengaturan** → **Pasang di komputer ini**. Itu tetap aplikasi web di alamat komunitasmu, bukan aplikasi desktop terpisah. Di ponsel, gunakan aplikasi ponsel dari Google Play, App Store, atau beanpool.org/android sebagai gantinya: aplikasi itu menjaga akunmu tetap aman, menerima notifikasi tanpa perlu pengaturan tambahan, dan mencegah terbuatnya akun atau ikon kedua."
+          "text": "Di komputer, kamu bisa memasang aplikasi web agar terbuka di jendelanya sendiri, seperti aplikasi, dari dock atau taskbar-mu. Itu tetap aplikasi web di alamat komunitasmu, bukan aplikasi desktop terpisah. Gunakan **Pengaturan** → **Pasang di komputer ini**, yang menampilkan langkah-langkah untuk browsermu:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge, dan browser Chromium lainnya**: ikon pasang di bilah alamat, atau menu browser.",
+            "**Safari di Mac**: di bilah menu, **File** → **Add to Dock** (macOS Sonoma 14 atau yang lebih baru).",
+            "**Firefox di Windows** (143 atau lebih baru): tombol di bilah alamat yang menambahkan situs ini ke taskbar-mu.",
+            "**Firefox di Mac atau Linux**: Firefox tidak bisa memasangnya di sana. Di tab, cara kerjanya sama, dan Chrome atau Edge (atau Safari di Mac) bisa memasangnya."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Di ponsel, gunakan aplikasi ponsel dari Google Play, App Store, atau beanpool.org/android sebagai gantinya: aplikasi itu menjaga akunmu tetap aman, menerima notifikasi tanpa perlu pengaturan tambahan, dan mencegah terbuatnya akun atau ikon kedua."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Pesan",
       "summary": "Mulai obrolan, kirim pesan dan foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.",
       "help": "Obrolanmu. Obrolan pribadi terenkripsi penuh. Ketuk obrolan untuk membukanya.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari bawah: baris yang kamu pilih, tujuh emoji, lalu ini, masing-masing hanya jika berlaku:"
+          "text": "Ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari bawah: baris yang kamu pilih, tujuh emoji, lalu ini, masing-masing hanya jika berlaku. Dengan mouse, klik panah kecil di sudut pesan, atau klik kanan pesan itu, dan menu terbuka di sampingnya:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Menu yang sama ada di obrolan grup. Lihat \"Grup\". Ketuk di luarnya, atau gunakan **Kembali** di ponselmu, untuk menutupnya."
-        },
-        {
-          "type": "p",
-          "text": "Kedua aplikasi memiliki **Balas**, **Beri reaksi**, **Edit**, dan **Hapus** (di aplikasi web, semuanya berupa kata-kata kecil di setiap pesan)."
+          "text": "Menu yang sama ada di obrolan grup. Lihat \"Grup\". Ketuk di luarnya, atau gunakan **Kembali** di ponsel atau browsermu, untuk menutupnya. Obrolan tetap di tempatnya semula."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Grup",
       "summary": "Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.",
       "help": "Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di bawahnya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup. Menu **⋮** obrolan berisi **Info grup**, **Undang orang** (koordinator), **Bisukan pemberitahuan**, dan **Cari di obrolan ini**. Obrolan usaha tidak dienkripsi: lihat \"Pesan\"."
+          "text": "Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di menunya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup. Menu **⋮** obrolan berisi **Info grup**, **Undang orang** (koordinator), **Bisukan pemberitahuan**, dan **Cari di obrolan ini**. Obrolan usaha tidak dienkripsi: lihat \"Pesan\"."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "Obrolan grup bekerja persis seperti obrolan dengan satu orang. Di ponsel, ketuk sebuah pesan, atau tekan dan tahan, dan sebuah menu terbuka dari bawah (di aplikasi web kata-katanya ada di bawah setiap pesan):"
+          "text": "Obrolan grup bekerja persis seperti obrolan dengan satu orang. Ketuk sebuah pesan, atau tekan dan tahan, dan sebuah menu terbuka dari bawah (dengan mouse, klik panah kecil di sudutnya, atau klik kanan pesan itu, dan menu terbuka di sampingnya):"
         },
         {
           "type": "ul",
           "items": [
             "**Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan untuk melompat kembali ke pesan yang dijawabnya.",
-            "**Beri reaksi**: di ponsel, tujuh emoji di bagian atas menu. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.",
+            "**Beri reaksi**: tujuh emoji di bagian atas menu. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.",
             "**Salin** menaruh kata-kata pesan itu di papan klipmu.",
             "**Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.",
             "**Hapus**, pada pesanmu sendiri, kapan saja. Aplikasi menanyakan **Hapus untuk semua orang?** sekali, dan pesan tersebut kemudian bertuliskan **Pesan ini telah dihapus** bagi semua orang di grup.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Obrolan acara",
       "summary": "Mengobrol dengan tuan rumah dan semua orang yang menghadiri acara.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Obrolan acara tidak dienkripsi dari ujung ke ujung. Penyelenggara, setiap orang yang hadir (jika penyelenggara menyaring izin masuk, mereka yang telah diizinkan masuk oleh penyelenggara), dan orang-orang yang menjalankan server komunitasmu dapat membacanya. Obrolan menyatakan hal itu di atas kotak pesan. Karena server dapat membaca obrolan, foto tidak dapat dikirim di obrolan acara.",
+            "Untuk menyalin pesan, ketuk pesan itu, lalu **Salin**. Dengan mouse, klik panah kecil di sudutnya, atau klik kanan pesan itu.",
             "Penyelenggara dapat menghapus pesan apa pun. Ketuk pesan tersebut, lalu **Hapus**. Pesan kemudian bertuliskan \"dihapus oleh penyelenggara\".",
             "Obrolan acara tidak memiliki fitur balas, reaksi, pengeditan, atau penghapusan pesanmu sendiri — tidak seperti obrolan dengan seseorang atau obrolan grup. Mintalah penyelenggara untuk menghapus pesan yang kamu sesali. Jika kamu menghapus akunmu, setiap pesan yang kamu tulis di sini bertuliskan **Pesan ini telah dihapus**.",
             "Ketika acara berakhir atau dibatalkan, obrolan menjadi hanya-baca. Obrolan acara berulang tetap terbuka di antara tanggal-tanggal pelaksanaan: sampai tanggal terakhirnya jika penyelenggara mengatur **Sampai**, dan sampai penyelenggara membatalkan acara jika tidak diatur. Tiga puluh hari setelah selesai, obrolan akan hilang."
@@ -7665,8 +7675,8 @@
       "title": "The Pulse",
       "summary": "Apa yang dibuat dan dibagikan tetangga di platform lain, dalam satu umpan kabar.",
       "help": "Tautan yang dibuat atau dibagikan tetangga di platform lain. Ketuk tautan untuk membukanya.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Tetangga:** postingan dari saluran anggota. Tombol-tombol di sepanjang bagian atas memilih topik, seperti Makanan & bercocok tanam atau Perbaikan & penggunaan kembali. **Semua** menampilkan semuanya.",
             "**Cara kerja:** video tentang cara kerja BeanPool. Lihat \"Video cara kerja\". Di ponsel, video-video itu memiliki jalurnya sendiri; di web app, video-video itu juga ada di feed, dan **Cara kerja** di sepanjang bagian atas hanya menampilkan video tersebut."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Jika satu orang punya lima kiriman atau lebih secara berurutan, tiga yang pertama ditampilkan dan sisanya dilipat menjadi satu baris, seperti **12 lagi dari Ana**, yang membukanya saat kamu ketuk dan menutupnya saat kamu ketuk lagi."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Melaporkan masalah",
       "summary": "Beri tahu moderator komunitasmu tentang kiriman, acara, kiriman Kabar, proyek, usaha, pesan di obrolan, atau kiriman di forum.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Acara:** buka acara tersebut dan ketuk **Laporkan acara**.",
             "**Postingan Kabar:** ketuk bendera pada postingan tersebut.",
             "**Proyek atau usaha:** buka dan ketuk **Laporkan Proyek** atau **Laporkan Usaha** di bagian bawah.",
-            "**Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, di ponsel, ketuk pesan tersebut, lalu **Laporkan** di menu yang terbuka. Di aplikasi web, ketuk **Laporkan** di bawahnya. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.",
+            "**Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, ketuk pesan tersebut, lalu **Laporkan** di menu yang terbuka. Dengan mouse, klik panah kecil di sudut pesan, atau klik kanan pesan itu. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.",
             "**Postingan di forum:** ketuk **⋯** pada postingan tersebut, lalu **Laporkan**. Lihat \"Forum\".",
             "**Permintaan pesan:** ketuk **Laporkan** pada permintaan tersebut. Ini juga memblokir orang yang mengirimnya. Jika mereka telah menghapus pesannya, atau komunitasmu tidak menerimanya, laporanmu tentang mereka dikirim tanpa isi pesannya. Mereka tetap terblokir."
           ]

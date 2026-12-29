@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 11,
+  "version": 12,
   "language": "it",
-  "hash": "16fb8b21152e2be96628724aca6387fbc2b79e2af06d7bb3521e245346aef9f1",
+  "hash": "15e2272365b42d8635fdefab2cb7018611c416e7fa451b41ff207b5200ae73e1",
   "sections": [
     {
       "id": "about",
@@ -710,8 +710,8 @@
       "slug": "faq",
       "title": "Domande",
       "summary": "Brevi risposte alle domande più frequenti dei membri.",
-      "sourceHash": "292be03c700fe69f",
-      "source-hash": "292be03c700fe69f",
+      "sourceHash": "e17a161fa2a31221",
+      "source-hash": "e17a161fa2a31221",
       "section": "about",
       "related": [
         "your-12-words",
@@ -878,7 +878,7 @@
         },
         {
           "type": "p",
-          "text": "Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha **Segnala** nel suo menu **⋮**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi \"Segnalare un problema\". Per idee sull'app in sé, visita beanpool.org."
+          "text": "Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (con un mouse, fai clic destro sul messaggio). Nell'app web anche una chat con una singola persona ha **Segnala** nel suo menu **⋮**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi \"Segnalare un problema\". Per idee sull'app in sé, visita beanpool.org."
         }
       ]
     },
@@ -3365,8 +3365,8 @@
       "slug": "web-app",
       "title": "Usare BeanPool nel browser web",
       "summary": "L'app web fa quasi tutto ciò che fa l'app per telefono. Accedere alla comunità globale da browser, recuperare l'account con il login, sincronizzarlo sul telefono e dove i pulsanti hanno nomi diversi.",
-      "sourceHash": "aa32fbd54673080d",
-      "source-hash": "aa32fbd54673080d",
+      "sourceHash": "d1b26361995c2d39",
+      "source-hash": "d1b26361995c2d39",
       "section": "getting-started",
       "related": [
         "home",
@@ -3644,7 +3644,20 @@
         },
         {
           "type": "p",
-          "text": "Su un computer, puoi installare l'app web così che si apra in una propria finestra, come un'app, dal dock o dalla barra delle applicazioni: cerca l'icona di installazione nella barra degli indirizzi del browser, oppure usa **Impostazioni** → **Installa su questo computer**. Resta comunque l'app web all'indirizzo della tua comunità, non un'app desktop separata. Su un telefono, usa invece l'app per telefono da Google Play, dall'App Store o da beanpool.org/android: protegge il tuo account, riceve le notifiche senza altro da configurare ed evita di creare un secondo account o una seconda icona."
+          "text": "Su un computer, puoi installare l'app web così che si apra in una propria finestra, come un'app, dal dock o dalla barra delle applicazioni. Resta comunque l'app web all'indirizzo della tua comunità, non un'app desktop separata. Usa **Impostazioni** → **Installa su questo computer**, che mostra i passaggi per il tuo browser:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chrome, Edge e altri browser Chromium**: l'icona di installazione nella barra degli indirizzi, o il menu del browser.",
+            "**Safari su un Mac**: nella barra dei menu, **File** → **Aggiungi al Dock** (macOS Sonoma 14 o successivo).",
+            "**Firefox su Windows** (143 o più recente): il pulsante nella barra degli indirizzi che aggiunge questo sito alla barra delle applicazioni.",
+            "**Firefox su un Mac o su Linux**: lì Firefox non può installarla. Funziona allo stesso modo in una scheda, e Chrome o Edge (o Safari su un Mac) possono installarla."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Su un telefono, usa invece l'app per telefono da Google Play, dall'App Store o da beanpool.org/android: protegge il tuo account, riceve le notifiche senza altro da configurare ed evita di creare un secondo account o una seconda icona."
         },
         {
           "type": "h2",
@@ -5814,8 +5827,8 @@
       "title": "Messaggi",
       "summary": "Avvia una chat, invia messaggi e foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.",
       "help": "Le tue chat. Le chat individuali sono protette da crittografia end-to-end. Tocca una chat per aprirla.",
-      "sourceHash": "97586b83d083d97e",
-      "source-hash": "97586b83d083d97e",
+      "sourceHash": "b4fc359798ebff85",
+      "source-hash": "b4fc359798ebff85",
       "section": "talk",
       "related": [
         "people",
@@ -5947,7 +5960,7 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: la riga che hai scelto, sette emoji, poi queste voci, ciascuna solo dove si applica:"
+          "text": "Tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: la riga che hai scelto, sette emoji, poi queste voci, ciascuna solo dove si applica. Con un mouse, fai clic sulla freccetta nell'angolo del messaggio, o fai clic destro sul messaggio, e il menu si apre accanto:"
         },
         {
           "type": "ul",
@@ -5961,11 +5974,7 @@
         },
         {
           "type": "p",
-          "text": "Lo stesso menu è nella chat di un gruppo. Vedi \"Gruppi\". Tocca fuori, o usa il tasto **Indietro** del telefono, per chiuderlo."
-        },
-        {
-          "type": "p",
-          "text": "Entrambe le app hanno **Rispondi**, **Reagisci**, **Modifica** ed **Elimina** (nella web app sono piccole parole su ciascun messaggio)."
+          "text": "Lo stesso menu è nella chat di un gruppo. Vedi \"Gruppi\". Tocca fuori, o usa il tasto **Indietro** del telefono o del browser, per chiuderlo. La chat resta dov'era."
         },
         {
           "type": "p",
@@ -6378,8 +6387,8 @@
       "title": "Gruppi",
       "summary": "I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.",
       "help": "I tuoi gruppi e le chat. Crea un gruppo, invita persone o aprine uno per parlare e votare insieme.",
-      "sourceHash": "4e7f3ce580dbc60c",
-      "source-hash": "4e7f3ce580dbc60c",
+      "sourceHash": "70ef6283baa1e169",
+      "source-hash": "70ef6283baa1e169",
       "section": "talk",
       "related": [
         "messages",
@@ -6510,7 +6519,7 @@
         },
         {
           "type": "p",
-          "text": "Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, sotto il messaggio). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo. Il menu **⋮** della chat ha **Info del gruppo**, **Invita persone** (coordinatori), **Silenzia notifiche** e **Cerca in questa chat**. La chat di un'impresa non è crittografata: vedi \"Messaggi\"."
+          "text": "Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, nel suo menu). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo. Il menu **⋮** della chat ha **Info del gruppo**, **Invita persone** (coordinatori), **Silenzia notifiche** e **Cerca in questa chat**. La chat di un'impresa non è crittografata: vedi \"Messaggi\"."
         },
         {
           "type": "h2",
@@ -6518,13 +6527,13 @@
         },
         {
           "type": "p",
-          "text": "La chat di un gruppo funziona esattamente come una chat a due. Sul telefono, tocca un messaggio, o tienilo premuto, e dal basso si apre un menu (nell'app web le parole sono sotto ogni messaggio):"
+          "text": "La chat di un gruppo funziona esattamente come una chat a due. Tocca un messaggio, o tienilo premuto, e dal basso si apre un menu (con un mouse, fai clic sulla freccetta nel suo angolo, o fai clic destro su di esso, e il menu si apre accanto):"
         },
         {
           "type": "ul",
           "items": [
             "**Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione per tornare al messaggio a cui risponde.",
-            "**Reagisci**: sul telefono, le sette emoji in cima al menu. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.",
+            "**Reagisci**: le sette emoji in cima al menu. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.",
             "**Copia** mette le parole del messaggio negli appunti.",
             "**Modifica**, sui tuoi messaggi, per 15 minuti. Il messaggio mostrerà poi **modificato**. Le foto non possono essere modificate.",
             "**Elimina**, sui tuoi messaggi, in qualsiasi momento. Chiede conferma una volta con **Eliminare per tutti?**, e il messaggio mostrerà poi **Questo messaggio è stato eliminato** a tutti i membri del gruppo.",
@@ -7287,8 +7296,8 @@
       "slug": "event-chat",
       "title": "Chat di eventi",
       "summary": "Parla con gli organizzatori e con tutti i partecipanti all'evento.",
-      "sourceHash": "d816d1b3909789f2",
-      "source-hash": "d816d1b3909789f2",
+      "sourceHash": "508178f9aa2840b9",
+      "source-hash": "508178f9aa2840b9",
       "section": "talk",
       "related": [
         "events",
@@ -7337,6 +7346,7 @@
           "type": "ul",
           "items": [
             "Le chat degli eventi non sono crittografate end-to-end. L'organizzatore, tutti i partecipanti (laddove sia richiesta l'approvazione, coloro che sono stati ammessi) e le persone che gestiscono il server della tua comunità possono leggerle. La chat lo segnala sopra la casella del messaggio. Poiché il server può leggere la chat, non è possibile inviare foto nella chat di un evento.",
+            "Per copiare un messaggio, toccalo, poi **Copia**. Con un mouse, fai clic sulla freccetta nel suo angolo, o fai clic destro su di esso.",
             "L'organizzatore può rimuovere qualsiasi messaggio. Toccalo, poi tocca **Rimuovi**. Mostrerà quindi \"rimosso dall'organizzatore\".",
             "Una chat di evento non prevede risposte ai singoli messaggi, né reazioni, modifiche o eliminazione autonoma del proprio messaggio — a differenza di una chat con una persona o di una chat di gruppo. Chiedi all'organizzatore di rimuovere ciò che preferisci cancellare. Se elimini il tuo account, ogni messaggio scritto da te qui riporterà **Questo messaggio è stato eliminato**.",
             "Quando l'evento si conclude o viene annullato, la chat diventa di sola lettura. La chat di un evento ricorrente rimane aperta tra una data e l'altra: fino all'ultima data se l'organizzatore ha impostato **Fino a**, e finché l'organizzatore non annulla l'evento in caso contrario. Trascorsi 30 giorni dalla conclusione, la chat scompare."
@@ -7665,8 +7675,8 @@
       "title": "The Pulse",
       "summary": "Cosa creano e condividono altrove i tuoi vicini, raccolto in un unico feed.",
       "help": "Link condivisi o creati dai tuoi vicini altrove, in un solo feed. Tocca per aprirli.",
-      "sourceHash": "e1f03770457af4c5",
-      "source-hash": "e1f03770457af4c5",
+      "sourceHash": "efb38e0c0e335e46",
+      "source-hash": "efb38e0c0e335e46",
       "section": "pulse",
       "related": [
         "home",
@@ -7699,6 +7709,10 @@
             "**Vicini:** post provenienti dai canali dei membri. I pulsanti in alto permettono di scegliere un argomento, come Cibo e coltivazione o Riparazione e riuso. **Tutti** mostra tutto.",
             "**Come funziona:** video su come funziona BeanPool. Vedi \"Video Come funziona\". Sul telefono hanno una propria corsia; nell'app web si trovano anche nel feed, e **Come funziona** in alto mostra solo quelli."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Quando una persona ha cinque o più post di fila, si vedono i primi tre e gli altri si raccolgono in un'unica riga, come **Altri 12 da Ana**, che li apre quando la tocchi e li richiude quando la tocchi di nuovo."
         },
         {
           "type": "p",
@@ -10642,8 +10656,8 @@
       "slug": "reporting",
       "title": "Segnalare un problema",
       "summary": "Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto, un'impresa, un messaggio in una chat o un post nel forum.",
-      "sourceHash": "8d8fb21383a67278",
-      "source-hash": "8d8fb21383a67278",
+      "sourceHash": "1637f28852c85f87",
+      "source-hash": "1637f28852c85f87",
       "section": "settings",
       "related": [
         "blocking",
@@ -10665,7 +10679,7 @@
             "**Un evento:** aprilo e tocca **Segnala evento**.",
             "**Un post nel Pulse:** tocca la bandierina su di esso.",
             "**Un progetto o un'impresa:** aprilo e tocca in fondo **Segnala progetto** o **Segnala impresa**.",
-            "**Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, sul telefono, tocca il messaggio, poi **Segnala** nel menu che si apre. Nella web app, tocca **Segnala** sotto il messaggio. Puoi segnalare i messaggi di chiunque, tranne i tuoi.",
+            "**Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, tocca il messaggio, poi **Segnala** nel menu che si apre. Con un mouse, fai clic sulla freccetta nell'angolo del messaggio, o fai clic destro su di esso. Puoi segnalare i messaggi di chiunque, tranne i tuoi.",
             "**Un post nel forum:** tocca **⋯** sul post, poi **Segnala**. Vedi \"Il forum\".",
             "**Una richiesta di messaggio:** tocca **Segnala** sulla richiesta. In questo modo blocchi anche la persona che l'ha inviata. Se quella persona ha eliminato il messaggio, o se la tua comunità non lo accetta, la tua segnalazione parte senza le parole del messaggio. La persona resta comunque bloccata."
           ]

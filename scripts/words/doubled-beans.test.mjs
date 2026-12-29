@@ -1,9 +1,12 @@
-// doubled-beans.test.mjs — a sentence that takes a whole amount ("40 Beans", "콩 40개") doesn't say Beans again beside it,
-// and in Korean the ending after the amount fits it (review of #3577: "Maharagwe Maharagwe 40", "콩은 콩 40개으로").
+// doubled-beans.test.mjs — a sentence that takes a whole amount ("40 Beans", "콩 40개") doesn't say Beans again beside it, one
+// that takes a bare figure ("40") keeps its own word for Beans, and in Korean the ending after either fits it (reviews of
+// #3577: "Maharagwe Maharagwe 40", "콩은 콩 40개으로", "40 콩를", and an Urdu bill line with no word for Beans left).
 // Run by words.test.mjs (test-all.sh's "words" check).
 //
-// Every catalog, every language: each placeholder that carries a whole amount is filled with each form of that language's
-// "{n} Bean|{n} Beans" (core's beansAmount), and the sentence is read.
+// Which of the two a placeholder takes is read from the call that fills it, never from the placeholder's name or the called
+// function's: what the function returns is followed to its end (bills.ts's n2() is formatHundredths, a bare figure; the
+// server has a local beansAmount() that is one too). A whole amount is then written in the sentence with the wording that
+// call uses, in that language.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,147 +15,446 @@ import path from 'node:path';
 import ts from 'typescript';
 import { PACKAGES, ROOT, sourceFiles } from './words.mjs';
 
-/**
- * The names a whole amount goes by: a sentence that uses one is read even where the sources don't show what fills it. A new
- * one is found in the sources below and has to be added here, or to ALSO_COUNTS.
- */
-const AMOUNT_NAMES = new Set([
-    'allowance', 'amount', 'balance', 'beans', 'budget', 'cameIn', 'credit', 'drawn', 'fee', 'floor', 'goal', 'held',
-    'maxInBracket', 'needed', 'net', 'owed', 'paidOut', 'pot', 'price', 'raised', 'released', 'repaid', 'went', 'wentOut',
-]);
-/** An amount in one sentence and a count in others ("{n} of {total}"): read only where the sources show an amount. */
-const ALSO_COUNTS = new Set(['max', 'total']);
-/** Filled with a whole sentence that holds an amount, not with the amount. */
-const SENTENCES = new Set(['line']);
-// `{n}` is a count nearly everywhere: only the sentences whose own call fills it with an amount (found below) take one.
+// ── What fills a placeholder ────────────────────────────────────────────────────────────────────────────────────
 
-/** Each language's word for Beans, as a stem every form of it holds. */
+/** Core's wording of an amount (money-words.ts beansAmount). */
+const WORDING = '{n} Bean|{n} Beans';
+const FIGURE = 'figure';
+/** Where following stops, for a function that comes from another file: these write an amount with its word, those a figure. */
+const WHOLE_CALLS = new Set(['beansAmount', 'signedBeans', 'coreSignedBeans', 'coreBeansAmount', 'debtBeans', 'beansPriceWords', 'beansMoving', 'beansAfterFigure', 'beansBeforeFigure']);
+const WHOLE_ELEMENTS = new Set(['CurrencyDisplay', 'BeansAmount']);
+const FIGURE_CALLS = new Set(['formatHundredths', 'formatCount', 'formatNumber', 'hundredthsAsDecimalText', 'toLocaleString', 'toFixed']);
+
+/** Neither of the two: a count, a name. */
+const OTHER = 'neither';
+/**
+ * What following the call can't show, because the value comes in a field or from another file: [English, placeholder, WORDING,
+ * FIGURE or OTHER, what it is]. The check below asks for a line here only where the answer matters: where the placeholder's name
+ * takes an amount in other sentences and this translation would be wrong for one. The name asks; only the line answers.
+ */
+const HANDED_IN = [
+    ['You have {credits}: up to {votes} on this Decision.', 'credits', OTHER, 'voting credits, counted ("9 voting credits", decision-card.ts)'],
+];
+
+/**
+ * Korean endings after a bare figure that fit only some numbers, on main before this check: [English, placeholder]. For the
+ * next words slice; only shrinks.
+ */
+const NEXT = [
+    ['The event is at {lat}, {lng}.', 'lng'],
+    ['{name}’s budget is {level} now: {left} left to vouch with.', 'level'],
+    ['The first {v1} Beans traded add about {e1}. {v2} traded make {e2}. {v3} make {e3}. It slows as it grows and can never pass {max}.', 'e3'],
+    ['{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.', 'net'],
+];
+
+const inner = (n) => { while (n && (ts.isParenthesizedExpression(n) || ts.isNonNullExpression(n) || ts.isAsExpression(n) || ts.isSatisfiesExpression?.(n))) n = n.expression; return n; };
+const isFunction = (n) => ts.isFunctionDeclaration(n) || ts.isFunctionExpression(n) || ts.isArrowFunction(n) || ts.isMethodDeclaration(n);
+const isScope = (n) => isFunction(n) || ts.isBlock(n) || ts.isCaseBlock(n) || ts.isForStatement(n) || ts.isForOfStatement(n) || ts.isForInStatement(n) || ts.isSourceFile(n);
+const isText = (n) => ts.isStringLiteralLike(n);
+/** `name` of name(…) and of x.name(…). */
+const calledName = (call) => { const e = inner(call.expression); return ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) ? e.name.text : null; };
+
+/** Reads sources: `read(files)`, files as [name, text], gives [{ english, name, kinds, at }], one for each placeholder a call fills. */
+function read(files) {
+    const sources = files.map(([name, text]) => ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true, name.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS));
+    const calls = [];
+    const elements = [];
+    const callsTo = new Map();
+    for (const sf of sources) {
+        const collect = (n) => {
+            if (ts.isCallExpression(n)) {
+                calls.push(n);
+                const name = calledName(n);
+                if (name) { if (!callsTo.has(name)) callsTo.set(name, []); callsTo.get(name).push(n); }
+            } else if (ts.isJsxSelfClosingElement(n)) elements.push(n);
+            ts.forEachChild(n, collect);
+        };
+        collect(sf);
+    }
+
+    const scopes = new Map();
+    /** What `scope` declares by name, not what the scopes inside it do. */
+    const declaredIn = (scope) => {
+        if (!scopes.has(scope)) {
+            const names = new Map();
+            const scan = (n) => {
+                if ((ts.isVariableDeclaration(n) || ts.isFunctionDeclaration(n)) && n.name && ts.isIdentifier(n.name) && !names.has(n.name.text)) names.set(n.name.text, n);
+                if (!isScope(n)) ts.forEachChild(n, scan);
+            };
+            ts.forEachChild(scope, scan);
+            scopes.set(scope, names);
+        }
+        return scopes.get(scope);
+    };
+    /** The declaration `id` names, or the parameter it is; null when it comes from another file. */
+    const declarationOf = (id) => {
+        for (let up = id.parent; up; up = up.parent) {
+            if (isFunction(up)) {
+                const index = up.parameters.findIndex((p) => ts.isIdentifier(p.name) && p.name.text === id.text);
+                if (index >= 0) return { of: up, index };
+            }
+            const hit = isScope(up) ? declaredIn(up).get(id.text) : null;
+            if (hit) return hit;
+        }
+        return null;
+    };
+    /** An expression followed through the names and the fields of tables that hold it, as far as this file shows. */
+    const follow = (node, depth = 0) => {
+        const n = inner(node);
+        if (!n || depth > 8) return n;
+        if (ts.isIdentifier(n)) {
+            const d = declarationOf(n);
+            return d && !('index' in d) && ts.isVariableDeclaration(d) && d.initializer ? follow(d.initializer, depth + 1) : n;
+        }
+        if (ts.isPropertyAccessExpression(n)) {
+            const table = follow(n.expression, depth + 1);
+            if (table && ts.isObjectLiteralExpression(table)) {
+                const field = table.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText().replace(/['"]/g, '') === n.name.text);
+                if (field) return follow(field.initializer, depth + 1);
+            }
+            // wordn('…', '…').one and .other
+            if (table && ts.isCallExpression(table) && calledName(table) === 'wordn') return table.arguments[n.name.text === 'one' ? 0 : 1];
+        }
+        return n;
+    };
+
+    /** The English keys an expression can be: a written sentence, word()'s, either side of a choice, or a words call's own. */
+    const keysOf = (node, depth = 0) => {
+        const n = follow(node);
+        if (!n || depth > 4) return [];
+        if (isText(n)) return [n.text];
+        if (ts.isConditionalExpression(n)) return [...keysOf(n.whenTrue, depth + 1), ...keysOf(n.whenFalse, depth + 1)];
+        if (!ts.isCallExpression(n)) return [];
+        const name = calledName(n);
+        if (name === 'tn') {
+            const [one, other] = [keysOf(n.arguments[1], depth + 1), keysOf(n.arguments[2], depth + 1)];
+            return one.length === 1 && other.length === 1 ? [`${one[0]}|${other[0]}`] : [];
+        }
+        return ['t', 'word'].includes(name) ? keysOf(n.arguments[0], depth + 1) : [];
+    };
+
+    /** The calls of `fn`: name(…), and table.name(…) for a function in a table, in its file and in those that import it. */
+    const callersOf = (fn) => {
+        const holder = ts.isVariableDeclaration(fn.parent) || ts.isPropertyAssignment(fn.parent) ? fn.parent : fn;
+        const inTable = ts.isPropertyAssignment(holder) || ts.isMethodDeclaration(holder);
+        let table = inTable ? holder.parent : null;
+        while (table && !ts.isVariableDeclaration(table)) table = table.parent;
+        return (callsTo.get(holder.name?.getText()) ?? []).filter((call) => {
+            const callee = inner(call.expression);
+            if (inTable) return ts.isPropertyAccessExpression(callee) && callee.expression.getText().split('.').pop() === table?.name.getText();
+            if (!ts.isIdentifier(callee)) return false;
+            const declared = declarationOf(callee);
+            // Nothing of that name declared around the call: it is imported, and so not from the function's own file.
+            return declared ? declared === holder : call.getSourceFile() !== fn.getSourceFile();
+        });
+    };
+
+    const known = new Map();
+    /** What an expression writes: a set of FIGURE and the wordings of whole amounts; empty where following it ends. */
+    const kindsOf = (node) => {
+        const n = inner(node);
+        if (!n) return new Set();
+        if (!known.has(n)) {
+            known.set(n, new Set()); // A function that calls itself adds nothing.
+            known.set(n, new Set(writes(n)));
+        }
+        return known.get(n);
+    };
+    const all = (nodes) => nodes.flatMap((n) => [...kindsOf(n)]);
+    const returned = (fn) => {
+        if (!fn.body) return [];
+        if (!ts.isBlock(fn.body)) return [fn.body];
+        const found = [];
+        const scan = (n) => {
+            if (isFunction(n)) return;
+            if (ts.isReturnStatement(n) && n.expression) found.push(n.expression);
+            ts.forEachChild(n, scan);
+        };
+        ts.forEachChild(fn.body, scan);
+        return found;
+    };
+    const writes = (n) => {
+        if (ts.isNumericLiteral(n)) return [FIGURE];
+        if (ts.isConditionalExpression(n)) return all([n.whenTrue, n.whenFalse]);
+        if (ts.isBinaryExpression(n)) {
+            const sign = n.operatorToken.getText();
+            if (['??', '||'].includes(sign)) return all([n.left, n.right]);
+            if (sign === '&&') return all([n.right]);
+            return ['-', '*', '/'].includes(sign) ? [FIGURE] : [];
+        }
+        if (ts.isTemplateExpression(n)) {
+            // `${figure} Beans` is a whole amount; `−${figure}` is still a figure; more words than that are a sentence.
+            const text = [n.head.text, ...n.templateSpans.map((s) => s.literal.text)].join('');
+            const parts = all(n.templateSpans.map((s) => s.expression));
+            if (parts.includes(FIGURE) && /\bBeans?\b/.test(n.getText())) return [WORDING];
+            return /\p{L}/u.test(text) ? [] : parts;
+        }
+        if (ts.isJsxExpression(n)) return n.expression ? all([n.expression]) : [];
+        if (ts.isJsxSelfClosingElement(n)) return WHOLE_ELEMENTS.has(n.tagName.getText()) && !/\bhideAmount\b/.test(n.getText()) ? [WORDING] : [];
+        if (ts.isJsxElement(n) || ts.isJsxFragment(n)) {
+            const parts = all(n.children.filter((c) => !ts.isJsxText(c)));
+            return parts.some((k) => k !== FIGURE) ? parts.filter((k) => k !== FIGURE) : parts;
+        }
+        if (ts.isPropertyAccessExpression(n) && n.name.text === 'length') return [FIGURE];
+        if (ts.isIdentifier(n)) {
+            const d = declarationOf(n);
+            if (d && 'index' in d) {
+                // A parameter: what its callers hand it, in this file or, for a function other files import, in theirs.
+                const given = callersOf(d.of).map((c) => c.arguments[d.index]).filter(Boolean);
+                return all(given);
+            }
+            return d && ts.isVariableDeclaration(d) && d.initializer ? all([d.initializer]) : [];
+        }
+        if (ts.isPropertyAccessExpression(n)) { const to = follow(n); return to === n ? [] : all([to]); }
+        if (!ts.isCallExpression(n)) return [];
+        const keys = keysOf(n);
+        if (keys.length) return keys.every((k) => /^\{\w+\} Bean\|\{\w+\} Beans$|^\{\w+\} Beans?$/.test(k)) ? keys : [];
+        const name = calledName(n);
+        const callee = inner(n.expression);
+        const to = follow(callee);
+        const fn = to && isFunction(to) ? to : ts.isIdentifier(callee) ? declarationOf(callee) : null;
+        if (fn && !('index' in fn) && isFunction(fn)) return all(returned(fn));
+        if (name === 'keepSign') return all([n.arguments[1]]);
+        if (WHOLE_CALLS.has(name)) return [WORDING];
+        return FIGURE_CALLS.has(name) ? [FIGURE] : [];
+    };
+
+    /** A call's values: { amount: …, ...others }, or a name that holds them. */
+    const valuesOf = (node, depth = 0) => {
+        const n = follow(node);
+        if (!n || depth > 4) return [];
+        if (ts.isConditionalExpression(n)) return [...valuesOf(n.whenTrue, depth + 1), ...valuesOf(n.whenFalse, depth + 1)];
+        if (!ts.isObjectLiteralExpression(n)) return [];
+        return n.properties.flatMap((p) => (ts.isPropertyAssignment(p) ? [[p.name.getText(), p.initializer]]
+            : ts.isShorthandPropertyAssignment(p) ? [[p.name.text, p.name]]
+                : ts.isSpreadAssignment(p) ? valuesOf(p.expression, depth + 1) : []));
+    };
+
+    const filled = [];
+    const fill = (keys, values, at) => {
+        for (const english of new Set(keys)) {
+            for (const [name, value] of values) {
+                if (english.includes(`{${name}}`)) filled.push({ english, name, kinds: kindsOf(value), at: at.getSourceFile().fileName });
+            }
+        }
+    };
+    // Any call that takes a sentence and values (t, tn, the server's own), and <Sentence text={t('…')} parts={{ … }} />.
+    for (const call of calls) {
+        const values = call.arguments.flatMap((a) => (isText(a) ? [] : valuesOf(a)));
+        if (calledName(call) !== 'tn') { if (values.length) fill(call.arguments.flatMap((a) => keysOf(a)), values, call); continue; }
+        // tn writes its count as {n} unless a value is called n.
+        fill(keysOf(call), values, call);
+        if (!values.some(([name]) => name === 'n')) for (const english of keysOf(call)) if (english.includes('{n}')) filled.push({ english, name: 'n', kinds: new Set([FIGURE]), at: call.getSourceFile().fileName });
+    }
+    for (const element of elements) {
+        const given = (name) => element.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText() === name)?.initializer?.expression;
+        if (given('text') && given('parts')) fill(keysOf(given('text')), valuesOf(given('parts')), element);
+    }
+    return filled;
+}
+
+// ── What is wrong with a sentence ───────────────────────────────────────────────────────────────────────────────
+
+/** Each language's words for Beans, as a stem every form of each holds (the server's catalogs say বিনস, बीन्स, biji, ബീൻസ് and பீன்ஸ்). */
 const STEM = {
-    ar: 'فاصول', bn: 'শিম', de: 'bohne', el: 'φασ[όο]λ', es: 'frijol', fa: 'لوبیا', fil: 'munggo', fr: 'haricot',
-    hi: '(?:फली|फलिय)', id: 'kacang', it: 'fagiol', ja: '豆', ko: '콩', ml: 'പയ(?:ർ|റ)', pt: 'feij', ru: 'боб', sw: 'harag',
-    ta: 'பய(?:று|ிறு)', tr: 'fasulye', uk: '(?:біб|боб)', ur: '(?:پھلی|پھلیاں|پھلیوں)', vi: 'đậu', 'zh-Hans': '豆', 'zh-Hant': '豆',
+    ar: 'فاصول', bn: '(?:শিম|বিনস)', de: 'bohne', el: 'φασ[όο]λ', es: 'frijol', fa: 'لوبیا', fil: '(?:munggo|beans)', fr: 'haricot',
+    hi: '(?:फली|फलिय|बीन्स)', id: '(?:kacang|biji)', it: 'fagiol', ja: '豆', ko: '콩', ml: '(?:പയ(?:ർ|റ)|ബീൻസ)', pt: 'feij', ru: 'боб', sw: 'harag',
+    ta: '(?:பய(?:று|ற|ிறு)|பீன்ஸ)', tr: 'fasulye', uk: '(?:біб|боб)', ur: '(?:پھلی|پھلیاں|پھلیوں)', vi: 'đậu', 'zh-Hans': '豆', 'zh-Hant': '豆',
 };
 
 /** Japanese and Chinese write no spaces: the word, a counter or a particle at most, then the amount. */
 const UNSPACED = new Set(['ja', 'zh-Hans', 'zh-Hant']);
 
-const AMOUNT_CALL = /\b(?:beansAmount|signedBeans|coreSignedBeans|beansPriceWords|beansMoving|beansAfterFigure|beansBeforeFigure|signedTotal)\(/;
 const MARK = '\u0001';
+const TWICE = 'Beans twice side by side';
+const NO_WORD = 'no word for Beans left beside a bare figure';
+const ENDING = 'an ending that does not fit';
+const BOTH = 'a whole amount in one call and a bare figure in another';
+const UNKNOWN = 'an amount or a bare figure? What fills it is out of sight: say which in HANDED_IN';
 
-/** A value that is a bare figure or a count (`B` is the server's short name for formatHundredths). */
-const FIGURE_CALL = /\b(?:formatHundredths|formatCount|formatNumber|toLocaleString|toFixed)\b|\bB\(|\.length\b|^\d+$/;
+/** The Korean endings that come in two forms: after a vowel (콩 40개), after a consonant (40 콩). */
+const AFTER_VOWEL = /^(?:로(?!\p{L})|를|가(?!\p{L})|는|와|였|예요|나(?!\p{L})|라(?!\p{L}))/u;
+const AFTER_CONSONANT = /^(?:으로|을|이(?!\p{L})|은|과|이었|이에요|이나|이라)/u;
+/** Both at once, for a word not known beforehand: 을(를), (으)로. */
+const EITHER = /^(?:\(으\)|[을를은는이가과와]\()/u;
+
+/** Whether the ending `rest` starts with doesn't fit `written`: an amount as written, or a bare figure, which can end either way. */
+function endingIsWrong(written, rest) {
+    if (!/[\d가-힣]$/.test(written)) return false;
+    if (/\d$/.test(written)) return !EITHER.test(rest) && (AFTER_VOWEL.test(rest) || AFTER_CONSONANT.test(rest));
+    const consonant = (written.charCodeAt(written.length - 1) - 0xac00) % 28 !== 0;
+    if (consonant) return !EITHER.test(rest) && AFTER_VOWEL.test(rest);
+    // An amount is known beforehand, so both at once doesn't fit it either; nor does a second counter.
+    return EITHER.test(rest) || AFTER_CONSONANT.test(rest) || (written.endsWith('개') && rest.startsWith('개'));
+}
+
+/** Its patterns, made once for each language: the word before an amount, after one, and anywhere. */
+const PATTERNS = Object.fromEntries(Object.entries(STEM).map(([lang, stem]) => {
+    const unspaced = UNSPACED.has(lang);
+    // Not where the word belongs to the figure before it: "of {n} Beans, {net}".
+    const before = `(?<!\\}\\s*)(?<!\\p{L})\\p{L}{0,3}?${stem}${unspaced ? '(?:子)?[のは]?\\s*' : '[\\p{L}\\p{M}]*[ \\u00a0]+'}${MARK}`;
+    const after = `${MARK}${unspaced ? '(?:の)?\\s*(?:颗|顆)?\\s*' : '[ \\u00a0]+(?:ال|ma)?'}${stem}`;
+    return [lang, { twice: new RegExp(`${before}|${after}`, 'iu'), word: new RegExp(stem, 'iu') }];
+}));
+const KOREAN_WORD = new RegExp(`${MARK} 콩(\\S+)`, 'gu');
+
+/** English writes the word beside the placeholder: "{n} Beans", "**{n}** Beans", "Beans {n}". */
+const besideBeans = (english, name) => english.replaceAll(`{${name}}`, MARK).match(/\u0001\**\s*Beans?\b|\bBeans?\s+\u0001/) !== null;
+
+/** What is wrong where `form`, one translation of `english`, takes `name`: `amounts` is a whole amount as that language writes it, null for a bare figure. */
+function faultsAt(lang, english, form, name, amounts) {
+    const found = new Set();
+    const text = form.replaceAll(`{${name}}`, MARK);
+    if (!text.includes(MARK)) return [];
+    if (amounts) {
+        if (PATTERNS[lang].twice.test(text)) found.add(TWICE);
+    } else if (besideBeans(english, name) && !PATTERNS[lang].word.test(form)) found.add(NO_WORD);
+    if (lang === 'ko') {
+        for (const written of amounts ?? ['40']) for (const rest of text.split(MARK).slice(1)) if (endingIsWrong(written, rest)) found.add(ENDING);
+        // The word itself, written after a figure: "{n} 콩을".
+        for (const [, rest] of text.matchAll(KOREAN_WORD)) if (endingIsWrong('콩', rest)) found.add(ENDING);
+    }
+    return [...found];
+}
 
 /**
- * What the sources fill each sentence's placeholders with: the names that take a whole amount, the (English, name) pairs
- * filled with one, and the pairs filled with a bare figure or a count. Any call whose first argument is a written sentence
- * and that hands it values (t, tn, the server's tr).
+ * Every fault in `catalogs` ({ folder: { lang: catalog } }), for the placeholders `filled` fills: { found: [{ folder, lang,
+ * english, name, why, form }], amountsRead, asked: the lines of `handedIn` that were needed }.
  */
-function filledInSources() {
-    const names = new Map();
-    const whole = new Set();
-    const figures = new Set();
-    for (const pkg of PACKAGES.filter((p) => p.words)) {
-        for (const file of sourceFiles(ROOT, pkg.dirs)) {
-            const full = path.resolve(ROOT, file);
-            const sf = ts.createSourceFile(full, fs.readFileSync(full, 'utf8'), ts.ScriptTarget.Latest, true);
-            const amounts = new Set();
-            const bareHeld = new Set();
-            const collect = (n) => {
-                if (ts.isVariableDeclaration(n) && n.initializer) {
-                    const value = n.initializer.getText(sf);
-                    if (AMOUNT_CALL.test(value)) amounts.add(n.name.getText(sf));
-                    else if (FIGURE_CALL.test(value)) bareHeld.add(n.name.getText(sf));
-                }
-                ts.forEachChild(n, collect);
-            };
-            collect(sf);
-            const visit = (n) => {
-                if (ts.isCallExpression(n)) {
-                    // The sentence: tn's two written forms, or t's and word's one, wherever in the arguments it stands.
-                    const literals = n.arguments.filter((a) => ts.isStringLiteralLike(a)).map((a) => a.text);
-                    const english = n.expression.getText(sf) === 'tn' ? literals.slice(0, 2).join('|') : literals[0];
-                    for (const argument of english ? n.arguments.filter((a) => ts.isObjectLiteralExpression(a)) : []) {
-                        for (const property of argument.properties) {
-                            const value = ts.isPropertyAssignment(property) ? property.initializer.getText(sf)
-                                : ts.isShorthandPropertyAssignment(property) ? property.name.getText(sf) : null;
-                            if (value === null) continue;
-                            const name = property.name.getText(sf);
-                            if (AMOUNT_CALL.test(value) || amounts.has(value)) {
-                                if (name !== 'n') names.set(name, path.relative(ROOT, full));
-                                whole.add(`${english}\u0000${name}`);
-                            } else if (FIGURE_CALL.test(value) || bareHeld.has(value)) figures.add(`${english}\u0000${name}`);
-                        }
-                    }
-                }
-                ts.forEachChild(n, visit);
-            };
-            visit(sf);
-        }
+function faultsIn(filled, catalogs, handedIn = []) {
+    const kindsAt = new Map();
+    for (const { english, name, kinds } of filled) {
+        const at = `${english}\u0000${name}`;
+        kindsAt.set(at, new Set([...(kindsAt.get(at) ?? []), ...kinds]));
     }
-    return { names, whole, figures };
-}
-
-/** English writes the word beside the placeholder: it carries a bare figure, not a whole amount. */
-const bare = (english, name) => new RegExp(`\\{${name}\\}\\s*Beans?\\b|\\bBeans?\\s+\\{${name}\\}`).test(english);
-
-/** What is wrong with `text`, a translation with the amount's place marked, filled with `amount`; null: nothing. */
-function fault(lang, text, amount) {
-    const stem = STEM[lang];
-    const gap = UNSPACED.has(lang) ? '(?:子)?[のは]?\\s*' : '[\\p{L}\\p{M}]*[ \\u00a0]+';
-    // Not where the word belongs to the figure before it: "of {n} Beans, {net}".
-    const before = new RegExp(`(?<!\\}\\s*)(?<!\\p{L})\\p{L}{0,3}?${stem}${gap}${MARK}`, 'iu');
-    const after = new RegExp(`${MARK}${UNSPACED.has(lang) ? '(?:の)?\\s*(?:颗|顆)?\\s*' : '[ \\u00a0]+(?:ال|ma)?'}${stem}`, 'iu');
-    if (before.test(text) || after.test(text)) return 'Beans twice side by side';
-    // "콩 40개" ends in a vowel: 로, 를, 가, 는, never 으로, 을, 이, 은, 과, and never a second counter.
-    if (lang === 'ko' && amount.endsWith('개') && new RegExp(`${MARK}(?:으로|\\(으\\)|을|은|과|개|이에요|이었|이나|이라|이(?!\\p{L}))`, 'u').test(text)) {
-        return 'an ending that does not fit 개';
-    }
-    return null;
-}
-
-test('a whole amount never stands beside a second word for Beans, and Korean endings fit it', () => {
-    const { names, whole, figures } = filledInSources();
-    assert.deepEqual([...names].filter(([name]) => !AMOUNT_NAMES.has(name) && !ALSO_COUNTS.has(name) && !SENTENCES.has(name)), [], 'a placeholder that takes an amount and is not listed');
-    const folders = [...new Set(PACKAGES.map((p) => p.words).filter(Boolean))];
+    const asked = new Set();
+    const amountNames = new Set([...kindsAt].filter(([, kinds]) => [...kinds].some((k) => k !== FIGURE)).map(([at]) => at.split('\u0000')[1]));
     const found = [];
-    let read = 0;
-    for (const lang of Object.keys(STEM)) {
-        const core = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/beanpool-core/words', `${lang}.json`), 'utf8'));
-        const amounts = [...new Set(Object.values(core['{n} Bean|{n} Beans']).map((form) => form.replace('{n}', '40')))];
-        assert.ok(amounts.length > 0, lang);
-        for (const folder of folders) {
-            const file = path.join(ROOT, folder, `${lang}.json`);
-            if (!fs.existsSync(file)) continue;
-            for (const [key, value] of Object.entries(JSON.parse(fs.readFileSync(file, 'utf8')))) {
+    let amountsRead = 0;
+    /** An amount of 40 in every form `lang` writes `wording` with, whichever catalog holds it. */
+    const written = (lang, wording) => Object.values(catalogs).flatMap((folder) => Object.values(folder[lang]?.[wording] ?? {}))
+        .map((form) => form.replace(/\{\w+\}/, '40'));
+    for (const [folder, langs] of Object.entries(catalogs)) {
+        for (const [lang, catalog] of Object.entries(langs)) {
+            for (const [key, value] of Object.entries(catalog)) {
                 if (key === '_meta') continue;
                 const english = key.split('\u0004')[0];
-                for (const form of typeof value === 'string' ? [value] : Object.values(value)) {
-                    for (const [, name] of form.matchAll(/\{(\w+)\}/g)) {
-                        // Filled with an amount where the sources show it; where they don't (a value handed in from elsewhere),
-                        // by the name, unless they show a figure or a count there.
-                        const pair = `${english}\u0000${name}`;
-                        if (!(whole.has(pair) || (AMOUNT_NAMES.has(name) && !figures.has(pair))) || bare(english, name)) continue;
-                        read++;
-                        for (const amount of amounts) {
-                            const why = fault(lang, form.replaceAll(`{${name}}`, MARK), amount);
-                            if (why) { found.push(`${folder}/${lang}: ${why}: ${form.replaceAll(`{${name}}`, amount)}`); break; }
+                for (const form of new Set(typeof value === 'string' ? [value] : Object.values(value))) {
+                    for (const name of new Set([...form.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))) {
+                        const at = `${english}\u0000${name}`;
+                        const kinds = [...(kindsAt.get(at) ?? [])];
+                        const say = (why) => found.push({ folder, lang, english, name, why, form });
+                        if (!kinds.length && besideBeans(english, name)) kinds.push(FIGURE); // "{n} Beans": the English says which.
+                        if (!kinds.length) {
+                            // {n}, and a placeholder with a counter after it ("{total}개"), is a count.
+                            if (!amountNames.has(name) || name === 'n' || form.includes(`{${name}}개`)) continue;
+                            if (!faultsAt(lang, english, form, name, written(lang, WORDING)).length) continue;
+                            const line = handedIn.find(([key, placeholder]) => key === english && placeholder === name);
+                            if (!line) { say(UNKNOWN); continue; }
+                            asked.add(line);
+                            if (line[2] === OTHER) continue;
+                            kinds.push(line[2]);
                         }
+                        const wordings = kinds.filter((k) => k !== FIGURE);
+                        if (wordings.length) amountsRead++;
+                        if (wordings.length && wordings.length < kinds.length) say(BOTH);
+                        for (const why of faultsAt(lang, english, form, name, wordings.length ? wordings.flatMap((w) => written(lang, w)) : null)) say(why);
                     }
                 }
             }
         }
     }
-    assert.ok(read > 1000, `only ${read} amounts were read`);
-    assert.deepEqual([...new Set(found)], []);
+    return { found, amountsRead, asked: [...asked] };
+}
+
+test('in every catalog, an amount brings its word and a figure keeps the sentence\'s own, and Korean endings fit both', () => {
+    const files = [...new Set(PACKAGES.filter((p) => p.words).flatMap((p) => sourceFiles(ROOT, p.dirs)))];
+    const filled = read(files.map((file) => [file, fs.readFileSync(path.join(ROOT, file), 'utf8')]));
+    const catalogs = Object.fromEntries([...new Set(PACKAGES.map((p) => p.words).filter(Boolean))].map((folder) => [folder,
+        Object.fromEntries(Object.keys(STEM).filter((lang) => fs.existsSync(path.join(ROOT, folder, `${lang}.json`)))
+            .map((lang) => [lang, JSON.parse(fs.readFileSync(path.join(ROOT, folder, `${lang}.json`), 'utf8'))]))]));
+    const { found, amountsRead, asked } = faultsIn(filled, catalogs, HANDED_IN);
+    assert.ok(amountsRead > 1000, `only ${amountsRead} amounts were read`);
+    const next = (f) => NEXT.find(([english, name]) => english === f.english && name === f.name);
+    assert.deepEqual([...new Set(found.filter((f) => !next(f)).map((f) => `${f.folder}/${f.lang}: {${f.name}}: ${f.why}: ${f.form}`))], []);
+    assert.deepEqual(NEXT.filter((row) => !found.some((f) => next(f) === row)), [], 'fixed or gone: take its line out');
+    assert.deepEqual(HANDED_IN.filter((row) => !asked.includes(row)), [], 'no longer asked: take its line out');
 });
 
-test('the check sees each fault', () => {
-    for (const [lang, text] of [
-        ['sw', `Maharagwe ${MARK} yamehamishwa`], ['ko', `보관된 콩은 ${MARK}`], ['de', `${MARK} Bohnen wurden übertragen`],
-        ['ru', `Бобов ${MARK} переведено`], ['ja', `${MARK}の豆`], ['zh-Hans', `豆子${MARK}`],
-    ]) assert.equal(fault(lang, text, '40'), 'Beans twice side by side', `${lang} ${text}`);
-    for (const ending of ['으로', '(으)로', '을', '을(를)', '이 있어요', '이(가)', '은', '과', '개']) {
-        assert.equal(fault('ko', `${MARK}${ending}`, '콩 40개'), 'an ending that does not fit 개', ending);
-    }
-    for (const ending of ['로', '를', '가 있어요', '는', ' 이상']) assert.equal(fault('ko', `${MARK}${ending}`, '콩 40개'), null, ending);
+test('what a call hands a sentence is read from what it returns, never from a name', () => {
+    const kinds = (source) => read([['a.tsx', source]]).filter((f) => f.english.startsWith('Paid ') && f.name === 'amount').map((f) => [...f.kinds]);
+    for (const [how, source, expected] of [
+        ["core's amount", "t('Paid {amount}', { amount: beansAmount(c) })", [WORDING]],
+        ['a figure', "t('Paid {amount}', { amount: formatHundredths(c) })", [FIGURE]],
+        ["a file's short name for a figure (bills.ts)", "const n2 = (c) => formatHundredths(c); t('Paid {amount}', { amount: n2(netOf(c)) })", [FIGURE]],
+        ['a local beansAmount that is a figure (community-shape-write.ts)', "const beansAmount = (c) => formatHundredths(c, 'en'); t('Paid {amount}', { amount: beansAmount(c) })", [FIGURE]],
+        ['a wording of its own', "function words(c) { return tn(c / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(c) }); } t('Paid {amount}', { amount: words(c) })", ['{amount} Bean|{amount} Beans']],
+        ['values held in a name and spread', "const values = { amount: beansAmount(c) }; t('Paid {amount} {ref}', { ...values, ref })", [WORDING]],
+        ['a parameter, from its callers', "const say = (amount) => t('Paid {amount}', { amount }); say(beansAmount(c));", [WORDING]],
+        ['an element in the sentence', "const a = <Sentence text={t('Paid {amount}')} parts={{ amount: <b>{beansAmount(c)}</b> }} />;", [WORDING]],
+        ['one name in two blocks', "function f() { if (a) { const amount = formatHundredths(c); } else { const amount = beansAmount(c); t('Paid {amount}', { amount }); } }", [WORDING]],
+        ["a table's function, from its own callers", "const A = { paid: (amount) => t('Paid {amount}', { amount }) }; const B = { paid: (n) => n }; A.paid(beansAmount(c)); B.paid(formatHundredths(c));", [WORDING]],
+        ['a key in a table', "const W = { paid: word('Paid {amount}') } as const; t(W.paid, { amount: beansAmount(c) })", [WORDING]],
+        ['a field, where following ends', "t('Paid {amount}', { amount: row.amount })", []],
+    ]) assert.deepEqual(kinds(source), [expected], how);
+});
+
+/** The faults of one sentence: the source that fills it, its English and its translation, with that language's wordings. */
+function faultsOf(source, lang, english, form, wordings, handedIn = []) {
+    return faultsIn(read([['a.ts', source]]), { words: { [lang]: { ...wordings, [english]: form } } }, handedIn).found.map((f) => `{${f.name}}: ${f.why}`);
+}
+
+const KO = { [WORDING]: { other: '콩 {n}개' }, '{amount} Bean|{amount} Beans': { other: '{amount} 콩' } };
+const UR = { [WORDING]: { one: '{n} پھلی', other: '{n} پھلیاں' } };
+const PAID = 'Paid {amount} to the Commons.';
+const BILL = 'You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.';
+/** debts.ts and repayment-lines.ts as they were: a wording of their own; and as they are. */
+const OWN_WORDING = `const beansWords = (c) => tn(c / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(c) }); t('${PAID}', { amount: beansWords(c) });`;
+const CORE_WORDING = `t('${PAID}', { amount: beansAmount(c) });`;
+/** bills.ts youReceive. */
+const BILL_CALL = `const n2 = (c) => formatHundredths(c); tn(c / 100, '${BILL.split('|')[0]}', '${BILL.split('|')[1]}', { net: n2(netOf(c)), n: n2(c), rate: marketFeeRate() });`;
+
+test('the check sees each fault of the second review of #3577', () => {
+    // "40 콩를": the ending fits "콩 40개", not the wording the call uses.
+    assert.deepEqual(faultsOf(OWN_WORDING, 'ko', PAID, '공유 공간에 {amount}를 지급했어요.', KO), [`{amount}: ${ENDING}`]);
+    // "You receive 9.85 of 10": no word for Beans left in the Urdu bill line.
+    assert.deepEqual(faultsOf(BILL_CALL, 'ur', BILL, { other: 'آپ کو {n} میں سے {net} ملتی ہیں: {rate} کامنز کو جاتا ہے۔' }, UR), [`{n}: ${NO_WORD}`]);
+    // "19.70를": the ending follows a bare number.
+    assert.deepEqual(faultsOf(BILL_CALL, 'ko', BILL, { other: '{n} 콩 중 {net}를 받아요: {rate}는 공유지로 가요.' }, KO), [`{net}: ${ENDING}`]);
+    // The Korean word itself, with the other ending.
+    assert.deepEqual(faultsOf(BILL_CALL, 'ko', BILL, { other: '{n} 콩 중 {net} 콩를 받아요: {rate}는 공유지로 가요.' }, KO), [`{net}: ${ENDING}`]);
+    // One sentence, an amount from one call and a figure from another.
+    assert.deepEqual(faultsOf(`${CORE_WORDING} t('${PAID}', { amount: formatHundredths(c) });`, 'ko', PAID, '공유 공간에 {amount} 지급했어요.', KO), [`{amount}: ${BOTH}`]);
+});
+
+test('the check passes the same sentences put right', () => {
+    assert.deepEqual(faultsOf(CORE_WORDING, 'ko', PAID, '공유 공간에 {amount}를 지급했어요.', KO), []);
+    assert.deepEqual(faultsOf(OWN_WORDING, 'ko', PAID, '공유 공간에 {amount}을 지급했어요.', KO), []);
+    assert.deepEqual(faultsOf(BILL_CALL, 'ur', BILL, { one: 'آپ کو {n} میں سے {net} پھلی ملتی ہے: {rate} کامنز کو جاتا ہے۔', other: 'آپ کو {n} میں سے {net} پھلیاں ملتی ہیں: {rate} کامنز کو جاتا ہے۔' }, UR), []);
+    assert.deepEqual(faultsOf(BILL_CALL, 'ko', BILL, { other: '{n} 콩 중 {net} 콩을 받아요: {rate}는 공유지로 가요.' }, KO), []);
+});
+
+test('a value from out of sight is asked about, and judged by the line that answers', () => {
+    const english = 'Only {amount} is left.';
+    const source = `${CORE_WORDING} t('${english}', { amount: row.left });`;
+    const asks = (form, handedIn) => faultsOf(source, 'ko', english, form, KO, handedIn);
+    assert.deepEqual(asks('{amount}을 남겼어요.'), [`{amount}: ${UNKNOWN}`]);
+    assert.deepEqual(asks('{amount} 남았어요.'), []);
+    assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', WORDING, 'a test']]), [`{amount}: ${ENDING}`]);
+    assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', FIGURE, 'a test']]), [`{amount}: ${ENDING}`]);
+    assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', OTHER, 'a test']]), []);
+});
+
+test('the check sees a second word for Beans beside an amount, and each Korean ending', () => {
+    for (const [lang, form] of [
+        ['sw', 'Maharagwe {amount} yamehamishwa'], ['ko', '보관된 콩은 {amount}'], ['de', '{amount} Bohnen wurden übertragen'],
+        ['ru', 'Бобов {amount} переведено'], ['ja', '{amount}の豆'], ['zh-Hans', '豆子{amount}'],
+    ]) assert.deepEqual(faultsAt(lang, PAID, form, 'amount', ['40']).filter((w) => w === TWICE), [TWICE], `${lang} ${form}`);
+    const ending = (written, rest) => faultsAt('ko', PAID, `{amount}${rest}`, 'amount', written && [written]).length > 0;
+    for (const rest of ['으로', '(으)로', '을', '을(를)', '이 있어요', '이(가)', '은', '과', '개', '이었어요']) assert.ok(ending('콩 40개', rest), `콩 40개${rest}`);
+    for (const rest of ['로', '를', '가 있어요', '는', ' 이상', '였어요', '만큼']) assert.ok(!ending('콩 40개', rest), `콩 40개${rest}`);
+    for (const rest of ['를', '가 있어요', '는', '였어요']) assert.ok(ending('40 콩', rest), `40 콩${rest}`);
+    for (const rest of ['을', '이 있어요', '은', '이었어요', '을(를)', ' 남았어요']) assert.ok(!ending('40 콩', rest), `40 콩${rest}`);
+    for (const rest of ['를', '을', '가 있어요', '이에요']) assert.ok(ending(null, rest), `a figure and ${rest}`);
+    for (const rest of ['을(를)', '이(가)', '만큼', '까지', '개를', ' 콩을']) assert.ok(!ending(null, rest), `a figure and ${rest}`);
 });

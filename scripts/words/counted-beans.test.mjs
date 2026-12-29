@@ -34,7 +34,7 @@ export function countedBeansOneForm(call) {
 /** [file, singular, plural]: moved to tn() with a true singular. */
 const MOVED = [
     // The voucher budget on the names list's "Make a voucher" and on Invite's names boxes: {amount} Bean|{amount} Beans is
-    // drafted in all 24 phone catalogs (components/repayment-lines.ts writes it).
+    // drafted in all 24 phone catalogs.
     ['apps/native/app/names-list.tsx', '{amount} Bean', '{amount} Beans'],
     ['apps/native/components/InviteNamesBoxes.tsx', '{amount} Bean', '{amount} Beans'],
     // The market fee line under a price: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps), written

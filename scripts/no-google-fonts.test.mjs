@@ -104,7 +104,7 @@ test("the website's Inter and Outfit are its own files, with their licences", ()
     }
     for (const l of ['Inter-OFL.txt', 'Outfit-OFL.txt']) assert.ok(fs.existsSync(path.join(ROOT, 'apps/website/fonts', l)), `${l} ships with the fonts`);
     const pages = fs.readdirSync(path.join(ROOT, 'apps/website')).filter((f) => f.endsWith('.html'));
-    for (const p of pages) assert.match(read(`apps/website/${p}`), /href="fonts\/fonts\.css"/, `${p} links the website's own fonts`);
+    for (const p of pages) assert.match(read(`apps/website/${p}`), p === '404.html' ? /href="\/fonts\/fonts\.css"/ : /href="fonts\/fonts\.css"/, `${p} links the website's own fonts`); // the 404 page is served at any depth
     assert.match(read('packages/beanpool-guide/src/guide.mjs'), /href="\$\{root\}fonts\/fonts\.css"/, 'the guide pages link them too');
 });
 

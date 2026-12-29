@@ -492,7 +492,7 @@ test('on phone user agents (Android and iPhone), Try it now stays "global" and t
 
             // 404 page
             const notFound = visitDoor1({ pageFile: '404.html', lang, ua: visitor.ua, touch: visitor.touch });
-            assert.equal(notFound.href, 'global', `${lang}/404.html on ${visitor.ua}: button keeps /global for phone`);
+            assert.equal(notFound.href, lang === 'en' ? '/global' : `/${lang}/global`, `${lang}/404.html on ${visitor.ua}: button keeps /global for phone`);
             assert.equal(notFound.hidden, false, `${lang}/404.html on ${visitor.ua}: browser line is shown`);
         }
     }
@@ -505,7 +505,7 @@ test('with no script, Try it now is "global" and the browser line is shown', () 
         assert.equal(home.hidden, false, `${lang}/index.html with no script: browser line is shown`);
 
         const notFound = visitDoor1({ pageFile: '404.html', lang, noScript: true });
-        assert.equal(notFound.href, 'global', `${lang}/404.html with no script: button is global`);
+        assert.equal(notFound.href, lang === 'en' ? '/global' : `/${lang}/global`, `${lang}/404.html with no script: button is global`);
         assert.equal(notFound.hidden, false, `${lang}/404.html with no script: browser line is shown`);
     }
 });

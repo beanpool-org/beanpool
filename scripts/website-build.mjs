@@ -94,7 +94,7 @@ export const DEVICE_DETECTION_CODE = [
 
 /**
  * Inline script for index.html and 404.html: on a computer, sends Door 1 straight to global.beanpool.org with the page's lang
- * and hides the browser line under it. Phones keep relative /global.
+ * and hides the browser line under it. Phones keep the language's own /global.
  */
 export const GLOBAL_DIRECT_SCRIPT = `                    <script>
                     // On a computer, the yellow button goes straight to the global community and the browser line is hidden.
@@ -550,7 +550,10 @@ export function getLanguageLinks(page, currentLang) {
     return LANGS.map((lang) => {
         const isCurrent = lang === currentLang;
         let href;
-        if (currentLang === 'en') {
+        if (page === '404.html') {
+            // Served at any depth: always from the site's root (rootAddresses)
+            href = lang === 'en' ? `/${page}` : `/${lang}/${page}`;
+        } else if (currentLang === 'en') {
             if (isLegal && lang !== 'en') {
                 // On a legal page, each language link goes to that language's HOME page (/es/)
                 href = `/${lang}/`;
@@ -672,6 +675,23 @@ export const PAGES_WITH_MAIN_JS = Object.freeze([
 ]);
 
 /**
+ * Every link and file of the 404 page as an address from the site's root ("/de/rules.html", never "rules.html").
+ * Cloudflare serves that page at any unknown address, however deep, and a relative link there means another unknown
+ * address: crawlers followed them without end (/reply/tr/hi/fa/ar/..., about 30,000 requests a day in December 2026).
+ * <base href="/"> is not enough: Meta's crawler doesn't read it. `dir` is the page's own folder: "/" or "/de/".
+ */
+export function rootAddresses(html, dir) {
+    const from = (value) => {
+        if (value === '' || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) return value;
+        const url = new URL(value, `https://beanpool.org${dir}`);
+        return `${url.pathname}${url.search}${url.hash}`;
+    };
+    return html
+        .replace(/(\s(?:href|src)=")([^"]*)"/g, (all, attr, value) => `${attr}${from(value)}"`)
+        .replace(/(\ssrcset=")([^"]*)"/g, (all, attr, list) => `${attr}${list.split(',').map((c) => c.trim().replace(/^\S+/, from)).join(', ')}"`);
+}
+
+/**
  * Injects hreflang tags and the footer language row into an English page.
  * Also ensures script loading and lang="en" on <html>.
  */
@@ -701,6 +721,9 @@ export function formatEnglishPage(page, html) {
 
     // 6. The Android download's version, address, size, file name and digest, from android-apk.json
     out = applyApkRelease(out);
+
+    // 7. The 404 page is served at any depth: no relative address in it
+    if (page === '404.html') out = rootAddresses(out, '/');
 
     return out;
 }
@@ -833,6 +856,9 @@ export function renderTranslatedPage(lang, page, sourceContent, englishHtml) {
 
     // 9. The Android download's version, address, size, file name and digest, from android-apk.json
     out = applyApkRelease(out);
+
+    // 10. The 404 page is served at any depth: no relative address in it
+    if (page === '404.html') out = rootAddresses(out, `/${lang}/`);
 
     return out;
 }
@@ -1111,8 +1137,9 @@ export function checkWebsite() {
             }
 
             // Every translated page carries the machine-translation label, linking to its English original
-            if (!actualHtml.includes(`<div class="website-machine-banner"><p>${(MACHINE_WORDS[lang] || MACHINE_WORDS.en).note} <a href="../${page}">`)) {
-                errors.push(`apps/website/${lang}/${page} is missing the machine-translation label linking to ../${page}`);
+            const original = page === '404.html' ? '/404.html' : `../${page}`;
+            if (!actualHtml.includes(`<div class="website-machine-banner"><p>${(MACHINE_WORDS[lang] || MACHINE_WORDS.en).note} <a href="${original}">`)) {
+                errors.push(`apps/website/${lang}/${page} is missing the machine-translation label linking to ${original}`);
             }
 
             // Verify <html lang="...">

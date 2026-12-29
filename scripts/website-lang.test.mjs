@@ -319,8 +319,9 @@ test('every translated page says "Machine translation" once and links to its Eng
         for (const page of TRANSLATED_PAGES) {
             const generated = fs.readFileSync(path.join(WEBSITE_DIR, lang, page), 'utf8');
             assert.equal((generated.match(/class="website-machine-banner"/g) || []).length, 1, `${lang}/${page} carries the label exactly once`);
-            assert.ok(generated.includes(`<div class="website-machine-banner"><p>${words.note} <a href="../${page}">${words.link}</a></p></div>`),
-                `${lang}/${page} labels itself and links to ../${page}`);
+            const original = page === '404.html' ? '/404.html' : `../${page}`; // the 404 page is served at any depth
+            assert.ok(generated.includes(`<div class="website-machine-banner"><p>${words.note} <a href="${original}">${words.link}</a></p></div>`),
+                `${lang}/${page} labels itself and links to ${original}`);
         }
     }
 

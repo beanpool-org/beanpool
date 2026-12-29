@@ -93,6 +93,26 @@ function targetExists(targetPath) {
     return false;
 }
 
+test('the 404 page, in every language, has no relative address: served at any depth, one would lead to another missing page without end', () => {
+    const pages = collectHtmlFiles(SITE).filter((f) => path.basename(f) === '404.html');
+    assert.equal(pages.length, 25, 'English and 24 languages');
+    const absolute = /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i;
+    for (const file of pages) {
+        const name = path.relative(SITE, file);
+        const html = fs.readFileSync(file, 'utf8');
+        const found = [...html.matchAll(/\s(?:href|src)\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
+        for (const [, list] of html.matchAll(/\ssrcset="([^"]*)"/g)) found.push(...list.split(',').map((c) => c.trim().split(/\s+/)[0]));
+        assert.ok(found.length > 30, `${name}: its links were read`);
+        assert.deepEqual(found.filter((v) => !absolute.test(v)), [], `${name}: every link and file starts at the site's root`);
+        // What a crawler that ignores <base> asks for next, from a missing page deep down: pages that exist, only.
+        for (const href of found.filter((v) => v.startsWith('/'))) {
+            const { pathname } = new URL(href, 'https://beanpool.org/reply/tr/hi/fa/nothing.html');
+            const at = path.join(SITE, decodeURIComponent(pathname));
+            assert.ok([at, `${at}.html`, path.join(at, 'index.html')].some((f) => fs.existsSync(f) && fs.statSync(f).isFile()), `${name}: ${href} is a page or file of the site`);
+        }
+    }
+});
+
 test('every internal href in apps/website/**/*.html resolves to a file in the tree', () => {
     assert.ok(fs.existsSync(SITE), `website directory ${SITE} exists`);
     const htmlFiles = collectHtmlFiles(SITE);

@@ -34,6 +34,20 @@ const OTHER = 'neither';
  */
 const HANDED_IN = [
     ['You have {credits}: up to {votes} on this Decision.', 'credits', OTHER, 'voting credits, counted ("9 voting credits", decision-card.ts)'],
+    ['To use that account here instead, sign out of {held} in Settings, then restore that account with those words.', 'held', OTHER, 'the name of an account'],
+    ['To use {name} here instead, sign out of {held} in Settings, then restore {name} with those words.', 'held', OTHER, 'the name of an account'],
+    ['From your vouching budget: {left} of {total} left', 'total', FIGURE, 'the budget, a bare figure like {left}'],
+    ['Step {step} of {total} ({percent}%)', 'total', OTHER, 'steps'],
+    ['Unlocking {done} of {total}…', 'total', OTHER, 'a progress count (key-lines.ts)'],
+    ['Unlocking {done} of {total}… The community asked this phone to slow down: scan again in a minute to carry on.', 'total', OTHER, 'a progress count (key-lines.ts)'],
+    ['Bringing {done} of {total}…', 'total', OTHER, 'listings being brought over'],
+    ['{n} of {max}', 'max', OTHER, 'a count of characters'],
+    ['Callsign must be at most {max} characters.', 'max', OTHER, 'characters'],
+    ['{done} of {total}', 'total', OTHER, 'a progress count (WebJoin.tsx)'],
+    ['Tips · {position} of {total}', 'total', OTHER, 'tips'],
+    ['The certificate for {host} could not be renewed since {due}; it expires {expires}. It is tried again within a day, and more often as that nears.', 'due', OTHER, 'a date'],
+    ['The certificates for {hosts} could not be renewed since {due}; the first expires {expires}. They are tried again within a day, and more often as that nears.', 'due', OTHER, 'a date'],
+    ["Send ids: a list of 1 to {max} of your notices' ids.", 'max', OTHER, 'a count of notices'],
 ];
 
 /**
@@ -269,6 +283,12 @@ const MARK = '\u0001';
 const TWICE = 'Beans twice side by side';
 const NO_WORD = 'no word for Beans left beside a bare figure';
 const ENDING = 'an ending that does not fit';
+const GOVERNED = 'a whole amount after a preposition that needs another case';
+/** Russian and Ukrainian: an amount arrives in its counting form ("22 боба"), which none of these can take ("до 22 бобов"). */
+const AFTER_PREPOSITION = {
+    ru: /(?<!\p{L})(?:до|из|от|вместо|около|без|для|с|со|более|менее|свыше)[\s*«„"]+\u0001/iu,
+    uk: /(?<!\p{L})(?:до|із|зі|з|від|замість|близько|без|для|понад)[\s*«„"]+\u0001/iu,
+};
 const BOTH = 'a whole amount in one call and a bare figure in another';
 const UNKNOWN = 'an amount or a bare figure? What fills it is out of sight: say which in HANDED_IN';
 
@@ -308,6 +328,7 @@ function faultsAt(lang, english, form, name, amounts) {
     if (!text.includes(MARK)) return [];
     if (amounts) {
         if (PATTERNS[lang].twice.test(text)) found.add(TWICE);
+        if (AFTER_PREPOSITION[lang]?.test(text)) found.add(GOVERNED);
     } else if (besideBeans(english, name) && !PATTERNS[lang].word.test(form)) found.add(NO_WORD);
     if (lang === 'ko') {
         for (const written of amounts ?? ['40']) for (const rest of text.split(MARK).slice(1)) if (endingIsWrong(written, rest)) found.add(ENDING);
@@ -381,6 +402,17 @@ test('in every catalog, an amount brings its word and a figure keeps the sentenc
     assert.deepEqual(HANDED_IN.filter((row) => !asked.includes(row)), [], 'no longer asked: take its line out');
 });
 
+test('no translation has a doubled comma, as a sentence recast around its amount can leave ("40 бобов,, пока": review of #3585)', () => {
+    const doubled = /,\s*,|،\s*،|、\s*、|，\s*，/u;
+    assert.ok(doubled.test('{n},, пока'));
+    const folders = new Set(PACKAGES.map((p) => p.words).filter(Boolean));
+    const found = [...folders].flatMap((folder) => Object.keys(STEM).filter((lang) => fs.existsSync(path.join(ROOT, folder, `${lang}.json`)))
+        .flatMap((lang) => Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, folder, `${lang}.json`), 'utf8')))
+            .flatMap((form) => typeof form === 'string' ? [form] : Object.values(form))
+            .filter((form) => doubled.test(form)).map((form) => `${folder}/${lang}: ${form}`)));
+    assert.deepEqual(found, []);
+});
+
 test('what a call hands a sentence is read from what it returns, never from a name', () => {
     const kinds = (source) => read([['a.tsx', source]]).filter((f) => f.english.startsWith('Paid ') && f.name === 'amount').map((f) => [...f.kinds]);
     for (const [how, source, expected] of [
@@ -443,6 +475,18 @@ test('a value from out of sight is asked about, and judged by the line that answ
     assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', WORDING, 'a test']]), [`{amount}: ${ENDING}`]);
     assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', FIGURE, 'a test']]), [`{amount}: ${ENDING}`]);
     assert.deepEqual(asks('{amount}을 남겼어요.', [[english, 'amount', OTHER, 'a test']]), []);
+});
+
+test('a whole Russian or Ukrainian amount is not put after a preposition; a bare figure may be', () => {
+    const english = 'Lower to {amount}';
+    const figure = `t('${english}', { amount: formatHundredths(c) });`;
+    const whole = `t('${english}', { amount: beansAmount(c) });`;
+    const RU = { [WORDING]: { one: '{n} боб', few: '{n} боба', many: '{n} бобов' } };
+    for (const [lang, wrong, right] of [['ru', 'Снизить до {amount}', 'Новый размер: {amount}'], ['uk', 'Знизити до {amount}', 'Новий розмір: {amount}']]) {
+        assert.deepEqual(faultsOf(whole, lang, english, wrong, RU), [`{amount}: ${GOVERNED}`]);
+        assert.deepEqual(faultsOf(whole, lang, english, right, RU), []);
+        assert.deepEqual(faultsOf(figure, lang, english, wrong, RU), []);
+    }
 });
 
 test('the check sees a second word for Beans beside an amount, and each Korean ending', () => {

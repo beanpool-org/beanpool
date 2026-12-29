@@ -2932,7 +2932,7 @@
   "About (optional)": "관련 항목 (선택)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} 님이 지급할지 직접 선택해요. 자동으로 빠져나가지 않아요.",
   "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
-    "other": "{n} 콩 중 {net}를 받아요: {rate}는 공유지로 가요."
+    "other": "{n} 콩 중 {net} 콩을 받아요: {rate}는 공유지로 가요."
   },
   "Send bill": "청구서 보내기",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} 콩 · {date} 발송 · 미지급",

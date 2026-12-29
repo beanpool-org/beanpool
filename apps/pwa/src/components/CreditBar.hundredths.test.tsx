@@ -19,7 +19,7 @@ const shownFor = (balance_c: number, floor_c = -20000) => {
 describe('the credit card writes whole hundredths as every figure is written', () => {
     it.each([
         [1, '+0.01 Beans', 'You hold 0.01 Beans'],
-        [100, '+1 Beans', 'You hold 1 Beans'],
+        [100, '+1 Bean', 'You hold 1 Bean'],
         [4925, '+49.25 Beans', 'You hold 49.25 Beans'],
         [-982, '−9.82 Beans', 'You owe 9.82 Beans'],
         [50000, '+500 Beans', 'You hold 500 Beans'],

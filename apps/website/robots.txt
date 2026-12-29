@@ -6,6 +6,10 @@ Disallow: /auth/
 # (~49k a day of 404s, 22 Nov 2026). Asked not to.
 Disallow: /businesses/
 Disallow: /*.aspx
+# Never pages of this site. Crawlers built endless addresses under them from the old 404 page's links (~18k a day,
+# 29 Dec 2026).
+Disallow: /reply/
+Disallow: /api/
 
 Sitemap: https://beanpool.org/sitemap.xml
 Sitemap: https://beanpool.org/guide/sitemap.xml

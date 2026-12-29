@@ -3113,7 +3113,7 @@
   "Export Failed": "Ошибка экспорта",
   "Could not export ledger.": "Не удалось экспортировать реестр.",
   "Enter a valid amount": "Введите корректную сумму",
-  "You can only send Beans you hold — your balance is {balance}.": "Вы можете отправить только имеющиеся бобы: ваш баланс: {balance}.",
+  "You can only send Beans you hold — your balance is {balance}.": "Вы можете отправить только имеющиеся бобы: ваш баланс {balance}.",
   "Transfer failed": "Перевод не удался",
   "How trust works": "Как устроено доверие",
   "{n} review|{n} reviews": {

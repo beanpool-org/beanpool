@@ -2498,7 +2498,7 @@
   "You can add more {when}.": "Вы сможете добавить больше {when}.",
   "You can edit a message for 15 minutes after sending it.": "Вы можете отредактировать сообщение в течение 15 минут после отправки.",
   "You can message someone new again {when}.": "Вы снова сможете написать новому человеку {when}.",
-  "You can only send Beans you hold — your balance is {balance}.": "Вы можете отправить только имеющиеся бобы: ваш баланс: {balance}.",
+  "You can only send Beans you hold — your balance is {balance}.": "Вы можете отправить только имеющиеся бобы: ваш баланс {balance}.",
   "You can post again {when}.": "Вы снова сможете публиковать {when}.",
   "You can propose a Decision once you have completed a trade.": "Вы сможете предложить Решение после первой завершённой сделки.",
   "You can propose once you have completed a trade.": "Вы можете внести предложение после совершения сделки.",

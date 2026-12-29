@@ -3060,7 +3060,7 @@
   "Export Failed": "Експорт не вдався",
   "Could not export ledger.": "Не вдалося експортувати реєстр.",
   "Enter a valid amount": "Введіть дійсну суму",
-  "You can only send Beans you hold — your balance is {balance}.": "Ви можете надсилати лише ті боби, які маєте — ваш баланс: {balance}.",
+  "You can only send Beans you hold — your balance is {balance}.": "Ви можете надсилати лише ті боби, які маєте — ваш баланс становить {balance}.",
   "Transfer failed": "Переказ не вдався",
   "How trust works": "Як працює довіра",
   "{n} review|{n} reviews": {

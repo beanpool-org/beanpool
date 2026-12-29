@@ -4,7 +4,7 @@
  * apps/native/tools/ui.tsx (T0.2), with the same names.
  *
  * - Every target at least 48 px tall; one column; nothing scrolls sideways: a word too long for the line breaks, a title
- *   wraps to two lines, a state line is cut to one with an ellipsis (its whole text is still read out).
+ *   shows whole, a state line is cut at two with an ellipsis (its whole text is still read out).
  * - Colours from the central tokens only (tailwind.config.js: the app's `nature` scale and the shared library's `bp-*`
  *   roles), each with its dark pair. A `bp-*` class takes no `/NN` opacity: that compiles to nothing.
  * - No words of their own: a tool passes what it drew through t().
@@ -33,8 +33,8 @@ export function ToolSection({ title, children, testId }: { title?: string; child
 }
 
 /**
- * One row: an icon (or a photo the host keeps, as a small square in its place), a title of up to two lines, a state line
- * cut to one, and a chevron when it opens something. The whole row is the target (at least 48 px) and its name is its
+ * One row: an icon (or a photo the host keeps, as a small square in its place), its whole title, a state line of up
+ * to two, and a chevron when it opens something. The whole row is the target (at least 48 px) and its name is its
  * words, the title and the state, so a screen reader hears both.
  */
 export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
@@ -42,7 +42,7 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
     /** A photo's uri from the host (host.photos.uri): drawn instead of the icon. */
     image?: string | null;
     title: string;
-    /** The whole title, on as many lines as it takes (a record's own screen), rather than two at most. */
+    /** The whole state too, on as many lines as it takes (a record's own screen), rather than two at most. */
     wrap?: boolean;
     state?: string | null;
     onClick?: () => void;
@@ -56,8 +56,9 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
                 ? <RowPhoto src={src} />
                 : icon && <span aria-hidden="true" className="shrink-0 w-8 text-center text-xl leading-none">{icon}</span>}
             <span className="min-w-0 flex-1">
-                <span className={`block min-w-0 break-words ${wrap ? '' : 'line-clamp-2'} text-[0.95rem] font-semibold text-nature-900 dark:text-white`}>{title}</span>
-                {state && <span className="block min-w-0 truncate text-xs text-text-muted dark:text-nature-300">{state}</span>}
+                <span className="block min-w-0 break-words text-[0.95rem] font-semibold text-nature-900 dark:text-white">{title}</span>
+                {/* Never `block` beside the clamp: Tailwind writes display after line-clamp, so it would switch the clamp off. */}
+                {state && <span className={`min-w-0 break-words ${wrap ? 'block' : 'line-clamp-2'} text-xs text-text-muted dark:text-nature-300`}>{state}</span>}
             </span>
             {onClick && <span aria-hidden="true" className="shrink-0 text-lg text-text-muted">›</span>}
         </>

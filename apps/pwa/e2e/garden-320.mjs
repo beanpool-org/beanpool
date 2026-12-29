@@ -7,7 +7,7 @@
  *   - the page, or any box in it, scrolling sideways; any element reaching past either edge of the screen;
  *   - a button, link, field or switch under 44 px tall;
  *   - words cut by their own box (overflow hidden or clip with more text than fits), unless the box cuts on purpose
- *     with an ellipsis (a row's one-line state);
+ *     with an ellipsis (a row's two-line state);
  *   - an error on the page.
  * It photographs each screen at 320 px wide and at most 860 px tall (the top, and where it is longer, the rest of it
  * scrolled into view) to e2e/shots/ or the folder given.

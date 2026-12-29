@@ -508,14 +508,17 @@ function dealUnits(unit: DealQuantityUnit | null, count: number): string {
     }
 }
 
-/** What a deal holds, once it holds it: "30 Beans are held in trust, for 2 days of work."; a figure not known: "Beans held in trust." */
-export function heldForLine(amount_c: Hundredths | null | undefined, unit: DealQuantityUnit | null = null, count = 0): string {
+/**
+ * What a deal holds, once it holds it: "30 Beans are held in trust, for 2 days of work."; a figure not known: "Beans held in trust."
+ * `lent`: the post is lent out, so the days or weeks are the borrowing, not work.
+ */
+export function heldForLine(amount_c: Hundredths | null | undefined, unit: DealQuantityUnit | null = null, count = 0, lent = false): string {
     if (amount_c === 0) return t(DEAL_WORDS.free);
     if (!isMoveAmount(amount_c)) return t('Beans held in trust.');
     const n = formatHundredths(amount_c);
     const units = dealUnits(unit, count);
-    // A kilo is no work, so a weight keeps the plain "for".
-    if (units && unit === 'kilo') return tn(counted(amount_c), '{n} Bean is held in trust, for {units}.', '{n} Beans are held in trust, for {units}.', { n, units });
+    // A kilo is no work, and neither is a loan, so both keep the plain "for".
+    if (units && (unit === 'kilo' || lent)) return tn(counted(amount_c), '{n} Bean is held in trust, for {units}.', '{n} Beans are held in trust, for {units}.', { n, units });
     return units
         ? tn(counted(amount_c), '{n} Bean is held in trust, for {units} of work.', '{n} Beans are held in trust, for {units} of work.', { n, units })
         : tn(counted(amount_c), '{n} Bean is held in trust.', '{n} Beans are held in trust.', { n });

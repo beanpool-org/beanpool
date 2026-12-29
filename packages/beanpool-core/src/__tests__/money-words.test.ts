@@ -219,6 +219,15 @@ describe('deals (§2.4)', () => {
         expect(heldWhenYesLine('Ollie')).toBe('The Beans are held in trust when Ollie says yes.');
     });
 
+    it.each([
+        ['goods by the kilo', 'kilo', 2, false, '30 Beans are held in trust, for 2 kilos.'],
+        ['a loan by the day', 'day', 2, true, '30 Beans are held in trust, for 2 days.'],
+        ['a loan by the week', 'week', 1, true, '30 Beans are held in trust, for 1 week.'],
+        ['work by the day', 'day', 2, false, '30 Beans are held in trust, for 2 days of work.'],
+    ] as const)('says what is held for %s, and calls only work "work"', (_what, unit, count, lent, line) => {
+        expect(heldForLine(3000, unit, count, lent)).toBe(line);
+    });
+
     it('says held, cancelled, released and the fee lines', () => {
         expect(heldChipLine(1500)).toBe('🤝 15 Beans held in trust');
         expect(heldChipLine(100)).toBe('🤝 1 Bean held in trust');

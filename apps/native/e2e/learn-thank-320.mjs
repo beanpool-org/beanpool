@@ -326,7 +326,7 @@ try {
             check(m.writes.length === 0, `${label}: written without the member sending: ${m.writes.join(', ')}`);
             if (st.name === 'page-member') {
                 check(m.badge === '🗺️ Local guide', `${label}: the writer's card says ${JSON.stringify(m.badge)}, not "🗺️ Local guide"`);
-                check(m.thank === '🫘 Thank Ada', `${label}: the Thank button says ${JSON.stringify(m.thank)}`);
+                check(m.thank === 'Thank Ada', `${label}: the Thank button says ${JSON.stringify(m.thank)}`);
                 if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `phone-learn-thank-320-${look}-${st.name}.png`), fullPage: true });
                 await page.getByTestId('knowledge-thank').click();
                 const pushed = await page.evaluate(() => globalThis.__pushed);

@@ -176,8 +176,8 @@ describe('Enterprise Season & Lifecycle (PWA)', () => {
             expect(screen.getAllByText(/Went out/i).length).toBeGreaterThanOrEqual(1);
             expect(screen.getByText(/Net change/i)).toBeInTheDocument();
             // Every figure as formatHundredths writes it: no decimals when whole, a true minus.
-            expect(screen.getAllByText(/\+120 🫘/i).length).toBeGreaterThanOrEqual(1);
-            expect(screen.getByText(/−40 🫘/i)).toBeInTheDocument();
+            expect(screen.getAllByText(/\+120 Beans/i).length).toBeGreaterThanOrEqual(1);
+            expect(screen.getByText(/−40 Beans/i)).toBeInTheDocument();
             expect(screen.getByText(/Veggie box delivery/i)).toBeInTheDocument();
             expect(screen.getByText(/Bob/i)).toBeInTheDocument();
         });

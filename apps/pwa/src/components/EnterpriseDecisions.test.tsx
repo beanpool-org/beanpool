@@ -66,7 +66,7 @@ describe("an enterprise's Decisions block (DESIGN-group-decisions S2)", () => {
         expect(screen.getByText("The enterprise holds 120 Beans, so it can't pay more than that.")).toBeInTheDocument();
         fireEvent.change(screen.getByLabelText('How many Beans?'), { target: { value: '40' } });
         // feeOf(4000) = 60, so 3940 is theirs: figures as formatHundredths writes them.
-        expect(screen.getByTestId('scoped-fee')).toHaveTextContent('Cat receives 39.40 Beans. The 1.5% trade fee (0.60 Beans) goes to the Commons.');
+        expect(screen.getByTestId('scoped-fee')).toHaveTextContent('Cat receives 39.40 Beans. The 1.5% market fee (0.60 Beans) goes to the Commons.');
         fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Pay Cat for the oven' } });
         fireEvent.change(screen.getByLabelText('Why?'), { target: { value: 'Cat fixed the oven door last week.' } });
         fireEvent.click(screen.getByRole('button', { name: 'Open the vote' }));

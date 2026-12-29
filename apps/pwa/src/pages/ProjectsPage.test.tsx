@@ -901,7 +901,7 @@ describe('the Commons on global: Example Valley\'s cards are the real ones, once
             expect(within(card).getByTestId('local-community-pill')).toBeInTheDocument();
         }
         // No card of any kind outside the marked preview: the list is the node's own, and it has none here.
-        const allCards = Array.from(container.querySelectorAll('[role="button"][tabindex="0"]')).filter(el => /🫘/.test(el.textContent ?? ''));
+        const allCards = Array.from(container.querySelectorAll('[role="button"][tabindex="0"]')).filter(el => /🫘|\bBeans?\b/.test(el.textContent ?? ''));
         expect(allCards.every(el => preview.contains(el))).toBe(true);
         fireEvent.click(cards[0]);
         expect(onOpenTreasury).toHaveBeenCalledWith(bakery.publicKey);

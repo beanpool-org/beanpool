@@ -88,7 +88,7 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
         );
 
         const memberBtn = screen.getByRole('button', { name: /Member/i });
-        const poolBtn = screen.getByRole('button', { name: /Commons Pool/i });
+        const poolBtn = screen.getByRole('button', { name: /The Commons/i });
 
         expect(memberBtn).toHaveAttribute('aria-pressed', 'true');
         expect(poolBtn).toHaveAttribute('aria-pressed', 'false');
@@ -129,7 +129,7 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
         fireEvent.click(screen.getAllByRole('radio').find(r => r.textContent?.includes('Remove a lead keeper or project leader'))!);
         expect(screen.getByText('Project or enterprise')).toBeInTheDocument();
         expect(dialog.textContent).not.toMatch(/treasur/i);
-        fireEvent.click(screen.getByRole('button', { name: /Commons Pool/i }));
+        fireEvent.click(screen.getByRole('button', { name: /The Commons/i }));
         fireEvent.click(screen.getAllByRole('radio').find(r => r.textContent?.includes("Pay off a project's or enterprise's debt"))!);
         expect(screen.getByText('Project or enterprise')).toBeInTheDocument();
         expect(dialog.textContent).not.toMatch(/treasur/i);
@@ -148,7 +148,7 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
         const dialog = screen.getByRole('dialog');
         expect(screen.getByRole('radio', { name: /Remove a lead keeper or project leader/ })).toBeInTheDocument();
         const memberText = dialog.textContent;
-        fireEvent.click(screen.getByRole('button', { name: /Commons Pool/i }));
+        fireEvent.click(screen.getByRole('button', { name: /The Commons/i }));
         expect(screen.getByRole('radio', { name: /Give Beans to a project or enterprise/ })).toBeInTheDocument();
         expect(screen.getByRole('radio', { name: /Pay off a project's or enterprise's debt/ })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('radio', { name: /Give Beans to a project or enterprise/ }));
@@ -177,7 +177,7 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
         );
         fireEvent.click(screen.getByRole('radio', { name: /Remove a lead keeper or project leader/ }));
         expect(screen.getByText('The lead keeper or leader to remove: callsign or public key')).toBeInTheDocument();
-        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 beans to the Tool Library'), { target: { value: 'New roof lead' } });
+        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 Beans to the Tool Library'), { target: { value: 'New roof lead' } });
         fireEvent.change(screen.getByPlaceholderText(/Explain why this decision is needed/), { target: { value: 'They moved away' } });
         fireEvent.change(screen.getByPlaceholderText("Enter the lead keeper or leader's callsign or pubkey..."), { target: { value: 'b'.repeat(64) } });
         fireEvent.click(screen.getByRole('button', { name: 'Egg flock' }));
@@ -207,8 +207,8 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
                 commonsBalance={10000}
             />
         );
-        fireEvent.click(screen.getByRole('button', { name: /Commons Pool/i }));
-        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 beans to the Tool Library'), { target: { value: 'Seed money' } });
+        fireEvent.click(screen.getByRole('button', { name: /The Commons/i }));
+        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 Beans to the Tool Library'), { target: { value: 'Seed money' } });
         fireEvent.change(screen.getByPlaceholderText(/Explain why this decision is needed/), { target: { value: 'For the tool library roof' } });
         fireEvent.change(screen.getByPlaceholderText('Enter its public key...'), { target: { value: 'ab'.repeat(32) } });
         fireEvent.change(screen.getByPlaceholderText('e.g. 250'), { target: { value: '124.5' } });
@@ -225,8 +225,8 @@ describe('ProposeDecisionModal Accessibility & UX', () => {
         setLanguage('fr');
         try {
             render(<ProposeDecisionModal isOpen={true} onClose={vi.fn()} onCreated={vi.fn()} identity={mockIdentity} commonsBalance={200000} />);
-            fireEvent.click(screen.getByRole('button', { name: /Commons Pool/i }));
-            fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 beans to the Tool Library'), { target: { value: 'Seed money' } });
+            fireEvent.click(screen.getByRole('button', { name: /The Commons/i }));
+            fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 Beans to the Tool Library'), { target: { value: 'Seed money' } });
             fireEvent.change(screen.getByPlaceholderText(/Explain why this decision is needed/), { target: { value: 'For the tool library roof' } });
             fireEvent.change(screen.getByPlaceholderText('Enter its public key...'), { target: { value: 'ab'.repeat(32) } });
             const amount = screen.getByPlaceholderText('e.g. 250') as HTMLInputElement;

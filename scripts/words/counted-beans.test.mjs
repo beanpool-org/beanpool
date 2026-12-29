@@ -34,7 +34,7 @@ export function countedBeansOneForm(call) {
 /** [file, singular, plural]: moved to tn() with a true singular. */
 const MOVED = [
     // The voucher budget on the names list's "Make a voucher" and on Invite's names boxes: {amount} Bean|{amount} Beans is
-    // drafted in all 24 phone catalogs (components/repayment-lines.ts writes it).
+    // drafted in all 24 phone catalogs.
     ['apps/native/app/names-list.tsx', '{amount} Bean', '{amount} Beans'],
     ['apps/native/components/InviteNamesBoxes.tsx', '{amount} Bean', '{amount} Beans'],
     // The market fee line under a price: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps), written
@@ -106,7 +106,6 @@ const NEXT = [
     ["apps/server/src/engine/vouchers.ts", "Your vouching budget was lowered to {level} Beans. You have {left} of it left to vouch with."],
     ["apps/server/src/engine/vouchers.ts", "Your vouching budget was raised to {level} Beans. You have {left} of it left to vouch with."],
     ["apps/server/src/state-engine.ts", "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use."],
-    ["apps/server/src/state-engine.ts", "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first."],
     ["apps/server/src/state-engine.ts", "Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use."],
     ["apps/server/src/state-engine.ts", "You hold {held} Beans: you can pay the Commons only what you hold."],
     ["packages/beanpool-core/src/bills.ts", "{n} Beans"],
@@ -114,7 +113,6 @@ const NEXT = [
     ["packages/beanpool-core/src/bills.ts", "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received"],
     ["packages/beanpool-core/src/bills.ts", "{name} · {whatFor} · {n} Beans · sent {date} · not paid"],
     ["packages/beanpool-core/src/bills.ts", "{name} · {whatFor} · {n} Beans · withdrawn"],
-    ["packages/beanpool-core/src/bills.ts", "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%)."],
     ["packages/beanpool-core/src/bills.ts", "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay."],
     ["packages/beanpool-core/src/bills.ts", "bill {n} Beans"],
     ["packages/beanpool-core/src/bills.ts", "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans"],
@@ -126,7 +124,6 @@ const NEXT = [
     ["packages/beanpool-core/src/bills.ts", "With an invite · {whatFor} · {n} Beans · waiting for them to join"],
     ["packages/beanpool-core/src/bills.ts", "You have {held} Beans. After this: {after}."],
     ["packages/beanpool-core/src/bills.ts", "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}."],
-    ["packages/beanpool-core/src/bills.ts", "You receive {net} of {n} Beans: 1.5% goes to the community."],
     ["packages/beanpool-core/src/credit-sheet.ts", "More people can vouch for you: up to {count}, {all} Beans in all ({owner} when an owner is one of them). They can only vouch while you are at zero or above."],
     ["packages/beanpool-core/src/credit-sheet.ts", "Nothing traded in the market yet. Your first {hundred} Beans traded add about {next}."],
     ["packages/beanpool-core/src/credit-sheet.ts", "So far: {traded} Beans traded in the market, {earned} earned. Your next {hundred} Beans traded add about {next}."],

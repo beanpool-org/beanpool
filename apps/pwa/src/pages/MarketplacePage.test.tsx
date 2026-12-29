@@ -1461,7 +1461,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             expect(await tapIt()).toBeInTheDocument();
             expect(screen.getByText("You'd do it for 40 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.")).toBeInTheDocument();
             expect(screen.queryByText(/Offer to Fulfill/)).not.toBeInTheDocument();
-            expect(screen.queryByText(/1\.5%|transaction fee|Commons Pool/)).not.toBeInTheDocument();
+            expect(screen.queryByText(/1\.5%|transaction fee|The Commons/)).not.toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument();
         });
 

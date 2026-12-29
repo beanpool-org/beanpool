@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { formatNumber, t, tn, word, formatHundredths } from '@beanpool/core';
+import { marketFeeRate, formatNumber, t, tn, word, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
 
 /**
@@ -29,12 +29,12 @@ const PANEL = 'bg-nature-100 dark:bg-white/[0.03] border border-nature-200 dark:
 
 // word() keys (the phone's), put through t() where they are shown.
 const FLOW_STEPS = [
-    { icon: '🤝', label: word('My Trade'), desc: word('Credits transacted through community exchange') },
-    { icon: '٪', label: word('Transaction Fee'), desc: word('Flat 1.5% fee on completed marketplace trades (direct member transfers are free)') },
+    { icon: '🤝', label: word('My Trade'), desc: word('Beans transacted through community exchange') },
+    { icon: '٪', label: word('Market fee'), desc: word('Flat {rate} market fee on completed marketplace trades (direct member transfers are free)') },
     { icon: '🌿', label: word('Circulation Fee'), desc: word('Progressive monthly contribution from positive balances') },
-    { icon: '🏛️', label: word('Commons Pool'), desc: word('Community fund growing from all community and circulation fee contributions') },
+    { icon: '🏛️', label: word('The Commons'), desc: word('Community fund growing from all community and circulation fee contributions') },
     { icon: '🗳️', label: word('Decisions & Polls'), desc: word('Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)') },
-    { icon: '🚀', label: word('Enterprises & Grants'), desc: word('Passed initiatives funded automatically from the Commons Pool') },
+    { icon: '🚀', label: word('Enterprises & Grants'), desc: word('Passed initiatives funded automatically from the Commons') },
 ];
 
 /** The worked example's sums, numbers in the language's way: "200 × 0% = 0.0 + 300 × 1.0% = 3.0 + 100 × 1.5% = 1.5". */
@@ -156,7 +156,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                             <span style={{ fontSize: 24 }} aria-hidden="true">{step.icon}</span>
                                             <div>
                                                 <div className={STRONG} style={{ fontWeight: 800, fontSize: 14 }}>{t(step.label)}</div>
-                                                <div className={QUIET} style={{ fontSize: 12, marginTop: 2 }}>{t(step.desc)}</div>
+                                                <div className={QUIET} style={{ fontSize: 12, marginTop: 2 }}>{t(step.desc, { rate: marketFeeRate() })}</div>
                                             </div>
                                         </div>
                                         {i < FLOW_STEPS.length - 1 && (
@@ -179,7 +179,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                     <span style={{ fontSize: 18, marginTop: 1 }} aria-hidden="true">🛡️</span>
                                     <div className={WORDS} style={{ fontSize: 12, lineHeight: 1.4 }}>
                                         <Sentence
-                                            text={t('{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.')}
+                                            text={t('{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.')}
                                             parts={{ label: <strong className={STRONG}>{t('Bad Debt Payouts:')}</strong> }}
                                         />
                                     </div>
@@ -188,7 +188,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                     <span style={{ fontSize: 18, marginTop: 1 }} aria-hidden="true">✅</span>
                                     <div className={WORDS} style={{ fontSize: 12, lineHeight: 1.4 }}>
                                         <Sentence
-                                            text={t('{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.')}
+                                            text={t('{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.')}
                                             parts={{ label: <strong className={STRONG}>{t('Surplus Reclaims:')}</strong> }}
                                         />
                                     </div>
@@ -201,7 +201,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                         <div>
                             <p className={QUIET} style={{ fontSize: 13, marginBottom: 16, lineHeight: 1.5 }}>
                                 <Sentence
-                                    text={t("Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.")}
+                                    text={t("Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.")}
                                     parts={{ contribution: <strong className={STRONG}>{t('progressive monthly contribution')}</strong> }}
                                 />
                             </p>
@@ -287,16 +287,16 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                     }}>
                                         <span className={STRONG} style={{ fontSize: 14, fontWeight: 700 }}>{tn(n, '{n} vote', '{n} votes')}</span>
                                         {/* "1 credit" for one, "credits" for more; a language with more forms has them. */}
-                                        <span className={VOICE} style={{ fontSize: 14, fontWeight: 900 }}>{tn(n * n, '{n} credit', '{n} credits')}</span>
+                                        <span className={VOICE} style={{ fontSize: 14, fontWeight: 900 }}>{tn(n * n, '{n} voice credit', '{n} voice credits')}</span>
                                     </div>
                                 ))}
                             </div>
 
                             <div style={{ marginTop: 16 }}>
-                                <div className={GOOD} style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', marginBottom: 8, letterSpacing: 1 }}>{t('How Credits Are Earned')}</div>
+                                <div className={GOOD} style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', marginBottom: 8, letterSpacing: 1 }}>{t('How Voice Credits Are Earned')}</div>
                                 <p className={WORDS} style={{ fontSize: 13, lineHeight: 1.5 }}>
                                     <Sentence
-                                        text={t('Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.')}
+                                        text={t('Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.')}
                                         parts={{ trades: <strong className={STRONG}>{t('completed trades')}</strong> }}
                                     />
                                     <span> {t('The more you trade and contribute, the more voice you earn in shaping community projects.')}</span>

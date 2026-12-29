@@ -295,7 +295,7 @@ describe("the enterprise page is its shopfront (a member's read)", () => {
 
     it('the money is one line; Money and backing opens the figures, the keepers\' backing and the ledger', async () => {
         await open({ detail: membersView(), keeperOf: [] });
-        expect(byId('shopfront-money-line')?.textContent).toBe('40 🫘 · credit line 100 🫘');
+        expect(byId('shopfront-money-line')?.textContent).toBe('40 Beans · credit line 100 Beans');
         expect(byId('enterprise-balance-tiles')).toBeNull();
         const toggle = byId('shopfront-money-toggle')!;
         expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -304,7 +304,7 @@ describe("the enterprise page is its shopfront (a member's read)", () => {
         expect(toggle).toHaveAttribute('aria-expanded', 'true');
         const opened = await screen.findByTestId('shopfront-money-open');
         expect(within(opened).getByTestId('enterprise-balance-tiles')).toBeInTheDocument();
-        expect(within(opened).getByTestId('enterprise-backing').textContent).toContain('Kofi · 20 🫘');
+        expect(within(opened).getByTestId('enterprise-backing').textContent).toContain('Kofi · 20 Beans');
         expect(within(opened).getByText('Income & Spend (P&L)')).toBeInTheDocument();
     });
 
@@ -482,17 +482,17 @@ type View = 'lead' | 'paused' | 'windingUp' | 'leadProject' | 'quietProject' | '
 const ACTIONS: Array<{ what: string; view: View; label?: string; button?: string; testID?: string }> = [
     { what: "approve a member's request to keep it", view: 'lead', label: 'Approve Ivo as a keeper' },
     { what: "decline a member's request to keep it", view: 'lead', label: 'Decline Ivo as a keeper' },
-    { what: 'object to a keeper change', view: 'lead', label: 'Object: Adding Zoe as a keeper, backing 10 beans' },
+    { what: 'object to a keeper change', view: 'lead', label: 'Object: Adding Zoe as a keeper, backing 10 Beans' },
     { what: 'remove a keeper', view: 'lead', button: 'Remove Kofi' },
     { what: 'step down', view: 'lead', button: 'Step down as a keeper' },
     { what: 'post its Offer', view: 'lead', button: '🏷️ Post Offer' },
     { what: 'post its Need', view: 'lead', button: '🤝 Post Need' },
     { what: 'sweep its surplus to the Commons', view: 'lead', button: 'To Commons 🌱' },
     { what: 'set its map pin', view: 'lead', testID: 'enterprise-map-pin-control' },
-    { what: 'approve a bid on its Need', view: 'lead', button: 'Approve Bid (30 🫘)' },
+    { what: 'approve a bid on its Need', view: 'lead', button: 'Approve Bid (30 Beans)' },
     { what: 'decline a bid on its Need', view: 'lead', label: 'Decline the bid on Oven repair' },
     { what: 'open a deal it is fulfilling', view: 'lead', button: 'Fulfill Deal · Awaiting Customer Release' },
-    { what: 'release the payment of a deal', view: 'lead', button: 'Release Payment (30 🫘)' },
+    { what: 'release the payment of a deal', view: 'lead', button: 'Release Payment (30 Beans)' },
     { what: 'propose a vote among the keepers', view: 'lead', testID: 'enterprise-decisions' },
     { what: 'remove a message from its discussion', view: 'lead', label: 'Remove message from Kofi' },
     { what: 'pause for the season', view: 'lead', button: '❄️ Pause for Season' },
@@ -687,7 +687,7 @@ describe("the keepers' Manage tab", () => {
         (screen.getByTestId('page-overlay') as any).scrollTo = scrollTo;
         fireEvent.click(found(ACTIONS.find((a) => a.what === 'finalise the wind-up')!, panel) as HTMLElement);
         fireEvent.click(within(panel).getByRole('button', { name: 'Finalise Wind-Up' }));
-        await wordsOnTop('Wind-up finalised. Swept 40 🫘 to Commons and released keepers.');
+        await wordsOnTop('Wind-up finalised. Swept 40 Beans to Commons and released keepers.');
         await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ top: 0 }));
     });
 

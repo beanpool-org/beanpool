@@ -27,7 +27,7 @@ import { photoOnCommunity } from '../utils/photo-address';
 import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
-import {
+import { beansAmount,
     MARKET_CATEGORIES,
     PRICING_CATEGORIES,
     DEFAULT_PRICING_CATALOG,
@@ -556,7 +556,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                     accessibilityRole="button"
                     accessibilityState={onSelectOfferItem ? undefined : { expanded: open }}
                     // The items in the member's words (pricingItemWords, above); the Beans in the language's numbers.
-                    accessibilityLabel={onSelectOfferItem ? t('Select {name} for 🫘 {price}', { name: item.name, price: formatNumber(effectivePrice) }) : undefined}
+                    accessibilityLabel={onSelectOfferItem ? t('Select {name} for {price}', { name: item.name, price: beansAmount(Math.round(effectivePrice * 100)) }) : undefined}
                     accessibilityHint={onSelectOfferItem ? item.description : undefined}
                 >
                     <View style={styles.itemInfo}>
@@ -695,7 +695,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                                 <>
                                     <Text style={styles.sheetTitle}>{t('🚩 Report Price: {name}', { name: reportingItem?.name ?? '' })}</Text>
                                     <Text style={styles.sheetSubtitle}>
-                                        {t('Current estimate: 🫘 {price}', { price: reportingItem ? formatNumber(reportingItem.priceBeans) : '' })}
+                                        {t('Current estimate: {price}', { price: reportingItem ? beansAmount(Math.round(reportingItem.priceBeans * 100)) : '' })}
                                     </Text>
 
                                     <View style={styles.reportOptions}>

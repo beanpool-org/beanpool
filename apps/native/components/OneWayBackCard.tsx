@@ -32,10 +32,7 @@ import { communityName } from '../utils/community-name';
 import { sayWordsKept } from '../utils/words-kept';
 import { readWayBack } from '../utils/way-back-answer';
 import { openTab } from '../utils/open-tab';
-import { formatHundredths, t, tn, word, wayBackLine, WAY_BACK_WORDS } from '@beanpool/core';
-
-/** "40 Beans", "1 Bean" from whole hundredths, as utils/home-cards.ts `beansAmount` writes them (that file is Home's, and heavy to load here). */
-const beansWords = (c: number) => tn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
+import { beansAmount, t, word, wayBackLine, WAY_BACK_WORDS } from '@beanpool/core';
 
 /**
  * utils/one-way-back.ts ONE_WAY_BACK_TEXT, as word() keys shown through t() (that file signs its reads, so it never reaches
@@ -291,7 +288,7 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
 
     if (!identity || !up) return null;
     // One sentence, true on every card (core way-back-schedule.ts); at the first Beans, the fact with the amount.
-    const bodyLine = wayBackLine(place === 'landing' ? schedule?.why ?? null : null, balance !== null && balance > 0 ? beansWords(balance) : null);
+    const bodyLine = wayBackLine(place === 'landing' ? schedule?.why ?? null : null, balance !== null && balance > 0 ? beansAmount(balance) : null);
     const checkedLine = t(ONE_WAY_BACK_LINES.checked);
     // Said here, kept on the account so every device and the web agree (utils/words-kept.ts), then the card reads again.
     const stillHave = async () => {

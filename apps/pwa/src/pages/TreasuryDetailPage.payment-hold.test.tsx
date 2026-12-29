@@ -109,13 +109,13 @@ async function openPage(kind: Kind) {
     await screen.findByTestId(`${kind}-confirm`);
     return page;
 }
-const amountBox = (kind: Kind) => screen.getByPlaceholderText(kind === 'pledge' ? 'Amount (🫘)' : 'Sweep surplus…') as HTMLInputElement;
+const amountBox = (kind: Kind) => screen.getByPlaceholderText(kind === 'pledge' ? 'Amount (Beans)' : 'Sweep surplus…') as HTMLInputElement;
 const payButton = (kind: Kind) => screen.getByTestId(`${kind}-confirm`) as HTMLButtonElement;
 async function pay(kind: Kind) {
     fireEvent.change(amountBox(kind), { target: { value: '20' } });
     await act(async () => { fireEvent.click(payButton(kind)); });
 }
-const WENT: Record<Kind, string> = { pledge: 'Successfully pledged 20 🫘 to Riverside stall!', sweep: 'Successfully swept 20 🫘 to the shared Commons pool.' };
+const WENT: Record<Kind, string> = { pledge: 'Successfully pledged 20 Beans to Riverside stall!', sweep: 'Successfully swept 20 Beans to the Commons.' };
 /**
  * The row a held read finds when it went: the member's pledge to the project's escrow, or the sweep's spend to the Commons.
  * Each a new id, as the node's are.

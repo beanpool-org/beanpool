@@ -126,7 +126,7 @@ const net = vi.hoisted(() => ({ calls: [] as string[], args: [] as Array<[string
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => { net.args.push([name, args]); return net.answer?.(name, args); }));
 vi.mock('../blocklist', () => ({ blockUser: async () => true, isUserBlocked: async () => false }));
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { beansAmount, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { darkColors, lightColors } from '../../constants/colors';
 import TreasuryDetailScreen from '../../app/treasury-detail';
@@ -267,10 +267,10 @@ for (const dark of [false, true]) {
             expect(byId('shopfront-how')?.textContent).toContain(HOW);
             expect(byId('shopfront-message')?.textContent).toBe('Message Damo (lead keeper)');
             // The money in one line; its figures behind the expand.
-            expect(byId('shopfront-money-line')?.textContent).toBe('12 🫘 · credit line 50 🫘');
+            expect(byId('shopfront-money-line')?.textContent).toBe('12 Beans · credit line 50 Beans');
             expect(host.textContent).not.toContain('Earned surplus'.toUpperCase());
             expect(host.textContent).not.toContain('Text-only listing');
-            const order = [NAME, 'Kept by', ABOUT, 'Featured', 'What we do together', 'To buy (2)', HOW, 'Message Damo (lead keeper)', '12 🫘 · credit line 50 🫘', 'Discussion'].map(at);
+            const order = [NAME, 'Kept by', ABOUT, 'Featured', 'What we do together', 'To buy (2)', HOW, 'Message Damo (lead keeper)', '12 Beans · credit line 50 Beans', 'Discussion'].map(at);
             expect([...order].sort((a, b) => a - b)).toEqual(order);
         });
 
@@ -334,8 +334,8 @@ for (const dark of [false, true]) {
             await renderIn();
             expect(byId('shopfront-keepers')?.textContent).toContain('Run by');
             expect(byId(`shopfront-keeper-${DAMO}`)?.textContent).toContain('Damo · Leader');
-            expect(at('Goal: 500 🫘')).toBeLessThan(at(ABOUT));
-            expect(at('Run by')).toBeLessThan(at('Goal: 500 🫘'));
+            expect(at('Goal: 500 Beans')).toBeLessThan(at(ABOUT));
+            expect(at('Run by')).toBeLessThan(at('Goal: 500 Beans'));
             expect(byId('shopfront-message')?.textContent).toBe('Message Damo (leader)');
         });
 
@@ -360,7 +360,7 @@ for (const dark of [false, true]) {
                 const line = byId('pledge-return-line');
                 expect(line?.textContent).toBe('If the goal isn’t reached by 30 Nov 2026, everyone’s Beans go back on 7 Dec 2026.');
                 expect(styleOf(line).color).toBe(colors().text.body);
-                expect(at('Goal: 500 🫘')).toBeLessThan(at('If the goal isn’t reached'));
+                expect(at('Goal: 500 Beans')).toBeLessThan(at('If the goal isn’t reached'));
                 expect(at('If the goal isn’t reached')).toBeLessThan(at(ABOUT));
                 expect(host.textContent).toContain('PLEDGE BEANS 🌱');
             });
@@ -416,7 +416,7 @@ for (const dark of [false, true]) {
             expect(byId('shopfront-banner')?.querySelector('[data-testid="default-banner"]')).not.toBeNull();
             expect(byId('shopfront-visitor')).toBeNull();
             expect(byId('shopfront-section-toBuy')?.textContent).toContain('Text-only listing');
-            expect(byId('shopfront-money-line')?.textContent).toBe('12 🫘 · credit line 50 🫘');
+            expect(byId('shopfront-money-line')?.textContent).toBe('12 Beans · credit line 50 Beans');
         });
     });
 }
@@ -432,7 +432,7 @@ describe('the shopfront in the pseudo-locale: every word through t()', () => {
         expect(byId('shopfront-section-toBuy')?.textContent).toContain(xx('To buy ({n})', { n: '2' }));
         expect(byId('shopfront-how')?.textContent).toContain(xx('How we deal'));
         expect(byId('shopfront-message')?.textContent).toBe(xx('Message {name} (lead keeper)', { name: 'Damo' }));
-        expect(byId('shopfront-money-line')?.textContent).toBe(xx('{balance} 🫘 · credit line {credit} 🫘', { balance: '12', credit: '50' }));
+        expect(byId('shopfront-money-line')?.textContent).toBe(xx('{balance} · credit line {credit}', { balance: beansAmount(1200), credit: beansAmount(5000) }));
         expect(byId('shopfront-money-toggle')?.textContent).toBe(xx('Money and backing ›'));
     });
 });

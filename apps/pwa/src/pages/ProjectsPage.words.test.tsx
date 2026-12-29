@@ -147,7 +147,7 @@ describe('the Commons page in the pseudo-locale', () => {
         // Switching to Enterprise updates title and submit text
         fireEvent.click(within(dialog).getByText(xx('🏛️ Enterprise')));
         expect(within(dialog).getByRole('heading').textContent).toBe(xx('Start an enterprise'));
-        expect(within(dialog).queryByText(xx('Goal Amount (🫘 Beans)'))).toBeNull();
+        expect(within(dialog).queryByText(xx('Goal Amount (Beans)'))).toBeNull();
         expect(within(dialog).getByRole('button', { name: xx('Choose a logo') })).toBeInTheDocument();
         fireEvent.click(within(dialog).getByRole('button', { name: (n) => n.includes(xx('Green Bean')) }));
         expect(within(dialog).getByRole('button', { name: xx('Start the enterprise 🏛️') })).toBeInTheDocument();
@@ -189,7 +189,7 @@ describe('the Commons page in the pseudo-locale', () => {
         expect(within(dialog).getByText(xx('A project needs a goal in Beans'))).toBeInTheDocument();
         expect(bypassing(dialog)).toEqual([]);
         fireEvent.click(within(dialog).getByText(xx('🏛️ Enterprise')));
-        expect(within(dialog).queryByText(xx('Goal Amount (🫘 Beans)'))).toBeNull();
+        expect(within(dialog).queryByText(xx('Goal Amount (Beans)'))).toBeNull();
         expect(bypassing(dialog)).toEqual([]);
     });
 
@@ -216,7 +216,7 @@ describe('the Commons page in English', () => {
         expect(bracketed()).toBe(0);
         expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Commons');
         // The Commons pot as every figure is written (formatHundredths): no decimals when whole.
-        await waitFor(() => expect(screen.getByText('250 🫘')).toBeInTheDocument());
+        await waitFor(() => expect(screen.getByText('250 Beans')).toBeInTheDocument());
         // Yours (Seed Savers, Night Owls) open the chat and say the role; Find (Choir) opens the details.
         const cards = [
             screen.getByRole('button', { name: 'Seed Savers, convenor, Open chat →' }),

@@ -780,7 +780,7 @@ export function GroupDetailModal({
                         <View style={styles.infoNotice}>
                             <MaterialCommunityIcons name="information-outline" size={16} color={colors.text.secondary} />
                             <Text style={styles.infoNoticeText}>
-                                {t('A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.')}
+                                {t('A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.')}
                             </Text>
                         </View>
 

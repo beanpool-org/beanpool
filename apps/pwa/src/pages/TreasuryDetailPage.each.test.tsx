@@ -114,7 +114,7 @@ describe("an enterprise's Offer priced for each one, on the web", () => {
         const form = await openForm('Post Offer');
         await addPhoto(form);
         type(within(form).getByPlaceholderText('e.g. Dozen fresh eggs'), 'Quince paste');
-        type(within(form).getByLabelText('Credits (🫘 Beans)'), '70');
+        type(within(form).getByLabelText('Price (Beans)'), '70');
         type(unitSelect(form), 'each');
         expect((within(form).getByLabelText('PRICE FOR ONE') as HTMLInputElement).value).toBe('');
         expect((within(form).getByTestId('per-item-lot') as HTMLInputElement).value).toBe('70');
@@ -150,7 +150,7 @@ describe("an enterprise's Offer priced for each one, on the web", () => {
         const form = await openForm('Post Offer');
         await addPhoto(form);
         type(within(form).getByPlaceholderText('e.g. Dozen fresh eggs'), 'Dozen eggs');
-        type(within(form).getByLabelText('Credits (🫘 Beans)'), '6');
+        type(within(form).getByLabelText('Price (Beans)'), '6');
         await publish(form);
         await waitFor(() => expect(post).toHaveBeenCalled());
         expect(post).toHaveBeenCalledWith(ENT, { title: 'Dozen eggs', category: 'food', price_c: 600, priceType: 'fixed', repeatable: true, photos: [RESIZED] });
@@ -168,7 +168,7 @@ describe("an enterprise's Offer priced for each one, on the web", () => {
         expect(within(need).queryByTestId('per-item-fields')).toBeNull();
         await addPhoto(need);
         type(within(need).getByPlaceholderText('e.g. Tend the chicken coop'), 'Mind the stall');
-        type(within(need).getByLabelText('Credits (🫘 Beans)'), '15');
+        type(within(need).getByLabelText('Price (Beans)'), '15');
         await publish(need);
         await waitFor(() => expect(post).toHaveBeenCalled());
         expect(post).toHaveBeenCalledWith(ENT, { title: 'Mind the stall', category: 'food', price_c: 1500, priceType: 'fixed', photos: [RESIZED] });

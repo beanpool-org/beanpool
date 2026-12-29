@@ -96,7 +96,7 @@ describe('Enterprise Keepers & Succession (Slice 6)', () => {
         expect(keeperRow('Bob')).toHaveTextContent('Bob · Keeper');
         // What each backs it with is under Money and backing (round 3 §0 row 9).
         fireEvent.click(screen.getByTestId('shopfront-money-toggle'));
-        expect(screen.getByTestId('enterprise-backing')).toHaveTextContent('Alice · 50 🫘');
+        expect(screen.getByTestId('enterprise-backing')).toHaveTextContent('Alice · 50 Beans');
         expect(screen.getByTestId('enterprise-backing')).not.toHaveTextContent('Bob');
         // Vocabulary check: never owner, never steward
         expect(screen.queryByText(/owner/i)).not.toBeInTheDocument();
@@ -255,7 +255,7 @@ describe('Enterprise Keepers & Succession (Slice 6)', () => {
         });
     });
 
-    it('a backing pledge is the node\'s whole hundredths (its answer keeps the key pledgedBacking): 4925 reads 49.25 🫘', async () => {
+    it('a backing pledge is the node\'s whole hundredths (its answer keeps the key pledgedBacking): 4925 reads 49.25 Beans', async () => {
         vi.spyOn(api, 'getTreasury').mockResolvedValue({
             publicKey: 'enterprise-eggs-pubkey', name: 'Community Eggs', status: 'active', paused: false, balance_c: 10000,
             isLeadOrSoleKeeperOrAdmin: true,
@@ -271,7 +271,7 @@ describe('Enterprise Keepers & Succession (Slice 6)', () => {
         render(<TreasuryDetailPage identity={mockLeadIdentity} pubkey="enterprise-eggs-pubkey" onBack={vi.fn()} />);
         await openManage();
         expect(await screen.findByText(/Asking to join as keepers \(1\)/i)).toBeInTheDocument();
-        expect(screen.getByText('49.25 🫘')).toBeInTheDocument();
+        expect(screen.getByText('49.25 Beans')).toBeInTheDocument();
         expect(screen.queryByText(/4925|49\.3\b/)).toBeNull();
     });
 
@@ -327,7 +327,7 @@ describe('Enterprise Keepers & Succession (Slice 6)', () => {
         await openManage();
         expect(await screen.findByText(/Asking to join as keepers \(1\)/i)).toBeInTheDocument();
         expect(screen.getByText('Charlie')).toBeInTheDocument();
-        expect(screen.getByText('25 🫘')).toBeInTheDocument();
+        expect(screen.getByText('25 Beans')).toBeInTheDocument();
 
         // Click approve
         const approveBtn = screen.getByRole('button', { name: /approve/i });

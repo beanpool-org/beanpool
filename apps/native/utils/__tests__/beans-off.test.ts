@@ -48,7 +48,7 @@ const ON: Record<string, { price_c: number; invalid: boolean }> = {
     '1e3': { price_c: 0, invalid: true },
 };
 const before = {
-    missing: 'Please provide a title, category, and price/credits.',
+    missing: 'Please provide a title, category, and price in Beans.',
 };
 
 describe('the rule is beansOn’s', () => {
@@ -190,8 +190,8 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         expect(row).toMatch(/<CurrencyDisplay amount=\{formatHundredths\([^\n]*balanceState\.commons_c/);
         expect(row).toContain('testID="voice-credits-card"');
         const title = src.slice(src.indexOf('right={showsBeans ? ('), src.indexOf(') : undefined} />'));
-        expect(title).toContain("accessibilityLabel={t('About the Commons Pool')}");
-        expect(src.split('About the Commons Pool').length - 1).toBe(1);
+        expect(title).toContain("accessibilityLabel={t('About the Commons')}");
+        expect(src.split('About the Commons').length - 1).toBe(1);
     });
 
     it('Create a group: no "Start an enterprise" (its form asks for a goal in Beans)', () => {
@@ -232,7 +232,7 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
 
     // Removal by vote S3: a removal is never proposed (a pause opens its vote), so the form has no removal and no debt line
     // for one, Beans on or off.
-    it('Propose Decision: no removal and no Commons pool debt line for one, and features passed', () => {
+    it('Propose Decision: no removal and no The Commons debt line for one, and features passed', () => {
         const src = read('components/ProposeDecisionModal.tsx');
         expect(src).not.toContain("'remove_member'");
         expect(src).not.toContain('removal-debt-write-off');
@@ -240,7 +240,7 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         expect(src).toContain('decisionEffectsFor');
     });
 
-    it('DecideSection: no Commons pool debt line on removal card when Beans are off', () => {
+    it('DecideSection: no The Commons debt line on removal card when Beans are off', () => {
         const src = read('components/DecideSection.tsx');
         expect(src).toContain("{showsBeans && item.effect === 'remove_member' && (");
     });
@@ -287,7 +287,7 @@ describe('the propose form on Beans off (utils/beans-off.ts)', () => {
                 'grant_hardship',
                 'write_off_deficit',
             ]);
-            expect(proposeTitlePlaceholder(f)).toBe('e.g. Grant 200 beans to the Tool Library');
+            expect(proposeTitlePlaceholder(f)).toBe('e.g. Grant 200 Beans to the Tool Library');
         });
     }
 });

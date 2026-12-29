@@ -3,7 +3,7 @@
  * A failed read is not an empty list (B4 of the 23 Dec 2026 sweep: S7 = P43, P44, P22), on the phone.
  *
  * The invariant: a read that did not answer is never drawn as its empty state ("No others yet", "No open decisions right
- * now", "Nothing here yet", "You currently have no blocked users."), and the Commons pool is never drawn as 0 while it is
+ * now", "Nothing here yet", "You currently have no blocked users."), and the Commons is never drawn as 0 while it is
  * not known. The screen says it couldn't reach the community (or read Learn), with Try again, and keeps what it had.
  *
  * One table: each row makes one read fail, opens the screen where that read shows, and checks that the empty state is

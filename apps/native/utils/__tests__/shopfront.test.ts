@@ -5,7 +5,7 @@
  * in words. Both pages draw from it, so they say the same thing the same way.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SHOP_FEATURED_MAX, pseudoLocalise, setLanguage } from '@beanpool/core';
+import { beansAmount, SHOP_FEATURED_MAX, pseudoLocalise, setLanguage } from '@beanpool/core';
 
 const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
@@ -159,13 +159,13 @@ describe('the lines', () => {
         expect(sinceLine('not a date')).toBeNull();
         // Whole hundredths of a Bean (the detail's balance_c and creditLine_c), written as every figure is: two places
         // when not whole, a true minus below zero.
-        expect(moneyLine(1200, 5000)).toBe('12 🫘 · credit line 50 🫘');
-        expect(moneyLine(-350, 0)).toBe('−3.50 🫘 · credit line 0 🫘');
-        expect(moneyLine(-982, 50000)).toBe('−9.82 🫘 · credit line 500 🫘');
+        expect(moneyLine(1200, 5000)).toBe('12 Beans · credit line 50 Beans');
+        expect(moneyLine(-350, 0)).toBe('−3.50 Beans · credit line 0 Beans');
+        expect(moneyLine(-982, 50000)).toBe('−9.82 Beans · credit line 500 Beans');
     });
     it('every word through t(): the pseudo-locale', () => {
         setLanguage('xx' as never);
-        expect(moneyLine(1200, 5000)).toBe(pseudoLocalise('{balance} 🫘 · credit line {credit} 🫘').replace('{balance}', '12').replace('{credit}', '50'));
+        expect(moneyLine(1200, 5000)).toBe(pseudoLocalise('{balance} · credit line {credit}').replace('{balance}', beansAmount(1200)).replace('{credit}', beansAmount(5000)));
         expect(messageLabel('Damo', 'enterprise')).toBe(pseudoLocalise('Message {name} (lead keeper)').replace('{name}', 'Damo'));
         expect(shopSectionsOf([listing()])[0].title).toBe(pseudoLocalise('To buy ({n})').replace('{n}', '1'));
     });

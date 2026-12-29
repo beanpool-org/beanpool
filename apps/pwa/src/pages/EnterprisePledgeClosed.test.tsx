@@ -75,7 +75,7 @@ describe('The pledge box on an enterprise that is not taking pledges', () => {
         await openWell('funded', 2000);
         expect(screen.getByText('This project has reached its goal, so it isn’t taking more pledges.')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Pledge Beans/ })).not.toBeInTheDocument();
-        expect(screen.queryByPlaceholderText('Amount (🫘)')).not.toBeInTheDocument();
+        expect(screen.queryByPlaceholderText('Amount (Beans)')).not.toBeInTheDocument();
         expect(screen.queryByText('Back this initiative')).not.toBeInTheDocument();
     });
 
@@ -114,7 +114,7 @@ describe('The pledge box on an enterprise that is not taking pledges', () => {
         await screen.findByRole('heading', { level: 1, name: 'Village Well' });
         expect(screen.getByText("This project's deadline has passed: it takes no more pledges.")).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Pledge Beans/ })).not.toBeInTheDocument();
-        expect(screen.queryByPlaceholderText('Amount (🫘)')).not.toBeInTheDocument();
+        expect(screen.queryByPlaceholderText('Amount (Beans)')).not.toBeInTheDocument();
     });
 
     // The badge and the box are one rule, the node's (#2500, its deciding review): a deadline is the chosen day, so on that

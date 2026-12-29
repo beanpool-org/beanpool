@@ -14,6 +14,7 @@ import { amountRefusalWords } from './amount-input.js';
 import { closingDaysAway } from './closing-days.js';
 import { feeOf, formatHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { t, tn, word } from './words.js';
+import { beansAmount, marketFeeRate } from './money-words.js';
 
 export type ScopedEffect = 'pay_out' | 'remove_keeper' | 'replace_lead';
 
@@ -88,7 +89,7 @@ export function payOutSplit(amount: Hundredths): { receives: Hundredths; fee: Hu
 export function payOutFeeWords(amount: Hundredths, recipient: string): string {
     const { receives, fee } = payOutSplit(amount);
     const [n, nValue] = beansCount(receives);
-    return tn(n, '{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.', '{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.', { ...nValue, name: recipient, fee: formatHundredths(fee) });
+    return tn(n, '{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.', '{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.', { ...nValue, name: recipient, fee: beansAmount(fee), rate: marketFeeRate() });
 }
 
 /** The node's words for a wage above the earned surplus (apps/server decisions-engine WAGE_NEEDS_SURPLUS). */

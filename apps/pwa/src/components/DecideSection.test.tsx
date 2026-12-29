@@ -100,7 +100,7 @@ describe('DecideSection quadratic cost', () => {
         const { container } = renderDecide(true, [
             decisionCard('p', 'quadratic_trade', { support: false, voteCount: 3, creditsUsed: 9, updatedAt: '2026-09-18T01:00:00.000Z' }),
         ]);
-        expect(container.textContent).toMatch(/Vote Count: 3 \(Cost: 9 credits\)/);
+        expect(container.textContent).toMatch(/Vote Count: 3 \(Cost: 9 voice credits\)/);
         expect(container.textContent).not.toMatch(/Available/);
     });
 
@@ -260,7 +260,7 @@ describe('DecideSection voting answers', () => {
         voter.effect = 'remove_member';
         voter.params = { memberName: 'Eve', debt_c: 1200, balance_c: -1200, commonsPool_c: 30000 };
         const { unmount } = renderDecide(true, [voter]);
-        expect(screen.getByTestId('removal-debt-write-off-line').textContent).toContain("Eve's balance is −12 beans");
+        expect(screen.getByTestId('removal-debt-write-off-line').textContent).toContain("Eve's balance is −12 Beans");
         unmount();
 
         const other = decisionCard('r2', '1m1v', null);
@@ -540,7 +540,7 @@ describe('DecideSection in preview mode', () => {
         const previewItem = {
             id: 'sample-decide-1',
             authorPubkey: 'author',
-            title: 'Grant 50 Beans from the Commons pool to Example Valley Bakery for community grain mill repairs',
+            title: 'Grant 50 Beans from the Commons to Example Valley Bakery for community grain mill repairs',
             description: '50 Beans from the pool: Community grain mill repairs.',
             touches: 'pool' as const,
             effect: 'grant_enterprise' as const,

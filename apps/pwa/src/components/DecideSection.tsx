@@ -36,7 +36,7 @@ const TOUCH_WORDS: Readonly<Record<string, WordKey>> = { member: word('member', 
 /** The web writes a status in small letters (its badge's CSS puts it in capitals). */
 const STATUS_WORDS: Readonly<Record<string, WordKey>> = {
     open: word('open', 'Decision status'), passed: word('passed', 'Decision status'), failed: word('failed', 'Decision status'),
-    unresolved: word('unresolved', 'Decision status'), passed_queued_for_funds: word('passed queued for funds', 'Decision status'),
+    unresolved: word('unresolved', 'Decision status'), passed_queued_for_funds: word('passed, waiting for Beans', 'Decision status'),
     execution_pending_grace: word('execution pending grace', 'Decision status'), execution_blocked: word('execution blocked', 'Decision status'),
     execution_void: word('execution void', 'Decision status'), executed: word('executed', 'Decision status'), admin_halted: word('admin halted', 'Decision status'),
 };
@@ -455,10 +455,10 @@ export function DecideSection({
                                 // Whole hundredths, each (the Decision's figures and the pot): counted in Beans for the plural, written as every figure is.
                                 const poolAmount = Math.round(item.params?.commonsPool_c ?? commonsBalance ?? 0);
                                 const debtWriteOffLine = !knowsDebt
-                                    ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
+                                    ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.", { name: targetName, n: formatHundredths(poolAmount) })
                                     : debtAmount > 0
-                                        ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
-                                        : t('{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
+                                        ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.", "{name}'s balance is \u2212{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
+                                        : t('{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
 
                                 return (
                                     <div
@@ -630,7 +630,7 @@ export function DecideSection({
                                                             parts={{
                                                                 count: <strong className="text-text-primary dark:text-white">{currentCount}</strong>,
                                                                 // "1 credit" for one, "credits" for more; a language with more forms has them.
-                                                                cost: <strong className="text-bp-ink-success">{tn(currentCount * currentCount, '{n} credit', '{n} credits')}</strong>,
+                                                                cost: <strong className="text-bp-ink-success">{tn(currentCount * currentCount, '{n} voice credit', '{n} voice credits')}</strong>,
                                                             }}
                                                         />
                                                     </span>

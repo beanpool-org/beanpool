@@ -255,7 +255,7 @@ describe('ProjectsPage regression: Project Detail scroll container & pledge form
         expect(pledgeButton).toBeInTheDocument();
 
         // Verify Amount input is wide enough for placeholder and 4-digit value (#790)
-        const amountInput = screen.getByPlaceholderText('Amount (🫘)');
+        const amountInput = screen.getByPlaceholderText('Amount (Beans)');
         expect(amountInput).toBeInTheDocument();
         expect(amountInput.className).toContain('w-32');
         expect(amountInput.className).toContain('min-w-[7.5rem]');
@@ -338,7 +338,7 @@ describe('ProjectsPage small screens (320x640 at 1.3x text)', () => {
         expect(within(tabs).queryByText('Enterprises')).toBeNull();
         expect(within(tabs).getByText('Groups')).toBeInTheDocument();
 
-        for (const text of ['Commons', 'Commons Pool', 'Voice credits', '🌱 Projects', '🏛️ Enterprises', '👥 Chat groups']) {
+        for (const text of ['Commons', 'The Commons', 'Voice credits', '🌱 Projects', '🏛️ Enterprises', '👥 Chat groups']) {
             expect(screen.getByText(text).closest('.sticky')).toBeNull();
         }
     });
@@ -699,11 +699,11 @@ describe('ProjectsPage where the node has no formal Decisions (the global node)'
         expect(kindChips()).toEqual(['All', '👥 Chat groups']);
     });
 
-    it('and with Decisions off and enterprises on: Decide tab in preview, no sample enterprise, the real Commons pool', async () => {
+    it('and with Decisions off and enterprises on: Decide tab in preview, no sample enterprise, the real The Commons', async () => {
         const info = { ...globalInfo, features: { ...globalInfo.features, beans: true, decisions: false, enterprises: true, showcase: true } };
         vi.mocked(communityInfoOnce).mockResolvedValue(info);
         render(<ProjectsPage identity={backerIdentity} />);
-        expect(await screen.findByText('Commons Pool')).toBeInTheDocument();
+        expect(await screen.findByText('The Commons')).toBeInTheDocument();
         expect(screen.queryByTestId('voice-credits-card')).toBeNull();
         expect(screen.queryByTestId('sample-enterprise')).toBeNull();
         expect(sectionTabs()).toHaveLength(2);
@@ -901,7 +901,7 @@ describe('the Commons on global: Example Valley\'s cards are the real ones, once
             expect(within(card).getByTestId('local-community-pill')).toBeInTheDocument();
         }
         // No card of any kind outside the marked preview: the list is the node's own, and it has none here.
-        const allCards = Array.from(container.querySelectorAll('[role="button"][tabindex="0"]')).filter(el => /🫘/.test(el.textContent ?? ''));
+        const allCards = Array.from(container.querySelectorAll('[role="button"][tabindex="0"]')).filter(el => /🫘|\bBeans?\b/.test(el.textContent ?? ''));
         expect(allCards.every(el => preview.contains(el))).toBe(true);
         fireEvent.click(cards[0]);
         expect(onOpenTreasury).toHaveBeenCalledWith(bakery.publicKey);

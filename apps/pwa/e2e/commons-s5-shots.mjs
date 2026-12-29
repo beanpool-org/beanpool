@@ -25,7 +25,7 @@ const base = `http://localhost:${port}/e2e/commons-s5-shots-harness.html`;
 const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
 
 const cases = [
-    // The Decide section: the Commons Pool and Voice credits cards, with the phone's words.
+    // The Decide section: the Commons and Voice credits cards, with the phone's words.
     { id: 'decide-cards', view: 'decide', wait: '[data-testid="voice-credits-card"]' },
     // Empty Groups list on each chip: the line says what the chip is for and the button starts that kind (none on All).
     { id: 'empty-all', view: 'groups', wait: 'text=No others yet', clipY: 420 },

@@ -181,7 +181,7 @@ const NOTICE = {
     knocksOff: word("Your community's owners changed how it works: people can no longer ask to join."),
     beansOn: word("Your community's owners changed how it works: Beans are on."),
     beansOff: word("Your community's owners changed how it works: Beans are off, so there are no prices, sends or credit here."),
-    floorOff: word("Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned."),
+    floorOff: word("Your community's owners changed how it works: confirmed members no longer get a credit line for being confirmed, and go back to the credit they have earned."),
     voucherBudget: word("Your community's owners changed how it works: the budget for each voucher is now {budget} Beans."),
     giftOn: word("Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once."),
     giftOff: word("Your community's owners changed how it works: members no longer give part of their credit line to each other."),

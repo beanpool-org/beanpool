@@ -10,8 +10,7 @@
  * Pure: no React Native imports, so it runs under the node test runner.
  */
 
-import { enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
-import { beansAfterFigure, beansMoving } from './beans-words';
+import { beansAmount, signedBeans as coreSignedBeans, enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PAUSE_DAYS = 90;
@@ -124,8 +123,8 @@ export function seasonBanner(detail: any, now: number = Date.now()): SeasonBanne
             kind: 'paused',
             label: t('Paused for the season'),
             headline: until
-                ? tn(held, 'Paused for the season. Credit held at {n} bean until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { ...heldN, date: until })
-                : tn(held, 'Paused for the season. Credit held at {n} bean.', 'Paused for the season. Credit held at {n} beans.', heldN),
+                ? tn(held, 'Paused for the season. Credit held at {n} Bean until {date}.', 'Paused for the season. Credit held at {n} Beans until {date}.', { ...heldN, date: until })
+                : tn(held, 'Paused for the season. Credit held at {n} Bean.', 'Paused for the season. Credit held at {n} Beans.', heldN),
             body: t('Listings are paused and cannot be bought right now.'),
             warning,
         };
@@ -185,12 +184,12 @@ export function pauseConfirmText(detail: any): string {
     const [held, heldN] = heldValues(heldCredit(detail));
     if (isProject(detail)) {
         return until
-            ? tn(held, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { ...heldN, date: until })
-            : tn(held, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', heldN);
+            ? tn(held, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { ...heldN, date: until })
+            : tn(held, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', heldN);
     }
     return until
-        ? tn(held, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { ...heldN, date: until })
-        : tn(held, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', heldN);
+        ? tn(held, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { ...heldN, date: until })
+        : tn(held, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', heldN);
 }
 
 /** Marked here, translated where it is shown: t(RESUME_CONFIRM_TEXT). */
@@ -214,8 +213,8 @@ export function windUpDeficitText(detail: any): string | null {
     if (balance >= 0) return null;
     // formatHundredths writes the deficit with its true minus ("−9.82").
     return isProject(detail)
-        ? t('Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })
-        : t('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) });
+        ? t('Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) })
+        : t('Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) });
 }
 
 export function cancelWindUpConfirmText(name: string, lifecycle?: string | null): string {
@@ -271,18 +270,18 @@ export function ledgerLineLabels(entry: EnterpriseLedgerLine): { flow: string; w
 }
 
 /**
- * One ledger line's amount (whole hundredths, the entry's amount_c) with its direction: "+12.50 🫘" in, "−40 🫘" out (a true
+ * One ledger line's amount (whole hundredths, the entry's amount_c) with its direction: "+12.50 Beans" in, "−40 Beans" out (a true
  * minus, as every figure below zero is written). Not whole hundredths: "—", never a number.
  */
 export function signedBeans(amount_c: number, direction: 'income' | 'spend'): string {
-    if (!isHundredths(amount_c)) return beansAfterFigure(amount_c);
-    return beansMoving(direction === 'income' ? '+' : '−', Math.abs(amount_c));
+    if (!isHundredths(amount_c)) return beansAmount(Number.NaN);
+    return coreSignedBeans(direction === 'income' ? Math.abs(amount_c) : -Math.abs(amount_c));
 }
 
 /** A total (whole hundredths) with a sign, but never "−0" / "+0": nothing is plain "0". */
 function signedTotal(c: number, sign: '+' | '−'): string {
     const abs = Math.abs(c);
-    return abs === 0 ? beansAfterFigure(0) : beansMoving(sign, abs);
+    return abs === 0 ? beansAmount(0) : coreSignedBeans(sign === '+' ? abs : -abs);
 }
 
 export interface PlSummaryText {
@@ -310,6 +309,6 @@ export function plSummaryText(summary: { totalIncome?: number; totalSpend?: numb
         wentOut: signedTotal(spend, '−'),
         net: signedTotal(net, net < 0 ? '−' : '+'),
         netIsPositive: net >= 0,
-        feeNote: fees > 0 ? t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatHundredths(fees) }) : null,
+        feeNote: fees > 0 ? t('Came in is before fees: {amount} in fees came off it.', { amount: beansAmount(fees) }) : null,
     };
 }

@@ -23,7 +23,7 @@ interface Props {
 /** What a Decision can touch and do: word() keys (the phone's), shown through t(). */
 const TOUCH_OPTIONS: Array<{ id: DecisionTouch; label: WordKey; icon: string }> = [
     { id: 'member', label: word('Member', 'what a Decision touches'), icon: '👤' },
-    { id: 'pool', label: word('Commons Pool'), icon: '🏛️' },
+    { id: 'pool', label: word('The Commons'), icon: '🏛️' },
 ];
 
 /**
@@ -41,9 +41,9 @@ const EFFECTS_BY_TOUCH: Record<DecisionTouch, Array<{ id: DecisionEffect; label:
         { id: 'remove_lead_keeper', label: word('Remove a lead keeper or project leader'), desc: word("Replace an enterprise's lead keeper or a project's leader") },
     ],
     pool: [
-        { id: 'grant_enterprise', label: word('Give Beans to a project or enterprise'), desc: word("Pay Beans from the Commons pool straight into a project's or enterprise's account") },
-        { id: 'grant_hardship', label: word('Hardship Grant'), desc: word('Direct emergency support grant from Commons pool to a member') },
-        { id: 'write_off_deficit', label: word("Pay off a project's or enterprise's debt"), desc: word("The Commons pool takes on the debt of a project or enterprise that can't pay it") },
+        { id: 'grant_enterprise', label: word('Give Beans to a project or enterprise'), desc: word("Pay Beans from the Commons straight into a project's or enterprise's account") },
+        { id: 'grant_hardship', label: word('Hardship Grant'), desc: word('Direct emergency support grant from the Commons to a member') },
+        { id: 'write_off_deficit', label: word("Pay off a project's or enterprise's debt"), desc: word("The Commons takes on the debt of a project or enterprise that can't pay it") },
     ],
 };
 
@@ -280,7 +280,7 @@ export function ProposeDecisionModal({
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder={t('e.g. Grant 200 beans to the Tool Library')}
+                            placeholder={t('e.g. Grant 200 Beans to the Tool Library')}
                             className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             required
                         />

@@ -246,7 +246,7 @@ describe('another member\'s profile in the pseudo-locale: every word came throug
         expect(host.textContent).toContain(`${mixed[0]}${xx('Mixed Track Record:')}${mixed[1]}`);
         expect(host.textContent).toContain(xx('Steward'));
         expect(host.textContent).toContain(xx('🌱 Invited by {name}').replace('{name}', 'Rosa'));
-        expect(host.textContent).toContain(xx('{tier} tier · tap to reach out').replace('{tier}', xx('Elder')));
+        expect(host.textContent).toContain(xx('{tier} level · tap to reach out').replace('{tier}', xx('Elder')));
         expect(host.textContent).toContain(xx('👥 {n} connections in common').replace('{n}', '2'));
         expect(bypassing(host, [...NODE_WORDS, ...MEMBERS, '4'.repeat(8)], said())).toEqual([]);
 

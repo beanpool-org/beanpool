@@ -7,7 +7,7 @@
 // already answered (the request card, which carries the 1.5% fee now that the first screen does not). Every /api call is
 // answered here; nothing leaves the machine. At 320 px wide with text at 1.3x and at 1280 px, light and dark: no sideways
 // scroll, the sentence reads in full inside its card, the confirmation's buttons are at least 44 px tall, and no word of the
-// fee, the Commons Pool or "Offer to Fulfill" is on the first screen. Shots of the take-up block and of the whole page.
+// fee, the Commons or "Offer to Fulfill" is on the first screen. Shots of the take-up block and of the whole page.
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
@@ -113,7 +113,7 @@ try {
                     }
                     const text = (await action.innerText()).replace(/\s+/g, ' ');
                     check(text.includes(scene.sentence), `${label}: the sentence reads "${scene.sentence}"`);
-                    check(!/1\.5%|transaction fee|Commons Pool|Trust Wallet/.test(text), `${label}: no fee line on the first screen`);
+                    check(!/1\.5%|transaction fee|The Commons|Trust Wallet/.test(text), `${label}: no fee line on the first screen`);
                     for (const name of ['Cancel', 'Confirm']) {
                         const b = action.getByRole('button', { name, exact: true });
                         const box = await b.boundingBox();

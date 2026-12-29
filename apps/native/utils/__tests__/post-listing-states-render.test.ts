@@ -1225,7 +1225,7 @@ describe('Approve and hold in trust on a small phone (320 dp × 1.3), laid out b
 describe('an Offer taken up for an enterprise says what moved', () => {
     it.each([
         { price_c: 0, title: 'Done', said: 'This one is free. No Beans move.' },
-        { price_c: 1000, title: 'Payment Released ✅', said: 'The beans have been paid to the member.' },
+        { price_c: 1000, title: 'Payment Released ✅', said: 'The Beans have been paid to the member.' },
     ])('at $price_c', async ({ price_c, title, said }) => {
         store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: {
             profile: 'local', features: { beans: true, escrow: true, enterprises: true, enterpriseTakeUp: true, showcase: false }, checkedAt: new Date().toISOString(),

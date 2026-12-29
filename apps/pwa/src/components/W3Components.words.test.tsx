@@ -215,7 +215,7 @@ describe('the radius picker, the install prompt, the header pill, the Commons pr
     it('the Commons preview: the pool in Beans, How the Commons works, Pledge and Pause', async () => {
         await showIn('xx');
         render(<CommonsPreview />);
-        const pool = screen.getByText(xx('Commons pool')).closest('section')!;
+        const pool = screen.getByText(xx('The Commons')).closest('section')!;
         expect(within(pool).getByText(xx('{n} Beans').replace('{n}', '640'))).toBeInTheDocument();
         expect(unwrapped(pool)).toEqual([]);
         expect(screen.getByText(xx('Pledge'))).toBeInTheDocument();

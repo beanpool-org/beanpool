@@ -31,7 +31,7 @@ import { usePaymentHold } from '../lib/payment-hold';
 import { PaymentHeld } from '../components/PaymentHeld';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
-import {
+import { beansAmount, signedBeans,
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
@@ -392,13 +392,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setSubmittingJoinRequest(true);
             setActionFeedback(null);
             await requestToJoinEnterprise(pubkey, joinBackingPledge);
-            const amount = formatHundredths(joinBackingPledge);
+            const amount = beansAmount(joinBackingPledge);
             setActionFeedback({
                 at: 'join',
                 type: 'success',
                 message: project
-                    ? t('Join request submitted with {amount} 🫘 backing pledge. Awaiting leader review.', { amount })
-                    : t('Join request submitted with {amount} 🫘 backing pledge. Awaiting lead keeper review.', { amount })
+                    ? t('Join request submitted with {amount} backing pledge. Awaiting leader review.', { amount })
+                    : t('Join request submitted with {amount} backing pledge. Awaiting lead keeper review.', { amount })
             });
             await load();
         } catch (err: any) {
@@ -418,7 +418,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setRequestProcessingId(requestId);
             setActionFeedback(null);
             const res = await approveKeeperRequest(pubkey, requestId);
-            const amount = formatHundredths(res.backing_c ?? 0);
+            const amount = beansAmount(res.backing_c ?? 0);
             setActionFeedback({
                 type: 'success',
                 message: res.applied === false
@@ -426,8 +426,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                         ? t('Approved. They become a collaborator in 3 days, unless another collaborator objects first.')
                         : t('Approved. They become a keeper in 3 days, unless another keeper objects first.'))
                     : (project
-                        ? t('Approved collaborator request with {amount} 🫘 backing.', { amount })
-                        : t('Approved keeper request with {amount} 🫘 backing.', { amount }))
+                        ? t('Approved collaborator request with {amount} backing.', { amount })
+                        : t('Approved keeper request with {amount} backing.', { amount }))
             });
             await load(true);
         } catch (err: any) {
@@ -623,7 +623,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         // reads): none of them is this pledge.
         const seen = pledgeHold.seenNow();
         const pressedAt = Date.now();
-        const amount = formatHundredths(amt);
+        const amount = beansAmount(amt);
         const pledged = () => {
             setPledgeAmount('');
             setPledgeMemo('');
@@ -631,8 +631,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 at: 'pledge',
                 type: 'success',
                 message: detail?.name
-                    ? t('Successfully pledged {amount} 🫘 to {name}!', { amount, name: detail.name })
-                    : project ? t('Successfully pledged {amount} 🫘 to the project!', { amount }) : t('Successfully pledged {amount} 🫘 to the enterprise!', { amount }),
+                    ? t('Successfully pledged {amount} to {name}!', { amount, name: detail.name })
+                    : project ? t('Successfully pledged {amount} to the project!', { amount }) : t('Successfully pledged {amount} to the enterprise!', { amount }),
             });
             void load().catch(() => {});
         };
@@ -909,12 +909,12 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionFeedback(null);
             const res = await finaliseWindUp(pubkey);
             setConfirmingFinaliseWindUp(false);
-            const amount = formatHundredths(res.sweptAmount ?? 0);
+            const amount = beansAmount(res.sweptAmount ?? 0);
             setActionFeedback({
                 type: 'success',
                 message: project
-                    ? t('Wind-up finalised. Swept {amount} 🫘 to Commons and released collaborators.', { amount })
-                    : t('Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.', { amount }),
+                    ? t('Wind-up finalised. Swept {amount} to Commons and released collaborators.', { amount })
+                    : t('Wind-up finalised. Swept {amount} to Commons and released keepers.', { amount }),
             });
             await load(true);
             await loadLedger(ledgerPeriod);
@@ -957,7 +957,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             return;
         }
         if (amt > bal) {
-            setActionFeedback({ type: 'error', message: t('Cannot sweep more than current surplus ({amount} 🫘).', { amount: formatHundredths(bal) }) });
+            setActionFeedback({ type: 'error', message: t('Cannot sweep more than current surplus ({amount}).', { amount: beansAmount(bal) }) });
             return;
         }
 
@@ -968,7 +968,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         const pressedAt = Date.now();
         const swept = () => {
             setSweepAmount('');
-            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatHundredths(amt) }) });
+            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} to the Commons.', { amount: beansAmount(amt) }) });
             void load(true).catch(() => {});
         };
         try {
@@ -1051,11 +1051,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             }
             finalHours = parsed;
         } else {
-            const amount = credits != null ? formatHundredths(credits) : '';
+            const amount = credits != null ? beansAmount(credits) : '';
             // A free deal holds nothing: it is marked done, in core's words for one.
             const confirmed = window.confirm(credits === 0 ? t(DEAL_WORDS.markDoneAsk) : postTitle
-                ? t('Release payment of {amount} 🫘 for "{title}"? This action cannot be reversed.', { amount, title: postTitle })
-                : t('Release payment of {amount} 🫘 for "deal"? This action cannot be reversed.', { amount }));
+                ? t('Release payment of {amount} for "{title}"? This action cannot be reversed.', { amount, title: postTitle })
+                : t('Release payment of {amount} for "deal"? This action cannot be reversed.', { amount }));
             if (!confirmed) return;
         }
         try {
@@ -1075,7 +1075,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const handleCancelInitiative = async () => {
         if (!pubkey || cancelling) return;
         const confirmed = window.confirm(
-            t('Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.')
+            t('Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s Beans did, and everyone else\'s still goes back to them.')
         );
         if (!confirmed) return;
         try {
@@ -1411,7 +1411,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {req.callsign || t('A member')}
                                                             </div>
                                                             <div className="text-[11px] text-text-muted">
-                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-bp-ink-success">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
+                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-bp-ink-success">{beansAmount(req.pledgedBacking)}</span> }} />
                                                             </div>
                                                             {applicantBackingText(req.canBackPledge) && (
                                                                 <div className={req.canBackPledge === false
@@ -1640,7 +1640,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {b.post_title}
                                                                 </div>
                                                                 <span className="text-bp-ink-success font-black text-sm shrink-0">
-                                                                    {formatHundredths(b.amount_c)} 🫘
+                                                                    {beansAmount(b.amount_c)}
                                                                 </span>
                                                             </div>
                                                             <div className="text-xs text-text-muted">
@@ -1653,7 +1653,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     onClick={() => handleApproveBid(b.id)}
                                                                     className="flex-1 min-h-[44px] py-2 px-3 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold text-xs shadow-sm transition-all disabled:opacity-50 flex items-center justify-center"
                                                                 >
-                                                                    {actionState?.id === b.id && actionState?.type === 'approve' ? t('Approving…') : t('Approve Bid ({amount} 🫘)', { amount: formatHundredths(b.amount_c) })}
+                                                                    {actionState?.id === b.id && actionState?.type === 'approve' ? t('Approving…') : t('Approve Bid ({amount})', { amount: beansAmount(b.amount_c) })}
                                                                 </button>
                                                                 <button
                                                                     type="button"
@@ -1691,7 +1691,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {d.post_title}
                                                                 </div>
                                                                 <span className="text-bp-ink-success font-black text-sm shrink-0">
-                                                                    {t('{amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
+                                                                    {t('{amount} held in trust', { amount: beansAmount(d.amount_c) })}
                                                                 </span>
                                                             </div>
                                                             <div className="text-xs text-text-muted">
@@ -1717,7 +1717,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         onClick={() => handleCompleteDeal(d.id, d.post_title, d.amount_c, d.price_type, d.hours)}
                                                                         className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-extrabold text-xs shadow-sm transition-all disabled:opacity-50 flex items-center justify-center"
                                                                     >
-                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}
+                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount})', { amount: beansAmount(d.amount_c) })}
                                                                     </button>
                                                                 )}
                                                             </div>
@@ -1752,11 +1752,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
                                                                     {project
                                                                         ? (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
                                                                         : (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -1824,8 +1824,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     <p className="text-xs text-amber-700 dark:text-amber-400 font-bold">
                                                                         <span aria-hidden="true">⚠️ </span>
                                                                         {project
-                                                                            ? t('Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })
-                                                                            : t('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })}
+                                                                            ? t('Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) })
+                                                                            : t('Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) })}
                                                                     </p>
                                                                 )}
                                                                 <div className="flex gap-2 pt-1">
@@ -2238,8 +2238,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-amber-900 dark:text-amber-100 leading-snug">
                                             {pauseDateFormatted
-                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean.', 'Paused for the season. Credit held at {n} beans.', { n: formatHundredths(heldCredit) })}
+                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} Bean until {date}.', 'Paused for the season. Credit held at {n} Beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} Bean.', 'Paused for the season. Credit held at {n} Beans.', { n: formatHundredths(heldCredit) })}
                                         </p>
                                         <p className="text-xs text-amber-800 dark:text-amber-300">
                                             {t('Listings are paused and cannot be bought right now.')}
@@ -2335,10 +2335,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     </div>
                                                     <div className={`text-2xl font-black mt-1 ${isFunded ? 'text-emerald-600 dark:text-emerald-400' : 'text-nature-900 dark:text-white'}`}>
                                                         <Sentence
-                                                            text={t('{amount} 🫘 {raised}')}
+                                                            text={t('{amount} {raised}')}
                                                             parts={{
-                                                                amount: formatHundredths(current),
-                                                                raised: <span className="text-xs font-semibold text-text-muted">{t('raised of {goal} 🫘 goal', { goal: formatHundredths(goal) })}</span>,
+                                                                amount: beansAmount(current),
+                                                                raised: <span className="text-xs font-semibold text-text-muted">{t('raised of {goal} goal', { goal: beansAmount(goal) })}</span>,
                                                             }}
                                                         />
                                                     </div>
@@ -2366,8 +2366,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             <p className="text-xs text-text-muted leading-relaxed">
                                                 {isFunded
                                                     ? (project
-                                                        ? t("🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.")
-                                                        : t("🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account."))
+                                                        ? t("🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.")
+                                                        : t("🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account."))
                                                     : (project
                                                         ? t("🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.")
                                                         : t("🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see."))}
@@ -2405,7 +2405,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             <input
                                                                 type="text"
                                                                 inputMode="decimal"
-                                                                placeholder={t('Amount (🫘)')}
+                                                                placeholder={t('Amount (Beans)')}
                                                                 value={pledgeAmount}
                                                                 onChange={(e) => setPledgeAmount(e.target.value)}
                                                                 className="w-32 sm:w-36 min-w-[7.5rem] bg-nature-50 dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-3 py-2 text-sm font-bold text-nature-900 dark:text-white placeholder-nature-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -2516,7 +2516,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         text={project
                                                             ? t('You asked to join this project with {amount} of backing standing. Waiting for the leader.')
                                                             : t('You asked to join this enterprise with {amount} of backing standing. Waiting for the lead keeper.')}
-                                                        parts={{ amount: <strong className="font-bold text-emerald-700 dark:text-emerald-300">{formatHundredths(myPendingRequest.pledgedBacking)} 🫘</strong> }}
+                                                        parts={{ amount: <strong className="font-bold text-emerald-700 dark:text-emerald-300">{beansAmount(myPendingRequest.pledgedBacking)}</strong> }}
                                                     />
                                                 )}
                                             </p>
@@ -2572,7 +2572,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             className="flex-1 accent-emerald-600 disabled:opacity-40"
                                                         />
                                                         <span className="text-xs font-extrabold text-nature-700 dark:text-nature-300 w-16 text-right">
-                                                            {formatHundredths(joinBackingPledge)} 🫘
+                                                            {beansAmount(joinBackingPledge)}
                                                         </span>
                                                     </div>
                                                     <p className="text-[11px] text-text-muted">
@@ -2605,7 +2605,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             {project ? t('Project Balance') : t('Enterprise Balance')}
                                         </div>
                                         <div className={`text-4xl font-black mt-2 ${balance < 0 ? 'text-bp-ink-warning' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                                            {formatHundredths(balance)} 🫘
+                                            {beansAmount(balance)}
                                         </div>
 
                                         {balance < 0 && (
@@ -2615,8 +2615,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 className="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold leading-relaxed"
                                             >
                                                 {project
-                                                    ? t('⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
-                                                    : t('⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
+                                                    ? t('⚠️ In Deficit: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: beansAmount(balance) })
+                                                    : t('⚠️ In Deficit: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: beansAmount(balance) })}
                                             </div>
                                         )}
 
@@ -2628,7 +2628,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Credit Line')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {formatHundredths(detail.creditLine_c ?? 0)} 🫘
+                                                    {beansAmount(detail.creditLine_c ?? 0)}
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2644,7 +2644,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Earned Surplus')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {formatHundredths(detail.earnedSurplus_c ?? 0)} 🫘
+                                                    {beansAmount(detail.earnedSurplus_c ?? 0)}
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2652,7 +2652,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Capital Ceiling')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {detail.workingCapitalCeiling_c != null ? `${formatHundredths(detail.workingCapitalCeiling_c)} 🫘` : t('Uncapped')}
+                                                    {detail.workingCapitalCeiling_c != null ? `${beansAmount(detail.workingCapitalCeiling_c)}` : t('Uncapped')}
                                                 </div>
                                             </div>
                                         </div>
@@ -2664,7 +2664,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         {t('Pending Wage Claims ({n})', { n: pendingClaims.length })}
                                                     </span>
                                                     <span className="font-black text-bp-ink-warning text-sm">
-                                                        {formatHundredths(pendingClaimsTotal)} 🫘
+                                                        {beansAmount(pendingClaimsTotal)}
                                                     </span>
                                                 </div>
                                                 <p className="text-xs text-text-muted dark:text-nature-300 mt-1 leading-relaxed">
@@ -2684,7 +2684,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </h3>
                                             {shopfrontKeepers.filter((k) => k.backing > 0).map((k) => (
                                                 <p key={k.publicKey} className="m-0 text-sm text-nature-800 dark:text-nature-200 break-words">
-                                                    {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatHundredths(k.backing) }, "a keeper's backing")}
+                                                    {t('{name} · {amount}', { name: k.callsign, amount: beansAmount(k.backing) }, "a keeper's backing")}
                                                 </p>
                                             ))}
                                         </div>
@@ -2729,7 +2729,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Came in')}
                                                 </div>
                                                 <div className="text-lg font-black text-emerald-700 dark:text-emerald-400 mt-1">
-                                                    +{formatHundredths(ledgerData?.summary?.totalIncome ?? 0)} 🫘
+                                                    {signedBeans(ledgerData?.summary?.totalIncome ?? 0)}
                                                 </div>
                                             </div>
                                             <div className="bg-amber-50/70 dark:bg-amber-950/30 rounded-xl p-3 border border-amber-200/60 dark:border-amber-800/40">
@@ -2737,7 +2737,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Went out')}
                                                 </div>
                                                 <div className="text-lg font-black text-amber-700 dark:text-amber-400 mt-1">
-                                                    {ledgerData?.summary?.totalSpend ? `−${formatHundredths(ledgerData.summary.totalSpend)}` : formatHundredths(0)} 🫘
+                                                    {signedBeans(-(ledgerData?.summary?.totalSpend ?? 0))}
                                                 </div>
                                             </div>
                                             <div className="col-span-2 sm:col-span-1 bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2749,8 +2749,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         ? 'text-bp-ink-success'
                                                         : 'text-bp-ink-warning'
                                                 }`}>
-                                                    {(ledgerData?.summary?.netChange ?? 0) > 0 ? '+' : ''}
-                                                    {formatHundredths(ledgerData?.summary?.netChange ?? 0)} 🫘
+                                                    {signedBeans(ledgerData?.summary?.netChange ?? 0)}
                                                 </div>
                                             </div>
                                         </div>
@@ -2758,7 +2757,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             // The node counts "came in" before the community fee, while net change is what the
                                             // balance actually moved, so without this the three numbers do not add up.
                                             <p className="text-[11px] text-text-muted -mt-1" data-testid="ledger-fee-note">
-                                                {t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatHundredths(ledgerFees) })}
+                                                {t('Came in is before fees: {amount} in fees came off it.', { amount: beansAmount(ledgerFees) })}
                                             </p>
                                         )}
 
@@ -2818,13 +2817,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         {said.who}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-success whitespace-nowrap`}>
-                                                                        {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'income' ? signedBeans(Math.abs(entry.amount_c)) : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-bp-ink-warning whitespace-nowrap`}>
-                                                                        {entry.direction === 'spend' ? `−${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'spend' ? signedBeans(-Math.abs(entry.amount_c)) : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className="order-4 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pl-3 text-right font-extrabold text-nature-900 dark:text-white whitespace-nowrap">
-                                                                        <span className="sm:hidden font-semibold text-text-muted dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatHundredths(entry.runningBalance)} 🫘
+                                                                        <span className="sm:hidden font-semibold text-text-muted dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{beansAmount(entry.runningBalance)}
                                                                     </td>
                                                                 </tr>
                                                                 );
@@ -2833,8 +2832,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     </table>
                                                 </div>
                                                 <div className="pt-2 border-t border-nature-100 dark:border-nature-800 flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-text-muted">
-                                                    <span><Sentence text={t('Starting balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.startingBalance)} 🫘</strong> }} /></span>
-                                                    <span><Sentence text={t('Ending balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.endingBalance)} 🫘</strong> }} /></span>
+                                                    <span><Sentence text={t('Starting balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{beansAmount(ledgerData.summary.startingBalance)}</strong> }} /></span>
+                                                    <span><Sentence text={t('Ending balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{beansAmount(ledgerData.summary.endingBalance)}</strong> }} /></span>
                                                 </div>
                                             </div>
                                         )}
@@ -2872,7 +2871,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             </div>
                                                         </div>
                                                         <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-bp-ink-warning dark:text-amber-500' : 'text-bp-ink-success'}`}>
-                                                            {isOut ? '−' : '+'}{formatHundredths(tx.amount_c)} 🫘
+                                                            {signedBeans(isOut ? -Math.abs(tx.amount_c) : Math.abs(tx.amount_c))}
                                                         </div>
                                                     </div>
                                                 );
@@ -3148,7 +3147,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
                             <div>
                                 <label htmlFor="treasury-post-price" className="block text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider mb-1">
-                                    {eachChosen ? upperCase(perItemLines.priceForOne()) : t('Credits (🫘 Beans)')}
+                                    {eachChosen ? upperCase(perItemLines.priceForOne()) : t('Price (Beans)')}
                                 </label>
                                 {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                                 <input

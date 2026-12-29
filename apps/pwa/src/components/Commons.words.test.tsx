@@ -61,16 +61,16 @@ describe('the Commons information modal in English', () => {
         render(<CommonsInfoModal isOpen onClose={() => {}} commonsBalance={12345} />);
         expect(bracketed()).toBe(0);
         expect(screen.getByRole('tab', { name: '🌊 How It Works' })).toBeInTheDocument();
-        expect(screen.getByText(/Bad Debt Payouts:/).parentElement!.textContent).toBe('Bad Debt Payouts: If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.');
+        expect(screen.getByText(/Bad Debt Payouts:/).parentElement!.textContent).toBe('Bad Debt Payouts: If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.');
         fireEvent.click(screen.getByRole('tab', { name: '📊 Circulation Fees' }));
         expect(screen.getByText('Example').nextElementSibling!.textContent).toBe('A balance of 600 🫘 pays:200 × 0% = 0.0 + 300 × 1.0% = 3.0 + 100 × 1.5% = 1.5 = 4.5 🫘/month');
         expect(screen.getByText('1.5%')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('tab', { name: '🗳️ Voting' }));
         expect(screen.getByText('1 vote')).toBeInTheDocument();
         // The singular (sweep A9): this line pinned "1 credits".
-        expect(screen.getByText('1 credit')).toBeInTheDocument();
-        expect(screen.getByText('100 credits')).toBeInTheDocument();
-        expect(screen.getByText(/Voice credits come from your/).textContent).toBe('Voice credits come from your completed trades — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade. The more you trade and contribute, the more voice you earn in shaping community projects.');
+        expect(screen.getByText('1 voice credit')).toBeInTheDocument();
+        expect(screen.getByText('100 voice credits')).toBeInTheDocument();
+        expect(screen.getByText(/Voice credits come from your/).textContent).toBe('Voice credits come from your completed trades — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade. The more you trade and contribute, the more voice you earn in shaping community projects.');
     });
 });
 
@@ -356,7 +356,7 @@ describe('the Decide section in English', () => {
         expect(screen.getByText('Quorum Met ✅')).toBeInTheDocument();
         expect(screen.getAllByText('Pending Quorum').length).toBe(5);
         expect(screen.getByText('30% of 4 members active in the last 30 days (at least 3)')).toBeInTheDocument();
-        expect(screen.getByText(/Vote Count:/).textContent).toBe('Vote Count: 3 (Cost: 9 credits)');
+        expect(screen.getByText(/Vote Count:/).textContent).toBe('Vote Count: 3 (Cost: 9 voice credits)');
         expect(screen.getByText('You have 16 voice credits: up to 4 votes on this Decision.')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Change to Yes/ })).toBeInTheDocument();
         expect(screen.getAllByRole('button', { name: /Voted No/ })[0]).toBeDisabled();
@@ -364,9 +364,9 @@ describe('the Decide section in English', () => {
         const debt = screen.getAllByTestId('removal-debt-write-off-line').map((l) => l.textContent);
         expect(debt).toEqual([
             // Whole hundredths written as formatHundredths writes them: two decimals whenever there are cents.
-            "Eve's balance is −12.50 beans. Removing them charges that 12.50 to the Commons pool, which currently holds 300.",
-            "Balances are private: only the members who can vote in this see Eve's balance and any debt. The Commons pool holds 300 beans.",
-            'Eve has no debt. Removing them charges nothing to the Commons pool, which currently holds 300.',
+            "Eve's balance is −12.50 Beans. Removing them charges that 12.50 to the Commons, which currently holds 300.",
+            "Balances are private: only the members who can vote in this see Eve's balance and any debt. The Commons holds 300 Beans.",
+            'Eve has no debt. Removing them charges nothing to the Commons, which currently holds 300.',
         ]);
         expect(screen.getAllByTestId('secret-ballot-note')[0].textContent).toBe('🔒 Secret ballot: members see the totals, never who voted how.');
     });
@@ -418,7 +418,7 @@ describe('proposing a Decision in the pseudo-locale', () => {
 
         await submit();
         expect(screen.getByText(xx('Please enter a clear title for this decision.'))).toBeInTheDocument();
-        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Grant 200 beans to the Tool Library')), { target: { value: 'Mia away' } });
+        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Grant 200 Beans to the Tool Library')), { target: { value: 'Mia away' } });
         await submit();
         expect(screen.getByText(xx('Please provide a description and rationale.'))).toBeInTheDocument();
         fireEvent.change(screen.getByPlaceholderText(xx('Explain why this decision is needed, the plan, and who will oversee it.')), { target: { value: 'Moved' } });
@@ -444,7 +444,7 @@ describe('proposing a Decision in the pseudo-locale', () => {
         expect(screen.getByText(xx('Please enter a valid member callsign or 64-character public key.'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: PROPOSE_OTHERS })).toEqual([]);
 
-        fireEvent.click(screen.getByRole('button', { name: new RegExp(xx('Commons Pool').replace(/[[\]~]/g, '.')) }));
+        fireEvent.click(screen.getByRole('button', { name: new RegExp(xx('The Commons').replace(/[[\]~]/g, '.')) }));
         expect(screen.getByPlaceholderText(xx('e.g. {amount}').replace('{amount}', '250'))).toBeInTheDocument();
         await submit();
         expect(screen.getByText(xx('Please enter a valid positive grant amount in Beans.'))).toBeInTheDocument();
@@ -470,14 +470,14 @@ describe('proposing a Decision in English', () => {
         vi.mocked(createDecision).mockResolvedValueOnce({ success: true } as never);
         drawPropose();
         expect(bracketed()).toBe(0);
-        expect(within(screen.getByRole('dialog')).getAllByRole('button').slice(1, 3).map((b) => b.textContent)).toEqual(['👤Member', '🏛️Commons Pool']);
+        expect(within(screen.getByRole('dialog')).getAllByRole('button').slice(1, 3).map((b) => b.textContent)).toEqual(['👤Member', '🏛️The Commons']);
         // Removal by vote S3: a removal is never proposed (a pause opens that vote), so no radio and no debt line for one.
         expect(screen.getAllByRole('radio').some((r) => r.textContent?.includes('Remove Member'))).toBe(false);
         expect(screen.queryByTestId('removal-debt-write-off-line')).toBeNull();
         expect(screen.getByTestId('removal-follows-a-pause').textContent).toBe('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
         fireEvent.click(screen.getAllByRole('radio').find((r) => r.textContent?.includes('Suspend Member'))!);
         expect(screen.getByText(/No bond required\./).parentElement!.textContent).toBe('No bond required. Open to members who have completed a trade, and to node admins. Open for 7 days, executing automatically on pass.');
-        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 beans to the Tool Library'), { target: { value: 'Mia away' } });
+        fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 Beans to the Tool Library'), { target: { value: 'Mia away' } });
         fireEvent.change(screen.getByPlaceholderText(/Explain why this decision is needed/), { target: { value: 'Moved' } });
         fireEvent.change(screen.getByPlaceholderText('Enter member callsign or pubkey...'), { target: { value: 'Mia' } });
         await submit();

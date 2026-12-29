@@ -97,7 +97,7 @@ const MEMO = 'input[placeholder="Memo (optional)"]';
 const AMOUNT = 'input[placeholder="Amount in Beans"]';
 const STATES = [
     { name: 'page-member', screen: 'page', ready: THANK, full: true,
-        says: [['[data-testid="learn-post-writer-guide"]', '🗺️ Local guide'], [THANK, '🫘 Thank Ada']] },
+        says: [['[data-testid="learn-post-writer-guide"]', '🗺️ Local guide'], [THANK, 'Thank Ada']] },
     { name: 'send-can-send', screen: 'page', reader: 'can-send', ready: THANK, tap: [THANK, MEMO],
         value: [[MEMO, NOTE], [AMOUNT, '']], none: ['[data-testid="send-beans-locked"]'], recipient: 'Ada' },
     { name: 'send-first-trade', screen: 'page', reader: 'first-trade', ready: THANK, tap: [THANK, '[data-testid="send-beans-locked"]'],

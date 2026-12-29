@@ -27,7 +27,7 @@ import { decisionsOn } from '../lib/node-decisions';
 import { useMembersOnDemand } from '../lib/members-on-demand';
 import { modeFor, readerFeaturesOnce, readsOwn, useReadsOwn } from '../lib/features';
 import { type CommunityInfo } from '../lib/api';
-import { AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, commonsFindEmpty, enterpriseRowLine, openPollCount, sortCommonsEnterprises, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
+import { beansAmount, AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, commonsFindEmpty, enterpriseRowLine, openPollCount, sortCommonsEnterprises, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
 import { TOOL_APPS } from '../tools';
 import { ToolRow } from '../tools/ui';
 import { CommonsPreview, sampleCommonsBalance, sampleDecisions, samplePoolVoting } from '../components/ShowcasePreviews';
@@ -639,10 +639,10 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                     {enterprisesMode !== 'preview' && (
                         <div className={`bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-3 ${!showsOwnVoiceCredits ? 'col-span-2' : ''}`}>
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
-                                {t('Commons Pool')}
+                                {t('The Commons')}
                             </div>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate" data-testid="commons-pool-figure">
-                                {poolShown === null ? '—' : `${formatHundredths(poolShown)} 🫘`}
+                                {poolShown === null ? '—' : `${beansAmount(poolShown)}`}
                             </div>
                         </div>
                     )}
@@ -1235,7 +1235,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
                                         <label htmlFor="propose-goal" className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
-                                            {t('Goal Amount (🫘 Beans)')}
+                                            {t('Goal Amount (Beans)')}
                                         </label>
                                         {/* Text, not a number box: a number box's step refused 2.50 and reads only the browser's
                                             decimal mark. Read to whole hundredths in the member's language on Start (P40). */}

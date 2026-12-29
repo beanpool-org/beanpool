@@ -35,7 +35,7 @@ describe('state banners every member sees', () => {
             pauseDaysRemaining: 80,
         }), NOW);
         expect(b?.kind).toBe('paused');
-        expect(b?.headline).toBe('Paused for the season. Credit held at 250 beans until 6 December.');
+        expect(b?.headline).toBe('Paused for the season. Credit held at 250 Beans until 6 December.');
         expect(b?.body).toBe('Listings are paused and cannot be bought right now.');
         expect(b?.kind === 'paused' && b.warning).toBeNull();
     });
@@ -43,7 +43,7 @@ describe('state banners every member sees', () => {
     it('paused: falls back to pausedAt + 90 days when the node sends no expiry', () => {
         const pausedAt = new Date(2026, 8, 1, 12).toISOString();
         const b = seasonBanner(enterprise({ paused: true, pausedAt, pausedFloorSnapshot_c: -10000 }), NOW);
-        expect(b?.headline).toBe('Paused for the season. Credit held at 100 beans until 30 November.');
+        expect(b?.headline).toBe('Paused for the season. Credit held at 100 Beans until 30 November.');
     });
 
     it("paused: carries the server's expiry warning, or builds it inside 14 days", () => {
@@ -168,14 +168,14 @@ describe('plain words before the tap', () => {
     it('a deficit is named, since the server refuses it', () => {
         expect(windUpDeficitText(enterprise())).toBeNull();
         // A figure below zero is written with the true minus (formatHundredths), never a hyphen.
-        expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 🫘). Debt must be resolved or written off first.');
-        expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 🫘). Debt must be resolved or written off first.');
+        expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 Beans). Debt must be resolved or written off first.');
+        expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 Beans). Debt must be resolved or written off first.');
         expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 Beans');
     });
 
     it('pause names the floor it holds', () => {
         expect(pauseConfirmText(enterprise())).toBe(
-            'Pausing for the season holds your credit line at 300 beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.'
+            'Pausing for the season holds your credit line at 300 Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.'
         );
     });
 
@@ -215,42 +215,42 @@ describe('P&L helpers', () => {
         expect(ledgerLineLabels({ direction: 'spend', counterparty: 'escrow_11111111-2222', counterpartyName: 'Escrow', memo: 'Escrow hold for offer 11111111-2222' }))
             .toEqual({ flow: 'Went out', with: 'Market deal', what: 'Market deal' });
         // The line's amount_c, whole hundredths: written as every figure is, a spend with the true minus.
-        expect(signedBeans(1200, 'income')).toBe('+12 🫘');
-        expect(signedBeans(350, 'spend')).toBe('−3.50 🫘');
-        expect(signedBeans(1, 'income')).toBe('+0.01 🫘');
-        expect(signedBeans(4925, 'spend')).toBe('−49.25 🫘');
-        expect(signedBeans(50000, 'income')).toBe('+500 🫘');
+        expect(signedBeans(1200, 'income')).toBe('+12 Beans');
+        expect(signedBeans(350, 'spend')).toBe('−3.50 Beans');
+        expect(signedBeans(1, 'income')).toBe('+0.01 Beans');
+        expect(signedBeans(4925, 'spend')).toBe('−49.25 Beans');
+        expect(signedBeans(50000, 'income')).toBe('+500 Beans');
         // Not whole hundredths: no figure, never a number made up.
-        expect(signedBeans(3.5, 'spend')).toBe('— 🫘');
+        expect(signedBeans(3.5, 'spend')).toBe('— Beans');
     });
 
     // The summary's totals are whole hundredths of a Bean (the node keeps their names: M1's listed deviations).
     it('P&L totals: an empty period and zero spend read 0, never −0', () => {
         const empty = plSummaryText({ totalIncome: 0, totalSpend: 0, netChange: 0 });
-        expect(empty).toEqual({ cameIn: '0 🫘', wentOut: '0 🫘', net: '0 🫘', netIsPositive: true, feeNote: null });
+        expect(empty).toEqual({ cameIn: '0 Beans', wentOut: '0 Beans', net: '0 Beans', netIsPositive: true, feeNote: null });
         expect(plSummaryText(null)).toEqual(empty);
-        expect(plSummaryText(undefined).wentOut).toBe('0 🫘');
+        expect(plSummaryText(undefined).wentOut).toBe('0 Beans');
         // A total that isn't whole hundredths is no figure: it counts as nothing, never as a signed dust.
-        expect(plSummaryText({ totalIncome: 0, totalSpend: 0.001, netChange: -0.001 }).net).toBe('0 🫘');
+        expect(plSummaryText({ totalIncome: 0, totalSpend: 0.001, netChange: -0.001 }).net).toBe('0 Beans');
         const spent = plSummaryText({ totalIncome: 0, totalSpend: 350, netChange: -350 });
-        expect(spent.wentOut).toBe('−3.50 🫘');
-        expect(spent.net).toBe('−3.50 🫘');
+        expect(spent.wentOut).toBe('−3.50 Beans');
+        expect(spent.net).toBe('−3.50 Beans');
         expect(spent.netIsPositive).toBe(false);
     });
 
     it('P&L fee note: shown only when income − spend − net > 0, with the fee amount', () => {
         // The Community Eggs screen: 36 came in, nothing went out, balance moved 35.82.
         const eggs = plSummaryText({ totalIncome: 3600, totalSpend: 0, netChange: 3582 });
-        expect(eggs.cameIn).toBe('+36 🫘');
-        expect(eggs.wentOut).toBe('0 🫘');
-        expect(eggs.net).toBe('+35.82 🫘');
-        expect(eggs.feeNote).toBe('Came in is before fees: 0.18 🫘 in fees came off it.');
+        expect(eggs.cameIn).toBe('+36 Beans');
+        expect(eggs.wentOut).toBe('0 Beans');
+        expect(eggs.net).toBe('+35.82 Beans');
+        expect(eggs.feeNote).toBe('Came in is before fees: 0.18 Beans in fees came off it.');
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2600 }).feeNote).toBeNull();
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2650 }).feeNote).toBeNull();
         // In whole hundredths the sum is exact: 0.30 in, 0.10 out, 0.20 moved is no fee, and no "0 in fees" note.
         expect(plSummaryText({ totalIncome: 30, totalSpend: 10, netChange: 20 }).feeNote).toBeNull();
         // One hundredth of fees is a note.
-        expect(plSummaryText({ totalIncome: 100, totalSpend: 0, netChange: 99 }).feeNote).toBe('Came in is before fees: 0.01 🫘 in fees came off it.');
+        expect(plSummaryText({ totalIncome: 100, totalSpend: 0, netChange: 99 }).feeNote).toBe('Came in is before fees: 0.01 Beans in fees came off it.');
     });
 
     it('formatting edge cases', () => {

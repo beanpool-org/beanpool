@@ -553,7 +553,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
 
     it('the sheets nothing on the Ledger opens: Pricing & Fees, Invites & Vouching', async () => {
         const sheets: Array<[ReactElement, string[]]> = [
-            [createElement(PricingInfoModal, { isOpen: true, onClose() {} }), ['🔒 Transaction Fee']],
+            [createElement(PricingInfoModal, { isOpen: true, onClose() {} }), ['🔒 Market fee']],
             [createElement(InviteInfoModal, { isOpen: true, onClose() {} }), ['🤝 Vouching']],
         ];
         for (const [sheet, tabs] of sheets) {

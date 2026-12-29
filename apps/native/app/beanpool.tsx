@@ -539,7 +539,7 @@ export default function BeanPoolSheet() {
                                         </Pressable>
                                         <Pressable
                                             style={styles.shareBtn}
-                                            onPress={() => Share.share({ message: t('BeanPool: trade with your neighbours using beans. {url}', { url: BEANPOOL_WEBSITE_URL }) }).catch(() => {})}
+                                            onPress={() => Share.share({ message: t('BeanPool: trade with your neighbours using Beans. {url}', { url: BEANPOOL_WEBSITE_URL }) }).catch(() => {})}
                                             accessibilityRole="button"
                                             accessibilityLabel={t('Share beanpool.org')}
                                         >

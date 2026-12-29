@@ -4331,7 +4331,7 @@ function assertKeeperOwnDebtCovered(keeperPubkey: string, othersRefusal?: string
     const floor = usableFloor(keeperPubkey);
     if (balance < floor) {
         // A refusal, not a passing database error: the scheduler's applyKeeperChange closes the change instead of retrying it.
-        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less.', { balance: formatHundredths(balance, 'en'), floor: formatHundredths(floor, 'en') }));
+        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.', { balance: formatHundredths(balance, 'en'), floor: formatHundredths(floor, 'en') }));
     }
 }
 
@@ -4698,7 +4698,7 @@ export function releaseEnterpriseBacking(
         // earned pledges + known pledges as the floor counts them, whichever is bigger); refused, the transaction writes nothing.
         const newAllowance = engine.enterpriseAllowance(db, enterprisePubkey).allowance;
         if (newAllowance < deficit) {
-            throw new Error(tr('Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it', { deficit: formatHundredths(deficit, 'en'), allowance: formatHundredths(newAllowance, 'en') }));
+            throw new Error(tr('Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it', { deficit: formatHundredths(deficit, 'en'), allowance: formatHundredths(newAllowance, 'en') }));
         }
 
         return { releasedAmount: toRelease, remainingPledge };
@@ -5497,8 +5497,8 @@ export function stepDownAsKeeper(enterprisePubkey: string, memberPubkey: string)
         const gap = ((deficit - othersCover));
         const dr = deficit;
         const oc = othersCover;
-        const inDebt = tr('This enterprise is {debt} beans in debt and your pledge is part of what covers it.', { debt: formatHundredths(dr, 'en') });
-        const whenFree = tr('You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.', { covered: formatHundredths(oc, 'en'), gap: formatHundredths(gap, 'en') });
+        const inDebt = tr('This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).', { debt: formatHundredths(dr, 'en') });
+        const whenFree = tr('You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.', { covered: formatHundredths(oc, 'en'), gap: formatHundredths(gap, 'en') });
         throw new Error(`${inDebt} ${whenFree}`);
     }
 
@@ -10561,7 +10561,7 @@ export function deleteProject(proposerPubkey: string, projectId: string): boolea
 
     const acc = db.prepare('SELECT balance_c FROM accounts WHERE public_key = ?').get(projectId) as { balance_c: number } | undefined;
     if (acc && acc.balance_c !== 0) {
-        throw new Error(tr('Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.', { balance: formatHundredths(acc.balance_c, 'en') }));
+        throw new Error(tr('Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.', { balance: formatHundredths(acc.balance_c, 'en') }));
     }
     const acct = ledger.getAccount(projectId);
     if (acct && acct.balance_c !== 0) {

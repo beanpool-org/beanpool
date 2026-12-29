@@ -48,7 +48,7 @@ export function invitedByLines(by: InvitedBy, self: boolean, tierWords?: (tier: 
         : by.role === 'admin'
             ? (self ? t('🌱 You were invited by {name} · admin', { name }) : t('🌱 Invited by {name} · admin', { name }))
             : (self ? t('🌱 You were invited by {name}', { name }) : t('🌱 Invited by {name}', { name }));
-    const sub = tierWords ? t('{tier} tier · tap to reach out', { tier: tierWords(by.tier) }) : null;
+    const sub = tierWords ? t('{tier} level · tap to reach out', { tier: tierWords(by.tier) }) : null;
     return { title, sub };
 }
 

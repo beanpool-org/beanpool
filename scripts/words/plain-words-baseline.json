@@ -4,7 +4,6 @@
     "node": {
       "phone": [
         "1. Members who have completed a trade, and node admins, can open a binding Decision",
-        "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.",
         "Active Connection Node:",
         "Active Node",
         "An old laptop, a Mini PC, a NAS or a Raspberry Pi at home runs a node. It stays on, and it needs the internet.",
@@ -412,16 +411,6 @@
       ],
       "web": [
         "For money votes · from completed trades · N votes cost N×N"
-      ]
-    },
-    "confer": {
-      "phone": [
-        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.",
-        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust."
-      ],
-      "web": [
-        "It does not hold beans and does not confer trust or voting standing.",
-        "It does not hold beans and does not confer trust."
       ]
     }
   }

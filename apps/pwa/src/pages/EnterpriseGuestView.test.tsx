@@ -215,7 +215,7 @@ describe('Enterprise page at 320px with 1.3x text', () => {
             const cells = row.querySelectorAll('td');
             expect(cells[4]).toHaveClass('hidden', 'sm:table-cell');
             // Whole hundredths, written as formatHundredths writes them (no decimals when whole).
-            expect(cells[3]).toHaveTextContent(/^\+12 🫘$/);
+            expect(cells[3]).toHaveTextContent(/^\+12 Beans$/);
         }
     });
 
@@ -228,10 +228,10 @@ describe('Enterprise page at 320px with 1.3x text', () => {
         render(<TreasuryDetailPage identity={guestIdentity} isMember={false} pubkey="enterprise-bakery-pubkey" onBack={() => {}} />);
 
         await openMoney();
-        expect(await screen.findByTestId('ledger-fee-note')).toHaveTextContent('Came in is before fees: 0.18 🫘 in fees came off it.');
+        expect(await screen.findByTestId('ledger-fee-note')).toHaveTextContent('Came in is before fees: 0.18 Beans in fees came off it.');
         // Nothing went out: no "-0" of any kind, just 0.
-        expect(screen.queryByText(/[-−]0(\.00)? 🫘/)).not.toBeInTheDocument();
-        expect(screen.getByText('Went out').nextElementSibling).toHaveTextContent(/^0 🫘$/);
+        expect(screen.queryByText(/[-−]0(\.00)? Beans?/)).not.toBeInTheDocument();
+        expect(screen.getByText('Went out').nextElementSibling).toHaveTextContent(/^0 Beans$/);
     });
 
     it('shows no fee note when the summary already adds up', async () => {

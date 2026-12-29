@@ -1237,7 +1237,7 @@ function PostDetailModal() {
             hapticSuccess();
             // A free Offer paid nobody, so it says that it was free (as the enterprise's console does).
             if (post.price_c === 0) Alert.alert(t('Done'), t(DEAL_WORDS.free));
-            else Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            else Alert.alert(t('Payment Released ✅'), t('The Beans have been paid to the member.'));
             return;
         }
         hapticWarning();
@@ -1266,7 +1266,7 @@ function PostDetailModal() {
         readListingAgain();
         if (answer.released) {
             hapticSuccess();
-            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            Alert.alert(t('Payment Released ✅'), t('The Beans have been paid to the member.'));
             return;
         }
         hapticWarning();
@@ -1639,7 +1639,7 @@ function PostDetailModal() {
             hapticSuccess();
             // A keeper's requests are the enterprise's, in their own list.
             const held = [...requests, ...keptRequests].find(r => r.id === transactionId);
-            Alert.alert(t('Approved'), heldForLine(heldFigure(held?.amount_c, dealListing), dealQuantityUnit(post.price_type), held?.hours));
+            Alert.alert(t('Approved'), heldForLine(heldFigure(held?.amount_c, dealListing), dealQuantityUnit(post.price_type), held?.hours, Boolean(post.lendable)));
             const req = requests.find(r => r.id === transactionId);
             
             // Route to chat with requester
@@ -1861,7 +1861,7 @@ function PostDetailModal() {
                     <View style={{ backgroundColor: colors.feedback.warning.bg, borderColor: colors.feedback.warning.border, borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 10 }}>
                         <Text style={{ color: colors.feedback.warning.fg, fontSize: 12, lineHeight: 17 }}>
                             <Sentence
-                                text={t('💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.')}
+                                text={t('💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.')}
                                 parts={{ cash: <Text style={{ fontWeight: '700' }}>{post.type === 'need' ? t('Cash offered too') : t('Cash also needed')}</Text> }}
                             />
                         </Text>
@@ -2144,7 +2144,7 @@ function PostDetailModal() {
                     <View style={styles.confirmBox}>
                         <Text style={[styles.confirmBoxTitle, { color: colors.brand.primary }]}>{t('✅ Deal Completed')}</Text>
                         <Text style={{ color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 13, textAlign: 'center', marginBottom: 12 }}>
-                            {t('This deal has concluded successfully and credits have been processed on the Ledger.')}
+                            {t('This deal has concluded successfully and the Beans have been processed on the Ledger.')}
                         </Text>
                     </View>
                 )}

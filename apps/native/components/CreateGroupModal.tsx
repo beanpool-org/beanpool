@@ -277,7 +277,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated }: CreateGroupModa
                         <View style={styles.infoNotice}>
                             <MaterialCommunityIcons name="information-outline" size={18} color={colors.text.secondary} />
                             <Text style={styles.infoNoticeText}>
-                                {t('A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.')}
+                                {t('A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.')}
                             </Text>
                         </View>
 

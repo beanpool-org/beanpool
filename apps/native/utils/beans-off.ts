@@ -39,7 +39,7 @@ export function groupPostPriceInvalid(field: string, features: NodeFeatures | nu
 
 /** What the alert says when a required field is missing. */
 export function groupPostMissingFields(features: NodeFeatures | null | undefined): string {
-    return beansShown(features) ? t('Please provide a title, category, and price/credits.') : t('Please provide a title and category.');
+    return beansShown(features) ? t('Please provide a title, category, and price in Beans.') : t('Please provide a title and category.');
 }
 
 /*
@@ -91,6 +91,6 @@ export function decisionEffectsFor(touch: DecisionTouch, features: NodeFeatures 
 /** The proposal title placeholder, in the member's language. */
 export function proposeTitlePlaceholder(features: NodeFeatures | null | undefined): string {
     return beansShown(features)
-        ? t('e.g. Grant 200 beans to the Tool Library')
+        ? t('e.g. Grant 200 Beans to the Tool Library')
         : t('e.g. Community proposal');
 }

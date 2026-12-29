@@ -27,7 +27,7 @@ import {
     stepDownConfirmText, removeKeeperConfirmText, applicantBackingText, successionTallyText,
     successionDeadlineText, myChoice, successionHeading, successionExplainer, type KeeperChangeLite,
 } from '../utils/keeper-governance';
-import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours, heldForLine, DEAL_WORDS } from '@beanpool/core';
+import { beansAmount, canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours, heldForLine, DEAL_WORDS } from '@beanpool/core';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
@@ -333,11 +333,11 @@ export default function TreasuryManageScreen() {
             } else {
                 const res = await finaliseWindUp(treasuryKey);
                 // What went to the Commons, whole hundredths (the node keeps the key sweptAmount: a listed deviation of M1).
-                const amount = formatHundredths(isHundredths(res?.sweptAmount) ? res.sweptAmount : 0);
+                const amount = beansAmount(isHundredths(res?.sweptAmount) ? res.sweptAmount : 0);
                 title = t('Wind-up finalised 🏁');
                 message = project
-                    ? t('Wind-up finalised. Swept {amount} 🫘 to Commons and released collaborators.', { amount })
-                    : t('Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.', { amount });
+                    ? t('Wind-up finalised. Swept {amount} to Commons and released collaborators.', { amount })
+                    : t('Wind-up finalised. Swept {amount} to Commons and released keepers.', { amount });
             }
             setConfirmingLifecycle(null);
         } catch (e: any) {
@@ -400,8 +400,8 @@ export default function TreasuryManageScreen() {
         if (!isHundredths(amt) || amt <= 0) { Alert.alert(t('Enter an amount'), t('Type a positive number of Beans to sweep into the Commons.')); return; }
         if (amt > balance) {
             Alert.alert(t('Not enough surplus'), project
-                ? t('This project only holds {amount} 🫘.', { amount: formatHundredths(balance) })
-                : t('This enterprise only holds {amount} 🫘.', { amount: formatHundredths(balance) }));
+                ? t('This project only holds {amount}.', { amount: beansAmount(balance) })
+                : t('This enterprise only holds {amount}.', { amount: beansAmount(balance) }));
             return;
         }
         if (sweepHold.held) return;
@@ -412,7 +412,7 @@ export default function TreasuryManageScreen() {
         const readBefore = sweepHold.seenNow();
         const pressedAt = Date.now();
         const swept = () => {
-            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} 🫘 moved from {name} into the shared Commons pool.', { amount: formatHundredths(amt), name }));
+            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} moved from {name} into the Commons.', { amount: beansAmount(amt), name }));
             setSweepAmount('');
             load();
         };
@@ -586,7 +586,7 @@ export default function TreasuryManageScreen() {
         if (!treasuryKey || cancelling) return;
         Alert.alert(
             t('Cancel & Refund'),
-            twoParagraphs(t('Cancel Initiative & Refund Backers?'), t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.')),
+            twoParagraphs(t('Cancel Initiative & Refund Backers?'), t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s Beans did, and everyone else\'s still goes back to them.')),
             [
                 { text: t('Keep Initiative'), style: 'cancel' },
                 {
@@ -658,7 +658,7 @@ export default function TreasuryManageScreen() {
     /** What a release that went through says: a free deal paid nobody, so it says that it was free. */
     const sayReleased = (d: { amount_c?: number }) => {
         if (d.amount_c === 0) Alert.alert(t('Done'), t(DEAL_WORDS.free));
-        else Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+        else Alert.alert(t('Payment Released ✅'), t('The Beans have been paid to the member.'));
     };
 
     const handleCompleteDeal = (d: any) => {
@@ -677,8 +677,8 @@ export default function TreasuryManageScreen() {
             free ? t(DEAL_WORDS.markDone) : t('Release Payment?'),
             free ? t(DEAL_WORDS.markDoneAsk) : d.peer_callsign
                 // The deal's amount_c, whole hundredths (routes/treasury.ts activeDeals).
-                ? t('Are you sure you want to release {amount} 🫘 to {name}? This cannot be undone.', { amount: formatHundredths(d.amount_c), name: d.peer_callsign })
-                : t('Are you sure you want to release {amount} 🫘 to the member? This cannot be undone.', { amount: formatHundredths(d.amount_c) }),
+                ? t('Are you sure you want to release {amount} to {name}? This cannot be undone.', { amount: beansAmount(d.amount_c), name: d.peer_callsign })
+                : t('Are you sure you want to release {amount} to the member? This cannot be undone.', { amount: beansAmount(d.amount_c) }),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
@@ -795,7 +795,7 @@ export default function TreasuryManageScreen() {
                                         <Text style={styles.requestCallsign} numberOfLines={2}>{req.callsign || req.applicantCallsign || req.memberCallsign || t('Member')}</Text>
                                         <Text style={styles.requestBacking} numberOfLines={1}>
                                             {/* Whole hundredths (the node keeps the key pledgedBacking: a listed deviation of M1). */}
-                                            {t('Backing pledge: {amount} 🫘', { amount: formatHundredths(req.pledgedBacking) })}
+                                            {t('Backing pledge: {amount}', { amount: beansAmount(req.pledgedBacking) })}
                                         </Text>
                                         {applicantBackingText(req.canBackPledge) ? (
                                             <Text style={[styles.requestStanding, req.canBackPledge === false && styles.requestStandingShort]}>
@@ -1032,7 +1032,7 @@ export default function TreasuryManageScreen() {
                                             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text.heading }}>{b.post_title}</Text>
                                             <Text style={{ fontSize: 12, color: colors.text.secondary, marginTop: 2 }}>
                                                 <Sentence
-                                                    text={t('Bid by {name} · {amount} 🫘', { amount: formatHundredths(b.amount_c) })}
+                                                    text={t('Bid by {name} · {amount}', { amount: beansAmount(b.amount_c) })}
                                                     parts={{ name: <Text style={{ fontWeight: '700', color: colors.text.body }}>{b.peer_callsign || t('Member')}</Text> }}
                                                 />
                                             </Text>
@@ -1046,7 +1046,7 @@ export default function TreasuryManageScreen() {
                                                     {actionState?.id === b.id && actionState?.type === 'approve' ? (
                                                         <ActivityIndicator size="small" color={colors.text.inverse} />
                                                     ) : (
-                                                        <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Approve Bid ({amount} 🫘)', { amount: formatHundredths(b.amount_c) })}</Text>
+                                                        <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Approve Bid ({amount})', { amount: beansAmount(b.amount_c) })}</Text>
                                                     )}
                                                 </Pressable>
                                                 <Pressable
@@ -1076,8 +1076,8 @@ export default function TreasuryManageScreen() {
                                             <Text style={{ fontSize: 12, color: colors.text.secondary, marginTop: 2 }}>
                                                 <Sentence
                                                     text={d.action_required === 'fulfill'
-                                                        ? t('Customer: {name} · {amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })
-                                                        : t('Worker: {name} · {amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
+                                                        ? t('Customer: {name} · {amount} held in trust', { amount: beansAmount(d.amount_c) })
+                                                        : t('Worker: {name} · {amount} held in trust', { amount: beansAmount(d.amount_c) })}
                                                     parts={{ name: <Text style={{ fontWeight: '700', color: colors.text.body }}>{d.peer_callsign || t('Member')}</Text> }}
                                                 />
                                             </Text>
@@ -1102,7 +1102,7 @@ export default function TreasuryManageScreen() {
                                                         {actionState?.id === d.id && actionState?.type === 'complete' ? (
                                                             <ActivityIndicator size="small" color={colors.text.inverse} />
                                                         ) : (
-                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}</Text>
+                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount})', { amount: beansAmount(d.amount_c) })}</Text>
                                                         )}
                                                     </Pressable>
                                                 )}
@@ -1114,8 +1114,8 @@ export default function TreasuryManageScreen() {
 
                             <Text style={styles.opHint}>
                                 {project
-                                    ? t("Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.")
-                                    : t("Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.")}
+                                    ? t("Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.")
+                                    : t("Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.")}
                             </Text>
 
                             {cancelBlock}

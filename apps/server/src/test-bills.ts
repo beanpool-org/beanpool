@@ -213,7 +213,7 @@ async function main(): Promise<void> {
         && rows1[0].auth_signer === kim.pk && rows1[0].memo === 'Bill · Power, October' && billRow(b1.id).ledger_tx_id === rows1[0].id,
         `one ledger row: Kim to Rob, 60, its fee, signed by Kim, "Bill · Power, October", named on the bill (${rows1.length})`);
     assert(dealRows() === before.deals, 'no deal row: a bill is no deal, and builds no credit');
-    assert(notices(rob.pk, 'bill_paid').some((n) => n.body === "Kim paid your bill: Power, October · 60 Beans (59.10 after the community's 1.5%)."),
+    assert(notices(rob.pk, 'bill_paid').some((n) => n.body === "Kim paid your bill: Power, October · 60 Beans (59.10 after the 1.5% market fee)."),
         'Rob is told, with what he received');
     assert(acts() === actsBefore + 1, `one payment to Rob counted against Kim's money limits (${actsBefore} → ${acts()})`);
     assert((await toPay(kim)).length === 0, 'a paid bill leaves Kim\'s To pay');

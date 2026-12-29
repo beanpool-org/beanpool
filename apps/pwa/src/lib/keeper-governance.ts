@@ -78,13 +78,13 @@ export function keeperChangeTitle(c: KeeperChangeLite, w: KeeperWords = ENTERPRI
     // Never "backing N" for a part: the rest, from a known grant, still backs the enterprise, unnamed.
     if (backing > 0 && c.namedBackingOnly) {
         return project
-            ? tn(n, 'Adding {name} as a collaborator, with {n} bean of named backing', 'Adding {name} as a collaborator, with {n} beans of named backing', shown)
-            : tn(n, 'Adding {name} as a keeper, with {n} bean of named backing', 'Adding {name} as a keeper, with {n} beans of named backing', shown);
+            ? tn(n, 'Adding {name} as a collaborator, with {n} Bean of named backing', 'Adding {name} as a collaborator, with {n} Beans of named backing', shown)
+            : tn(n, 'Adding {name} as a keeper, with {n} Bean of named backing', 'Adding {name} as a keeper, with {n} Beans of named backing', shown);
     }
     if (backing > 0) {
         return project
-            ? tn(n, 'Adding {name} as a collaborator, backing {n} bean', 'Adding {name} as a collaborator, backing {n} beans', shown)
-            : tn(n, 'Adding {name} as a keeper, backing {n} bean', 'Adding {name} as a keeper, backing {n} beans', shown);
+            ? tn(n, 'Adding {name} as a collaborator, backing {n} Bean', 'Adding {name} as a collaborator, backing {n} Beans', shown)
+            : tn(n, 'Adding {name} as a keeper, backing {n} Bean', 'Adding {name} as a keeper, backing {n} Beans', shown);
     }
     return project ? t('Adding {name} as a collaborator', { name }) : t('Adding {name} as a keeper', { name });
 }

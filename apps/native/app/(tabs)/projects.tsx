@@ -534,7 +534,7 @@ export default function ProjectsScreen() {
                             <PageTitle title={t(heading.title)} inset={0} testID="page-title-commons" right={showsBeans ? (
                                 <Pressable
                                     accessibilityRole="button"
-                                    accessibilityLabel={t('About the Commons Pool')}
+                                    accessibilityLabel={t('About the Commons')}
                                     onPress={() => setShowCommonsInfo(true)}
                                     hitSlop={10}
                                     style={styles.infoBtn}
@@ -563,7 +563,7 @@ export default function ProjectsScreen() {
                         {showsBeans && (
                         <View style={styles.statCardRow}>
                             <View style={styles.statCard}>
-                                <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Commons Pool'))}</Text>
+                                <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('The Commons'))}</Text>
                                 <View style={styles.statCardValueRow}>
                                     {poolKnown
                                         ? <CurrencyDisplay amount={formatHundredths(balanceState.commons_c)} amount_c={balanceState.commons_c} small style={styles.statCardAmount} />

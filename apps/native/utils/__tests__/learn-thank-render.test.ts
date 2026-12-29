@@ -156,7 +156,7 @@ describe('the table: who is offered "🫘 Thank {name}", and what it opens (§2.
         const button = q('knowledge-thank');
         expect(button !== null, `${reader}: Thank shown`).toBe(offered);
         if (offered) {
-            expect(button!.textContent).toBe('🫘 Thank Ada');
+            expect(button!.textContent).toBe('Thank Ada');
             await act(async () => { button!.click(); });
             await settle();
             // The Ledger tab, with nothing in the route: the writer's key and the note are handed over in memory, taken once.
@@ -216,7 +216,7 @@ for (const dark of [false, true]) describe(`${dark ? 'dark' : 'light'}, Android 
     it('Android 13 draws 🫘: the words as written; no bar under the page: its own 48 dp', async () => {
         Object.assign(h, { platform: { os: 'android', api: 33 }, insets: { top: 0, bottom: 0, left: 0, right: 0 } });
         await showPage(page(), true);
-        expect(q('knowledge-thank')!.textContent).toBe('🫘 Thank Ada');
+        expect(q('knowledge-thank')!.textContent).toBe('Thank Ada');
         const content = Array.from(host.querySelectorAll('[data-content-style]')).map((e) => JSON.parse(e.getAttribute('data-content-style')!)).find((st) => 'paddingBottom' in st);
         expect(content?.paddingBottom).toBe(48);
     });

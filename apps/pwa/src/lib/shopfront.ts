@@ -271,7 +271,7 @@ export function categorySinceLine(category: ShopCategory | null, since: string |
 /** The money in one line (round 3 §0 row 9): its balance and its credit line. */
 export function moneyLine(balance_c: number, creditLine_c: number): string {
     // Whole hundredths each (the detail's balance_c and creditLine_c), written as every figure is.
-    return t('{balance} 🫘 · credit line {credit} 🫘', { balance: formatHundredths(balance_c), credit: formatHundredths(creditLine_c) });
+    return t('{balance} · credit line {credit}', { balance: beansAmount(balance_c), credit: beansAmount(creditLine_c) });
 }
 
 /** Whether an enterprise's detail is from a node with the shopfront (E2: it says `about` and `since`). */

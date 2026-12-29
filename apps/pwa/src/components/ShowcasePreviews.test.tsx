@@ -103,7 +103,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             // No send form, no member picker: the member's own Send never opens here.
             expect(screen.queryByPlaceholderText('Amount in Beans')).toBeNull();
             expect(screen.queryByText('Select recipient...')).toBeNull();
-            // The explainers stay live: the Commons pool opens its modal with the sample's pool.
+            // The explainers stay live: the Commons opens its modal with the sample's pool.
             fireEvent.click(screen.getByRole('button', { name: /The Commons/ }));
 
             fireEvent.click(screen.getByTestId('local-community-strip-start'));
@@ -320,7 +320,7 @@ describe('the Ledger in preview is the member\'s real screen, drawn from Example
         expect(builders).toHaveTextContent(`${S.reviews} reviews`);
     });
 
-    it('Wallet: the credit line, the Commons pool, and the six recent rows with who each was with and when', () => {
+    it('Wallet: the credit line, the Commons, and the six recent rows with who each was with and when', () => {
         render(<LedgerPage identity={MEMBER} preview />);
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         const wallet = screen.getByTestId('ledger-wallet');

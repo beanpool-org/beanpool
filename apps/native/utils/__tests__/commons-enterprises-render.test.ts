@@ -254,11 +254,11 @@ describe("the Commons tab's enterprises (#2200)", () => {
     it("the propose form: paying off a debt offers both, and the Decision proposed is about the one picked", async () => {
         await renderIn();
         await openProposeForm();
-        await click(button('Commons Pool', 'en', form()!), 'Commons Pool');
+        await click(button('The Commons', 'en', form()!), 'The Commons');
         await click(button("Pay off a project's or enterprise's debt", 'en', form()!), 'Pay off a debt');
         expect(picker([EGGS.name, BAKERY.name])).toEqual([EGGS.name, BAKERY.name]);
         await click(button(EGGS.name, 'en', form()!), EGGS.name);
-        await type(byPlaceholder('e.g. Grant 200 beans to the Tool Library'), 'Clear the flock\'s debt');
+        await type(byPlaceholder('e.g. Grant 200 Beans to the Tool Library'), 'Clear the flock\'s debt');
         await type(byPlaceholder('Explain why this decision is needed, what will be done, and who is responsible.'), 'A hard winter');
         await click(byLabel('Submit Community Decision'), 'Submit');
         expect(node.createDecision).toHaveBeenCalledTimes(1);
@@ -286,10 +286,10 @@ describe("the Commons tab's enterprises (#2200)", () => {
         expect(host.textContent).toContain('No enterprises yet');
         expect(host.textContent).toContain('Start an enterprise');
         await openProposeForm();
-        await click(button('Commons Pool', 'en', form()!), 'Commons Pool');
+        await click(button('The Commons', 'en', form()!), 'The Commons');
         await click(button("Pay off a project's or enterprise's debt", 'en', form()!), 'Pay off a debt');
         expect(picker([EGGS.name, BAKERY.name])).toEqual([]);
-        await type(byPlaceholder('e.g. Grant 200 beans to the Tool Library'), 'Clear a debt');
+        await type(byPlaceholder('e.g. Grant 200 Beans to the Tool Library'), 'Clear a debt');
         await type(byPlaceholder('Explain why this decision is needed, what will be done, and who is responsible.'), 'A hard winter');
         await click(byLabel('Submit Community Decision'), 'Submit');
         expect(alerts.said).toContain('Please pick the project or enterprise, or enter its public key.');

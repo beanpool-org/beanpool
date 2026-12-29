@@ -189,7 +189,8 @@ describe('the Beans sign on a phone whose font lacks it', () => {
     });
 
     it("is written in the reader's language, and a member's own text is never touched", () => {
-        setLanguage('de', catalogsFor('de'));
+        // No catalog holds a sentence with the sign any more (the money words say Beans): two of a test's own stand in.
+        setLanguage('de', [{ 'Balance {amount} 🫘': 'Saldo {amount} 🫘', "{name} · {amount} 🫘\u0004a keeper's backing": '{name} · {amount} 🫘' }, ...catalogsFor('de')]);
         expect(t('Balance {amount} 🫘', { amount: 40 })).toBe('Saldo 40 Bohnen');
         expect(t('{name} · {amount} 🫘', { name: 'Ada 🫘', amount: 3 }, "a keeper's backing")).toBe('Ada 🫘 · 3 Bohnen');
         expect(beansAfterFigure(300)).toBe('3 Bohnen');
@@ -234,8 +235,9 @@ describe('the Beans sign on a phone whose font lacks it', () => {
                     } else if (ts.isBinaryExpression(at) && at.right === n && at.operatorToken.kind === ts.SyntaxKind.PlusToken) {
                         before = at.left.getText();
                     } else if (ts.isJsxExpression(at) && ts.isJsxElement(at.parent)) {
-                        const previous = at.parent.children[at.parent.children.indexOf(at) - 1];
-                        before = previous?.getText() ?? '';
+                        // The white space between two lines is a child of its own: the sign stands before it.
+                        const siblings = at.parent.children.filter((c) => !(ts.isJsxText(c) && c.containsOnlyTriviaWhiteSpaces));
+                        before = siblings[siblings.indexOf(at) - 1]?.getText() ?? '';
                     }
                     if (SIGNED.test(before)) found.push(`${path.relative(NATIVE, file)}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1}`);
                 }

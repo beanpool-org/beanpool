@@ -19,6 +19,7 @@
 import { t, tn } from './words.js';
 import { feeOf, formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { BUSY_CODE, busyWords } from './busy-answer.js';
+import { marketFeeRate } from './money-words.js';
 import { standingChangeId } from './standing-deal.js';
 import { blockCountLine } from './member-report.js';
 import { offerLadder } from './credit-standing.js';
@@ -114,7 +115,7 @@ export const billLines = {
     amountLabel: () => t('How many Beans?'),
     aboutLabel: () => t('About (optional)'),
     theyChoose: (name: string) => t('{name} chooses whether to pay. Nothing is taken by itself.', { name }),
-    youReceive: (amount_c: Hundredths) => t('You receive {net} of {n} Beans: 1.5% goes to the community.', { net: n2(billNetOf(amount_c)), n: n2(amount_c) }),
+    youReceive: (amount_c: Hundredths) => tn(amount_c / 100, 'You receive {net} of {n} Bean: {rate} goes to the Commons.', 'You receive {net} of {n} Beans: {rate} goes to the Commons.', { net: n2(billNetOf(amount_c)), n: n2(amount_c), rate: marketFeeRate() }),
     sendButton: () => t('Send bill'),
     // The sender's list (§4.2): one line per bill, by where it is. "Not paid" for a declined one too.
     sentNotPaid: (name: string, whatFor: string, amount_c: Hundredths, sentOn: string) =>
@@ -168,7 +169,7 @@ export const billLines = {
     /** The ledger row's memo, both sides (the apps add "to" or "from" the other as every Ledger row does). */
     memo: (whatFor: string) => t('Bill · {whatFor}', { whatFor }),
     paidToSender: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t("{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).", { name, whatFor, n: n2(amount_c), net: n2(billNetOf(amount_c)) }),
+        tn(amount_c / 100, '{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).', '{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).', { name, whatFor, n: n2(amount_c), net: n2(billNetOf(amount_c)), rate: marketFeeRate() }),
 
     // Limits and refusals (§4.1, §4.4). The per-person limit counts declined bills too, so it never gives a decline away.
     limitSent: (n: number, when: string) => tn(n, "You've sent {n} bill today. More from {time}.", "You've sent {n} bills today. More from {time}.", { time: when }),

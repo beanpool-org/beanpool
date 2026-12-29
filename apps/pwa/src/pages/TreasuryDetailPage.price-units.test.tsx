@@ -249,7 +249,7 @@ describe("a keeper releasing an enterprise's deal on the web: asked in the deal'
         await openManage();
         await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /Release Payment/ })); });
         expect(prompt).not.toHaveBeenCalled();
-        expect(confirms).toEqual(['Release payment of 18.75 🫘 for "Duck eggs"? This action cannot be reversed.']);
+        expect(confirms).toEqual(['Release payment of 18.75 Beans for "Duck eggs"? This action cannot be reversed.']);
         await waitFor(() => expect(complete).toHaveBeenCalledWith(ENT, 'd-fixed', undefined));
     });
 });

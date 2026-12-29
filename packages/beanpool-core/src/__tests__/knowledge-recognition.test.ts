@@ -44,13 +44,13 @@ describe('Thank', () => {
     });
 
     it('the button and the note, word for word, in the reader\'s language', () => {
-        expect(t(KNOWLEDGE_THANK.button, { name: 'Ada' })).toBe('🫘 Thank Ada');
+        expect(t(KNOWLEDGE_THANK.button, { name: 'Ada' })).toBe('Thank Ada');
         expect(knowledgeThankNote('How recycling works at the tip')).toBe('Thanks for "How recycling works at the tip"');
         expect(knowledgeThankNote('Tip', wordsFor('en'))).toBe('Thanks for "Tip"');
         // Through the words layer: a pseudo-language draws both, so neither is bare English in an app.
         setLanguage('xx' as never);
         try {
-            expect(t(KNOWLEDGE_THANK.button, { name: 'Ada' })).toBe(pseudoLocalise('🫘 Thank {name}').replace('{name}', 'Ada'));
+            expect(t(KNOWLEDGE_THANK.button, { name: 'Ada' })).toBe(pseudoLocalise('Thank {name}').replace('{name}', 'Ada'));
         } finally {
             setLanguage('en');
         }

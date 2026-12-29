@@ -148,7 +148,7 @@ vi.mock('../node-post', () => ({ signedGet: () => new Promise(() => {}), signedP
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
-import { GROUP_CLOSED_NOTE, PLACE_CIRCLE_WORDS, pseudoLocalise, setLanguage, type ScopedDecisionCard, type ScopedDecisionList, type UiLang } from '@beanpool/core';
+import { beansAmount, GROUP_CLOSED_NOTE, PLACE_CIRCLE_WORDS, pseudoLocalise, setLanguage, type ScopedDecisionCard, type ScopedDecisionList, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import TreasuryDetailScreen from '../../app/treasury-detail';
@@ -362,7 +362,7 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         expect(host.textContent).toContain('see you at the stall');
         expect(host.textContent).toContain('Pay Mia for the oven door');
         // A keeper change in the member's language, and the removed stand-in in the console's discussion.
-        expect(host.textContent).toContain(xx('Adding {name} as a keeper, backing {n} beans').replace('{name}', 'Zoe').replace('{n}', '10'));
+        expect(host.textContent).toContain(xx('Adding {name} as a keeper, backing {n} Beans').replace('{name}', 'Zoe').replace('{n}', '10'));
         expect(host.textContent).toContain(xx('removed by a keeper'));
         expect(host.querySelector('[data-testid="manage-face"]')?.textContent).toContain(xx('Its shopfront'));
         expect(host.querySelector('[data-testid="manage-featured"]')).not.toBeNull();
@@ -379,7 +379,7 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         await click(byLabel(xx('Start Wind-Up')), 'Start Wind-Up');
         expect(host.textContent).toContain(xx('Start Enterprise Wind-Up'));
         // The deficit as every figure below zero is written: whole hundredths, two places, the true minus (formatHundredths).
-        expect(host.textContent).toContain(xx('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.').replace('{amount}', '−12.50'));
+        expect(host.textContent).toContain(xx('Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.').replace('{amount}', beansAmount(-1250)));
         expect(bypassing(), 'wind-up').toEqual([]);
 
         await click(byLabel(xx('Step down as a keeper')), 'Step down');
@@ -394,7 +394,7 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
 
     it('releasing an hourly deal opens the hours box (the console); the report box (the page)', async () => {
         await renderIn('xx', consoleScreen());
-        await click(buttonWith(xx('Release Payment ({amount} 🫘)').replace('{amount}', '30')), 'Release Payment');
+        await click(buttonWith(xx('Release Payment ({amount})').replace('{amount}', beansAmount(3000))), 'Release Payment');
         expect(host.textContent).toContain(xx('Confirm Hours Worked'));
         expect(bypassing(), 'hours').toEqual([]);
         await click(buttonWith(xx('Cancel')), 'Cancel');
@@ -521,17 +521,17 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         await renderIn('en');
         await openMoney();
         expect(bracketed()).toBe(0);
-        expect(host.textContent).toContain('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit (−12.50 🫘).');
+        expect(host.textContent).toContain('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit (−12.50 Beans).');
         expect(host.textContent).toContain('Show 3 more (3 older)');
-        expect(host.textContent).toContain('120 🫘 raised');
+        expect(host.textContent).toContain('120 Beans raised');
         expect(host.textContent).toContain('removed by a keeper');
 
         await again('en', consoleScreen());
         expect(bracketed()).toBe(0);
         expect(host.textContent).toContain('PENDING KEEPER REQUESTS (2)');
-        expect(host.textContent).toContain('Adding Zoe as a keeper, backing 10 beans');
-        expect(host.textContent).toContain('Bid by Ivo · 30 🫘');
-        expect(host.textContent).toContain('Worker: Member · 30 🫘 held in trust');
+        expect(host.textContent).toContain('Adding Zoe as a keeper, backing 10 Beans');
+        expect(host.textContent).toContain('Bid by Ivo · 30 Beans');
+        expect(host.textContent).toContain('Worker: Member · 30 Beans held in trust');
         expect(host.textContent).toContain('Votes among this enterprise\'s keepers. More than half must vote.');
         expect(byLabel('Vote Yes on Pay Mia for the oven door')).not.toBeNull();
         expect(host.textContent).toContain('removed by a keeper');
@@ -852,7 +852,7 @@ describe('the enterprise page and groups at 320 dp with 1.3× text, in the pseud
 
     it('the bid row wraps its two buttons; the deal and cancel buttons\' words wrap inside them (the console)', async () => {
         await renderIn('xx', consoleScreen());
-        const approve = buttonWith(xx('Approve Bid ({amount} 🫘)').replace('{amount}', '30'))!;
+        const approve = buttonWith(xx('Approve Bid ({amount})').replace('{amount}', beansAmount(3000)))!;
         expect(approve.parentElement!.getAttribute('data-wrap')).toBe('wrap');
         for (const words of ['Fulfill Deal · Awaiting Customer Release', 'Cancel Initiative & Refund Backers']) {
             const label = spanWith(xx(words));
@@ -942,7 +942,7 @@ describe('the enterprise page follows a language picked in Settings', () => {
         const answers = community({ treasuryComplete: { ok: true } });
         net.answer = (name, args) => { if (name === 'treasuryComplete') paid.push(args); return answers(name, args); };
         await renderIn('fr', consoleScreen());
-        await click(buttonWith(inFr('Release Payment ({amount} 🫘)').replace('{amount}', '30')), 'Release Payment');
+        await click(buttonWith(inFr('Release Payment ({amount})').replace('{amount}', beansAmount(3000))), 'Release Payment');
         const hours = host.querySelector('[data-modal] input') as HTMLInputElement | null;
         // The translator's words around the number, and the number in the language's way (formatNumber, #2202).
         expect(fr['e.g. {amount}']).toBe('ex. {amount}');

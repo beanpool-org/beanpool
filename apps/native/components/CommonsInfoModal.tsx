@@ -5,7 +5,7 @@ import { InfoModal, InfoModalTab } from './InfoModal';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { palette } from '../constants/colors';
 import { useStyles, useTheme } from '../app/ThemeContext';
-import { formatHundredths, formatNumber, t, tn } from '@beanpool/core';
+import { marketFeeRate, formatHundredths, formatNumber, t, tn } from '@beanpool/core';
 import { Sentence } from './Sentence';
 
 const BRACKETS = [
@@ -34,12 +34,12 @@ interface Props {
 export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }: Props) {
     const { colors } = useTheme();
     const flowSteps = [
-        { icon: <MaterialCommunityIcons name="handshake" size={24} color={colors.brand.primary} />, label: t('My Trade'), desc: t('Credits transacted through community exchange') },
-        { icon: <MaterialCommunityIcons name="percent" size={24} color={colors.brand.primary} />, label: t('Transaction Fee'), desc: t('Flat 1.5% fee on completed marketplace trades (direct member transfers are free)') },
+        { icon: <MaterialCommunityIcons name="handshake" size={24} color={colors.brand.primary} />, label: t('My Trade'), desc: t('Beans transacted through community exchange') },
+        { icon: <MaterialCommunityIcons name="percent" size={24} color={colors.brand.primary} />, label: t('Market fee'), desc: t('Flat {rate} market fee on completed marketplace trades (direct member transfers are free)', { rate: marketFeeRate() }) },
         { icon: <MaterialCommunityIcons name="leaf" size={24} color={colors.brand.primary} />, label: t('Circulation Fee'), desc: t('Progressive monthly contribution from positive balances') },
-        { icon: <MaterialCommunityIcons name="bank" size={24} color={palette.amber300} />, label: t('Commons Pool'), desc: t('Community fund growing from all community and circulation fee contributions') },
+        { icon: <MaterialCommunityIcons name="bank" size={24} color={palette.amber300} />, label: t('The Commons'), desc: t('Community fund growing from all community and circulation fee contributions') },
         { icon: <MaterialCommunityIcons name="vote" size={24} color={palette.blue500} />, label: t('Decisions & Polls'), desc: t('Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)') },
-        { icon: <MaterialCommunityIcons name="rocket-launch" size={24} color={colors.accent.primary} />, label: t('Enterprises & Grants'), desc: t('Passed initiatives funded automatically from the Commons Pool') },
+        { icon: <MaterialCommunityIcons name="rocket-launch" size={24} color={colors.accent.primary} />, label: t('Enterprises & Grants'), desc: t('Passed initiatives funded automatically from the Commons') },
     ];
 
     const styles = useStyles(({ colors }) => StyleSheet.create({
@@ -313,7 +313,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                             <MaterialCommunityIcons name="shield-alert" size={20} color={colors.feedback.danger.fg} style={styles.solvencyIcon} />
                             <Text style={styles.solvencyText}>
                                 <Sentence
-                                    text={t('{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.')}
+                                    text={t('{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.')}
                                     parts={{ label: <Text style={styles.boldWhiteText}>{t('Bad Debt Payouts:')}</Text> }}
                                 />
                             </Text>
@@ -322,7 +322,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                             <MaterialCommunityIcons name="shield-check" size={20} color={colors.brand.primary} style={styles.solvencyIcon} />
                             <Text style={styles.solvencyText}>
                                 <Sentence
-                                    text={t('{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.')}
+                                    text={t('{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.')}
                                     parts={{ label: <Text style={styles.boldWhiteText}>{t('Surplus Reclaims:')}</Text> }}
                                 />
                             </Text>
@@ -338,7 +338,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                 <View style={styles.tabContent}>
                     <Text style={styles.descriptionText}>
                         <Sentence
-                            text={t("Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.")}
+                            text={t("Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.")}
                             parts={{ contribution: <Text style={styles.boldWhiteText}>{t('progressive monthly contribution')}</Text> }}
                         />
                     </Text>
@@ -403,16 +403,16 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                             <View key={n} style={styles.qvRow2}>
                                 <Text style={styles.qvRowVotes}>{tn(n, '{n} vote', '{n} votes')}</Text>
                                 {/* "1 credit" for one, "credits" for more; a language with more forms has them. */}
-                                <Text style={styles.qvRowCost}>{tn(n * n, '{n} credit', '{n} credits')}</Text>
+                                <Text style={styles.qvRowCost}>{tn(n * n, '{n} voice credit', '{n} voice credits')}</Text>
                             </View>
                         ))}
                     </View>
 
                     <View style={styles.creditsInfoSection}>
-                        <Text style={styles.creditsInfoLabel}>{t('HOW CREDITS ARE EARNED')}</Text>
+                        <Text style={styles.creditsInfoLabel}>{t('HOW VOICE CREDITS ARE EARNED')}</Text>
                         <Text style={styles.descriptionText}>
                             <Sentence
-                                text={t('Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.')}
+                                text={t('Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.')}
                                 parts={{ trades: <Text style={styles.boldWhiteText}>{t('completed trades')}</Text> }}
                             />
                         </Text>
@@ -425,7 +425,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                         <Text style={styles.processText}>{t('2. Voting opens at once and runs for 7 days; members who joined before it opened can vote')}</Text>
                         <Text style={styles.processText}>{t('3. Ballots are secret — everyone sees the totals and their own vote')}</Text>
                         <Text style={styles.processText}>{t('4. Votes on community money cost voice credits; other Decisions are one member, one vote')}</Text>
-                        <Text style={styles.processText}>{t('5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.')}</Text>
+                        <Text style={styles.processText}>{t('5. At close, passed Decisions execute automatically — your community\'s server transfers the approved Beans to the enterprise account.')}</Text>
                     </View>
                 </View>
             )

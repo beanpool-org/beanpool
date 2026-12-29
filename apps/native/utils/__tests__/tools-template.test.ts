@@ -752,6 +752,14 @@ describe('the route around a tool', () => {
         for (const f of files) expect(fs.readFileSync(path.join(tools, f), 'utf8'), f).not.toMatch(/<KeyboardProvider\b/);
     });
 
+    it("a row's state line takes two lines, not one: a longer language's words show whole on a small phone", async () => {
+        await writeToolDoc(ME.publicKey, KIT, KIT_FIXTURES.docs.full, NOW);
+        await drawTool('fixture-kit', {}, 'en');
+        const states = Array.from(byTestId('kit-section')!.querySelectorAll('[data-lines]')).filter((e) => e.textContent === 'On the shelf');
+        expect(states.length).toBeGreaterThan(0);
+        for (const e of states) expect(e.getAttribute('data-lines')).toBe('2');
+    });
+
     it('the Tools screen opens Your shop (slice S4′), above the shelves, in xx at 320 dp × 1.3', async () => {
         setLanguage('xx');
         OTHERS = [];

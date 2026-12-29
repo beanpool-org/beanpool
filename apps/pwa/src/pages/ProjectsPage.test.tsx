@@ -983,7 +983,8 @@ describe('Commons → Tools (the Tool shed on the web, T1.3)', () => {
         // Longer in other languages: up to two lines on a small phone, never cut to one.
         const state = within(row).getByText('Things you can do on your own');
         expect(state).toHaveClass('line-clamp-2', 'break-words');
-        expect(state).not.toHaveClass('truncate', 'block');
+        expect(state).not.toHaveClass('truncate');
+        expect(state).not.toHaveClass('block'); // it would switch the clamp off
         fireEvent.click(row);
         expect(onNavigate).toHaveBeenCalledWith('tools');
     });

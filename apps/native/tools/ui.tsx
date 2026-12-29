@@ -1,7 +1,7 @@
 /**
  * The layout primitives every tool's screens are drawn with (scratch/tools/DESIGN-tool-template-fable.md §1.5, slice
  * T0.2): a tool imports these and React Native's nothing else (the eslint fence), so every tool keeps the app's rules
- * without restating them: one column, each target at least 48 dp, every state line one line (`numberOfLines`), chips
+ * without restating them: one column, each target at least 48 dp, every state line two at most (`numberOfLines`), chips
  * that wrap and never shrink, nothing that scrolls sideways, colours from the central tokens only (light and dark), text
  * at the app's cap (MAX_FONT_SCALE 1.2, tested at 1.3) and 320 dp the floor. Built on Home's card parts (HomeParts).
  *
@@ -58,8 +58,8 @@ export function ToolSection({ title, children, testID }: { title?: string; child
 }
 
 /**
- * One row: an optional emoji (or a photo the host keeps, as a small square in its place), a one-line title, a one-line
- * state under it, and a chevron when it opens something. The whole row is one target with its whole text for the screen
+ * One row: an optional emoji (or a photo the host keeps, as a small square in its place), a one-line title, a state of up
+ * to two under it, and a chevron when it opens something. The whole row is one target with its whole text for the screen
  * reader.
  */
 export function ToolRow({ icon, image, title, wrap, state, onPress, a11y, testID }: {

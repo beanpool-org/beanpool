@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "{admin}، یک مدیر، {name} را متوقف کرد.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}، یک مالک، {name} را در {date} متوقف کرد.",
   "{admin}, an owner, paused {name}.": "{admin}، یک مالک، {name} را متوقف کرد.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} لوبیا",
-    "other": "{amount} لوبیا"
-  },
   "{amount} · completed": "{amount} · تکمیل شد",
   "{amount} · room to spend {room}": "{amount} · سقف خرج کردن {room}",
   "{amount} · spending paused": "{amount} · هزینه متوقف",

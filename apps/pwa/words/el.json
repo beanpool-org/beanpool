@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "Ο/Η {admin}, διαχειριστής, έθεσε σε παύση το μέλος {name}.",
   "{admin}, an owner, paused {name} on {date}.": "Ο/Η {admin}, ιδιοκτήτης, έθεσε σε παύση το μέλος {name} στις {date}.",
   "{admin}, an owner, paused {name}.": "Ο/Η {admin}, ιδιοκτήτης, έθεσε σε παύση το μέλος {name}.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} φασόλι",
-    "other": "{amount} φασόλια"
-  },
   "{amount} · completed": "{amount} · ολοκληρώθηκε",
   "{amount} · room to spend {room}": "{amount} · περιθώριο δαπάνης {room}",
   "{amount} · spending paused": "{amount} · οι δαπάνες σε παύση",

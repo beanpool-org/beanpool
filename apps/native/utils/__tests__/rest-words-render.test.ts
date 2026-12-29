@@ -159,7 +159,7 @@ import { OneWayBackCard, ONE_WAY_BACK_LINES } from '../../components/OneWayBackC
 import { GLOBAL_NODE_URL } from '../global-node-url';
 import { SavedNodePicker } from '../../components/SavedNodePicker';
 import { SyncStatus } from '../../components/SyncStatus';
-import { beansWords, linkLeftWords, paidWords, payConfirmWords, repaymentBannerWords, repaymentLineWords, REPAYMENT_LINES } from '../../components/repayment-lines';
+import { linkLeftWords, paidWords, payConfirmWords, repaymentBannerWords, repaymentLineWords, REPAYMENT_LINES } from '../../components/repayment-lines';
 import { DEBT_UNREACHABLE, PAY_REFUSED_UNSAID, PAY_UNANSWERED_RETRY, REPAYMENT_COPY, debtBeans } from '../names-debts';
 import { ONE_WAY_BACK_TEXT } from '../one-way-back';
 import { lightColors } from '../../constants/colors';
@@ -458,9 +458,9 @@ describe('Pay the Commons and the repayment card in the pseudo-locale', () => {
         expect(host.textContent).toContain(xx(REPAYMENT_COPY.badAmount));
         await type(byLabel(xx('How many Beans')), '12.50');
         await click(buttonReading(xx(REPAYMENT_LINES.payTitle)), 'Pay the Commons');
-        expect(alerts.said).toEqual([xx(REPAYMENT_LINES.payTitle), xx('Pay {amount} to the Commons? This can’t be undone.').replace('{amount}', xx('{amount} Beans').replace('{amount}', '12.50')), xx('Cancel'), xx('Pay')]);
+        expect(alerts.said).toEqual([xx(REPAYMENT_LINES.payTitle), xx('Pay {amount} to the Commons? This can’t be undone.').replace('{amount}', xx('{n} Beans').replace('{n}', '12.50')), xx('Cancel'), xx('Pay')]);
         await pressAlert(xx('Pay'));
-        expect(host.textContent).toContain(xx('Paid {amount} to the Commons.').replace('{amount}', xx('{amount} Beans').replace('{amount}', '12.50')));
+        expect(host.textContent).toContain(xx('Paid {amount} to the Commons.').replace('{amount}', xx('{n} Beans').replace('{n}', '12.50')));
         await click(buttonReading(xx('Share the reference')), 'Share');
         expect(shared.messages).toEqual([xx('My payment to the Commons: {ref}').replace('{ref}', 'tx-42')]);
         expect(bypassing(host, ['tx-42'], alerts.said)).toEqual([]);
@@ -495,7 +495,7 @@ describe('Pay the Commons and the repayment card in the pseudo-locale', () => {
         debt.repayment = { amount_c: 20000, repaid_c: 5000, left_c: 15000, debtId: 'a'.repeat(32) };
         await renderIn('xx', createElement(RepaymentCard));
         expect(host.textContent).toContain(repaymentBannerWords({ amount_c: 20000, left_c: 15000 }));
-        expect(host.textContent).toContain(xx('{amount} Beans').replace('{amount}', '150'));
+        expect(host.textContent).toContain(xx('{n} Beans').replace('{n}', '150'));
         expect(host.textContent).toMatch(/^\[/);
         // Credit bar R3: the notice holds one real button, Pay back now.
         expect(buttonReading(xx(REPAYMENT_LINES.payBackNow))).not.toBeNull();
@@ -517,8 +517,8 @@ describe('Pay the Commons and the repayment card in the pseudo-locale', () => {
 
     it("the sentences are names-debts.ts's, word for word in English, for every variant", () => {
         // Whole hundredths of a Bean (core debtBeans): 0.50, 1, 12, 12.50, 300 and 1,234.56 Beans, and one hundredth.
-        for (const n of [50, 100, 1200, 1250, 30000, 123456, 1]) expect(beansWords(n), String(n)).toBe(debtBeans(n));
-        expect([1, 4925, 50000].map(beansWords)).toEqual(['0.01 Beans', '49.25 Beans', '500 Beans']);
+        for (const n of [50, 100, 1200, 1250, 30000, 123456, 1]) expect(beansAmount(n), String(n)).toBe(debtBeans(n));
+        expect([1, 4925, 50000].map((n) => beansAmount(n))).toEqual(['0.01 Beans', '49.25 Beans', '500 Beans']);
         const r = { amount_c: 20000, repaid_c: 0, left_c: 20000, debtId: 'x' };
         expect(repaymentBannerWords(r)).toBe(REPAYMENT_COPY.banner(r));
         expect(linkLeftWords(30000)).toBe(REPAYMENT_COPY.linkLeft(30000));

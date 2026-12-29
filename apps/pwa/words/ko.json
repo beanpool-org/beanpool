@@ -3444,7 +3444,7 @@
   "Pay the Commons": "공유 공간에 지급",
   "Pay the Commons from the Beans you hold: never more than you hold. If you’re paying back a debt, enter the pay-back code an admin gave you (working one off, yours is filled in): what you pay comes off the debt at once, and when nothing is left it is settled. Your server refuses a payment above what is left.": "보유하고 있는 콩으로 공유 공간에 지급하세요. 보유 잔액보다 많이 지급할 수는 없어요. 부채를 변제하는 중이라면 관리자가 발급해 준 변제 코드를 입력하세요(변제 중인 경우 자동 입력됨). 지급한 금액은 부채에서 즉시 차감되며, 남은 금액이 없으면 변제가 완료돼요. 남은 금액을 초과하는 지급은 서버에서 거부돼요.",
   "Pay {amount} to the Commons for your debt? It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.": "부채 상환을 위해 {amount}를 공유 공간에 지급할까요? 부채에서 즉시 차감돼요. 현재 남은 부채가 이보다 적으면 서버에서 거부하고 남은 금액을 안내하며, 아무것도 지급되지 않아요. 이는 되돌릴 수 없어요.",
-  "Pay {amount} to the Commons for your debt? {shared} was what was left when the admin shared this. It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.": "부채 상환을 위해 {amount}를 공유 공간에 지급할까요? 관리자가 공유했을 당시 잔액은 {shared}이었어요. 부채에서 즉시 차감돼요. 현재 남은 부채가 이보다 적으면 서버에서 거부하고 남은 금액을 안내하며, 아무것도 지급되지 않아요. 이는 되돌릴 수 없어요.",
+  "Pay {amount} to the Commons for your debt? {shared} was what was left when the admin shared this. It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.": "부채 상환을 위해 {amount}를 공유 공간에 지급할까요? 관리자가 공유했을 당시 잔액은 {shared}였어요. 부채에서 즉시 차감돼요. 현재 남은 부채가 이보다 적으면 서버에서 거부하고 남은 금액을 안내하며, 아무것도 지급되지 않아요. 이는 되돌릴 수 없어요.",
   "Pay {amount} to the Commons? This can’t be undone.": "{amount}를 공유 공간에 지급할까요? 이는 되돌릴 수 없어요.",
   "Pay {amount} to the Commons? This won’t come off your debt: it has no pay-back code. To pay your debt, pay with your code (Pay the Commons fills it in), or ask an admin to count this payment toward it afterwards. Until an admin counts it, your debt is still being worked off: the next time you receive Beans, what is left on it is taken from what you hold above 0. This can’t be undone.": "{amount}를 공유 공간에 지급할까요? 변제 코드가 없으므로 부채에서 차감되지 않아요. 부채를 갚으려면 코드를 입력하여 지급하거나(공유 공간에 지급 메뉴에서 자동 입력됨), 지급 후 관리자에게 부채 상환으로 처리해 달라고 요청하세요. 관리자가 처리하기 전까지는 부채 변제가 계속 진행되어 다음번에 콩을 받을 때 0을 초과하는 보유액에서 차감돼요. 이는 되돌릴 수 없어요.",
   "Peer {id}": "피어 {id}",
@@ -3776,9 +3776,6 @@
   "{admin}, an admin, paused {name}.": "관리자 {admin}님이 {name}님을 일시 중지했어요.",
   "{admin}, an owner, paused {name} on {date}.": "소유자 {admin}님이 {date}에 {name}님을 일시 중지했어요.",
   "{admin}, an owner, paused {name}.": "소유자 {admin}님이 {name}님을 일시 중지했어요.",
-  "{amount} Bean|{amount} Beans": {
-    "other": "{amount} 콩"
-  },
   "{amount} · completed": "{amount} · 완료됨",
   "{amount} · room to spend {room}": "{amount} · 쓸 수 있는 여유 한도 {room}",
   "{amount} · spending paused": "{amount} · 지출 일시 중지",

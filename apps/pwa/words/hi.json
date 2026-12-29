@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "एडमिन {admin} ने {name} को पॉज़ किया।",
   "{admin}, an owner, paused {name} on {date}.": "मालिक {admin} ने {date} को {name} को पॉज़ किया।",
   "{admin}, an owner, paused {name}.": "मालिक {admin} ने {name} को पॉज़ किया।",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} फलियाँ",
-    "other": "{amount} फलियाँ"
-  },
   "{amount} · completed": "{amount} · पूरा हुआ",
   "{amount} · room to spend {room}": "{amount} · खर्च करने की गुंजाइश {room}",
   "{amount} · spending paused": "{amount} · खर्च रुका हुआ है",

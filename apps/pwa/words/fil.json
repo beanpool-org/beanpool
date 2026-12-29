@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "Ni-pause ni {admin}, isang admin, si {name}.",
   "{admin}, an owner, paused {name} on {date}.": "Ni-pause ni {admin}, isang may-ari, si {name} noong {date}.",
   "{admin}, an owner, paused {name}.": "Ni-pause ni {admin}, isang may-ari, si {name}.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} Munggo",
-    "other": "{amount} Munggo"
-  },
   "{amount} · completed": "{amount} · tapos na",
   "{amount} · room to spend {room}": "{amount} · kakayahang gumastos {room}",
   "{amount} · spending paused": "{amount} · naka-pause ang paggastos",

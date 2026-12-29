@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "{admin}, administrateur, a mis {name} en pause.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, propriétaire, a mis {name} en pause le {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, propriétaire, a mis {name} en pause.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} haricot",
-    "other": "{amount} haricots"
-  },
   "{amount} · completed": "{amount} · terminé",
   "{amount} · room to spend {room}": "{amount} · marge pour dépenser {room}",
   "{amount} · spending paused": "{amount} · dépenses en pause",

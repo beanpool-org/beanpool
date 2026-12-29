@@ -3776,9 +3776,6 @@
   "{admin}, an admin, paused {name}.": "管理员 {admin} 暂停了 {name}。",
   "{admin}, an owner, paused {name} on {date}.": "所有者 {admin} 在 {date} 暂停了 {name}。",
   "{admin}, an owner, paused {name}.": "所有者 {admin} 暂停了 {name}。",
-  "{amount} Bean|{amount} Beans": {
-    "other": "{amount} 颗豆子"
-  },
   "{amount} · completed": "{amount} · 已完成",
   "{amount} · room to spend {room}": "{amount} · 可透支额度 {room}",
   "{amount} · spending paused": "{amount} · 已暂停支出",

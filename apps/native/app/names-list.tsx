@@ -57,7 +57,7 @@ import {
     DEBT_COPY, fetchNamesDebts, workOffDebt, settleDebt, debtsOfEntry, openDebtOf, debtLine, openDebtForName, leftOf, type NamesDebt,
 } from '../utils/names-debts';
 import { keyLineWords } from '../components/key-lines';
-import { beans, forgiveDebtDecisionWords, formatHundredths, formatNumber, inviteOutLine, inviteRevokeAsk, inviteRevokeWords, ownerMakesAdminVoucherWords, ruleStartsLine, t, tn, waitingLineSentences, type WaitingLines } from '@beanpool/core';
+import { beans, beansAmount, forgiveDebtDecisionWords, formatHundredths, formatNumber, inviteOutLine, inviteRevokeAsk, inviteRevokeWords, ownerMakesAdminVoucherWords, ruleStartsLine, t, tn, waitingLineSentences, type WaitingLines } from '@beanpool/core';
 import { signedRequestWords } from '../components/signed-request-lines';
 
 /**
@@ -67,14 +67,6 @@ import { signedRequestWords } from '../components/signed-request-lines';
  */
 function say(text: string): string {
     return text.split('\n\n').map(keyLineWords).join('\n\n');
-}
-
-/**
- * names-debts.ts debtBeans() in the member's language: "1 Bean", "12 Beans", "12.50 Beans", from whole hundredths of a Bean
- * (formatHundredths; the singular for one, as debtBeans() writes it). Anything but whole hundredths reads "—".
- */
-function beansWords(c: number): string {
-    return tn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
 }
 
 export { ErrorBoundary };
@@ -538,8 +530,8 @@ export default function NamesListScreen() {
             setNotice(done.value.status === 'awaiting_second'
                 ? t('@{member} is confirmed by you to work off the debt, and waits for a second admin.', { member: member.callsign })
                 : entry.text?.name
-                    ? t('@{member} is confirmed against {name} and is working off {amount}.', { member: member.callsign, name: entry.text.name, amount: beansWords(leftOf(debt)) })
-                    : t('@{member} is confirmed against the entry and is working off {amount}.', { member: member.callsign, amount: beansWords(leftOf(debt)) }));
+                    ? t('@{member} is confirmed against {name} and is working off {amount}.', { member: member.callsign, name: entry.text.name, amount: beansAmount(leftOf(debt)) })
+                    : t('@{member} is confirmed against the entry and is working off {amount}.', { member: member.callsign, amount: beansAmount(leftOf(debt)) }));
             setMode({ kind: 'list' });
         }, false);
     };
@@ -830,8 +822,8 @@ export default function NamesListScreen() {
                         ? t('Which member is {name}? Confirm only someone you know is them.', { name: mode.entry.text.name })
                         : t('Which member is this person? Confirm only someone you know is them.')}
                 </Text>
-                {mode.workOff ? <Text style={styles.hint}>{t('They work off {amount}: a known floor of 0, and every Bean they receive above 0 goes to the Commons until it is cleared.', { amount: beansWords(leftOf(mode.workOff)) })}</Text> : null}
-                {givesLimit !== null ? <Text style={styles.hint}>{t('Once confirmed, their limit grows by up to {amount}: your community’s known floor, while they keep an offer listed.', { amount: beansWords(givesLimit) })}</Text> : null}
+                {mode.workOff ? <Text style={styles.hint}>{t('They work off {amount}: a known floor of 0, and every Bean they receive above 0 goes to the Commons until it is cleared.', { amount: beansAmount(leftOf(mode.workOff)) })}</Text> : null}
+                {givesLimit !== null ? <Text style={styles.hint}>{t('Once confirmed, their limit grows by up to {amount}: your community’s known floor, while they keep an offer listed.', { amount: beansAmount(givesLimit) })}</Text> : null}
                 <TextInput
                     style={styles.search} value={memberQuery} onChangeText={setMemberQuery} placeholder={t('Find a member')}
                     placeholderTextColor={colors.text.muted} autoCorrect={false} accessibilityLabel={t('Find a member by name')}

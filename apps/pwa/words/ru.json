@@ -4142,12 +4142,6 @@
   "{admin}, an admin, paused {name}.": "{admin}, администратор, приостановил {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, владелец, приостановил {name} {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, владелец, приостановил {name}.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} боб",
-    "few": "{amount} боба",
-    "many": "{amount} бобов",
-    "other": "{amount} боба"
-  },
   "{amount} · completed": "{amount} · завершено",
   "{amount} · room to spend {room}": "{amount} · лимит на расходы {room}",
   "{amount} · spending paused": "{amount} · расходы приостановлены",

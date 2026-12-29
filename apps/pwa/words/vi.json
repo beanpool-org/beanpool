@@ -3776,9 +3776,6 @@
   "{admin}, an admin, paused {name}.": "{admin}, một quản trị viên, đã tạm dừng {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, một chủ sở hữu, đã tạm dừng {name} vào {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, một chủ sở hữu, đã tạm dừng {name}.",
-  "{amount} Bean|{amount} Beans": {
-    "other": "{amount} Đậu"
-  },
   "{amount} · completed": "{amount} · đã hoàn thành",
   "{amount} · room to spend {room}": "{amount} · hạn mức chi tiêu {room}",
   "{amount} · spending paused": "{amount} · chi tiêu đang tạm dừng",

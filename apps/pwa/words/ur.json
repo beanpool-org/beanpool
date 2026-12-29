@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "{admin}، ایک ایڈمن، نے {name} کو روک دیا۔",
   "{admin}, an owner, paused {name} on {date}.": "{admin}، ایک مالک، نے {date} کو {name} کو روک دیا۔",
   "{admin}, an owner, paused {name}.": "{admin}، ایک مالک، نے {name} کو روک دیا۔",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} پھلی",
-    "other": "{amount} پھلیاں"
-  },
   "{amount} · completed": "{amount} · مکمل",
   "{amount} · room to spend {room}": "{amount} · خرچ کرنے کی گنجائش: {room}",
   "{amount} · spending paused": "{amount} · خرچ روکا گیا",

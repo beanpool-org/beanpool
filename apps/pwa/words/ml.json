@@ -3898,10 +3898,6 @@
   "{admin}, an admin, paused {name}.": "അഡ്മിനായ {admin} {name} താൽക്കാലികമായി നിർത്തി.",
   "{admin}, an owner, paused {name} on {date}.": "{date}-ന് ഉടമയായ {admin} {name} താൽക്കാലികമായി നിർത്തി.",
   "{admin}, an owner, paused {name}.": "ഉടമയായ {admin} {name} താൽക്കാലികമായി നിർത്തി.",
-  "{amount} Bean|{amount} Beans": {
-    "one": "{amount} പയർ",
-    "other": "{amount} പയർ"
-  },
   "{amount} · completed": "{amount} · പൂർത്തിയായി",
   "{amount} · room to spend {room}": "{amount} · ചെലവഴിക്കാൻ ബാക്കി {room}",
   "{amount} · spending paused": "{amount} · ചെലവഴിക്കൽ താൽക്കാലികമായി നിർത്തിയത്",

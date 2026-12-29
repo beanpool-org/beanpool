@@ -3776,9 +3776,6 @@
   "{admin}, an admin, paused {name}.": "{admin}, seorang admin, menjeda {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, seorang pemilik, menjeda {name} pada {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, seorang pemilik, menjeda {name}.",
-  "{amount} Bean|{amount} Beans": {
-    "other": "{amount} Kacang"
-  },
   "{amount} · completed": "{amount} · selesai",
   "{amount} · room to spend {room}": "{amount} · sisa belanja {room}",
   "{amount} · spending paused": "{amount} · pengeluaran dijeda",

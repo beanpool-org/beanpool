@@ -6,18 +6,10 @@
  * and its three fixed refusals are worded again here, whole sentences per variant, from the same inputs. The file they
  * stand for is not touched; what paying does is unchanged. utils/__tests__/rest-words-render.test.ts holds every one to
  * the English names-debts.ts writes, for every variant. A community's own words are shown as given (slice S4).
+ * Every amount in a sentence is core's beansAmount: "12.50 Beans", "1 Bean", as names-debts.ts debtBeans writes it.
  */
-import { formatHundredths, t, tn, word, type WordKey } from '@beanpool/core';
+import { beansAmount, t, word, type WordKey } from '@beanpool/core';
 import type { PaidToCommons, Repayment } from '../utils/names-debts';
-
-/**
- * names-debts.ts debtBeans(c): "12 Beans", "12.50 Beans", "1 Bean", from whole hundredths of a Bean (formatHundredths), in
- * the member's numbers. Anything but whole hundredths reads "—", never a number.
- */
-export function beansWords(c: number): string {
-    // English says "1 Bean" for exactly one, as debtBeans writes it (sweep A9); a language with more forms has them, read from the Beans.
-    return tn(c / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(c) });
-}
 
 /** Words the screens show as they are: word() keys, t()'d where shown. */
 export const REPAYMENT_LINES = {
@@ -32,37 +24,37 @@ export const REPAYMENT_LINES = {
 /** REPAYMENT_COPY.banner: what is left, and why incoming Beans go to the Commons. */
 export function repaymentBannerWords(r: Pick<Repayment, 'left_c' | 'amount_c'>): string {
     return t('You’re working off a debt to the Commons: {left} left of {amount}. Every Bean you receive above 0 goes to the Commons until it is cleared. You can also pay some or all of it yourself: it comes off at once.',
-        { left: beansWords(r.left_c), amount: beansWords(r.amount_c) });
+        { left: beansAmount(r.left_c), amount: beansAmount(r.amount_c) });
 }
 
 /** REPAYMENT_COPY.linkLeft (`left` in whole hundredths, as every figure here). */
 export function linkLeftWords(left: number): string {
-    return t('What was left when the admin shared this: {left}.', { left: beansWords(left) });
+    return t('What was left when the admin shared this: {left}.', { left: beansAmount(left) });
 }
 
 /** REPAYMENT_COPY.payConfirm, one sentence per case. */
 export function payConfirmWords(amount: number, forDebt: boolean, shared: number | null = null, openDebt = false): string {
-    const values = { amount: beansWords(amount) };
+    const values = { amount: beansAmount(amount) };
     if (!forDebt) {
         return openDebt
             ? t('Pay {amount} to the Commons? This won’t come off your debt: it has no pay-back code. To pay your debt, pay with your code (Pay the Commons fills it in), or ask an admin to count this payment toward it afterwards. Until an admin counts it, your debt is still being worked off: the next time you receive Beans, what is left on it is taken from what you hold above 0. This can’t be undone.', values)
             : t('Pay {amount} to the Commons? This can’t be undone.', values);
     }
     return shared !== null
-        ? t('Pay {amount} to the Commons for your debt? {shared} was what was left when the admin shared this. It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.', { ...values, shared: beansWords(shared) })
+        ? t('Pay {amount} to the Commons for your debt? {shared} was what was left when the admin shared this. It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.', { ...values, shared: beansAmount(shared) })
         : t('Pay {amount} to the Commons for your debt? It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.', values);
 }
 
 /** REPAYMENT_COPY.paid: the node's answer for a debt (settled, or what is left), or the reference. */
 export function paidWords(amount: number, ref: string, forDebt: boolean, answer: Partial<PaidToCommons> = {}, openDebt = false): string {
-    const values = { amount: beansWords(amount), ref };
+    const values = { amount: beansAmount(amount), ref };
     if (!forDebt) {
         return openDebt
             ? t('Paid {amount} to the Commons. This did not come off your debt: it was paid without your pay-back code. To have it count, ask an admin to count it toward your debt with this reference: {ref}. Until an admin counts it, your debt is still being worked off: the next time you receive Beans, what is left on it is taken from what you hold above 0.', values)
             : t('Paid {amount} to the Commons.', values);
     }
     if (answer.settled) return t('Paid {amount} to the Commons. Your debt is paid off and settled.', values);
-    if (typeof answer.leftAfter_c === 'number') return t('Paid {amount} to the Commons. That came off your debt: {left} left.', { ...values, left: beansWords(answer.leftAfter_c) });
+    if (typeof answer.leftAfter_c === 'number') return t('Paid {amount} to the Commons. That came off your debt: {left} left.', { ...values, left: beansAmount(answer.leftAfter_c) });
     return t('Paid {amount} to the Commons. Reference: {ref}', values);
 }
 

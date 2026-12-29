@@ -64,7 +64,7 @@ import crypto from 'node:crypto';
 import {
     VOUCH_MAX, VOUCHES_PER_PERSON, VOUCHER_BUDGET_MAX, VOUCHER_BUDGET_DEFAULT, MEMBER_GIFT_DEFAULT, VOUCH_PRESETS,
     isVouchPreset, isOwnerVouchPreset, isBudgetLevel, isMemberGiftSetting, vouchPresetsFor, vouchMaxFor, personVouchMax, word, wordsFor, formatHundredths,
-    runningLow, nothingLeft, topUpTarget,
+    runningLow, nothingLeft, topUpTarget, beansAmount,
 } from '@beanpool/core';
 import { getMember, isVisitorKey } from '@beanpool/engine';
 import { db } from '../db/db.js';
@@ -137,7 +137,7 @@ export const VOUCHER_WORDS = {
 
 /** A figure (whole hundredths) in these English words. */
 const B = (c: number) => formatHundredths(c, 'en');
-const notEnough = (left: number, amount: number) => tr('You have {left} Beans of budget left, so you can’t vouch {amount}. Pick a smaller vouch, or ask an owner for more.', { left: B(left), amount: B(amount) });
+const notEnough = (left: number, amount: number) => tr('You have {left} of budget left, so you can’t vouch {amount}. Pick a smaller vouch, or ask an owner for more.', { left: beansAmount(left), amount: B(amount) });
 const alreadyVouched = (name: string) => tr('You’ve already vouched for @{name}.', { name });
 const threeVouches = (name: string) => tr('@{name} has three vouches.', { name });
 const belowZero = (name: string) => tr('@{name} is below zero: a credit-line gift or a Decision can help.', { name });
@@ -147,24 +147,24 @@ const belowZero = (name: string) => tr('@{name} is below zero: a credit-line gif
  */
 export const cantBeGivenCredit = (name: string) => tr('@{name} can’t be given part of a credit line right now.', { name });
 const noVouchYet = (name: string) => tr('You haven’t vouched for @{name} yet, so there is no vouch to raise.', { name });
-const raiseNotAbove = (name: string, total: number) => tr('You’ve vouched {total} Beans for @{name} already. Pick a higher total to raise it to.', { name, total: B(total) });
-const overPerson = (name: string, total: number, max: number) => tr('@{name} has {total} Beans of vouches already, and one person’s vouches come to {max} at most.', { name, total: B(total), max: B(max) });
+const raiseNotAbove = (name: string, total: number) => tr('You’ve vouched {total} for @{name} already. Pick a higher total to raise it to.', { name, total: beansAmount(total) });
+const overPerson = (name: string, total: number, max: number) => tr('@{name} has {total} of vouches already, and one person’s vouches come to {max} at most.', { name, total: beansAmount(total), max: B(max) });
 const alreadyVoucher = (name: string) => tr('@{name} is a voucher already.', { name });
 const notVoucher = (name: string) => tr('@{name} isn’t a voucher.', { name });
 const ownerVoucher = (name: string) => tr('@{name} vouches as an owner while they hold that role, with no limit, so there is no budget to stop or set.', { name });
 const ownerNoLimit = (name: string) => tr('@{name} is an owner: owners vouch with no limit, so there is no budget to set.', { name });
-const belowHeld = (name: string, held: number) => tr('@{name} has {held} Beans held on invites not used yet, so their budget can’t go below that.', { name, held: B(held) });
-const overCeiling = () => tr('A voucher has at most {max} Beans in hand, left and held together.', { max: B(VOUCHER_BUDGET_MAX) });
-const openDebt = (amount: number) => tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: B(amount) });
+const belowHeld = (name: string, held: number) => tr('@{name} has {held} held on invites not used yet, so their budget can’t go below that.', { name, held: beansAmount(held) });
+const overCeiling = () => tr('A voucher has at most {max} in hand, left and held together.', { max: beansAmount(VOUCHER_BUDGET_MAX) });
+const openDebt = (amount: number) => tr('The person on this entry left owing the Commons {amount}, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: beansAmount(amount) });
 const raisePaused = (name: string) => tr('@{name}’s account is paused, so their budget can’t be raised while it lasts. You can still lower it.', { name });
 const raiseFrozen = (name: string) => tr('@{name}’s credit line is frozen, so their budget can’t be raised until an admin unfreezes it. You can still lower it.', { name });
-const noticeMade = (level: number) => tr('You’re a voucher now: you have a budget of {level} Beans to vouch for people, up to {max} each.', { level: B(level), max: B(VOUCH_MAX) });
-const noticeRaised = (level: number, left: number) => tr('Your vouching budget was raised to {level} Beans. You have {left} of it left to vouch with.', { level: B(level), left: B(left) });
+const noticeMade = (level: number) => tr('You’re a voucher now: you have a budget of {level} to vouch for people, up to {max} each.', { level: beansAmount(level), max: B(VOUCH_MAX) });
+const noticeRaised = (level: number, left: number) => tr('Your vouching budget was raised to {level}. You have {left} of it left to vouch with.', { level: beansAmount(level), left: B(left) });
 /** A day as the refusal says it, "12 Nov" (UTC); the apps get the moment itself beside it and say it in their own language. */
 const dayOf = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const askedThisWeek = (asked: string, again: string) => tr('You asked on {asked}. You can ask again on {again}.', { asked: dayOf(asked), again: dayOf(again) });
 const askAsks = (name: string) => tr('@{name} asks for a bigger vouching budget.', { name });
-const askLeft = (left: number, level: number) => tr('They have {left} of {level} Beans left.', { left: B(left), level: B(level) });
+const askLeft = (left: number, level: number) => tr('They have {left} of {level} left.', { left: B(left), level: beansAmount(level) });
 const askBranch = (vouched: number, people: number, below: number, writtenOff: number, pct: number, inside: number) => trn(people,
     'Vouched {vouched} to {n} person: {below} below zero, written off {writtenOff} ({pct}%), {inside} trading only inside their own circle.',
     'Vouched {vouched} to {n} people: {below} below zero, written off {writtenOff} ({pct}%), {inside} trading only inside their own circle.',
@@ -172,7 +172,7 @@ const askBranch = (vouched: number, people: number, below: number, writtenOff: n
 const askVoucherAge = (days: number) => trn(days, 'A voucher for {n} day.', 'A voucher for {n} days.');
 const askConfirmedAge = (days: number) => trn(days, 'Confirmed for {n} day.', 'Confirmed for {n} days.');
 const askNotConfirmed = () => tr('Not confirmed on the names list.');
-const noticeLowered = (level: number, left: number) => tr('Your vouching budget was lowered to {level} Beans. You have {left} of it left to vouch with.', { level: B(level), left: B(left) });
+const noticeLowered = (level: number, left: number) => tr('Your vouching budget was lowered to {level}. You have {left} of it left to vouch with.', { level: beansAmount(level), left: B(left) });
 
 const now = () => new Date().toISOString();
 const newId = () => crypto.randomBytes(16).toString('hex');

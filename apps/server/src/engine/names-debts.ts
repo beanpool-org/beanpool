@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { getMember, isVisitorKey } from '@beanpool/engine';
 import { db, deletePlainRows } from '../db/db.js';
 import { assertPlainTablesWritable } from '../config/node-role.js';
-import { formatHundredths, word, wordsFor } from '@beanpool/core';
+import { word, wordsFor, beansAmount } from '@beanpool/core';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr } = wordsFor('en');
@@ -95,7 +95,7 @@ export function assertPayableDebt(debtId: unknown, beans: number): { id: string;
     const row = debtRow(debtId);
     requireOpen(row);
     const left = row.amount_c - row.repaid_c;
-    if (beans > left) throw new DebtError(409, 'more_than_left', tr('Only {left} Beans are left on that debt. Pay {left} Beans to settle it.', { left: formatHundredths(left, 'en') }));
+    if (beans > left) throw new DebtError(409, 'more_than_left', tr('That debt has only {left} left on it. Pay {left} to settle it.', { left: beansAmount(left) }));
     return { id: row.id, left };
 }
 
@@ -114,7 +114,7 @@ export function countDebtPayment(debtId: string, txId: string, payer: string, am
         const row = debtRecord(debtId);
         if (row && row.status !== 'open') throw new DebtError(409, 'not_open', `That debt is ${row.status} already.`);
         const left = row ? row.amount_c - row.repaid_c : 0;
-        throw new DebtError(409, 'more_than_left', tr('Only {left} Beans are left on that debt. Pay {left} Beans to settle it.', { left: formatHundredths(left, 'en') }));
+        throw new DebtError(409, 'more_than_left', tr('That debt has only {left} left on it. Pay {left} to settle it.', { left: beansAmount(left) }));
     }
     db.prepare(`UPDATE names_debts SET status = 'settled', settled_how = 'pay_back', settled_by = ?, settled_at = ?, settle_ref = ?, hardship_held_c = 0
                 WHERE id = ? AND status = 'open' AND repaid_c >= amount_c`).run(settledBy, nowIso(), txId, debtId);

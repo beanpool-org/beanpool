@@ -14,7 +14,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { formatHundredths, t, tn, inviteFromNamesListWords, INVITE_ADDS_WORDS } from '@beanpool/core';
+import { formatHundredths, t, tn, inviteFromNamesListWords, INVITE_ADDS_WORDS, beansAmount } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import type { BeanPoolIdentity } from '../utils/identity';
 import {
@@ -383,7 +383,7 @@ export function InviteNamesBoxes({ names, busy, onInviteExisting }: { names: Inv
                         </Pressable>
                     </View>
                     <Text style={styles.hint} maxFontSizeMultiplier={1.3}>
-                        {t('They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.', { amount: formatHundredths(names.level) })}
+                        {t('They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.', { amount: beansAmount(names.level) })}
                     </Text>
                 </View>
             ) : null}

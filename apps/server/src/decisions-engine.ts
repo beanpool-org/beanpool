@@ -46,7 +46,7 @@ import { debtRecord, forgiveDebt } from './engine/names-debts.js';
 import crypto from 'node:crypto';
 import * as engine from '@beanpool/engine';
 import type { Member } from '@beanpool/engine';
-import { DECISION_DESCRIPTION_LIMIT, DECISION_TITLE_LIMIT, GROUP_KIND_CIRCLE, fitsTextLimit, formatHundredths, isHundredths, isSyntheticAccount, personAccountSql, replaceLoneSurrogates, textTooLongMessage, word, wordsFor } from '@beanpool/core';
+import { DECISION_DESCRIPTION_LIMIT, DECISION_TITLE_LIMIT, GROUP_KIND_CIRCLE, fitsTextLimit, formatHundredths, isHundredths, isSyntheticAccount, personAccountSql, replaceLoneSurrogates, textTooLongMessage, word, wordsFor, beansAmount } from '@beanpool/core';
 import { isNameableAccount } from './engine/member-key.js';
 import { standingParts } from './engine/auto-moderation.js';
 import { BURST } from './engine/burst-cleanup.js';
@@ -1211,10 +1211,10 @@ export const GRANT_CAP_UNKNOWN = word("Grants can't be proposed until the Common
 export function grantCapRefusal(cap: CommonsGrantCap): string {
     // A cap that isn't a finite number has no figure to quote ("Infinity Beans"); say what is wrong instead.
     if (!Number.isFinite(cap.capCents)) return GRANT_CAP_UNKNOWN;
-    const figures = { held: beansText(cap.heldCents), inflow: beansText(cap.inflowCents), days: GRANT_CAP_WINDOW_DAYS, most: beansText(Math.max(0, cap.capCents)) };
+    const figures = { held: beansAmount(Math.abs(cap.heldCents)), inflow: beansAmount(Math.abs(cap.inflowCents)), days: GRANT_CAP_WINDOW_DAYS, most: beansAmount(Math.max(0, cap.capCents)) };
     return cap.heldCents < 0
-        ? tr('This grant is bigger than the Commons could pay: it owes {held} Beans and took in {inflow} Beans over the last {days} days, so the most you can ask for now is {most} Beans.', figures)
-        : tr('This grant is bigger than the Commons could pay: it holds {held} Beans and took in {inflow} Beans over the last {days} days, so the most you can ask for now is {most} Beans.', figures);
+        ? tr('This grant is bigger than the Commons could pay: it owes {held} and took in {inflow} over the last {days} days, so the most you can ask for now is {most}.', figures)
+        : tr('This grant is bigger than the Commons could pay: it holds {held} and took in {inflow} over the last {days} days, so the most you can ask for now is {most}.', figures);
 }
 
 /**
@@ -4848,8 +4848,8 @@ export function createScopedDecision(opts: CreateScopedDecisionOptions, push: Sc
         const held = getBalance(opts.scopeId).balance_c;
         if (cents > held) throw new Error(`The enterprise holds ${beansText(Math.max(0, held))} Beans, so it can't pay ${beansText(cents)}.`);
         if (isEnterpriseKeeper(opts.scopeId, to) && cents > Math.max(0, Number(ent.earned_surplus_c) || 0)) {
-            throw new Error(tr('Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {surplus} Beans now.',
-                { surplus: beansText(Math.max(0, Number(ent.earned_surplus_c) || 0)) }));
+            throw new Error(tr('Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {surplus} now.',
+                { surplus: beansAmount(Math.max(0, Number(ent.earned_surplus_c) || 0)) }));
         }
         const memo = typeof opts.params?.memo === 'string' ? replaceLoneSurrogates(opts.params.memo).slice(0, 280) : '';
         // The recipient is the subject, so a re-key mid-vote moves it with every other subject (engine/key-move.ts).

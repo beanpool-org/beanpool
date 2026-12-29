@@ -19,7 +19,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { formatHundredths, isHundredths, raiseVouchFor, t, vouchFor, vouchMaxFor } from '@beanpool/core';
+import { formatHundredths, isHundredths, raiseVouchFor, t, vouchFor, vouchMaxFor, beansAmount } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
 import { VouchPresetChoice } from './VouchPresetChoice';
 import { RiskLine } from './CreditRisk';
@@ -141,8 +141,8 @@ export function GiveCreditSheet({ person: shown, sight, anchorUrl, identity, off
             // A failed read keeps the section on screen (rereadMyVouching never hands null over), says so, and tries once more quietly.
             void rereadMyVouching(anchorUrl, identity, (mv) => { setMine(mv); setBudgetUnread(false); }, undefined, () => setBudgetUnread(true));
             await afterGive(isRaise
-                ? t('Raised vouch for @{name} to {total} Beans.', { name: person.callsign, total: formatHundredths(res.total) })
-                : t('Vouched {amount} Beans for @{name}.', { name: person.callsign, amount: formatHundredths(preset) }));
+                ? t('Raised vouch for @{name} to {total}.', { name: person.callsign, total: beansAmount(res.total) })
+                : t('Vouched {amount} for @{name}.', { name: person.callsign, amount: beansAmount(preset) }));
         } else {
             setPreset(null);
             setRefusal({ message: res.message, code: res.code ?? null });
@@ -154,7 +154,7 @@ export function GiveCreditSheet({ person: shown, sight, anchorUrl, identity, off
         if (target === null || busy) return;
         setBusy(true); setRefusal(null); setDone(null);
         const res = await raiseKnownFloor(anchorUrl, identity, person.memberPubkey, target);
-        if (res.ok) await afterGive(t('Raised the known floor for @{name} to {amount} Beans.', { name: person.callsign, amount: formatHundredths(res.value.knownFloor_c) }));
+        if (res.ok) await afterGive(t('Raised the known floor for @{name} to {amount}.', { name: person.callsign, amount: beansAmount(res.value.knownFloor_c) }));
         else setRefusal({ message: res.offline ? t('Connect to your community to give credit.') : res.message, code: res.code });
         setBusy(false);
     };
@@ -198,7 +198,7 @@ export function GiveCreditSheet({ person: shown, sight, anchorUrl, identity, off
 
                         {canConfirm && (
                             <View style={styles.section} testID="give-confirm">
-                                {knownFloor ? <Text style={styles.grey} maxFontSizeMultiplier={1.3} testID="give-confirm-adds">{t('Adds the known floor: {amount} Beans', { amount: formatHundredths(knownFloor) })}</Text> : null}
+                                {knownFloor ? <Text style={styles.grey} maxFontSizeMultiplier={1.3} testID="give-confirm-adds">{t('Adds the known floor: {amount}', { amount: beansAmount(knownFloor) })}</Text> : null}
                                 <Pressable
                                     accessibilityRole="button"
                                     style={styles.secondary}

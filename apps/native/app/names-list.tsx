@@ -967,7 +967,7 @@ export default function NamesListScreen() {
                     {t('Make @{callsign} a voucher?', { callsign: mode.callsign })}
                 </Text>
                 <Text style={styles.hint}>
-                    {t('They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.', { amount: formatHundredths(makeVoucherAmount) })}
+                    {t('They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.', { amount: beansAmount(makeVoucherAmount) })}
                 </Text>
 
                 <Text style={styles.label}>{t('BUDGET AMOUNT')}</Text>
@@ -1018,7 +1018,7 @@ export default function NamesListScreen() {
                         const done = await makeNamesVoucher(anchor, identity, mode.entry.id, makeVoucherAmount);
                         finish();
                         if (!done.ok) { setError(done.message); return; }
-                        setNotice(t('Made @{callsign} a voucher with a budget of {amount} Beans.', { callsign: mode.callsign, amount: formatHundredths(makeVoucherAmount) }));
+                        setNotice(t('Made @{callsign} a voucher with a budget of {amount}.', { callsign: mode.callsign, amount: beansAmount(makeVoucherAmount) }));
                         setMode({ kind: 'list' });
                         void load();
                     }, 'primary')}

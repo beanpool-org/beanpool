@@ -64,9 +64,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getMember, isVisitorKey, confirmationDialOn, knownFloor } from '@beanpool/engine';
-import { formatHundredths,
+import {
     isNamesEntryCiphertext, isNamesEntryId, NAMES_LIMITS, isNamesCommunityId, readNamesGeneration, readNamesShare, namesStatementId,
-    readNamesCopy, NAMES_COPY_MAX_BYTES, word, wordsFor, INVITE_LIFE_MS,
+    readNamesCopy, NAMES_COPY_MAX_BYTES, word, wordsFor, INVITE_LIFE_MS, beansAmount,
 } from '@beanpool/core';
 import { db, deletePlainRows } from '../db/db.js';
 import { getNodeRole, assertPlainTablesWritable } from '../config/node-role.js';
@@ -489,7 +489,7 @@ export function confirmMember(actor: string, body: { memberPubkey?: unknown; ent
     // A second chance is an admin's decision once the debt is addressed (design §4.2): paid back, worked off or forgiven.
     const debt = openDebtOfEntry(entry.id);
     if (debt && debt.id !== workOff?.debtId) {
-        throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: formatHundredths(debt.amount_c, 'en') }), { debtId: debt.id });
+        throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount}, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: beansAmount(debt.amount_c) }), { debtId: debt.id });
     }
     if (liveConfirmationOfEntry(entry.id)) throw new NamesListError(409, 'entry_taken', word('A member is confirmed against this entry already. One person, one entry.'));
     if (db.prepare('SELECT 1 FROM confirmations WHERE member_pubkey = ? AND revoked_at IS NULL').get(member)) {
@@ -537,7 +537,7 @@ export function assertMayBindInvite(actor: string, entryId: unknown, replace: un
     if (liveConfirmationOfEntry(entry.id)) throw new NamesListError(409, 'entry_taken', word('A member is confirmed against this entry already. One person, one entry.'));
     // The second-chance rule binds an invite too (design §4.2): no confirming against an entry whose debt is still open.
     const debt = openDebtOfEntry(entry.id);
-    if (debt) throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: formatHundredths(debt.amount_c, 'en') }), { debtId: debt.id });
+    if (debt) throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount}, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: beansAmount(debt.amount_c) }), { debtId: debt.id });
     assertNoInviteOut(actor, entry.id, replace === true);
     return entry.id;
 }

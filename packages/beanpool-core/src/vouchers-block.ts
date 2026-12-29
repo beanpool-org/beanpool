@@ -19,6 +19,7 @@
  */
 import { t, tn, formatCount } from './words.js';
 import { formatHundredths, isHundredths } from './hundredths.js';
+import { beansAmount } from './money-words.js';
 
 /** A promised voucher budget on an invite not used yet (GET /api/names/vouchers `waiting`); `level` and `vouchAmount` in hundredths. */
 export interface WaitingVoucherRow {
@@ -91,14 +92,14 @@ export function voucherCandidateWords(callsign: string, name?: string | null): s
 }
 
 /** The stepper's line: "Budget: 1,000 Beans" (`amount` in hundredths, as every budget is). */
-export const makeVoucherBudgetWords = (amount: number): string => t('Budget: {amount} Beans', { amount: formatHundredths(amount) });
+export const makeVoucherBudgetWords = (amount: number): string => t('Budget: {amount}', { amount: beansAmount(amount) });
 
 /** The button: "Make @dee a voucher". */
 export const makeVoucherButtonWords = (who: string): string => t('Make {who} a voucher', { who });
 
 /** After it is done: "@dee is a voucher now, with a budget of 1,000 Beans." (`amount` in hundredths). */
 export const madeVoucherWords = (who: string, amount: number): string =>
-    t('{who} is a voucher now, with a budget of {amount} Beans.', { who, amount: formatHundredths(amount) });
+    t('{who} is a voucher now, with a budget of {amount}.', { who, amount: beansAmount(amount) });
 
 /** The numbers a voucher's card puts first (engine/vouchers.ts voucherSummary): the figures in hundredths, the people and belowZero counts. */
 export interface VoucherHeadlineSource {

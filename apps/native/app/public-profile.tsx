@@ -15,7 +15,7 @@ import { useIdentity } from './IdentityContext';
 import { ReviewModal } from '../components/ReviewModal';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { clearWaitingArchetype, keepQuizResult, keepWaitingArchetype, onGuestVisit, removeWorkingStyle } from '../utils/working-style';
-import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, type QuizResult, type PublicCreatorChannel } from '@beanpool/core';
+import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, type QuizResult, type PublicCreatorChannel, beansAmount } from '@beanpool/core';
 import { ListingPrice } from '../components/ListingPrice';
 import { ListPhoto } from '../components/ListPhoto';
 import { getCanonicalProfile } from '../utils/canonical-profile';
@@ -1543,10 +1543,10 @@ export default function PublicProfileScreen() {
                                             {isRaise && (
                                                 <Text style={styles.vouchSub}>
                                                     {vouchName
-                                                        ? t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
-                                                            prior: formatHundredths(effectivePriorVouch),
+                                                        ? t('You already vouched {prior} for @{name}. You can raise it up to {max}.', {
+                                                            prior: beansAmount(effectivePriorVouch),
                                                             name: vouchName,
-                                                            max: formatHundredths(pairMax),
+                                                            max: beansAmount(pairMax),
                                                         })
                                                         : t('You vouched {amount}', { amount: formatHundredths(effectivePriorVouch) })}
                                                 </Text>
@@ -1599,8 +1599,8 @@ export default function PublicProfileScreen() {
                                                         setVouchSuccess(!vouchName
                                                             ? t('You vouched {amount}', { amount: formatHundredths(isRaise ? res.total : profileVouchPreset) })
                                                             : isRaise
-                                                                ? t('Raised vouch for @{name} to {total} Beans.', { name: vouchName, total: formatHundredths(res.total) })
-                                                                : t('Vouched {amount} Beans for @{name}.', { name: vouchName, amount: formatHundredths(profileVouchPreset) }));
+                                                                ? t('Raised vouch for @{name} to {total}.', { name: vouchName, total: beansAmount(res.total) })
+                                                                : t('Vouched {amount} for @{name}.', { name: vouchName, amount: beansAmount(profileVouchPreset) }));
                                                         setProfileVouchPreset(null);
                                                         setVouchesLanded((n) => n + 1);
                                                         // A failed re-read keeps the card, its figures and this banner.

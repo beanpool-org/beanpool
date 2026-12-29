@@ -7,7 +7,7 @@ import { t, tn } from './words.js';
 import { dealAmountFor, formatHundredths, isHundredths, quantityHundredths, shareOf } from './hundredths.js';
 import { amountRefusalWords, isAmbiguousAmount, type ParsedAmount } from './amount-input.js';
 import { standingLowerMoves, type StandingAsk, type StandingPeriodUnit, type StandingPhase } from './standing-deal.js';
-import { releasingLine } from './money-words.js';
+import { releasingLine, beansAmount } from './money-words.js';
 import { priceUnitTakesQuantity } from './price-units.js';
 
 export type DealRole = 'payer' | 'payee';
@@ -485,6 +485,6 @@ export function weightTakeUpLine(price_c: unknown, typed: ParsedAmount | null): 
     } catch {
         return null;
     }
-    return tn(typed.value, '{n} kilo at {price} Beans a kilo comes to {total} Beans.', '{n} kilos at {price} Beans a kilo comes to {total} Beans.',
-        { price: formatHundredths(price_c), total: formatHundredths(total) });
+    return tn(typed.value, '{n} kilo at {price} a kilo comes to {total}.', '{n} kilos at {price} a kilo comes to {total}.',
+        { price: beansAmount(price_c), total: beansAmount(total) });
 }

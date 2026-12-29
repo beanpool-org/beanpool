@@ -24,6 +24,7 @@ import { position, ALMOST_ALL_TENTHS, type CreditPosition } from './credit-sight
 import { OFFER_BANDS, earnedCreditFromValue } from './protocol.js';
 import { CIRCULATION_FREE_BEANS, monthlyCirculation } from './circulation.js';
 import { BRAND_COLOURS, brandCssVariableName, colourIn, type BrandSet, type Themed } from './brand-colours.js';
+import { beansAmount, signedBeans } from './money-words.js';
 
 const whole = (n: unknown): number => (typeof n === 'number' && Number.isFinite(n) ? Math.trunc(n) : 0);
 const atLeast0 = (n: unknown): number => Math.max(0, whole(n));
@@ -209,8 +210,8 @@ export interface CreditStandingCard {
 
 /** "You owe 50 Beans" / "You hold 120 Beans" / "You are at zero". */
 function headlineOf(s: CreditStanding): string {
-    if (s.owed_c > 0) return t('You owe {amount} Beans', { amount: B(s.owed_c) });
-    if (s.held_c > 0) return t('You hold {amount} Beans', { amount: B(s.held_c) });
+    if (s.owed_c > 0) return t('You owe {amount}', { amount: beansAmount(Math.abs(s.owed_c)) });
+    if (s.held_c > 0) return t('You hold {amount}', { amount: beansAmount(Math.abs(s.held_c)) });
     return t('You are at zero');
 }
 
@@ -287,7 +288,7 @@ function sentenceOf(s: CreditStanding, who?: CreditGiftNames): { sentence: strin
         case 'no_line':
             return {
                 sentence: s.held_c > 0
-                    ? t('You can spend the {held} Beans you hold.', { held: B(s.held_c) })
+                    ? t('You can spend the {held} you hold.', { held: beansAmount(Math.abs(s.held_c)) })
                     : t('No credit line yet, so there is nothing to spend and nothing to repay.'),
                 note: NO_LINE_NOTE(),
             };
@@ -337,12 +338,12 @@ function sentenceOf(s: CreditStanding, who?: CreditGiftNames): { sentence: strin
             // Asleep above 200: the note that names the action wins (director, 14 Nov): one Offer opens the line. The label
             // above the dot stays gold, and the +200 mark says where the fee starts.
             if (s.asleep) {
-                return { sentence: t('You can spend the {held} Beans you hold. You can’t spend below zero yet.', { held: B(s.held_c) }), note: asleepNote(s, who) };
+                return { sentence: t('You can spend the {held} you hold. You can’t spend below zero yet.', { held: beansAmount(Math.abs(s.held_c)) }), note: asleepNote(s, who) };
             }
             return {
                 sentence: s.closed_c > 0
-                    ? t('You can spend {spend}: your {held} Beans, then {open} of your {line} credit line.', { spend: B(s.canSpend_c), held: B(s.held_c), open: B(s.open_c), line })
-                    : t('You can spend {spend}: your {held} Beans, then your {line} credit line.', { spend: B(s.canSpend_c), held: B(s.held_c), line }),
+                    ? t('You can spend {spend}: your {held}, then {open} of your {line} credit line.', { spend: B(s.canSpend_c), held: beansAmount(Math.abs(s.held_c)), open: B(s.open_c), line })
+                    : t('You can spend {spend}: your {held}, then your {line} credit line.', { spend: B(s.canSpend_c), held: beansAmount(Math.abs(s.held_c)), line }),
                 note: fee ?? closedNote(s),
             };
         }
@@ -519,8 +520,7 @@ export function barPlace(balance_c: number, line_c: number): number {
 
 /** The label on the dot: "−50 Beans", "+120 Beans", "0 Beans" (a real minus, the figure to the hundredth). */
 function labelOf(balance_c: number): string {
-    const sign = balance_c > 0 ? '+' : balance_c < 0 ? MINUS_SIGN : '';
-    return t('{amount} Beans', { amount: `${sign}${B(balance_c)}` });
+    return signedBeans(balance_c);
 }
 
 /** The picture's numbers: the dot, its label, the stripes, the strip's blocks and the marks. */
@@ -555,7 +555,7 @@ export function creditBarPicture(a: CreditStandingAnswer): CreditBarPicture {
                 at: BAR_FEE_AT,
                 figure: `+${B(CIRCULATION_FREE_BEANS)}`,
                 words: t(CREDIT_STANDING_WORDS.feeStarts),
-                line: t('Hold more than {free} Beans and a small monthly fee starts on the part above.', { free: B(CIRCULATION_FREE_BEANS) }),
+                line: t('Hold more than {free} and a small monthly fee starts on the part above.', { free: beansAmount(Math.abs(CIRCULATION_FREE_BEANS)) }),
             },
         },
         noLine,

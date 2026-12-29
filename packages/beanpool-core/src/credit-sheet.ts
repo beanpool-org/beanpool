@@ -28,6 +28,7 @@ import {
     type CreditPartKind,
     type CreditStandingAnswer,
 } from './credit-standing.js';
+import { beansAmount } from './money-words.js';
 
 const B = (c: number) => formatHundredths(Math.abs(c));
 /** A figure in whole Beans, for "about": the rules' rough guide and the next step, cut down as the engine cuts (design §0.6). */
@@ -196,7 +197,7 @@ function earnPart(a: CreditStandingAnswer, e: CreditSheetEarning | undefined): C
     const at = (v: number) => earnedCreditFromValue(beans(v));
     const rows: CreditSheetRow[] = [
         { text: t('Every completed trade in the market counts, for the buyer and the seller alike. A gift of Beans counts for nothing.') },
-        { text: t('Trade with one person counts up to {cap} Beans. So trading with more people builds it faster.', { cap: B(PER_COUNTERPARTY_VOLUME_CAP) }) },
+        { text: t('Trade with one person counts up to {cap}. So trading with more people builds it faster.', { cap: beansAmount(Math.abs(PER_COUNTERPARTY_VOLUME_CAP)) }) },
         {
             text: t('The first {v1} Beans traded add about {e1}. {v2} traded make {e2}. {v3} make {e3}. It slows as it grows and can never pass {max}.', {
                 v1: formatCount(100), e1: about(at(100)), v2: formatCount(500), e2: about(at(500)), v3: formatCount(1000), e3: about(at(1000)),
@@ -214,9 +215,9 @@ function earnPart(a: CreditStandingAnswer, e: CreditSheetEarning | undefined): C
         rows.push({
             mark: 'progress',
             text: p.traded_c > 0
-                ? t('So far: {traded} Beans traded in the market, {earned} earned. Your next {hundred} Beans traded add about {next}.',
-                    { traded: B(p.traded_c), earned: B(earned), hundred: formatCount(100), next: about(p.nextHundred_c) })
-                : t('Nothing traded in the market yet. Your first {hundred} Beans traded add about {next}.', { hundred: formatCount(100), next: about(p.nextHundred_c) }),
+                ? t('So far: {traded} traded in the market, {earned} earned. Your next {hundred} traded add about {next}.',
+                    { traded: beansAmount(Math.abs(p.traded_c)), earned: B(earned), hundred: beansAmount(10000), next: about(p.nextHundred_c) })
+                : t('Nothing traded in the market yet. Your first {hundred} traded add about {next}.', { hundred: beansAmount(10000), next: about(p.nextHundred_c) }),
         });
     }
     return { id: 'earn', title: t(CREDIT_SHEET_WORDS.earn), rows };
@@ -233,8 +234,8 @@ function changePart(a: CreditStandingAnswer): CreditSheetPart {
             { text: t('Your community’s admins can freeze a credit line. If your line becomes smaller than what you owe, spending pauses until you sell or receive Beans. Nothing is taken from you.') },
             // Not while a freeze is on, on either part: the node refuses a vouch for that member (engine/vouchers.ts isFrozen).
             ...(a.creditFrozen || a.knownFrozen ? [] : [{
-                text: t('More people can vouch for you: up to {count}, {all} Beans in all ({owner} when an owner is one of them). They can only vouch while you are at zero or above.',
-                    { count: formatCount(VOUCHES_PER_PERSON), all: B(PERSON_VOUCH_MAX), owner: B(PERSON_VOUCH_MAX_WITH_OWNER) }),
+                text: t('More people can vouch for you: up to {count}, {all} in all ({owner} when an owner is one of them). They can only vouch while you are at zero or above.',
+                    { count: formatCount(VOUCHES_PER_PERSON), all: beansAmount(Math.abs(PERSON_VOUCH_MAX)), owner: B(PERSON_VOUCH_MAX_WITH_OWNER) }),
             }]),
             { text: t('If you ever left owing Beans, it would count against the people who vouched for you.') },
             {

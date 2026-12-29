@@ -21,6 +21,7 @@ import { own } from './own-key.js';
 import { formatCount, t, tn, word } from './words.js';
 import { formatHundredths, beans } from './hundredths.js';
 import { VOUCH_MAX, VOUCH_PRESETS, VOUCHER_BUDGET_MAX, isBudgetLevel } from './vouch-presets.js';
+import { beansAmount } from './money-words.js';
 
 /** Who reads: an owner or admin whose role acts reads everything here; a live voucher the open and giver parts. */
 export type CreditSight = 'owner' | 'admin' | 'voucher';
@@ -112,10 +113,10 @@ export function balanceSentence(p: CreditPosition): string {
 
 /** The same for a screen reader: "minus 420 Beans", never a dash read as nothing. */
 export function balanceSpoken(p: CreditPosition): string {
-    if (p.sign === 'plus') return t('Balance plus {amount} Beans', { amount: B(p.balance_c) });
+    if (p.sign === 'plus') return t('Balance plus {amount}', { amount: beansAmount(Math.abs(p.balance_c)) });
     if (p.sign === 'zero') return t('Balance 0 Beans');
-    if (p.over_c > 0) return t('Balance minus {owed} Beans, {over} more than their credit line', { owed: B(p.owed_c), over: B(p.over_c) });
-    return t('Balance minus {owed} Beans, using {owed} of {line}', { owed: B(p.owed_c), line: B(p.line_c) });
+    if (p.over_c > 0) return t('Balance minus {owed}, {over} more than their credit line', { owed: beansAmount(Math.abs(p.owed_c)), over: B(p.over_c) });
+    return t('Balance minus {amount}, using {owed} of {line}', { amount: beansAmount(Math.abs(p.owed_c)), owed: B(p.owed_c), line: B(p.line_c) });
 }
 
 // ── The row's credit sentence ────────────────────────────────────────────────────────────────────────────────────

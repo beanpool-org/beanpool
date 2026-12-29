@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { t, tn, beans, formatHundredths, formatDate, voucherCardHeadline, VOUCHER_BUDGET_MAX, VOUCH_PRESET_WORDS } from '@beanpool/core';
+import { t, tn, beans, formatHundredths, formatDate, voucherCardHeadline, VOUCHER_BUDGET_MAX, VOUCH_PRESET_WORDS, beansAmount } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import {
     fetchVoucherCard, setVoucherBudget, stopNamesVoucher,
@@ -83,7 +83,7 @@ export function VoucherCard({ anchorUrl, identity, memberPubkey, initialCard, en
                 setCard((prev) => ({ ...res.value, canChange: prev?.canChange ?? true, canStop: prev?.canStop }));
                 setTargetLevel(nearestBudgetLevel(res.value.level, res.value.held));
                 onVoucherUpdated?.(res.value);
-                setNotice(t('Budget set to {level} Beans.', { level: formatHundredths(targetLevel) }));
+                setNotice(t('Budget set to {level}.', { level: beansAmount(targetLevel) }));
             } else {
                 setError(res.message);
             }

@@ -30,7 +30,7 @@
  * conservingTransaction. The one row written is known_floor_exceptions' (with its log line and the kept notice), by the
  * Settings writer.
  */
-import { formatHundredths, isHundredths, word, wordsFor } from '@beanpool/core';
+import { isHundredths, word, wordsFor, beansAmount } from '@beanpool/core';
 import { confirmationDialOn, isConfirmed, memberKnownGrant, savedCreditCap } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import { getMember, isVisitorKey } from '../state-engine.js';
@@ -58,12 +58,11 @@ export const CREDIT_GIVE_WORDS = {
     dialOff: word('Confirmation on the names list gives no credit in this community, so there is no known floor to raise.'),
 } as const;
 
-const B = (c: number) => formatHundredths(c, 'en');
 const notConfirmed = (name: string) => tr('@{name} isn’t confirmed on the names list, so they have no known floor to raise.', { name });
 const frozenLine = (name: string) => tr('@{name}’s credit line is frozen. An owner or admin unfreezes it in Settings before it can be raised.', { name });
 const workingOff = (name: string) => tr('@{name} is working off a debt on the names list, so their known floor stays at 0 Beans until it is paid. An owner or admin can change it in Settings.', { name });
-const notAbove = (name: string, now: number) => tr('@{name}’s known floor is {now} Beans already. Pick a higher figure to raise it to.', { name, now: B(now) });
-const aboveCap = (cap: number) => tr('A known floor can be at most this community’s cap, {cap} Beans.', { cap: B(cap) });
+const notAbove = (name: string, now: number) => tr('@{name}’s known floor is {now} already. Pick a higher figure to raise it to.', { name, now: beansAmount(now) });
+const aboveCap = (cap: number) => tr('A known floor can be at most this community’s cap, {cap}.', { cap: beansAmount(cap) });
 
 /** What a raise answers: the member, their known grant before, and after (whole hundredths). Never a balance. */
 export interface KnownFloorRaised { memberPubkey: string; was_c: number; knownFloor_c: number }

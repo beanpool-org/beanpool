@@ -15,7 +15,7 @@
 import { useState } from 'react';
 import {
     SAMPLE_COMMUNITY, LOCAL_COMMUNITY_STRIP, TIER_LEVELS, sampleEnterpriseCards, sampleEnterpriseDetail, sampleEnterpriseLedger as coreSampleEnterpriseLedger,
-    sampleRowNote, t, tn, type SampleDeal,
+    sampleRowNote, t, tn, type SampleDeal, beansAmount,
 } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from './LocalCommunityMark';
 import { CommonsInfoModal } from './CommonsInfoModal';
@@ -227,7 +227,7 @@ export function sampleDecisions(): DecisionWithTally[] {
         id: d.id,
         authorPubkey: 'sample-member-neighbour',
         title: d.question,
-        description: t('{amount} Beans from the pool: {what}.', { amount: String(d.fromPool), what: S.projects[0].what }),
+        description: t('{amount} from the pool: {what}.', { amount: beansAmount(beans(d.fromPool)), what: S.projects[0].what }),
         touches: d.touches,
         effect: d.effect,
         subject: d.subject,

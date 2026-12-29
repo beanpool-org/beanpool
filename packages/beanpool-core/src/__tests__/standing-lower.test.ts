@@ -186,7 +186,7 @@ describe('the card with a period lowered (design §3.2, both apps from standingP
         expect(standingPanel(tx, 'kim', day)!.status).toBe("⚠️ This week's 100 Beans couldn't be paid · 100 Beans needed by 21 Nov or it ends");
         const lines = standingNeedsLines([tx], 'kim', Date.parse('2026-11-19T09:00:00.000Z'), day);
         expect(lines.map(l => l.label)).toEqual(["Room at Rob's: 100 Beans 1 day overdue · until 21 Nov"]);
-        expect(standingStopConfirm(tx, 'kim', day).body).toContain("This week's 100 Beans aren't paid");
+        expect(standingStopConfirm(tx, 'kim', day).body).toContain("This week's payment of 100 Beans won't be made");
         // Unlowered, as before.
         expect(standingPanel(short(), 'kim', day)!.status).toBe("⚠️ This week's 200 Beans couldn't be paid · 200 Beans needed by 21 Nov or it ends");
     });

@@ -99,7 +99,7 @@ On a short deal the button on both cards becomes **Stop now**, for the payer as 
 
 - **The payer** sees **Stop it now?** and **It ends now. This month's payment of 50 Beans won't be made; nothing is owed through the app for the days since 9 Dec. Talk to Rob about it.**
 - **The provider** sees **Stop it now?** and **It ends now. This month's 50 Beans won't come; nothing is owed through the app for the days since 9 Dec.**
-- **Stop it** ends the deal at once. Nothing is paid for that period, now or later, and the Ledger shows nothing for it. The other person is told in words like **Marty stopped Vehicle Storage. This month's 50 Beans weren't paid; nothing is owed through the app for the days since 9 Dec.**
+- **Stop it** ends the deal at once. Nothing is paid for that period, now or later, and the Ledger shows nothing for it. The other person is told in words like **Marty stopped Vehicle Storage. This month's payment of 50 Beans was never made; nothing is owed through the app for the days since 9 Dec.**
 - **Keep it** leaves it running.
 - In the web app the buttons are **OK** and **Cancel**.
 
@@ -145,7 +145,7 @@ A lowered period **counts as paid in full** in the app. The dates don't move, th
 
 - It is paid at its start like any other, at the lower amount, and the warning a few days before uses the lower amount too. The 1.5% fee comes off that amount. The Ledger row says **Standing deal · Vehicle Storage · month 2 · 25 of 50 Beans by agreement**, and so does the deal's line in **History** in Your deals.
 - At 0, nothing moves: no Ledger row and no fee. **History** says **Standing deal · Vehicle Storage · month 2 · 0 of 50 Beans by agreement**.
-- The cards say so. Before it is due, the payer reads **…· next month is 25 Beans by agreement, on 9 Dec**. Once it is paid: **This month's 25 went to Rob on 9 Dec (by agreement, not 50) · the next 50 go on 9 Jan**, and the provider reads **Marty's standing deal · 50 Beans a month · paid for this month on 9 Dec: 25 by agreement · next 50 on 9 Jan**. At 0: **This month is 0 Beans by agreement · the next 50 go on 9 Jan**.
+- The cards say so. Before it is due, the payer reads **…· next month is 25 Beans by agreement, on 9 Dec**. Once it is paid: **This month's 25 went to Rob on 9 Dec (by agreement, not 50) · the next 50 go on 9 Jan**, and the provider reads **Marty's standing deal · 50 Beans a month · paid for this month on 9 Dec: 25 by agreement · next 50 Beans on 9 Jan**. At 0: **This month is 0 Beans by agreement · the next 50 go on 9 Jan**.
 - **In the grace**, a lowering or a yes pays the lower amount at once if the payer's room covers it, and at 0 the period is simply paid. If the room doesn't cover it, the deal stays short at the lower amount, with the same last day. From then on the reminders, the **Needs you** lines and what has to arrive all use the lower amount. Beans that reach the payer while an ask still waits for an answer pay the full price at once, as always.
 - A lowered period can be lowered again, never raised back.
 - While an ask waits, its line is on the deal's card in **Your deals** too. Tap the card to open the post, where **Answer** and **Take it back** are.

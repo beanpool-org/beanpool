@@ -147,6 +147,9 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
         expect(screen.queryByText('No other groups to join'), 'a second empty card under the first').toBeNull();
         expect(screen.queryByTestId('commons-find-failed')).toBeNull();
         expect(screen.getByTestId('commons-pool-figure').textContent).toContain('123.45');
+        // Half a 320 px screen: the word goes under the figure, never cut with "…".
+        expect(screen.getByTestId('commons-pool-figure')).toHaveClass('break-words');
+        expect(screen.getByTestId('commons-pool-figure')).not.toHaveClass('truncate');
     });
 
     it('control: the chat chip keeps its own empty card', async () => {

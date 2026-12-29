@@ -204,7 +204,7 @@ export default function ProjectsScreen() {
         statCard: { flex: 1, minWidth: 0, backgroundColor: colors.surface.card, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: colors.border.default },
         statCardLabel: { fontSize: 11, color: colors.text.secondary, fontWeight: '700', letterSpacing: 0.5, marginBottom: 6 },
         statCardValueRow: { flexDirection: 'row', alignItems: 'center' },
-        statCardAmount: { fontSize: 20, color: colors.text.heading, fontWeight: '800' },
+        statCardAmount: { flexShrink: 1, fontSize: 20, color: colors.text.heading, fontWeight: '800' },
         statCardHint: { fontSize: 11, color: colors.text.muted, marginTop: 4, lineHeight: 15 },
 
         // Two equal pills share ~288dp at 320dp wide. The icon sits ABOVE the label and the label caps its scale,

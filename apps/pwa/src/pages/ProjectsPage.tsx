@@ -641,7 +641,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
                                 {t('The Commons')}
                             </div>
-                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate" data-testid="commons-pool-figure">
+                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 break-words" data-testid="commons-pool-figure">
                                 {poolShown === null ? '—' : `${beansAmount(poolShown)}`}
                             </div>
                         </div>

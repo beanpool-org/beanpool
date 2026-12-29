@@ -49,7 +49,7 @@ a phone route refuses a tool that asks for it.
 
 **The primitives** (`apps/native/tools/ui.tsx`, `apps/pwa/src/tools/ui.tsx`, the same names): `ToolScreen` (phone;
 it scrolls a box being typed in, and the buttons under it, above the keyboard),
-`ToolSection`, `ToolRow` (an emoji or a photo, a title, a one-line state; `wrap` for a record's own screen), `ToolField`,
+`ToolSection`, `ToolRow` (an emoji or a photo, a title, a state of up to two lines; `wrap` for a record's own screen), `ToolField`,
 `ToolChips` (`heading` to show its label), `ToolButton` (primary, danger), `ToolEmpty`, `ToolNote` (warning, danger),
 `ToolInput` (one line, several, or numbers) and `ToolPhoto`. One column, 48 px targets, colours from the central tokens.
 

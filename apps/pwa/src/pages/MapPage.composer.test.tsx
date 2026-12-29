@@ -14,6 +14,8 @@
  * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
  *   location after each thing that can happen to the pin first. Words that wait keep their pin, whichever way they come back;
  *   a pin placed for a group goes with the group's words.
+ * - WHOSE PIN: an event's pin never reaches an Offer or a Need. Every way a pin is kept x every way the form is filled next:
+ *   whose pin the form holds, whether it says "Location set", and what is sent.
  * - PRESSES: a live button whose press is refused goes to the first field that is wrong, and a greyed one to the first missing.
  * - QUESTIONS and SHEETS: a door's question answered on the chooser shows the form; a form emptied closes what was open over it.
  */
@@ -129,8 +131,8 @@ async function plus() { await press(btn('New Post', document)); await screen.fin
 async function pick(kind: Kind) {
     if (!submit()) await press(btn(KIND_BUTTON[kind]));
 }
-/** Everything a post of this kind needs that the form doesn't hold yet, under `title`. */
-async function fill(kind: Kind, title: string) {
+/** Everything a post of this kind needs that the form doesn't hold yet, under `title`; its pin too, unless told not to. */
+async function fill(kind: Kind, title: string, pin = true) {
     await pick(kind);
     if (box(TITLE_BOX[kind])!.value !== title) type(box(TITLE_BOX[kind])!, title);
     if (kind === 'poll') {
@@ -151,7 +153,7 @@ async function fill(kind: Kind, title: string) {
         await act(async () => { fireEvent.change(form().querySelector('input[type="file"]')!, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } }); });
         await press(btn('Done', document));
     }
-    if (!within(form()).queryByText('✓ Location set')) await dropPin();
+    if (pin && !within(form()).queryByText('✓ Location set')) await dropPin();
 }
 
 /** Sends that answer when the test says: `sends[i].answer`, with the title each carried. */
@@ -744,6 +746,147 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
         await inStep('Cancel');
         await theRest();
         expect(await pinSent()).toEqual(B);
+    });
+});
+
+/**
+ * WHOSE PIN (lib/composer-pins.ts; deciding review of #3580). An event's place can be someone's home, and the event waits after
+ * ✕ on fields an Offer never shows. So its pin is the event's alone: no Offer or Need holds it, says "Location set" for it or
+ * is sent with it, and the event still has it after. An Offer's or a Need's pin may stand in an event until one is placed there.
+ */
+describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
+    const A = [-28.61, 153.61];
+    const EVENTS_PIN = B;
+    let page!: ReturnType<typeof render>;
+    const at = (id: string) => form().querySelector<HTMLInputElement>(`#${id}`)!;
+    const located = () => !!within(form()).queryByText('✓ Location set');
+    const door = async (kind?: Kind) => {
+        await act(async () => { page.rerender(<MapPage identity={ME} />); });
+        await act(async () => { page.rerender(<MapPage identity={ME} openNewPost initialPostType={kind} />); });
+        await screen.findByTestId('map-new-post-panel');
+    };
+    const toKind = async (kind: Kind) => { if (submit()) await press(btn('Back')); await press(btn(KIND_BUTTON[kind])); };
+    const answer = (name: 'Continue' | 'Start fresh') => press(btn(name, within(form()).getByTestId('composer-kind-ask')));
+
+    /** What makes the event wait: one field of its own, or its title. */
+    const HAS = {
+        'a start time': () => type(at('event-start'), '2090-01-01T10:00'),
+        'an end': () => type(at('event-end'), '2090-01-01T12:00'),
+        'a repeat': () => { type(at('event-start'), '2090-01-01T10:00'); type(at('event-repeat'), 'weekly'); type(at('event-start'), ''); expect(at('event-repeat').value).toBe('weekly'); },
+        'a place name': () => type(at('event-place'), 'The hall'),
+        'a title': () => type(box(TITLE_BOX.event)!, 'Lemons'),
+    };
+    type Has = keyof typeof HAS;
+    /** The kept Offer waiting outside the form as the event is written. */
+    type Kept = 'nothing kept' | 'an Offer kept with no pin' | 'an Offer kept with its own pin';
+    type Next = [next: string, kind: Kind, go: () => Promise<void>, whose: "the event's" | "the Offer's own" | 'none'];
+    const CLOSED = (go: () => Promise<void>) => async () => { await CLOSE(); await go(); };
+    const WITH_NONE: Next[] = [
+        ['✕, + and Offer', 'offer', CLOSED(async () => { await plus(); await toKind('offer'); }), 'none'],
+        ['✕, + and Need', 'need', CLOSED(async () => { await plus(); await toKind('need'); }), 'none'],
+        ['✕ and a door for an Offer', 'offer', CLOSED(() => door('offer')), 'none'],
+        ['✕ and a door for a Need', 'need', CLOSED(() => door('need')), 'none'],
+        ['✕, a door for any kind and Need', 'need', CLOSED(async () => { await door(); await toKind('need'); }), 'none'],
+        ['Offer picked, never closed', 'offer', () => toKind('offer'), 'none'],
+        ['Need picked, never closed', 'need', () => toKind('need'), 'none'],
+        ['✕, + and Event', 'event', CLOSED(async () => { await plus(); await toKind('event'); }), "the event's"],
+        ["✕ and an event's door", 'event', CLOSED(() => door('event')), "the event's"],
+    ];
+    const withKept = (offers: 'none' | "the Offer's own"): Next[] => [
+        ['✕ and +', 'offer', CLOSED(plus), offers],
+        ['✕ and a door for an Offer', 'offer', CLOSED(() => door('offer')), offers],
+        ['✕, a door for a Need, Continue', 'offer', CLOSED(async () => { await door('need'); await answer('Continue'); }), offers],
+        ['✕, a door for a Need, Start fresh', 'need', CLOSED(async () => { await door('need'); await answer('Start fresh'); }), 'none'],
+        ['Offer picked, never closed', 'offer', () => toKind('offer'), offers],
+        ['✕, + and Event', 'event', CLOSED(async () => { await plus(); await toKind('event'); }), "the event's"],
+        ["✕ and an event's door", 'event', CLOSED(() => door('event')), "the event's"],
+    ];
+    const ROWS: Array<{ has: Has; kept: Kept; next: Next }> = [
+        ...(Object.keys(HAS) as Has[]).flatMap(has => WITH_NONE.map(next => ({ has, kept: 'nothing kept' as const, next }))),
+        ...withKept('none').map(next => ({ has: 'a start time' as const, kept: 'an Offer kept with no pin' as const, next })),
+        ...withKept("the Offer's own").map(next => ({ has: 'a start time' as const, kept: 'an Offer kept with its own pin' as const, next })),
+    ];
+
+    /** The rest of the post filled in, its pin left as it is, and the button pressed: the kind and place it goes out with. */
+    async function sent(kind: Kind) {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+        await fill(kind, 'Lemons', false);
+        if (!located()) expect(submit()).toHaveTextContent(kind === 'event' ? '📍 Map location required' : 'Say where');
+        await press(submit()!);
+        return create.mock.calls.map(([post]) => [post.type, post.lat, post.lng]);
+    }
+
+    it.each(ROWS.map(row => ({ ...row, what: row.next[0], whose: row.next[3] })))("an event with $has and a pin, $kept; then $what: the pin is $whose", async ({ has, kept, next: [, kind, go, whose] }) => {
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        if (kept !== 'nothing kept') {
+            await fill('offer', 'Lemons', false);
+            if (kept === 'an Offer kept with its own pin') await dropPin(A[0], A[1]);
+            await CLOSE();
+            await door('event');
+        } else await pick('event');
+        HAS[has]();
+        await dropPin(EVENTS_PIN[0], EVENTS_PIN[1]);
+        await go();
+        expect(submit(), 'a form, not the chooser').toBeTruthy();
+        expect(located()).toBe(whose !== 'none');
+        // The event keeps its pin, whatever the form was meanwhile.
+        if (kind !== 'event') {
+            await toKind('event');
+            expect(located(), 'the event still has its own').toBe(true);
+            await toKind(kind);
+            expect(located()).toBe(whose !== 'none');
+        }
+        const place = whose === "the event's" ? EVENTS_PIN : A;
+        expect(await sent(kind)).toEqual(whose === 'none' ? [] : [[kind, ...place]]);
+        if (whose !== 'none') return;
+        await toKind('event');
+        expect(await sent('event')).toEqual([['event', ...EVENTS_PIN]]);
+    });
+
+    /** An Offer or a Need with its own pin A, and what the form holds next. */
+    const LISTED: Array<[string, (kind: 'offer' | 'need') => Promise<Kind>, number[] | null]> = [
+        ['✕ and +', async (kind) => { await CLOSE(); await plus(); return kind; }, A],
+        ['✕ and its own door', async (kind) => { await CLOSE(); await door(kind); return kind; }, A],
+        ['✕, a door for the other, Continue', async (kind) => { await CLOSE(); await door(kind === 'offer' ? 'need' : 'offer'); await answer('Continue'); return kind; }, A],
+        ['✕, a door for the other, Start fresh', async (kind) => { const other = kind === 'offer' ? 'need' : 'offer'; await CLOSE(); await door(other); await answer('Start fresh'); return other; }, null],
+        ["✕ and an event's door: a place chosen for a listing may stand in an event", async () => { await CLOSE(); await door('event'); return 'event'; }, A],
+        ['Event picked, a start and no pin of its own', async () => { await toKind('event'); HAS['a start time'](); return 'event'; }, A],
+        ['Event picked, its own pin placed', async () => { await toKind('event'); await dropPin(B[0], B[1]); return 'event'; }, B],
+        ['Event picked, its own pin placed, and back', async (kind) => { await toKind('event'); await dropPin(B[0], B[1]); await toKind(kind); return kind; }, A],
+        ['Event picked, the pin step opened and cancelled, and back', async (kind) => { await toKind('event'); await press(btn(/Drop a pin/)); await tapMap(B[0], B[1]); await inStep('Cancel'); await toKind(kind); return kind; }, A],
+    ];
+    it.each((['offer', 'need'] as const).flatMap(kind => LISTED.map(([what, go, place]) => ({ kind, what, go, place }))))('$kind with its own pin, then $what', async ({ kind, go, place }) => {
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        await fill(kind, 'Lemons', false);
+        await dropPin(A[0], A[1]);
+        const now = await go(kind);
+        expect(located()).toBe(!!place);
+        expect(await sent(now)).toEqual(place ? [[now, ...place]] : []);
+    });
+
+    // The event's words are the group's, its pin with them: they go before the form is for anyone else (THE AUDIENCE).
+    const GROUPS: Array<[string, boolean, () => Promise<void>, Kind, string, 'kept' | 'none']> = [
+        ['✕, + and Event', false, async () => { await CLOSE(); await plus(); await toKind('event'); }, 'event', 'Choir', 'kept'],
+        ["✕ and an event's door", false, async () => { await CLOSE(); await door('event'); }, 'event', 'Choir', 'kept'],
+        ['✕, + and Offer', false, async () => { await CLOSE(); await plus(); await toKind('offer'); }, 'offer', 'Choir', 'none'],
+        ['✕ and +, an Offer for Everyone kept', true, async () => { await CLOSE(); await plus(); }, 'offer', 'Everyone', 'none'],
+        ['✕, + and Event, an Offer for Everyone kept', true, async () => { await CLOSE(); await plus(); await toKind('event'); }, 'event', 'Everyone', 'none'],
+    ];
+    it.each(GROUPS)("a group's event with a start time and a pin, then %s", async (_what, kept, go, kind, who, its) => {
+        vi.spyOn(api, 'getGroups').mockResolvedValue([CREW, CHOIR] as any);
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        if (kept) { await fill('offer', 'Lemons', false); await CLOSE(); await door('event'); } else await pick('event');
+        HAS['a start time']();
+        await waitFor(() => expect(whoRow()).toBeTruthy());
+        await choose('Choir');
+        await dropPin(EVENTS_PIN[0], EVENTS_PIN[1]);
+        await go();
+        expect([whoSees(), located()]).toEqual([who, its === 'kept']);
+        if (kind === 'event') expect(at('event-start').value).toBe(its === 'kept' ? '2090-01-01T10:00' : '');
+        expect(await sent(kind)).toEqual(its === 'kept' ? [[kind, ...EVENTS_PIN]] : []);
     });
 });
 

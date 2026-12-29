@@ -525,6 +525,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                         style={styles.thumbnailWrap}
                         onPress={press}
                         accessible={false}
+                        focusable={false}
                         accessibilityElementsHidden
                         importantForAccessibility="no-hide-descendants"
                         testID={`pricing-picture-${item.id}`}

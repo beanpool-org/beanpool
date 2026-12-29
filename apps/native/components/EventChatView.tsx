@@ -391,6 +391,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
                 styles={chat}
                 renderMessage={renderMessage}
                 keepPlaceRef={messageMenu.keepPlaceRef}
+                covered={reporting}
                 onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
                 ListEmptyComponent={
                     <Text style={chat.empty}>

@@ -11,6 +11,7 @@
 
 import { offerNeedButton } from '../lib/offer-need-submit';
 import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToFirstError, goToPostField, useCategorySheet } from '../components/NewPostComposer';
+import { NO_PINS, eventPinOnly, pinOf, pinPut, pinsPutAway, type FormPin, type FormPins, type PinSource } from '../lib/composer-pins';
 import { keptWords, postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
 import { failedAwayWords, writeAnswerLost } from '../lib/lost-answer';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
@@ -102,8 +103,6 @@ import {
     eventInWindow, formatEventWhen, isEventHostView, type EventEditForm, type EventWindow,
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
 } from '../lib/events';
-
-type PinSource = 'mine' | 'pin' | null;
 
 // The map's list read, and whether a listing pushed over the live feed belongs on it (lib/live-posts).
 const MAP_LIST_FILTER = { types: CLIENT_POST_TYPES };
@@ -231,7 +230,7 @@ interface NeedAside {
     title: string; description: string; category: string; tags: string[]; freeTags: string[]; credits: string; priceType: PriceUnit;
     repeatable: boolean; cashAlsoNeeded: boolean; reach: PostReach; reachPeers: string[]; photos: string[]; focus: unknown;
     audience: Audience; topic: string | null;
-    lat: number | null; lng: number | null; approximate: boolean; exact: { lat: number; lng: number } | null;
+    pin: FormPin | null;
 }
 
 interface Props {
@@ -356,8 +355,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const categorySheet = useCategorySheet();
     // The kind of the form Back was pressed on: the chooser shows it pressed. None on a new opening.
     const [chooserFrom, setChooserFrom] = useState<'offer' | 'need' | 'poll' | 'event' | null>(null);
-    // The pin as it was when the pin step opened, for its Cancel. Written by openPinStep only, the one way in.
-    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null; source: PinSource } | null>(null);
+    // The pins as they were when the pin step opened, for its Cancel. Written by openPinStep only, the one way in.
+    const pinBeforeRef = useRef<FormPins>(NO_PINS);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
     const composerSession = useRef(0);
     // The page gone is the form left too.
@@ -375,16 +374,17 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // "Only people I let in see the note and chat" (DESIGN-global-member-privacy-fable.md §2.2): null until the host touches
     // it, so the node's default (ticked where anyone can join in a minute) holds even when its info arrives late.
     const [eventHostLetsInChoice, setEventHostLetsIn] = useState<boolean | null>(null);
-    // The post's pin and its preview marker. Above the kept post (below), which keeps the pin with the words.
-    const [postLat, setPostLat] = useState<number | null>(null);
-    const [postLng, setPostLng] = useState<number | null>(null);
+    // The form's pins, and the one a post of this kind has: an event's never reaches an Offer or a Need (lib/composer-pins.ts).
+    // Above the kept post (below), which keeps the pin with the words.
+    const [pins, setPins] = useState<FormPins>(NO_PINS);
+    const postPin = pinOf(newPostType, pins);
+    const postLat = postPin?.lat ?? null;
+    const postLng = postPin?.lng ?? null;
+    const postApproximate = !!postPin?.approximate;
+    const pinSource = postPin?.source ?? null;
+    const putPin = (pin: FormPin | null) => setPins(now => pinPut(newPostType, now, pin));
     const [pinDropMode, setPinDropMode] = useState(false);
-    // Which button set that pin: lights "My location" or "Drop a pin". A kept or copied pin doesn't say, and neither is lit.
-    const [pinSource, setPinSource] = useState<PinSource>(null);
     const pinDropMarkerRef = useRef<L.Marker | null>(null);
-    const [postApproximate, setPostApproximate] = useState(false);
-    // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
-    const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
     // Whose turn the pin is: My location answers late, and its answer counts only while nothing has happened to the pin since it
     // was asked, by whichever way (another choice, the pin step, a door's own pin, the form closed or sent), and the form is
     // still the one it was asked in (another kind, the chooser, an event gone online, a form emptied or a door's).
@@ -621,8 +621,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
     const doorPrint = useRef<string | null>(null);
     const doorArm = useRef(false);
-    // A pin the form holds that is not on the map: a kept post's put back, or one a close took off it (the effect below putKeptIn).
-    const keptPinToDraw = useRef<KeptPost['pin']>(null);
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
         formKept.current = kept.type;
@@ -636,24 +634,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setEventIsCopy(false);
         draftTopicRef.current = kept.topic;
         // Its pin as it was kept, at the precision the member chose; an Approximate one has no exact spot behind it any more.
-        // A kept post with no pin leaves the form's pin as it is, as before the pin was kept.
+        // A kept post with no pin leaves the form's as it is, as before the pin was kept. An event's waits for the event.
         const pin = kept.pin;
-        keptPinToDraw.current = pin;
         if (pin) {
-            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate); setPinSource(null);
-            exactPinRef.current = null;
+            setPins(now => pinPut(kept.type, now, { ...pin, exact: null, source: null }));
             setPinDropMode(false);
         }
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }
-    // A pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above): drawn on
-    // the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
+    // The form's pin on the map, while the composer is open: whichever way it came, and off it as it goes or the kind has none.
     useEffect(() => {
-        const at = keptPinToDraw.current;
-        if (!showNewPost || !at || !mapRef.current) return;
-        keptPinToDraw.current = null;
-        if (postLat === at.lat && postLng === at.lng) placePreviewPin(at.lat, at.lng);
+        if (showNewPost && postLat != null && postLng != null) { placePreviewPin(postLat, postLng); return; }
+        pinDropMarkerRef.current?.remove();
+        pinDropMarkerRef.current = null;
     }, [showNewPost, postLat, postLng]);
     useEffect(() => {
         if (keptRead.current || !identity?.publicKey) return;
@@ -730,16 +724,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         takeKeptPinOff();
         if (doorGroup.current) audienceBecomes(audienceOfGroup(doorGroup.current));
     }
-    /** The form's pin (the kept post's) out of it and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
+    /** The form's pin (the kept post's) out of it. An event's own stays while a field only the event has is filled in, with it. */
     function takeKeptPinOff() {
         pinTurn.current += 1; // even with no pin there yet: My location was asked for the form as it was
-        keptPinToDraw.current = null;
-        setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
-        exactPinRef.current = null;
-        if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
-        }
+        setPins(now => (eventWritten() ? pinPut('offer', now, null) : NO_PINS));
+        setPinDropMode(false);
     }
     // Whether a door on another tab opened the composer (openNewPost, a tool's draft, an event's Copy or Edit): only then does
     // its ✕ take the member back there (onNewPostClosedBack). The page's own + and the calendar's Start an event are the Map's.
@@ -813,7 +802,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
             cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus), door: false,
             topic: draftTopicRef.current,
-            // As it would be sent: an Approximate pin rounded, never the exact spot behind it (exactPinRef).
+            // As it would be sent: an Approximate pin rounded, never the exact spot behind it.
             pin: postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null,
             audience: { scope: audienceScope, groupId: targetGroupId },
         };
@@ -1718,7 +1707,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             photosTurn.current += 1; // a photo still being prepared was for the last audience
             if (now.scope === 'group') {
                 blankListing();
-                resetEventWords();
+                resetEventForm();
                 resetPoll();
                 takeKeptPinOff(); // where it is was the group's to know, as its words were
             }
@@ -1762,22 +1751,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         });
     }
 
+    /** Whether a field only an event has is filled in: with it, the event waits before it has a title. */
+    const eventWritten = () => eventTags.length + eventFreeTags.length > 0 || eventRepeat !== 'never'
+        || [eventStart, eventEnd, eventRepeatUntil, eventPlaceName, eventNote, eventJoinLink].some(w => w.trim());
     /** Whether the member has written anything in the form, under any kind: a group's audience stays with it. */
-    const written = () => newPostPhotos.length > 0 || newPostTags.length + newPostFreeTags.length + eventTags.length + eventFreeTags.length > 0
-        || [newPostTitle, newPostDescription, eventPlaceName, eventNote, eventJoinLink, ...pollOptions].some(w => w.trim());
+    const written = () => newPostPhotos.length > 0 || newPostTags.length + newPostFreeTags.length > 0 || eventWritten()
+        || [newPostTitle, newPostDescription, ...pollOptions].some(w => w.trim());
 
     function resetPoll() {
         setPollOptions(['', '']); setPollDurationDays(POLL_DAYS_DEFAULT); setPollOpenVote(false); setPollOther(false);
     }
 
-    // Create a new post from the map
+    /** The event form's own fields, and the pin placed in it. An Offer's or a Need's stays as it is. */
     function resetEventForm() {
-        resetEventWords();
-        setPostApproximate(false);
-    }
-
-    /** The event form's own fields; its pin stays as it is. */
-    function resetEventWords() {
+        setPins(now => ({ listing: now.listing }));
         setEventStart('');
         setEventEnd('');
         setEventRepeat('never');
@@ -1824,13 +1811,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         putPhotosIn([]);
         resetEventForm();
         audienceBecomes(EVERYONE);
-        setPostLat(null);
-        setPostLng(null);
+        setPins(NO_PINS);
         setPinDropMode(false);
-        if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
-        }
         setShowNewPost(false);
         setShowPricingGuide(false);
     }
@@ -2153,7 +2135,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable, cashAlsoNeeded: newPostCashAlsoNeeded,
             reach: newPostReach, reachPeers: newPostReachPeers, photos: newPostPhotos, focus: newPostFocus.forPhotos(newPostPhotos),
             audience, topic: draftTopicRef.current,
-            lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current,
+            pin: pins.listing,
         };
     }
 
@@ -2183,9 +2165,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
         putPhotosIn(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
         draftTopicRef.current = n.topic;
-        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate); setPinSource(null);
-        exactPinRef.current = n.exact;
-        if (n.lat != null && n.lng != null) placePreviewPin(n.lat, n.lng);
+        setPins(now => pinPut('need', now, n.pin && { ...n.pin, source: null }));
         setValidationErrors(new Set());
     }
 
@@ -2208,32 +2188,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     /** The one way into the pin step, whichever door: Drop a pin, or My location failing. The pin there now is what Cancel puts back. */
     function openPinStep() {
         pinTurn.current += 1;
-        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current, source: pinSource } : null;
+        pinBeforeRef.current = pins;
         setPinDropMode(true);
-        setPostLat(null);
-        setPostLng(null);
-        setPostApproximate(false);
-        exactPinRef.current = null;
-        if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
-        }
+        putPin(null);
     }
 
     /** The pin step's Cancel: the pin as it was when the step opened, or none. */
     function cancelPinStep() {
-        const before = pinBeforeRef.current;
         setPinDropMode(false);
-        setPostLat(before?.lat ?? null);
-        setPostLng(before?.lng ?? null);
-        setPostApproximate(before?.approximate ?? false);
-        setPinSource(before?.source ?? null);
-        exactPinRef.current = before?.exact ?? null;
-        if (before) placePreviewPin(before.lat, before.lng);
-        else if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
-        }
+        setPins(pinBeforeRef.current);
     }
 
     /**
@@ -2243,34 +2206,21 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      */
     function placeFreshPin(lat: number, lng: number, source: PinSource) {
         pinTurn.current += 1;
-        setPinSource(source);
-        exactPinRef.current = { lat, lng };
         const at = openMembershipRef.current ? approximateLocation(lat, lng) : { lat, lng };
-        setPostLat(at.lat);
-        setPostLng(at.lng);
-        setPostApproximate(openMembershipRef.current);
-        placePreviewPin(at.lat, at.lng);
+        putPin({ lat: at.lat, lng: at.lng, approximate: openMembershipRef.current, exact: { lat, lng }, source });
     }
 
     /** Back to the spot the pin was placed at, after Approximate (placeFreshPin, approximatePin). */
     function chooseExactSpot() {
-        const exact = exactPinRef.current;
-        if (!exact) return;
-        setPostLat(exact.lat);
-        setPostLng(exact.lng);
-        setPostApproximate(false);
-        placePreviewPin(exact.lat, exact.lng);
+        if (!postPin?.exact) return;
+        putPin({ ...postPin, ...postPin.exact, approximate: false });
     }
 
     // One tap rounds the pin to roughly 100 m before it is sent, as for enterprise pins (§2.3).
     function approximatePin() {
-        if (postLat == null || postLng == null) return;
-        if (!postApproximate) exactPinRef.current = { lat: postLat, lng: postLng };
-        const approx = approximateLocation(postLat, postLng);
-        setPostLat(approx.lat);
-        setPostLng(approx.lng);
-        setPostApproximate(true);
-        placePreviewPin(approx.lat, approx.lng);
+        if (!postPin) return;
+        const { lat, lng } = approximateLocation(postPin.lat, postPin.lng);
+        putPin({ ...postPin, lat, lng, approximate: true, exact: postPin.approximate ? postPin.exact : { lat: postPin.lat, lng: postPin.lng } });
     }
 
     // An address picked from the event form's search places the pin as a tap would (same rounding, Approximate
@@ -2330,7 +2280,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         }
         map.on('click', onMapClick);
         return () => { map.off('click', onMapClick); };
-    }, [pinDropMode]);
+    }, [pinDropMode, newPostType]);
 
     // Events pin under All and Events only; under Events the date chips narrow them (@beanpool/core map-type-filter.ts).
     const visibleEventPins = useMemo(() => filterEventPins(
@@ -2681,10 +2631,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventPlaceName(copy.placeName);
             setEventNote(copy.privateNote);
             setEventHost(copy.enterprisePubkey ? `ent:${copy.enterprisePubkey}` : copy.groupId ? `group:${copy.groupId}` : 'me');
-            setPostLat(copy.lat);
-            setPostLng(copy.lng);
-            setPinSource(null);
-            setPostApproximate(false);
+            setPins(eventPinOnly(copy));
             setPinDropMode(false);
             setValidationErrors(new Set());
             setEventEdit(null);
@@ -2697,7 +2644,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventZoneSource(copy.tz ? (copy.online && copy.tz === deviceZoneId() ? 'device' : null) : null);
             eventZonePinRef.current = copy.tz && copy.lat != null && copy.lng != null ? `${copy.lat},${copy.lng}` : null;
             if (copy.lat != null && copy.lng != null) {
-                placePreviewPin(copy.lat, copy.lng);
                 centredRef.current = true;
                 mapRef.current?.setView([copy.lat, copy.lng], Math.max(mapRef.current.getZoom?.() ?? DEFAULT_ZOOM, 15));
             }
@@ -2759,10 +2705,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventPlaceName(form.placeName);
             setEventNote(form.privateNote);
             setEventHostLetsIn(form.hostLetsIn);
-            setPostLat(form.lat);
-            setPostLng(form.lng);
-            setPinSource(null);
-            setPostApproximate(false);
+            setPins(eventPinOnly(form));
             setPinDropMode(false);
             setValidationErrors(new Set());
             setEventTags(form.tags || []);
@@ -2776,7 +2719,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventZoneSource(form.tz && form.online && form.tz === deviceZoneId() ? 'device' : null);
             eventZonePinRef.current = form.lat != null && form.lng != null ? `${form.lat},${form.lng}` : null;
             if (form.lat != null && form.lng != null) {
-                placePreviewPin(form.lat, form.lng);
                 centredRef.current = true;
                 mapRef.current?.setView([form.lat, form.lng], Math.max(mapRef.current.getZoom?.() ?? DEFAULT_ZOOM, 15));
             }
@@ -2912,7 +2854,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         {postApproximate ? t('Saved to about 100 m. Other members see about 1 km.') : t('Saved at the exact spot. Other members see about 1 km.')}
                     </p>
                     {postApproximate ? (
-                        exactPinRef.current && (
+                        postPin?.exact && (
                             <button type="button" onClick={chooseExactSpot}
                                 className="min-h-[48px] px-3 rounded-md border border-nature-300 dark:border-nature-600 bg-white dark:bg-nature-800 text-sm font-semibold text-nature-800 dark:text-nature-100">
                                 {t('Use the exact spot')}
@@ -2962,13 +2904,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         </div>
                     ))}
                     {newPostPhotos.length < 5 && (
-                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
+                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 relative focus-within:ring-2 focus-within:ring-nature-500 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
                             📷
                             <input
                                 type="file"
                                 accept="image/*"
                                 multiple
-                                className="hidden"
+                                // Off the screen, not 'hidden': display:none takes it out of the Tab order.
+                                aria-label={t('Add photo')}
+                                className="sr-only"
                                 onChange={(e) => {
                                     // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
                                     const files = Array.from(e.target.files ?? []);
@@ -3171,17 +3115,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setShowNewPost(false);
                 setShowPricingGuide(false);
                 // What is written keeps who it is for, put away as open; an edit's or a copy's words are the event's, and go.
-                if (audienceScope === 'group' && (eventEdit || eventIsCopy || !written())) audienceBecomes(EVERYONE);
+                const goes = !!eventEdit || eventIsCopy;
+                if (audienceScope === 'group' && (goes || !written())) audienceBecomes(EVERYONE);
                 else setAudience({ ...audience, kept: true });
-                // The pin goes off the map. Words that wait keep it, at the precision the member chose, never the exact spot behind an
-                // Approximate one: it is drawn again as the form opens (keptPinToDraw). With no words nothing waits, nor does it.
-                const waits = !eventEdit && !eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos });
-                const pin = waits && postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null;
-                takeKeptPinOff();
-                if (pin) {
-                    setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
-                    keptPinToDraw.current = pin;
-                }
+                // The pin goes off the map, and comes back with what waits for it: words that wait, or an event with any field of its
+                // own filled in, a start time with no title yet among them. With nothing written nothing waits, nor does it.
+                pinTurn.current += 1;
+                setPinDropMode(false);
+                setPins(goes ? NO_PINS : pinsPutAway(pins, {
+                    words: keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos }), event: eventWritten(),
+                }));
                 cancelDraftShopRef.current?.();
                 setComposerShop({ kind: 'hidden' });
                 setComposerInShop(false);
@@ -3976,7 +3919,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             {t('~100m')}
                                         </span>
                                     )}
-                                    {postApproximate && exactPinRef.current && (
+                                    {postApproximate && postPin?.exact && (
                                         <button
                                             type="button"
                                             onClick={chooseExactSpot}

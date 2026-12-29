@@ -492,6 +492,12 @@ describe('a chat drawn over a sheet shows light icons; full screen it follows th
         [['(tabs)', 'public-profile', 'chat/[id]'], true],
         [['(tabs)', 'new-message', 'chat/[id]'], false],
         [['(tabs)', 'post/[id]', 'public-profile', 'chat/[id]'], true],
+        // A listing or a profile the app started on (a cold link, a notice): drawn full itself, the page over it a sheet.
+        [['post/[id]', 'chat/[id]'], true],
+        [['public-profile', 'contacts'], true],
+        [['post/[id]', 'public-profile', 'chat/[id]'], true],
+        [['post/[id]'], false],
+        [['(tabs)'], false],
     ] as Array<[string[], boolean]>)('%j draws the last as a sheet: %s', (names, sheet) => {
         const state = stack(...names);
         expect(drawnAsSheet(state, state.routes[state.index].key)).toBe(sheet);

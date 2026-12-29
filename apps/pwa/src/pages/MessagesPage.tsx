@@ -101,7 +101,7 @@ import { lastLineKindWords } from '../lib/chat-list-row';
 import { useChatBack, useOverChat } from '../lib/chat-back';
 import { chatDayStarts } from '../lib/chat-days';
 import { ChatDayPill, ChatLineTime } from '../components/ChatLineTimes';
-import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, ledgerPeerName, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
+import { blockCountLine, bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, ledgerPeerName, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
 import { systemLineColours } from '../lib/systemLineColours';
 import { readsOwn, useCommunityInfo } from '../lib/features';
 import { useGrowingComposer } from '../lib/use-growing-composer';
@@ -1566,7 +1566,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 targetPubkey={reportingRequest.request.from}
                 targetName=""
                 title={t('Report this message')}
-                note={t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too.")}
+                // It blocks its sender too, so it says what the moderators see of a block, as every other such card does.
+                note={[t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too."), blockCountLine(reportingRequest.peerCallsign)].filter(Boolean).join(' ')}
                 onSubmitReason={async (reason) => {
                     const outcome = await reportRequestAndBlock(reportingRequest, identity, reason);
                     requestReported.current = reportingRequest;

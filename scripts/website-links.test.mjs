@@ -100,7 +100,7 @@ test('the 404 page, in every language, has no relative address: served at any de
     for (const file of pages) {
         const name = path.relative(SITE, file);
         const html = fs.readFileSync(file, 'utf8');
-        const found = [...html.matchAll(/\s(href|src)="([^"]*)"/g)].map((m) => m[2]);
+        const found = [...html.matchAll(/\s(?:href|src)\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
         for (const [, list] of html.matchAll(/\ssrcset="([^"]*)"/g)) found.push(...list.split(',').map((c) => c.trim().split(/\s+/)[0]));
         assert.ok(found.length > 30, `${name}: its links were read`);
         assert.deepEqual(found.filter((v) => !absolute.test(v)), [], `${name}: every link and file starts at the site's root`);

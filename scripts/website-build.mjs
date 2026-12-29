@@ -550,7 +550,10 @@ export function getLanguageLinks(page, currentLang) {
     return LANGS.map((lang) => {
         const isCurrent = lang === currentLang;
         let href;
-        if (currentLang === 'en') {
+        if (page === '404.html') {
+            // Served at any depth: always from the site's root (rootAddresses)
+            href = lang === 'en' ? `/${page}` : `/${lang}/${page}`;
+        } else if (currentLang === 'en') {
             if (isLegal && lang !== 'en') {
                 // On a legal page, each language link goes to that language's HOME page (/es/)
                 href = `/${lang}/`;

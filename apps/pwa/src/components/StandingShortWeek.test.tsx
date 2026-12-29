@@ -94,7 +94,7 @@ describe("the payer's sheet: Ask to pay less?", () => {
         const sheet = screen.getByTestId('standing-sheet-ask');
         expect(within(sheet).getAllByText('Ask to pay less?')[0].tagName).toBe('P');
         expect(within(sheet).getByText("Room at Rob's · the week from 18 Nov · 200 Beans")).toBeTruthy();
-        expect(within(sheet).getByText('Rob has to say yes. Until then nothing changes: the full 200 Beans go on 18 Nov if you have them.')).toBeTruthy();
+        expect(within(sheet).getByText('Rob has to say yes. Until then nothing changes: you still pay the full 200 Beans on 18 Nov if you have enough.')).toBeTruthy();
         expect(within(sheet).getByText('If Rob says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.')).toBeTruthy();
         expect((screen.getByTestId('standing-choice-10000') as HTMLInputElement).checked).toBe(true);
         expect(screen.getByTestId('standing-sheet-go').textContent).toBe('Ask Rob');

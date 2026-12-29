@@ -116,7 +116,7 @@ describe('the Ledger in the pseudo-locale', () => {
         await showIn('xx');
         await open(RESIDENT);
         // The card's words are core's (credit-standing.ts): holding 450, one live Offer opening 200 of a 1,000 line.
-        expect(screen.getByTestId('credit-headline').textContent).toBe(xx('You hold {amount} Beans').replace('{amount}', '450'));
+        expect(screen.getByTestId('credit-headline').textContent).toBe(xx('You hold {amount}').replace('{amount}', xx('{n} Beans').replace('{n}', '450')));
         expect(screen.getByTestId('credit-card')).toBeInTheDocument();
         expect(barBold()).toHaveLength(0);
         expect(bypassing(document.body, { others: [...OTHERS, ...barBold()] })).toEqual([]);

@@ -27,7 +27,7 @@ describe('Take this up? (design §3)', () => {
         const box = screen.getByTestId('standing-take-up');
         expect(within(box).getByText('Take this up?')).toBeTruthy();
         expect(within(box).getByText('Vehicle Storage · 50 Beans a month · from Rob')).toBeTruthy();
-        expect(screen.getByTestId('standing-held-now').textContent).toBe('50 Beans go to Rob now for the first month (9 Nov – 9 Dec), then 50 at the start of each month, until one of you stops it.');
+        expect(screen.getByTestId('standing-held-now').textContent).toBe('Rob gets 50 Beans now for the first month (9 Nov – 9 Dec), then 50 Beans at the start of each month, until one of you stops it.');
         expect(within(box).getByText('You can stop it any time. A month already paid stays paid.')).toBeTruthy();
         fireEvent.click(screen.getByTestId('standing-agree'));
         expect(onAgree).toHaveBeenCalledWith({ periods: null, startsAt: NOW });
@@ -54,7 +54,7 @@ describe('Take this up? (design §3)', () => {
         fireEvent.click(screen.getByLabelText('Up to 30 days ahead'));
         fireEvent.click(screen.getByRole('button', { name: 'A day later' }));
         expect(screen.getByTestId('standing-start-on').textContent).toBe('On 11 Nov');
-        expect(screen.getByTestId('standing-held-now').textContent).toBe('50 Beans go to Rob now for the first month (11 Nov – 11 Dec), then 50 at the start of each month, until one of you stops it.');
+        expect(screen.getByTestId('standing-held-now').textContent).toBe('Rob gets 50 Beans now for the first month (11 Nov – 11 Dec), then 50 Beans at the start of each month, until one of you stops it.');
         fireEvent.click(screen.getByTestId('standing-agree'));
         expect(onAgree).toHaveBeenCalledWith({ periods: 7, startsAt: NOW + 2 * 86_400_000 });
     });
@@ -90,7 +90,7 @@ describe('the panel, each phase and each side', () => {
     const matrix: Array<[string, Partial<MarketplaceTransaction>, string, string, string, boolean]> = [
         ['paid', {}, PAYER, "This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec", 'Stop…', false],
         ['paid', {}, PAYEE, "Marty's standing deal · 50 Beans a month · paid for this month on 9 Nov · next on 9 Dec", 'Stop…', false],
-        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends", 'Stop now', true],
+        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends", 'Stop now', true],
         ['short', SHORT, PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov", 'Stop now', false],
     ];
     for (const [phase, over, side, status, stopWords, warning] of matrix) {
@@ -118,7 +118,7 @@ describe('the panel, each phase and each side', () => {
     });
     it('short: the Stop question says it ends now, in each side\'s words (amendment §1)', () => {
         const words: Array<[string, string]> = [
-            [PAYER, "Stop it now?\n\nIt ends now. This month's 50 Beans aren't paid and won't be; nothing is owed through the app for the days since 9 Nov. Talk to Rob about it."],
+            [PAYER, "Stop it now?\n\nIt ends now. This month's payment of 50 Beans won't be made; nothing is owed through the app for the days since 9 Nov. Talk to Rob about it."],
             [PAYEE, "Stop it now?\n\nIt ends now. This month's 50 Beans won't come; nothing is owed through the app for the days since 9 Nov."],
         ];
         for (const [side, question] of words) {
@@ -148,7 +148,7 @@ describe('Your deals: one card per standing deal', () => {
             transactions={[row({ id: 'tx-paid' }), row({ id: 'tx-short', ...SHORT, standingId: 'sd-2' })]} onNavigateToPost={onNavigateToPost} />);
         expect(screen.getByTestId('standing-chip-tx-paid').textContent).toBe('🔁 STANDING');
         expect(screen.getByTestId('deal-state-tx-paid').textContent).toBe("This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec");
-        expect(screen.getByTestId('deal-state-tx-short').textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+        expect(screen.getByTestId('deal-state-tx-short').textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends");
         expect(screen.getByTestId('deal-state-tx-short').getAttribute('role')).toBe('alert');
         fireEvent.click(screen.getByTestId('deal-card-tx-short'));
         expect(onNavigateToPost).toHaveBeenCalledWith('post-1', 'tx-short');

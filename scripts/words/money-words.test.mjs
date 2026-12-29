@@ -2,13 +2,9 @@
 // slice MW0). Run by words.test.mjs (test-all.sh's "words" check).
 //
 // One table test over every sentence a member reads: each t()/tn()/word()/wordn() call of the phone, the web app, core and
-// the node (server + engine), read by the words tool's own reader. A retired word, symbol or form fails it. The sentences
-// that already had one when this test came are listed in money-words-baseline.json, and that list only shrinks: a sentence
-// not on it fails, a sentence on it that is gone or clean fails until it is taken out, and it may not hold anything main's
-// copy lacks. The money-words slices (MW1–MW9) empty it.
-//
-// After rewording sentences, take the ones now clean off the list (this never adds):
-//     MONEY_WORDS_SHRINK=1 node --test scripts/words/money-words.test.mjs
+// the node (server + engine), read by the words tool's own reader. A retired word, symbol or form fails it. The money-words
+// slices (MW1–MW9) emptied money-words-baseline.json, the list of sentences that had one when this test came: it stays
+// empty, so every sentence that has one fails.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -107,6 +103,10 @@ test('no sentence a member reads has a retired money word, past the list, and th
     assert.deepEqual(added, [], `retired money words:\n${added.join('\n')}`);
     const gone = minus(listed, found);
     assert.deepEqual(gone, [], `clean now: take these off ${MONEY_WORDS_BASELINE} (MONEY_WORDS_SHRINK=1 node --test scripts/words/money-words.test.mjs):\n${gone.join('\n')}`);
+});
+
+test('the list is empty, and stays empty: no sentence is let off', () => {
+    assert.deepEqual(committed().entries, {});
 });
 
 test('the list only shrinks: nothing on it that main\'s list lacks', (t) => {

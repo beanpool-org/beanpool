@@ -457,7 +457,7 @@
   "See an example ledger": "Lihat contoh buku kas",
   "Hide this card": "Sembunyikan kartu ini",
   "Hide this card: Your Beans": "Sembunyikan kartu ini: Kacang Anda",
-  "{amount} Beans from the pool: {what}.": "{amount} kacang dari dana bersama: {what}.",
+  "{amount} from the pool: {what}.": "{amount} dari dana bersama: {what}.",
   "Members reach this community by its server's number, {ip}. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address.": "Anggota mengakses komunitas ini melalui nomor servernya, {ip}. Jika server atau nomornya berubah, setiap anggota harus mengetikkan yang baru. Nama mengikuti komunitas: Pengaturan → Alamat Publik.",
   "A community": "Sebuah komunitas",
   "Less than 1 km away": "Kurang dari 1 km",
@@ -3307,11 +3307,11 @@
     "other": "Dijeda untuk musim. Kredit ditahan pada {n} kacang."
   },
   "Listings are paused and cannot be bought right now.": "Listing dijeda dan tidak dapat dibeli saat ini.",
-  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} kolaborator, dan menutup {name} untuk selamanya. Kolaborator mana pun dapat menghentikan ini selama 7 hari ke depan."
+  "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+    "other": "Penutupan mengembalikan {amount} ke sarana bersama, melepaskan {n} kolaborator, dan menutup {name} untuk selamanya. Kolaborator mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
-  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} pengurus, dan menutup {name} untuk selamanya. Pengurus mana pun dapat menghentikan ini selama 7 hari ke depan."
+  "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+    "other": "Penutupan mengembalikan {amount} ke sarana bersama, melepaskan {n} pengurus, dan menutup {name} untuk selamanya. Pengurus mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "Tidak dapat menutup proyek dalam kondisi defisit ({amount}). Hutang harus diselesaikan atau dihapuskan terlebih dahulu.",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "Tidak dapat menutup usaha dalam kondisi defisit ({amount}). Hutang harus diselesaikan atau dihapuskan terlebih dahulu.",
@@ -5774,8 +5774,8 @@
   "Your community didn’t keep the copy, so this isn’t on yet. Try again.": "Komunitasmu tidak menyimpan salinannya, jadi ini belum aktif. Coba lagi.",
   "Your community keeps no copies of members' accounts, so no sign-in was linked. Your 12 words are your way back there.": "Komunitasmu tidak menyimpan salinan akun anggota, jadi tidak ada akun masuk yang ditautkan. 12 katamu adalah jalanmu kembali di sana.",
   "Your community keeps the new copy. BeanPool's key vault didn't answer, so its copy is still there: remove it from Where your account can be brought back from.": "Komunitasmu menyimpan salinan barunya. Brankas kunci BeanPool tidak menjawab, jadi salinannya masih ada di sana: hapus dari Tempat akunmu bisa dipulihkan.",
-  "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.": "Panduan harga komunitasmu menyebut sekitar {beans} Kacang sehari untuk barang seperti ini. Gratis juga boleh.",
-  "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.": "Panduan harga komunitasmu menyebut sekitar {beans} Kacang seminggu untuk barang seperti ini. Gratis juga boleh.",
+  "Your community's price guide says about {beans} a day for something like this. Free is fine too.": "Panduan harga komunitasmu menyebut sekitar {beans} sehari untuk barang seperti ini. Gratis juga boleh.",
+  "Your community's price guide says about {beans} a week for something like this. Free is fine too.": "Panduan harga komunitasmu menyebut sekitar {beans} seminggu untuk barang seperti ini. Gratis juga boleh.",
   "Your enterprise is in the Commons.": "Usahamu ada di Sarana Bersama.",
   "Your first message goes to {name} as a request. You can write more once they accept.": "Pesan pertamamu masuk ke {name} sebagai permintaan. Kamu bisa menulis lebih banyak setelah mereka menerima.",
   "Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n{name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.": "Kunci dan 12 katamu ikut denganmu, begitu juga namamu. Postingan, obrolan, dan transaksimu tetap di setiap komunitas.\n\n{name} tidak menyimpan salinan akun anggota, jadi 12 katamu adalah jalanmu kembali di sana. Salinan yang kamu buat sebelumnya, di komunitas lain, tetap milikmu.",
@@ -5981,10 +5981,10 @@
   "Held {amount} on {invites} not used yet": "Menahan {amount} pada {invites} yang belum digunakan",
   "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.": "Tautan undangan sekali pakai dan berlaku selama 30 hari. Jika Anda offline, tiket offline akan dibuat sebagai gantinya.",
   "Offline": "Offline",
-  "Raised vouch for @{name} to {total} Beans.": "Jaminan untuk @{name} dinaikkan menjadi {total} kacang.",
-  "Vouched {amount} Beans for @{name}.": "Menjamin {amount} kacang untuk @{name}.",
+  "Raised vouch for @{name} to {total}.": "Jaminan untuk @{name} dinaikkan menjadi {total}.",
+  "Vouched {amount} for @{name}.": "Menjamin {amount} untuk @{name}.",
   "Vouched {amount} to {people} who joined": "Menjamin {amount} untuk {people} yang bergabung",
-  "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.": "Anda telah menjamin {prior} kacang untuk @{name}. Anda dapat menaikkannya hingga {max} kacang.",
+  "You already vouched {prior} for @{name}. You can raise it up to {max}.": "Anda telah menjamin {prior} untuk @{name}. Anda dapat menaikkannya hingga {max}.",
   "{left} of {total} left": "tersisa {left} dari {total}",
   "✓ Given!": "✓ Diberikan!",
   "+{amount} back, budget stopped, {date}": "+{amount} kembali, anggaran dihentikan, {date}",
@@ -6000,7 +6000,7 @@
   "BeanPool, when vouchers started": "BeanPool, saat penjamin dimulai",
   "Budget changed by {actor}, {date}": "Anggaran diubah oleh {actor}, {date}",
   "Budget history ›": "Riwayat anggaran ›",
-  "Budget set to {level} Beans.": "Anggaran disetel ke {level} kacang.",
+  "Budget set to {level}.": "Anggaran disetel ke {level}.",
   "Budget stopped by {actor}, {date}": "Anggaran dihentikan oleh {actor}, {date}",
   "Budget stopped.": "Anggaran dihentikan.",
   "Decrease budget by 100": "Kurangi anggaran sebesar 100",
@@ -6013,7 +6013,7 @@
   "Invites sent with a vouch: {n}|Invites sent with a vouch: {n}": {
     "other": "Undangan terkirim dengan jaminan: {n}"
   },
-  "Made @{callsign} a voucher with a budget of {amount} Beans.": "@{callsign} dijadikan penjamin dengan anggaran {amount} kacang.",
+  "Made @{callsign} a voucher with a budget of {amount}.": "@{callsign} dijadikan penjamin dengan anggaran {amount}.",
   "Make @{callsign} a voucher?": "Jadikan @{callsign} penjamin?",
   "@{member} is a voucher already.": "@{member} sudah menjadi penjamin.",
   "@{member} isn’t confirmed on this list yet, so there is no voucher to make.": "@{member} belum dikonfirmasi di daftar ini, jadi belum ada penjamin yang bisa dibuat.",
@@ -6034,7 +6034,7 @@
   "Set budget to {level}": "Setel anggaran ke {level}",
   "Stop @{name} from vouching? Their budget ends. The credit lines they gave stay with the people they gave them to.": "Hentikan @{name} dari menjamin? Anggaran mereka berakhir. Batas kredit yang telah mereka berikan tetap berada pada orang yang menerimanya.",
   "Stop vouching": "Berhenti menjamin",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Mereka mendapat anggaran {amount} kacang untuk menjamin orang yang mereka undang, hingga 100 untuk masing-masing orang. Setiap pemilik dan admin dapat melihat ini di catatan batas bawah yang dikenal.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Mereka mendapat anggaran {amount} untuk menjamin orang yang mereka undang, hingga 100 untuk masing-masing orang. Setiap pemilik dan admin dapat melihat ini di catatan batas bawah yang dikenal.",
   "Trading: {others} with others · {inside} inside only": "Transaksi: {others} dengan pihak luar · {inside} hanya internal",
   "VOUCHERS": "PENJAMIN",
   "Voucher": "Penjamin",
@@ -6087,7 +6087,7 @@
   "Sealed on this phone under the list’s key: the community’s server and the invite link never hold the name.": "Disegel di ponsel ini dengan kunci daftar: server komunitas dan tautan undangan tidak pernah menyimpan nama tersebut.",
   "The name is on the names list, but the invite wasn’t made: {why} Their entry stays: open the names list and use Invite this person on it.": "Nama ini ada di daftar nama, tetapi undangan tidak dibuat: {why} Entrinya tetap ada: buka daftar nama dan gunakan Undang orang ini di entri tersebut.",
   "The ticket could not be made.": "Tiket tidak dapat dibuat.",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.": "Mereka mendapat anggaran {amount} kacang untuk menjamin orang yang mereka undang, hingga 100 untuk masing-masing orang, sejak hari mereka bergabung.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.": "Mereka mendapat anggaran {amount} untuk menjamin orang yang mereka undang, hingga 100 untuk masing-masing orang, sejak hari mereka bergabung.",
   "Tick “Add them to the names list” first: a voucher made with an invite comes with their entry.": "Centang “Tambahkan ke daftar nama” dulu: penjamin yang dibuat bersama undangan datang dengan entrinya.",
   "Type their real name first.": "Ketik nama asli mereka dulu.",
   "{name} is on the list already (added by {by}, and a member is confirmed against it).": "{name} sudah ada di daftar (ditambahkan oleh {by}, dan seorang anggota sudah dikonfirmasi untuk entri ini).",
@@ -6620,11 +6620,11 @@
   "Server update needed": "Pembaruan server diperlukan",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Server komunitas ini menjalankan BeanPool {version}. Aplikasi ini memerlukan {minimum} atau yang lebih baru. Operatornya harus memperbaruinya.",
   "Their credit line is now {line}.": "Batas kredit mereka sekarang {line}.",
-  "Raised the known floor for @{name} to {amount} Beans.": "Batas bawah yang dikenal untuk @{name} dinaikkan menjadi {amount} Kacang.",
+  "Raised the known floor for @{name} to {amount}.": "Batas bawah yang dikenal untuk @{name} dinaikkan menjadi {amount}.",
   "Connect to your community to give credit.": "Hubungkan ke komunitasmu untuk memberi kredit.",
   "Give @{name} credit": "Beri kredit ke @{name}",
   "We couldn’t read your vouch budget just now.": "Kami tidak bisa membaca anggaran jaminanmu saat ini.",
-  "Adds the known floor: {amount} Beans": "Menambahkan batas bawah yang dikenal: {amount} Kacang",
+  "Adds the known floor: {amount}": "Menambahkan batas bawah yang dikenal: {amount}",
   "Confirm @{name} as known ›": "Konfirmasi @{name} sebagai dikenal ›",
   "Raise their known floor": "Naikkan batas bawah yang dikenal",
   "Lower the amount": "Kurangi jumlah",

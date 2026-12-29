@@ -57,11 +57,11 @@ const TABLE: Case[] = [
     ['next week at 0', { standingDueBeans_c: 0 }, 'payer', "This week's 200 went to Rob on 11 Nov · next week is 0 Beans by agreement, on 18 Nov", null, null, null, []],
     ['next week at 0', { standingDueBeans_c: 0 }, 'payee',
         "Kim's standing deal · 200 Beans a week · paid for this week on 11 Nov · next week is 0 Beans by agreement, on 18 Nov", null, null, null, []],
-    ['grace', GRACE, 'payer', "⚠️ This week's 200 Beans couldn't be paid · 200 needed by 21 Nov or it ends", 'Ask to pay less this week…', null, null, ['ask']],
+    ['grace', GRACE, 'payer', "⚠️ This week's 200 Beans couldn't be paid · 200 Beans needed by 21 Nov or it ends", 'Ask to pay less this week…', null, null, ['ask']],
     ['grace', GRACE, 'payee', "This week isn't paid yet · we'll keep trying until 21 Nov", 'Lower this week…', null, null, ['lower']],
     ['grace, lowered and still short', { ...GRACE, standingDueBeans_c: 5000 }, 'payer',
-        "⚠️ This week's 50 Beans couldn't be paid · 50 needed by 21 Nov or it ends", 'Ask to pay less this week…', null, null, ['ask']],
-    ['grace, ask open', { ...GRACE, ...ASK }, 'payer', "⚠️ This week's 200 Beans couldn't be paid · 200 needed by 21 Nov or it ends", null,
+        "⚠️ This week's 50 Beans couldn't be paid · 50 Beans needed by 21 Nov or it ends", 'Ask to pay less this week…', null, null, ['ask']],
+    ['grace, ask open', { ...GRACE, ...ASK }, 'payer', "⚠️ This week's 200 Beans couldn't be paid · 200 Beans needed by 21 Nov or it ends", null,
         'You asked to pay 100 Beans for the week from 18 Nov · waiting for Rob', 'Take it back', []],
     ['grace, ask open', { ...GRACE, ...ASK }, 'payee', "This week isn't paid yet · we'll keep trying until 21 Nov", null,
         '⚠️ Kim asks to pay 100 Beans for the week from 18 Nov', 'Answer', ['answer']],
@@ -114,7 +114,7 @@ describe('the three sheets, word for word (design §3.2)', () => {
         expect(s.choices.map(c => [c.beans_c, c.label])).toEqual([[10000, '100 Beans (half)'], [0, '0 Beans']]);
         expect(s.otherLabel).toBe('Another amount');
         expect(s.lines).toEqual([
-            'Rob has to say yes. Until then nothing changes: the full 200 Beans go on 18 Nov if you have them.',
+            'Rob has to say yes. Until then nothing changes: you still pay the full 200 Beans on 18 Nov if you have enough.',
             'If Rob says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.',
         ]);
         expect(s.go(10000)).toBe('Ask Rob');

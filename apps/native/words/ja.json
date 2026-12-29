@@ -456,7 +456,7 @@
   "See an example ledger": "台帳の例を見る",
   "Hide this card": "このカードを隠す",
   "Hide this card: Your Beans": "カードを隠す：あなたの豆",
-  "{amount} Beans from the pool: {what}.": "プールから{amount}豆：{what}。",
+  "{amount} from the pool: {what}.": "プールから{amount}：{what}。",
   "Members reach this community by its server's number, {ip}. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address.": "メンバーはサーバー番号（{ip}）でこのコミュニティにアクセスします。サーバーや番号が変わった場合は入力し直す必要があります。名前を割り当てることも可能です：「設定」＞「公開アドレス」。",
   "A community": "コミュニティ",
   "Less than 1 km away": "1 km未満",
@@ -3305,11 +3305,11 @@
     "other": "シーズン休止中。クレジットは{n}豆に保持されます。"
   },
   "Listings are paused and cannot be bought right now.": "出品は一時停止中であり、現在は購入できません。",
-  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
+  "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+    "other": "解散すると{amount}がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
-  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "other": "解散すると{amount}豆がコモンズに返還され、{n}名の運営者が解放され、{name}は完全に終了します。運営者は今後7日間いつでもこれを停止できます。"
+  "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+    "other": "解散すると{amount}がコモンズに返還され、{n}名の運営者が解放され、{name}は完全に終了します。運営者は今後7日間いつでもこれを停止できます。"
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "赤字（{amount}）のプロジェクトは解散できません。先に負債を解決または償却する必要があります。",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "赤字（{amount}）の事業体は解散できません。先に負債を解決または償却する必要があります。",
@@ -5774,8 +5774,8 @@
   "Your community didn’t keep the copy, so this isn’t on yet. Try again.": "コミュニティがコピーを保管しなかったため、まだオンになっていません。もう一度お試しください。",
   "Your community keeps no copies of members' accounts, so no sign-in was linked. Your 12 words are your way back there.": "あなたのコミュニティはメンバーのアカウントのコピーを保管しないため、サインインは連携されませんでした。そこでは12個の単語があなたの戻る道です。",
   "Your community keeps the new copy. BeanPool's key vault didn't answer, so its copy is still there: remove it from Where your account can be brought back from.": "あなたのコミュニティが新しいコピーを保管しました。BeanPoolの鍵の金庫は応答しなかったため、そのコピーはまだそこにあります：「アカウントを復元できる場所」から削除してください。",
-  "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.": "あなたのコミュニティの価格の目安では、これに近いものは1日あたり約{beans}豆です。無料でもかまいません。",
-  "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.": "あなたのコミュニティの価格の目安では、これに近いものは1週間あたり約{beans}豆です。無料でもかまいません。",
+  "Your community's price guide says about {beans} a day for something like this. Free is fine too.": "あなたのコミュニティの価格の目安では、これに近いものは1日あたり約{beans}です。無料でもかまいません。",
+  "Your community's price guide says about {beans} a week for something like this. Free is fine too.": "あなたのコミュニティの価格の目安では、これに近いものは1週間あたり約{beans}です。無料でもかまいません。",
   "Your enterprise is in the Commons.": "あなたの事業体はコモンズにあります。",
   "Your first message goes to {name} as a request. You can write more once they accept.": "最初のメッセージは、リクエストとして{name}さんに届きます。承認されたら、続きを書けます。",
   "Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n{name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.": "あなたの鍵と12個の単語もいっしょに来ました。名前も同じです。投稿、チャット、取引は、それぞれのコミュニティに残ります。\n\n{name}はメンバーのアカウントのコピーを保管しないので、そこでは12個の単語があなたの戻る道です。以前、別のコミュニティで作ったコピーは、引き続きあなたのものです。",
@@ -5981,10 +5981,10 @@
   "Held {amount} on {invites} not used yet": "まだ使用されていない {invites} に {amount} を確保中",
   "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.": "招待リンクは1回限り有効で、有効期限は30日です。オフラインの場合は、代わりにオフラインチケットが生成されます。",
   "Offline": "オフライン",
-  "Raised vouch for @{name} to {total} Beans.": "@{name} の保証額を {total} 豆に引き上げました。",
-  "Vouched {amount} Beans for @{name}.": "@{name} を {amount} 豆で保証しました。",
+  "Raised vouch for @{name} to {total}.": "@{name} の保証額を {total}に引き上げました。",
+  "Vouched {amount} for @{name}.": "@{name} を {amount}で保証しました。",
   "Vouched {amount} to {people} who joined": "参加した {people} に {amount} を保証しました",
-  "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.": "すでに @{name} を {prior} 豆で保証しています。最大 {max} 豆まで引き上げることができます。",
+  "You already vouched {prior} for @{name}. You can raise it up to {max}.": "すでに @{name} を {prior}で保証しています。最大 {max}まで引き上げることができます。",
   "{left} of {total} left": "残り {left} / 全体 {total}",
   "✓ Given!": "✓ 譲渡完了！",
   "+{amount} back, budget stopped, {date}": "+{amount} 返還、予算停止、{date}",
@@ -6000,7 +6000,7 @@
   "BeanPool, when vouchers started": "保証人が始まった当時のBeanPool",
   "Budget changed by {actor}, {date}": "{actor}により予算変更、{date}",
   "Budget history ›": "予算の履歴 ›",
-  "Budget set to {level} Beans.": "予算を {level} 豆に設定しました。",
+  "Budget set to {level}.": "予算を {level}に設定しました。",
   "Budget stopped by {actor}, {date}": "{actor}により予算停止、{date}",
   "Budget stopped.": "予算を停止しました。",
   "Decrease budget by 100": "予算を100減額",
@@ -6013,7 +6013,7 @@
   "Invites sent with a vouch: {n}|Invites sent with a vouch: {n}": {
     "other": "保証付きで送った招待：{n}"
   },
-  "Made @{callsign} a voucher with a budget of {amount} Beans.": "@{callsign}を予算 {amount} 豆の保証人に指名しました。",
+  "Made @{callsign} a voucher with a budget of {amount}.": "@{callsign}を予算 {amount}の保証人に指名しました。",
   "Make @{callsign} a voucher?": "@{callsign}を保証人に指名しますか？",
   "@{member} is a voucher already.": "@{member}はすでに保証人です。",
   "@{member} isn’t confirmed on this list yet, so there is no voucher to make.": "@{member}はまだこのリストで確認されていないため、保証人に指名できません。",
@@ -6034,7 +6034,7 @@
   "Set budget to {level}": "予算を {level} に設定",
   "Stop @{name} from vouching? Their budget ends. The credit lines they gave stay with the people they gave them to.": "@{name}の保証を停止しますか？相手の予算は終了します。これまでに譲渡したクレジット枠は、そのまま譲渡先の人の手元に残ります。",
   "Stop vouching": "保証を停止",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "招待した人を保証するための {amount} 豆の予算が与えられます。1人あたり最大 100 まで保証できます。すべてのオーナーと管理者が、既知の下限のログでこれを確認できます。",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "招待した人を保証するための {amount}の予算が与えられます。1人あたり最大 100 まで保証できます。すべてのオーナーと管理者が、既知の下限のログでこれを確認できます。",
   "Trading: {others} with others · {inside} inside only": "取引状況: 外部と {others} · 内部のみ {inside}",
   "VOUCHERS": "保証人",
   "Voucher": "保証人",
@@ -6087,7 +6087,7 @@
   "Sealed on this phone under the list’s key: the community’s server and the invite link never hold the name.": "リストの鍵でこの端末上で封印されます。コミュニティのサーバーにも招待リンクにも氏名は残りません。",
   "The name is on the names list, but the invite wasn’t made: {why} Their entry stays: open the names list and use Invite this person on it.": "氏名は氏名リストにありますが、招待は作成されませんでした：{why} 項目は残ります。氏名リストを開き、その項目で「この人を招待」を使ってください。",
   "The ticket could not be made.": "チケットを作成できませんでした。",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.": "招待した人を保証するための {amount} 豆の予算が、参加した日から与えられます。1人あたり最大 100 まで保証できます。",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.": "招待した人を保証するための {amount}の予算が、参加した日から与えられます。1人あたり最大 100 まで保証できます。",
   "Tick “Add them to the names list” first: a voucher made with an invite comes with their entry.": "先に「氏名リストに追加」にチェックを入れてください。招待と一緒に指名する保証人は、その項目と一緒に作られます。",
   "Type their real name first.": "先に本名を入力してください。",
   "{name} is on the list already (added by {by}, and a member is confirmed against it).": "{name} はすでにリストにあります（{by} が追加、メンバーがこの項目として確認済み）。",
@@ -6620,11 +6620,11 @@
   "Server update needed": "サーバーの更新が必要です",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "このコミュニティのサーバーはBeanPool {version}で稼働しています。このアプリには{minimum}以降が必要です。運営者が更新する必要があります。",
   "Their credit line is now {line}.": "相手のクレジット枠は{line}になりました。",
-  "Raised the known floor for @{name} to {amount} Beans.": "@{name}の既知の下限を{amount}豆に引き上げました。",
+  "Raised the known floor for @{name} to {amount}.": "@{name}の既知の下限を{amount}に引き上げました。",
   "Connect to your community to give credit.": "クレジットを与えるにはコミュニティに接続してください。",
   "Give @{name} credit": "@{name}にクレジットを与える",
   "We couldn’t read your vouch budget just now.": "今は保証予算を読み取れませんでした。",
-  "Adds the known floor: {amount} Beans": "既知の下限を追加：{amount}豆",
+  "Adds the known floor: {amount}": "既知の下限を追加：{amount}",
   "Confirm @{name} as known ›": "@{name}を既知のメンバーとして確認 ›",
   "Raise their known floor": "既知の下限を引き上げる",
   "Lower the amount": "金額を下げる",

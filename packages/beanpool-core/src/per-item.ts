@@ -14,7 +14,7 @@
 import { formatCount, t, tn, upperCase, word, wordn, type Words } from './words.js';
 import { dealAmountFor, feeOf, formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
 import { FREE_PRICE_WORDS } from './listing-price.js';
-import { marketFeeRate } from './money-words.js';
+import { marketFeeRate, beansAmount } from './money-words.js';
 
 /** The price unit (posts.price_type) of a listing priced for each one. */
 export const EACH = 'each' as const;
@@ -201,8 +201,8 @@ export const PER_ITEM_WORDS = {
     lotMore: wordn('One by one, {count} come to {n} Bean. A price for all of them can\'t be more than that.',
         'One by one, {count} come to {n} Beans. A price for all of them can\'t be more than that.'),
     feeLine: wordn('After the {rate} market fee you get {n} Bean for each one.', 'After the {rate} market fee you get {n} Beans for each one.'),
-    feeLineLot: wordn('After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.',
-        'After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.'),
+    feeLineLot: wordn('After the {rate} market fee you get {n} Bean for each one, or {all} for all of them.',
+        'After the {rate} market fee you get {n} Beans for each one, or {all} for all of them.'),
     // {max} is written by perItemRefusalText with formatCount, so 9,999 never reads as a decimal in the languages that write 1,5.
     unitsRefused: word('Say how many you have: a whole number from 1 to {max}.'),
     lotNeedsTwo: word('A price for all of them needs 2 or more.'),
@@ -285,7 +285,7 @@ export const perItemLines = {
     },
     feeLine: (price_c: Hundredths, lot_c: Hundredths | null) => (lot_c === null
         ? tn(beansOf(price_c), W.feeLine.one, W.feeLine.other, { n: fig(sellerReceives(price_c)), rate: marketFeeRate() })
-        : tn(beansOf(price_c), W.feeLineLot.one, W.feeLineLot.other, { n: fig(sellerReceives(price_c)), all: fig(sellerReceives(lot_c)), rate: marketFeeRate() })),
+        : tn(beansOf(price_c), W.feeLineLot.one, W.feeLineLot.other, { n: fig(sellerReceives(price_c)), all: beansAmount(sellerReceives(lot_c)), rate: marketFeeRate() })),
     // §2.5
     howManyLeft: () => t(W.howManyLeft),
     heldNotCounted: (n: number) => tn(n, W.heldNotCounted.one, W.heldNotCounted.other),

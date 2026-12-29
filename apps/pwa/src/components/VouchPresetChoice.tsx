@@ -14,7 +14,7 @@
  * Accessible radios, wrapping cleanly at 320 px with 1.3x text; each choice >= 44 px tall.
  */
 import { useId } from 'react';
-import { formatHundredths, t, vouchPresetsFor, raiseTargetsFor, vouchPresets, wholeBeansOf } from '@beanpool/core';
+import { formatHundredths, t, vouchPresetsFor, raiseTargetsFor, vouchPresets, wholeBeansOf, beansAmount } from '@beanpool/core';
 
 /** Every figure here is whole hundredths of a Bean: core's presets and caps, the node's budget (GET /api/vouchers/me). */
 export interface VouchPresetChoiceProps {
@@ -53,7 +53,7 @@ export function VouchPresetChoice({ value, onChange, budgetLeft, budgetTotal, ra
             return {
                 amount: p,
                 label: formatHundredths(p),
-                ariaLabel: t(vouchPresets.beans, { amount: formatHundredths(p) }),
+                ariaLabel: beansAmount(p),
                 disabled: notEnoughBudget,
                 why: notEnoughBudget ? t(vouchPresets.notEnough) : undefined,
             };

@@ -74,7 +74,7 @@
  * was set). The open door, the private preview, visitors
  * and connections are the server's: 400.
  */
-import { formatHundredths, isHundredths, word, wordn, wordsFor, isMemberGiftSetting, isBudgetLevel, type PluralWord, type WordKey } from '@beanpool/core';
+import { formatHundredths, isHundredths, word, wordn, wordsFor, isMemberGiftSetting, isBudgetLevel, type PluralWord, type WordKey, beansAmount } from '@beanpool/core';
 import { db } from '../db/db.js';
 import { VOUCHER_WORDS, writeMemberGiftSetting, saveVoucherBudgetSetting } from '../engine/vouchers.js';
 import { getNodeConfig, updateNodeConfig, noticeToEveryMember, type NodeConfig } from '../state-engine.js';
@@ -182,8 +182,8 @@ const NOTICE = {
     beansOn: word("Your community's owners changed how it works: Beans are on."),
     beansOff: word("Your community's owners changed how it works: Beans are off, so there are no prices, sends or credit here."),
     floorOff: word("Your community's owners changed how it works: confirmed members no longer get a credit line for being confirmed, and go back to the credit they have earned."),
-    voucherBudget: word("Your community's owners changed how it works: the budget for each voucher is now {budget} Beans."),
-    giftOn: word("Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once."),
+    voucherBudget: word("Your community's owners changed how it works: the budget for each voucher is now {budget}."),
+    giftOn: word("Your community's owners changed how it works: a member can give another up to {max} of the credit line someone gave them, at once."),
     giftOff: word("Your community's owners changed how it works: members no longer give part of their credit line to each other."),
     dmOn: word("Your community's owners changed how it works: a first message from someone new now waits until you accept it."),
     dmOff: word("Your community's owners changed how it works: every message now arrives straight away."),
@@ -224,10 +224,10 @@ const FLOOR_NOW = wordn(
     "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.",
     "Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.",
 );
-const floorWords = (words: PluralWord, floor_c: number): string => trn(floor_c / 100, words.one, words.other, { floor: beansAmount(floor_c) });
+const floorWords = (words: PluralWord, floor_c: number): string => trn(floor_c / 100, words.one, words.other, { floor: figureOf(floor_c) });
 
 /** A money setting (whole hundredths) in the notice's English words. */
-const beansAmount = (c: number) => formatHundredths(c, 'en');
+const figureOf = (c: number) => formatHundredths(c, 'en');
 
 /** The fixed sentence a member reads for one change, or null where members are not told (the directory switches). */
 function memberSentence(change: PlannedChange): string | null {

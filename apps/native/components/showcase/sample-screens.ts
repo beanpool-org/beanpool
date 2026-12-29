@@ -7,8 +7,8 @@
  * Every id keeps the fixture's `sample-` prefix, which the server refuses on any write (apps/server/src/sample-id-guard.ts).
  */
 import {
-    SAMPLE_COMMUNITY, TIER_LEVELS, beans, formatHundredths, sampleEnterpriseCards, sampleEnterpriseDetail, sampleEnterpriseLedger as coreSampleEnterpriseLedger,
-    sampleRowNote, t, tn,
+    SAMPLE_COMMUNITY, TIER_LEVELS, beans, sampleEnterpriseCards, sampleEnterpriseDetail, sampleEnterpriseLedger as coreSampleEnterpriseLedger,
+    sampleRowNote, t, tn, beansAmount,
 } from '@beanpool/core';
 import type { DecisionWithTally, EnterpriseLedgerResponse, MyPoolVoting, TreasurySummary } from '../../utils/db';
 import type { KnowledgePage } from '../../utils/learn-copy';
@@ -182,7 +182,7 @@ export function sampleDecisions(): DecisionWithTally[] {
         id: d.id,
         authorPubkey: 'sample-member-neighbour',
         title: d.question,
-        description: t('{amount} Beans from the pool: {what}.', { amount: formatHundredths(beans(d.fromPool)), what: c.projects[0].what }),
+        description: t('{amount} from the pool: {what}.', { amount: beansAmount(beans(d.fromPool)), what: c.projects[0].what }),
         touches: d.touches,
         effect: d.effect,
         subject: d.subject,

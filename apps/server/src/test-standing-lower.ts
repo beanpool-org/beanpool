@@ -374,7 +374,7 @@ async function main(): Promise<void> {
         `yes in the grace pays week 2 at once, the dates unchanged (${show(yes6)}, ${sd6.phase})`);
     assert(louBefore6 - bal(lou.pk) === hc(20) && bal(ann.pk) - annBefore6 === payeeShare(20) && periodRows(shed.id)[1]?.amount_c === hc(20), `Lou − 20, Ann + ${beansOf(bal(ann.pk) - annBefore6)}`);
     assert(keptKinds(lou.pk, shed.id).includes('standing_covered') && keptKinds(ann.pk, shed.id).includes('standing_covered')
-        && pushesTo(lou.pk, 'Garden Shed').some(p => p.body === "Garden Shed: this week's 20 Beans have gone to Ann."), 'both are told it is covered, with the 20');
+        && pushesTo(lou.pk, 'Garden Shed').some(p => p.body === "Garden Shed: Ann got this week's 20 Beans."), 'both are told it is covered, with the 20');
     assert(tick(shed.end(1) + 3 * HOUR).paid === 0 && periodRows(shed.id).length === 2 && ledgerRows(shed.id).length === 2, 'a second tick pays nothing');
     finish(shed.id, lou);
     assertConserved('after yes in the grace');
@@ -415,7 +415,7 @@ async function main(): Promise<void> {
     assert(read7?.standingPhase === 'short' && read7?.standingDueBeans_c === hc(50) && read7?.standingAsk === null, `the read: short at 50 (${JSON.stringify(read7)?.slice(0, 220)})`);
     const graceEnd7 = Date.parse(standingGraceEndsAt(loft.startsAt, 'week', 2));
     tick(graceEnd7 - 12 * HOUR);
-    const dayBefore7 = `Loft Room ends on ${dayOf(graceEnd7)} unless 50 Beans reach Bo by then.`;
+    const dayBefore7 = `Loft Room ends on ${dayOf(graceEnd7)} unless Bo gets 50 Beans by then.`;
     assert(pushesTo(max.pk, 'Loft Room').some(p => p.body === dayBefore7), `the day-before push carries the 50 (${pushesTo(max.pk, 'Loft Room').map(p => p.body).join(' | ')})`);
     hookNow = graceEnd7 - 6 * HOUR;
     const boBefore7 = bal(bo.pk);
@@ -456,7 +456,7 @@ async function main(): Promise<void> {
     drain(pat, 70);
     tick(yard.end(1) - 12 * HOUR);
     const ahead = keptOf(pat.pk, yard.id).find(k => k.kind === 'standing_short_ahead');
-    assert(ahead?.body === `Yard Space: 100 Beans go to Dee on ${dayOf(yard.from(2))} and you're 30 short. Earn or receive Beans by then, or stop the standing deal.`,
+    assert(ahead?.body === `Yard Space: Dee is due 100 Beans on ${dayOf(yard.from(2))} and you're 30 short. Earn or receive Beans by then, or stop the standing deal.`,
         `the ahead-warning says 100 and 30 short, not 200 and 130 (${ahead?.body})`);
     tick(yard.end(1) + 1000);
     assert(standingRow(yard.id).phase === 'short'

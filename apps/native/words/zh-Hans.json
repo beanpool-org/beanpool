@@ -470,7 +470,7 @@
   "See an example ledger": "查看账本示例",
   "Hide this card": "隐藏此卡片",
   "Hide this card: Your Beans": "隐藏此卡片：你的豆子",
-  "{amount} Beans from the pool: {what}.": "从公共资金池支出的 {amount} 颗豆子：{what}。",
+  "{amount} from the pool: {what}.": "从公共资金池支出的 {amount}：{what}。",
   "Members reach this community by its server's number, {ip}. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address.": "成员通过服务器数字地址 {ip} 访问此社区。如果服务器或其地址发生变动，每位成员都需重新输入新地址。社区绑定域名更稳定：请前往 设置 → 公网地址 进行配置。",
   "A community": "一个社区",
   "Less than 1 km away": "距离小于 1 公里",
@@ -3305,11 +3305,11 @@
     "other": "因季节暂停。信用额度保持在 {n} 豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登目前处于暂停状态，暂时无法购买。",
-  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位协作者的职务，并永久关闭 {name}。任何协作者均可在接下来的 7 天内终止此操作。"
+  "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+    "other": "清算将把 {amount}归还公共资金池，解除 {n} 位协作者的职务，并永久关闭 {name}。任何协作者均可在接下来的 7 天内终止此操作。"
   },
-  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位管理者的职务，并永久关闭 {name}。任何管理者均可在接下来的 7 天内终止此操作。"
+  "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+    "other": "清算将把 {amount}归还公共资金池，解除 {n} 位管理者的职务，并永久关闭 {name}。任何管理者均可在接下来的 7 天内终止此操作。"
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "无法清算处于赤字状态的项目（{amount}）。必须先解决或注销债务。",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "无法清算处于赤字状态的企业（{amount}）。必须先解决或注销债务。",
@@ -5774,8 +5774,8 @@
   "Your community didn’t keep the copy, so this isn’t on yet. Try again.": "你的社区没有保存这份副本，所以这一项还没有开启。请重试。",
   "Your community keeps no copies of members' accounts, so no sign-in was linked. Your 12 words are your way back there.": "你的社区不保存成员账户的副本，所以没有关联任何登录方式。在那里，你的 12 个助记词就是你的找回之路。",
   "Your community keeps the new copy. BeanPool's key vault didn't answer, so its copy is still there: remove it from Where your account can be brought back from.": "你的社区保存了新的副本。BeanPool 密钥保管库没有应答，所以它的副本仍然在那里：请到“你的账户可以从哪里找回”中移除它。",
-  "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.": "你社区的价格参考是：类似的东西每天约 {beans} 颗豆子。免费也可以。",
-  "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.": "你社区的价格参考是：类似的东西每周约 {beans} 颗豆子。免费也可以。",
+  "Your community's price guide says about {beans} a day for something like this. Free is fine too.": "你社区的价格参考是：类似的东西每天约 {beans}。免费也可以。",
+  "Your community's price guide says about {beans} a week for something like this. Free is fine too.": "你社区的价格参考是：类似的东西每周约 {beans}。免费也可以。",
   "Your enterprise is in the Commons.": "你的企业已在公共资金池中。",
   "Your first message goes to {name} as a request. You can write more once they accept.": "你的第一条消息会作为请求发送给 {name}。对方接受后，你可以继续写更多。",
   "Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n{name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.": "你的密钥和你的 12 个助记词都跟着你一起来了，你的名字也是。你的帖子、聊天和交易仍留在各自的社区里。\n\n{name} 不保存成员账户的副本，所以在那里，你的 12 个助记词就是你的找回之路。你之前在另一个社区创建的副本仍然属于你。",
@@ -5981,10 +5981,10 @@
   "Held {amount} on {invites} not used yet": "在尚未使用的 {invites} 上暂扣了 {amount}",
   "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.": "邀请链接仅限单次使用，有效期为 30 天。如果你处于离线状态，将改为生成离线凭证。",
   "Offline": "离线",
-  "Raised vouch for @{name} to {total} Beans.": "已将对 @{name} 的担保提高至 {total} 豆子。",
-  "Vouched {amount} Beans for @{name}.": "已为 @{name} 担保 {amount} 豆子。",
+  "Raised vouch for @{name} to {total}.": "已将对 @{name} 的担保提高至 {total}。",
+  "Vouched {amount} for @{name}.": "已为 @{name} 担保 {amount}。",
   "Vouched {amount} to {people} who joined": "已为加入的 {people} 担保 {amount}",
-  "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.": "你之前已为 @{name} 担保了 {prior} 豆子。你最多可将其提高至 {max} 豆子。",
+  "You already vouched {prior} for @{name}. You can raise it up to {max}.": "你之前已为 @{name} 担保了 {prior}。你最多可将其提高至 {max}。",
   "{left} of {total} left": "剩余 {left} / 总计 {total}",
   "✓ Given!": "✓ 已赠予！",
   "+{amount} back, budget stopped, {date}": "+{amount} 退回，预算已停止，{date}",
@@ -6000,7 +6000,7 @@
   "BeanPool, when vouchers started": "担保人开始运作时的 BeanPool",
   "Budget changed by {actor}, {date}": "预算被 {actor} 更改，{date}",
   "Budget history ›": "预算记录 ›",
-  "Budget set to {level} Beans.": "预算已设为 {level} 豆子。",
+  "Budget set to {level}.": "预算已设为 {level}。",
   "Budget stopped by {actor}, {date}": "预算被 {actor} 停止，{date}",
   "Budget stopped.": "预算已停止。",
   "Decrease budget by 100": "减少预算 100",
@@ -6013,7 +6013,7 @@
   "Invites sent with a vouch: {n}|Invites sent with a vouch: {n}": {
     "other": "附带担保发出的邀请：{n}"
   },
-  "Made @{callsign} a voucher with a budget of {amount} Beans.": "已将 @{callsign} 设为担保人，预算为 {amount} 豆子。",
+  "Made @{callsign} a voucher with a budget of {amount}.": "已将 @{callsign} 设为担保人，预算为 {amount}。",
   "Make @{callsign} a voucher?": "将 @{callsign} 设为担保人？",
   "@{member} is a voucher already.": "@{member} 已经是担保人。",
   "@{member} isn’t confirmed on this list yet, so there is no voucher to make.": "@{member} 尚未在此名单上确认，因此无法设为担保人。",
@@ -6034,7 +6034,7 @@
   "Set budget to {level}": "设置预算为 {level}",
   "Stop @{name} from vouching? Their budget ends. The credit lines they gave stay with the people they gave them to.": "要让 @{name} 停止担保吗？他们的预算将结束。他们赠予的信用额度仍归获赠者所有。",
   "Stop vouching": "停止担保",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "他们将获得 {amount} 豆子的预算，用于为所邀请的人担保，每人最多 100。每位所有者和管理员都能在已知底线的记录中看到这一点。",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "他们将获得 {amount}的预算，用于为所邀请的人担保，每人最多 100。每位所有者和管理员都能在已知底线的记录中看到这一点。",
   "Trading: {others} with others · {inside} inside only": "交易状态：与他人 {others} · 仅内部 {inside}",
   "VOUCHERS": "担保人",
   "Voucher": "担保人",
@@ -6087,7 +6087,7 @@
   "Sealed on this phone under the list’s key: the community’s server and the invite link never hold the name.": "已在本手机上用名单的密钥封装：社区的服务器和邀请链接都不会保存这个名字。",
   "The name is on the names list, but the invite wasn’t made: {why} Their entry stays: open the names list and use Invite this person on it.": "名字已在实名名单中，但邀请未创建：{why} 该条目仍保留：请打开实名名单，在该条目上使用“邀请此人”。",
   "The ticket could not be made.": "无法创建凭证。",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.": "他们将从加入之日起获得 {amount} 豆子的预算，用于为所邀请的人担保，每人最多 100。",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.": "他们将从加入之日起获得 {amount}的预算，用于为所邀请的人担保，每人最多 100。",
   "Tick “Add them to the names list” first: a voucher made with an invite comes with their entry.": "请先勾选“添加到实名名单”：随邀请指定的担保人会与其条目一同生成。",
   "Type their real name first.": "请先输入真实姓名。",
   "{name} is on the list already (added by {by}, and a member is confirmed against it).": "{name} 已在名单中（由 {by} 添加，且已有成员与该条目确认匹配）。",
@@ -6620,11 +6620,11 @@
   "Server update needed": "需要更新服务器",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "本社区的服务器正在运行 BeanPool {version}。此应用需要 {minimum} 或更高版本。其运营者必须进行更新。",
   "Their credit line is now {line}.": "对方的信用额度现为 {line}。",
-  "Raised the known floor for @{name} to {amount} Beans.": "已将 @{name} 的已知底线提高至 {amount} 豆子。",
+  "Raised the known floor for @{name} to {amount}.": "已将 @{name} 的已知底线提高至 {amount}。",
   "Connect to your community to give credit.": "请连接到你的社区以给予信用。",
   "Give @{name} credit": "向 @{name} 给予信用",
   "We couldn’t read your vouch budget just now.": "暂时无法读取你的担保预算。",
-  "Adds the known floor: {amount} Beans": "添加已知底线：{amount} 豆子",
+  "Adds the known floor: {amount}": "添加已知底线：{amount}",
   "Confirm @{name} as known ›": "确认熟识 @{name} ›",
   "Raise their known floor": "提高对方的已知底线",
   "Lower the amount": "降低数额",

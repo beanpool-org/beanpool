@@ -175,7 +175,7 @@ describe('the three sheets', () => {
         const sheet = byId('standing-sheet-ask')!;
         expect(sheet.textContent).toContain('Ask to pay less?');
         expect(sheet.textContent).toContain("Room at Rob's · the week from 18 Nov · 200 Beans");
-        expect(sheet.textContent).toContain('Rob has to say yes. Until then nothing changes: the full 200 Beans go on 18 Nov if you have them.');
+        expect(sheet.textContent).toContain('Rob has to say yes. Until then nothing changes: you still pay the full 200 Beans on 18 Nov if you have enough.');
         expect(sheet.textContent).toContain('If Rob says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.');
         expect(byId('standing-choice-10000')!.getAttribute('aria-checked')).toBe('true');
         expect(byId('standing-sheet-go')!.textContent).toBe('Ask Rob');

@@ -26,7 +26,7 @@ A one-off deal holds the payer's Beans in trust until the job is done. A standin
 - Open the Offer and tap **Accept Offer**. A screen, **Take this up?**, opens in place of the hours. It says the title, the amount and who it is from, such as **Vehicle Storage · 50 Beans a month · from Rob**.
 - Under **How long?** choose **Until one of us stops it**, or **For 6 months** (or weeks). The **−** and **+** change the number, from 1 to 52.
 - Under **Start:** choose **Today**, or **Up to 30 days ahead** and use the **−** and **+** to pick the day.
-- Read the lines under that. They say what happens now, such as **50 Beans go to Rob now for the first month (9 Nov – 9 Dec), then 50 at the start of each month, until one of you stops it.** If you chose a later start, the first period is still paid when you tap Agree, and it covers the period that begins on your start day.
+- Read the lines under that. They say what happens now, such as **Rob gets 50 Beans now for the first month (9 Nov – 9 Dec), then 50 Beans at the start of each month, until one of you stops it.** If you chose a later start, the first period is still paid when you tap Agree, and it covers the period that begins on your start day.
 - The last lines are about being short: **If you're short when a month is due, you'll be told a few days before.** and **Short one month? You can ask Rob to lower it.** (On a weekly deal: **the day before** and **Short one week?**) See "A short week: paying less for one period" below.
 - Tap **Agree and pay 50 Beans**. Or tap **Cancel** and nothing happens.
 
@@ -73,7 +73,7 @@ The period that is paid stays paid, and the deal ends when it ends. The card say
 
 A period is due when it starts. If the payer does not have the room to pay it, the deal is **short**, and nobody is left guessing.
 
-**The warning.** A few days before (3 for a month, 1 for a week), if the payer's room would not cover it, the payer gets an alert that says so: **Vehicle Storage: 50 Beans go to Rob on 9 Dec and you're 30 short. Earn or receive Beans by then, or stop the standing deal.** The provider is told nothing at this point. Only the payer ever hears their balance or how short they are.
+**The warning.** A few days before (3 for a month, 1 for a week), if the payer's room would not cover it, the payer gets an alert that says so: **Vehicle Storage: Rob is due 50 Beans on 9 Dec and you're 30 short. Earn or receive Beans by then, or stop the standing deal.** The provider is told nothing at this point. Only the payer ever hears their balance or how short they are.
 
 **The grace.** If the period is due and not paid, the deal gets a grace of **half a period**: about 15 days on a monthly deal, 3½ days on a weekly one. The app names the last day. During the grace:
 
@@ -86,9 +86,9 @@ A period is due when it starts. If the payer does not have the room to pay it, t
 **Example, a month.** Marty pays Rob 50 Beans a month for Vehicle Storage. The second month is due on 9 Dec, and Marty is 30 Beans short.
 
 - 6 Dec: Marty is warned that he will be 30 short. Rob hears nothing.
-- 9 Dec: the 50 cannot be paid. Both are told. Marty's card says **⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Dec or it ends**. Rob's says **This month isn't paid yet · we'll keep trying until 24 Dec**, and he can stop it now.
+- 9 Dec: the 50 cannot be paid. Both are told. Marty's card says **⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Dec or it ends**. Rob's says **This month isn't paid yet · we'll keep trying until 24 Dec**, and he can stop it now.
 - About 16 Dec, halfway: both get a reminder, such as **Vehicle Storage: 50 Beans 7 days overdue. Earn or receive Beans by 24 Dec, or it ends.**
-- 17 Dec: someone pays Marty enough for a job to cover it. The 50 goes to Rob straight away, and both are told: **Vehicle Storage: this month's 50 Beans have gone to Rob.** The next 50 is still due on 9 Jan.
+- 17 Dec: someone pays Marty enough for a job to cover it. The 50 goes to Rob straight away, and both are told: **Vehicle Storage: Rob got this month's 50 Beans.** The next 50 is still due on 9 Jan.
 - Had nothing arrived: on 23 Dec both are told it ends tomorrow unless the 50 reaches Rob. On 24 Dec it ends. Marty is told **Vehicle Storage ended: this month's Beans couldn't be paid. Nothing more will be taken. Talk to Rob about it.** Rob is told **Marty's Vehicle Storage ended: this month's Beans couldn't be paid. Nothing is owed through the app for the days since 9 Dec.**
 
 **Example, a week.** Ana pays Sam 20 Beans a week for a weekly lift, due each Monday. The grace is 3½ days, so a week that is not paid on Monday has until about Thursday. A weekly deal has no halfway reminder, because it would come only 18 hours before the one that says it ends tomorrow. The rest is the same: the warning the day before, both told on Monday, paid the moment Beans arrive, and both told on the Wednesday that it ends unless the 20 arrives.
@@ -97,9 +97,9 @@ A period is due when it starts. If the payer does not have the room to pay it, t
 
 On a short deal the button on both cards becomes **Stop now**, for the payer as well as the provider.
 
-- **The payer** sees **Stop it now?** and **It ends now. This month's 50 Beans aren't paid and won't be; nothing is owed through the app for the days since 9 Dec. Talk to Rob about it.**
+- **The payer** sees **Stop it now?** and **It ends now. This month's payment of 50 Beans won't be made; nothing is owed through the app for the days since 9 Dec. Talk to Rob about it.**
 - **The provider** sees **Stop it now?** and **It ends now. This month's 50 Beans won't come; nothing is owed through the app for the days since 9 Dec.**
-- **Stop it** ends the deal at once. Nothing is paid for that period, now or later, and the Ledger shows nothing for it. The other person is told in words like **Marty stopped Vehicle Storage. This month's 50 Beans weren't paid; nothing is owed through the app for the days since 9 Dec.**
+- **Stop it** ends the deal at once. Nothing is paid for that period, now or later, and the Ledger shows nothing for it. The other person is told in words like **Marty stopped Vehicle Storage. This month's payment of 50 Beans was never made; nothing is owed through the app for the days since 9 Dec.**
 - **Keep it** leaves it running.
 - In the web app the buttons are **OK** and **Cancel**.
 
@@ -130,7 +130,7 @@ A lowered period **counts as paid in full** in the app. The dates don't move, th
 **The payer asks.**
 
 - On the post, tap **Ask to pay less next month…** (**…this month…** while the deal is short).
-- A sheet, **Ask to pay less?**, says **Vehicle Storage · the month from 9 Dec · 50 Beans**, with the same choices. It says **Rob has to say yes. Until then nothing changes: the full 50 Beans go on 9 Dec if you have them.** (While the deal is short: **…we keep trying for the full 50 Beans until 24 Dec.**) And: **If Rob says yes, that month counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.**
+- A sheet, **Ask to pay less?**, says **Vehicle Storage · the month from 9 Dec · 50 Beans**, with the same choices. It says **Rob has to say yes. Until then nothing changes: you still pay the full 50 Beans on 9 Dec if you have enough.** (While the deal is short: **…we keep trying for the full 50 Beans until 24 Dec.**) And: **If Rob says yes, that month counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.**
 - Tap **Ask Rob**, or **Cancel**. Your card then says **You asked to pay 25 Beans for the month from 9 Dec · waiting for Rob**, with **Take it back**.
 - One ask can wait at a time, and you can ask about one period 3 times at most. After the third, the link is gone until the next period.
 
@@ -145,7 +145,7 @@ A lowered period **counts as paid in full** in the app. The dates don't move, th
 
 - It is paid at its start like any other, at the lower amount, and the warning a few days before uses the lower amount too. The 1.5% fee comes off that amount. The Ledger row says **Standing deal · Vehicle Storage · month 2 · 25 of 50 Beans by agreement**, and so does the deal's line in **History** in Your deals.
 - At 0, nothing moves: no Ledger row and no fee. **History** says **Standing deal · Vehicle Storage · month 2 · 0 of 50 Beans by agreement**.
-- The cards say so. Before it is due, the payer reads **…· next month is 25 Beans by agreement, on 9 Dec**. Once it is paid: **This month's 25 went to Rob on 9 Dec (by agreement, not 50) · the next 50 go on 9 Jan**, and the provider reads **Marty's standing deal · 50 Beans a month · paid for this month on 9 Dec: 25 by agreement · next 50 on 9 Jan**. At 0: **This month is 0 Beans by agreement · the next 50 go on 9 Jan**.
+- The cards say so. Before it is due, the payer reads **…· next month is 25 Beans by agreement, on 9 Dec**. Once it is paid: **This month's 25 went to Rob on 9 Dec (by agreement, not 50) · the next 50 go on 9 Jan**, and the provider reads **Marty's standing deal · 50 Beans a month · paid for this month on 9 Dec: 25 by agreement · next 50 Beans on 9 Jan**. At 0: **This month is 0 Beans by agreement · the next 50 go on 9 Jan**.
 - **In the grace**, a lowering or a yes pays the lower amount at once if the payer's room covers it, and at 0 the period is simply paid. If the room doesn't cover it, the deal stays short at the lower amount, with the same last day. From then on the reminders, the **Needs you** lines and what has to arrive all use the lower amount. Beans that reach the payer while an ask still waits for an answer pay the full price at once, as always.
 - A lowered period can be lowered again, never raised back.
 - While an ask waits, its line is on the deal's card in **Your deals** too. Tap the card to open the post, where **Answer** and **Take it back** are.

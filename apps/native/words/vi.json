@@ -470,7 +470,7 @@
   "See an example ledger": "Xem sổ cái mẫu",
   "Hide this card": "Ẩn thẻ này",
   "Hide this card: Your Beans": "Ẩn thẻ này: Đậu của bạn",
-  "{amount} Beans from the pool: {what}.": "{amount} đậu từ quỹ chung: {what}.",
+  "{amount} from the pool: {what}.": "{amount} từ quỹ chung: {what}.",
   "Members reach this community by its server's number, {ip}. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address.": "Thành viên truy cập cộng đồng này qua số máy chủ {ip}. Nếu máy chủ hoặc số thay đổi, mỗi thành viên sẽ phải nhập số mới. Một tên miền sẽ đi cùng cộng đồng: Cài đặt → Địa chỉ công khai.",
   "A community": "Một cộng đồng",
   "Less than 1 km away": "Cách dưới 1 km",
@@ -3305,11 +3305,11 @@
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu."
   },
   "Listings are paused and cannot be bought right now.": "Các tin đăng đang tạm dừng và hiện không thể mua.",
-  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
+  "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+    "other": "Giải thể sẽ hoàn trả {amount} về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
-  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} người quản lý, và đóng {name} vĩnh viễn. Bất kỳ người quản lý nào cũng có thể dừng việc này trong vòng 7 ngày tới."
+  "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+    "other": "Giải thể sẽ hoàn trả {amount} về Commons, giải phóng {n} người quản lý, và đóng {name} vĩnh viễn. Bất kỳ người quản lý nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "Không thể giải thể dự án đang thâm hụt ({amount}). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "Không thể giải thể doanh nghiệp đang thâm hụt ({amount}). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
@@ -5774,8 +5774,8 @@
   "Your community didn’t keep the copy, so this isn’t on yet. Try again.": "Cộng đồng của bạn không giữ bản sao, nên mục này chưa bật. Hãy thử lại.",
   "Your community keeps no copies of members' accounts, so no sign-in was linked. Your 12 words are your way back there.": "Cộng đồng của bạn không giữ bản sao nào của tài khoản thành viên, nên không có phương thức đăng nhập nào được liên kết. 12 từ của bạn là cách quay lại của bạn ở đó.",
   "Your community keeps the new copy. BeanPool's key vault didn't answer, so its copy is still there: remove it from Where your account can be brought back from.": "Cộng đồng của bạn giữ bản sao mới. Kho khóa của BeanPool không trả lời, nên bản sao của nó vẫn còn đó: hãy xóa nó từ Nơi có thể khôi phục tài khoản của bạn.",
-  "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.": "Bảng giá của cộng đồng bạn nói khoảng {beans} Đậu một ngày cho thứ như thế này. Miễn phí cũng được.",
-  "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.": "Bảng giá của cộng đồng bạn nói khoảng {beans} Đậu một tuần cho thứ như thế này. Miễn phí cũng được.",
+  "Your community's price guide says about {beans} a day for something like this. Free is fine too.": "Bảng giá của cộng đồng bạn nói khoảng {beans} một ngày cho thứ như thế này. Miễn phí cũng được.",
+  "Your community's price guide says about {beans} a week for something like this. Free is fine too.": "Bảng giá của cộng đồng bạn nói khoảng {beans} một tuần cho thứ như thế này. Miễn phí cũng được.",
   "Your enterprise is in the Commons.": "Doanh nghiệp của bạn ở trong Commons.",
   "Your first message goes to {name} as a request. You can write more once they accept.": "Tin nhắn đầu tiên của bạn đến {name} dưới dạng một yêu cầu. Bạn có thể viết thêm sau khi họ chấp nhận.",
   "Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n{name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.": "Khóa và 12 từ của bạn đã đi cùng bạn, tên của bạn cũng vậy. Các bài đăng, cuộc chat và giao dịch của bạn ở lại trong từng cộng đồng.\n\n{name} không giữ bản sao nào của tài khoản thành viên, nên 12 từ của bạn là cách quay lại của bạn ở đó. Một bản sao bạn đã tạo trước đây, ở một cộng đồng khác, vẫn là của bạn.",
@@ -5981,10 +5981,10 @@
   "Held {amount} on {invites} not used yet": "Đang giữ {amount} cho {invites} chưa sử dụng",
   "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.": "Liên kết mời chỉ dùng một lần và có giá trị trong 30 ngày. Nếu bạn ngoại tuyến, một vé ngoại tuyến sẽ được tạo thay thế.",
   "Offline": "Ngoại tuyến",
-  "Raised vouch for @{name} to {total} Beans.": "Đã tăng bảo lãnh cho @{name} lên {total} đậu.",
-  "Vouched {amount} Beans for @{name}.": "Đã bảo lãnh {amount} đậu cho @{name}.",
+  "Raised vouch for @{name} to {total}.": "Đã tăng bảo lãnh cho @{name} lên {total}.",
+  "Vouched {amount} for @{name}.": "Đã bảo lãnh {amount} cho @{name}.",
   "Vouched {amount} to {people} who joined": "Đã bảo lãnh {amount} cho {people} đã tham gia",
-  "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.": "Bạn đã bảo lãnh {prior} đậu cho @{name}. Bạn có thể tăng lên tối đa {max} đậu.",
+  "You already vouched {prior} for @{name}. You can raise it up to {max}.": "Bạn đã bảo lãnh {prior} cho @{name}. Bạn có thể tăng lên tối đa {max}.",
   "{left} of {total} left": "còn {left} trên {total}",
   "✓ Given!": "✓ Đã tặng!",
   "+{amount} back, budget stopped, {date}": "+{amount} hoàn lại, ngân sách đã dừng, {date}",
@@ -6000,7 +6000,7 @@
   "BeanPool, when vouchers started": "BeanPool, khi người bảo lãnh bắt đầu",
   "Budget changed by {actor}, {date}": "Ngân sách được thay đổi bởi {actor}, {date}",
   "Budget history ›": "Lịch sử ngân sách ›",
-  "Budget set to {level} Beans.": "Đã đặt ngân sách thành {level} đậu.",
+  "Budget set to {level}.": "Đã đặt ngân sách thành {level}.",
   "Budget stopped by {actor}, {date}": "Ngân sách đã dừng bởi {actor}, {date}",
   "Budget stopped.": "Ngân sách đã dừng.",
   "Decrease budget by 100": "Giảm ngân sách đi 100",
@@ -6013,7 +6013,7 @@
   "Invites sent with a vouch: {n}|Invites sent with a vouch: {n}": {
     "other": "Lời mời đã gửi kèm bảo lãnh: {n}"
   },
-  "Made @{callsign} a voucher with a budget of {amount} Beans.": "Đã chỉ định @{callsign} làm người bảo lãnh với ngân sách {amount} đậu.",
+  "Made @{callsign} a voucher with a budget of {amount}.": "Đã chỉ định @{callsign} làm người bảo lãnh với ngân sách {amount}.",
   "Make @{callsign} a voucher?": "Chỉ định @{callsign} làm người bảo lãnh?",
   "@{member} is a voucher already.": "@{member} đã là người bảo lãnh.",
   "@{member} isn’t confirmed on this list yet, so there is no voucher to make.": "@{member} chưa được xác nhận trong danh sách này, nên chưa có người bảo lãnh nào để chỉ định.",
@@ -6034,7 +6034,7 @@
   "Set budget to {level}": "Đặt ngân sách thành {level}",
   "Stop @{name} from vouching? Their budget ends. The credit lines they gave stay with the people they gave them to.": "Dừng việc bảo lãnh của @{name}? Ngân sách của họ sẽ kết thúc. Các hạn mức tín dụng họ đã tặng vẫn thuộc về người nhận.",
   "Stop vouching": "Dừng bảo lãnh",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Họ nhận ngân sách {amount} đậu để bảo lãnh cho những người họ mời, tối đa 100 cho mỗi người. Mọi chủ sở hữu và quản trị viên đều có thể xem điều này trong nhật ký mức sàn đã biết.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Họ nhận ngân sách {amount} để bảo lãnh cho những người họ mời, tối đa 100 cho mỗi người. Mọi chủ sở hữu và quản trị viên đều có thể xem điều này trong nhật ký mức sàn đã biết.",
   "Trading: {others} with others · {inside} inside only": "Giao dịch: {others} với bên ngoài · {inside} chỉ nội bộ",
   "VOUCHERS": "NGƯỜI BẢO LÃNH",
   "Voucher": "Người bảo lãnh",
@@ -6087,7 +6087,7 @@
   "Sealed on this phone under the list’s key: the community’s server and the invite link never hold the name.": "Được niêm phong trên điện thoại này bằng khóa của danh sách: máy chủ của cộng đồng và liên kết mời không bao giờ giữ tên.",
   "The name is on the names list, but the invite wasn’t made: {why} Their entry stays: open the names list and use Invite this person on it.": "Tên đã có trong danh sách tên, nhưng lời mời chưa được tạo: {why} Mục của họ vẫn còn: hãy mở danh sách tên và dùng Mời người này trên mục đó.",
   "The ticket could not be made.": "Không thể tạo vé.",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.": "Họ nhận ngân sách {amount} đậu để bảo lãnh cho những người họ mời, tối đa 100 cho mỗi người, kể từ ngày họ tham gia.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.": "Họ nhận ngân sách {amount} để bảo lãnh cho những người họ mời, tối đa 100 cho mỗi người, kể từ ngày họ tham gia.",
   "Tick “Add them to the names list” first: a voucher made with an invite comes with their entry.": "Hãy đánh dấu “Thêm họ vào danh sách tên” trước: người bảo lãnh được chỉ định cùng lời mời sẽ đi kèm mục của họ.",
   "Type their real name first.": "Hãy nhập tên thật của họ trước.",
   "{name} is on the list already (added by {by}, and a member is confirmed against it).": "{name} đã có trong danh sách (do {by} thêm, và một thành viên đã được xác nhận khớp với mục này).",
@@ -6620,11 +6620,11 @@
   "Server update needed": "Cần cập nhật máy chủ",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Máy chủ của cộng đồng này đang chạy BeanPool {version}. Ứng dụng này cần phiên bản {minimum} trở lên. Người vận hành máy chủ cần cập nhật.",
   "Their credit line is now {line}.": "Hạn mức tín dụng của họ hiện là {line}.",
-  "Raised the known floor for @{name} to {amount} Beans.": "Đã nâng mức sàn đã biết cho @{name} lên {amount} đậu.",
+  "Raised the known floor for @{name} to {amount}.": "Đã nâng mức sàn đã biết cho @{name} lên {amount}.",
   "Connect to your community to give credit.": "Hãy kết nối với cộng đồng của bạn để cấp tín dụng.",
   "Give @{name} credit": "Cấp tín dụng cho @{name}",
   "We couldn’t read your vouch budget just now.": "Hiện không đọc được ngân sách bảo lãnh của bạn.",
-  "Adds the known floor: {amount} Beans": "Thêm mức sàn đã biết: {amount} đậu",
+  "Adds the known floor: {amount}": "Thêm mức sàn đã biết: {amount}",
   "Confirm @{name} as known ›": "Xác nhận @{name} là người quen biết ›",
   "Raise their known floor": "Nâng mức sàn đã biết của họ",
   "Lower the amount": "Giảm số tiền",

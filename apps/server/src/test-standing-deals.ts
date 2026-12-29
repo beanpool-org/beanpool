@@ -346,9 +346,9 @@ async function main(): Promise<void> {
         `the credit pays month 4 at once, with no tick, the whole period, the dates unchanged (${covered.phase}, ${covered.next_due_at})`);
     assert(same(martyBefore5 + 40 - bal(marty.pk), 50) && nearPaid(bal(rob.pk) - robBefore5, 50), `Marty − 50 of the 40 that came in and his 20; Rob + ${(bal(rob.pk) - robBefore5)}`);
     assert(keptKinds(marty.pk, a1.id).includes('standing_covered') && keptKinds(rob.pk, a1.id).includes('standing_covered')
-        && pushesTo(marty.pk, 'Vehicle Storage').some(p => p.body === "Vehicle Storage: this month's 50 Beans have gone to Rob.")
+        && pushesTo(marty.pk, 'Vehicle Storage').some(p => p.body === "Vehicle Storage: Rob got this month's 50 Beans.")
         && pushesTo(rob.pk, 'Vehicle Storage').some(p => p.body === "Marty's 50 Beans for this month of Vehicle Storage came in."), 'both are told it is covered, a push and a bell row each');
-    assert(chatLines('have gone to Rob').length >= 1, "the deal's chat records it");
+    assert(chatLines("Rob got Marty").length >= 1, "the deal's chat records it");
     const hookAndTick = tick(end3 + 2 * HOUR);
     assert(hookAndTick.paid === 0 && periodRows(a1.id).length === 4 && standingRow(a1.id).periods_done === 4, `the tick in the same minute pays nothing more (${JSON.stringify(hookAndTick)})`);
     assertConserved('after covered by the hook');

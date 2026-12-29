@@ -200,11 +200,11 @@ function keeperCount(detail: any): number {
 }
 
 export function windUpConfirmText(detail: any, name: string): string {
-    const amount = formatHundredths(Math.max(0, balanceOf(detail)));
+    const amount = beansAmount(Math.max(0, balanceOf(detail)));
     const count = keeperCount(detail);
     return isProject(detail)
-        ? tn(count, 'Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount, name })
-        : tn(count, 'Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount, name });
+        ? tn(count, 'Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount, name })
+        : tn(count, 'Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount, name });
 }
 
 /** Set when wind-up cannot start: the server refuses an enterprise in deficit. */

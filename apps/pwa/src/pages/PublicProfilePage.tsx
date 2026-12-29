@@ -11,7 +11,7 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ChannelChips } from '../components/ChannelChips';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
-import { parseArchetype, calculateSynergy, ARCHETYPES, formatDate, formatNumber, t, tn, vouchFor, raiseVouchFor, vouchMaxFor, vouchPresets, type QuizResult, formatHundredths } from '@beanpool/core';
+import { parseArchetype, calculateSynergy, ARCHETYPES, formatDate, formatNumber, t, tn, vouchFor, raiseVouchFor, vouchMaxFor, vouchPresets, type QuizResult, formatHundredths, beansAmount } from '@beanpool/core';
 import { VouchPresetChoice } from '../components/VouchPresetChoice';
 import { ListPhoto } from '../components/ListPhoto';
 import { buildSynergyCollabMessage, buildSynergyNudgeMessage, setChatPrefill } from '../lib/archetypes';
@@ -502,10 +502,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 {isRaise && (
                                     <p className="m-0 mb-3 text-xs text-nature-600 dark:text-nature-300">
                                         {vouchName
-                                            ? t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
-                                                prior: formatHundredths(effectivePriorVouch),
+                                            ? t('You already vouched {prior} for @{name}. You can raise it up to {max}.', {
+                                                prior: beansAmount(effectivePriorVouch),
                                                 name: vouchName,
-                                                max: formatHundredths(pairMax),
+                                                max: beansAmount(pairMax),
                                             })
                                             : t('You vouched {amount}', { amount: formatHundredths(effectivePriorVouch) })}
                                     </p>
@@ -547,8 +547,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         setVouchSuccess(!vouchName
                                             ? t('You vouched {amount}', { amount: formatHundredths(isRaise ? res?.total : profileVouchPreset) })
                                             : isRaise
-                                                ? t('Raised vouch for @{name} to {total} Beans.', { name: vouchName, total: formatHundredths(res?.total) })
-                                                : t('Vouched {amount} Beans for @{name}.', { name: vouchName, amount: formatHundredths(profileVouchPreset) }));
+                                                ? t('Raised vouch for @{name} to {total}.', { name: vouchName, total: beansAmount(res?.total) })
+                                                : t('Vouched {amount} for @{name}.', { name: vouchName, amount: beansAmount(profileVouchPreset) }));
                                         setProfileVouchPreset(null);
                                         void getMyVouching().then(setMyVouching).catch(() => {});
                                     } catch (err: any) {

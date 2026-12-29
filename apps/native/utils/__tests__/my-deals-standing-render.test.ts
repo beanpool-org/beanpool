@@ -86,7 +86,7 @@ const render = async (me: string) => {
 
 describe('Your deals, In progress: a short standing deal (the period last settled) at 320 dp, light and dark', () => {
     for (const dark of [false, true]) {
-        for (const [me, line] of [[PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends"], [PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov"]] as const) {
+        for (const [me, line] of [[PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends"], [PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov"]] as const) {
             it(`${dark ? 'dark' : 'light'}, ${me === PAYER ? 'payer' : 'payee'}: 🔁 STANDING and its line; no Completed badge, no Edit or Review; it opens the listing`, async () => {
                 theme.dark = dark;
                 await render(me);

@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { seedPricingGuideIfEmpty } from './pricing-guide-db.js';
-import { avatarUrlOf, formatHundredths, isHundredths, isPastDeadline, isSelfAvatarUrl, isSyntheticAccount, replaceLoneSurrogates, word } from '@beanpool/core';
+import { avatarUrlOf, isHundredths, isPastDeadline, isSelfAvatarUrl, isSyntheticAccount, replaceLoneSurrogates, signedBeans, word, wordsFor } from '@beanpool/core';
 import { registerGeoFunctions, installNameFold, foldName, projectRowName, setMemberPhoto, closeWashSnapshotHandle } from '@beanpool/engine';
 import { stripImageValue } from '../storage/image-metadata.js';
 import { getNodeRole, assertLedgerWritable } from '../config/node-role.js';
@@ -15,6 +15,8 @@ import { getVersion } from '../version.js';
 import { assertEnterpriseText } from '../engine/enterprise-text.js';
 import { upgradeBreakGlassHashes } from '../break-glass-code.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, incomingPhotosBytes, recordStoredPhotoBytes } from '../engine/photo-upload-budget.js';
+
+const { t: tr } = wordsFor('en');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1371,7 +1373,7 @@ export function deleteCrowdfundProject(projectId: string, requesterPubkey: strin
     // Guard against non-zero account balance to maintain ledger conservation
     const account = db.prepare('SELECT balance_c FROM accounts WHERE public_key = ?').get(projectId) as { balance_c: number } | undefined;
     if (account && account.balance_c !== 0) {
-        throw new Error(`Cannot delete project enterprise with non-zero balance (${formatHundredths(account.balance_c, 'en')} Beans). Drain or sweep funds first.`);
+        throw new Error(tr('This project cannot be deleted while its balance is {amount}. Bring it to 0 first.', { amount: signedBeans(account.balance_c) }));
     }
 
     // If still ACTIVE, funds are locked in Escrow. Refund them to backers: the pledges it still holds, never one that already
@@ -1435,7 +1437,7 @@ export function deleteCrowdfundProject(projectId: string, requesterPubkey: strin
 
         const acc = db.prepare('SELECT balance_c FROM accounts WHERE public_key = ?').get(projectId) as { balance_c: number } | undefined;
         if (acc && acc.balance_c !== 0) {
-            throw new Error(`Cannot delete enterprise account with non-zero balance (${formatHundredths(acc.balance_c, 'en')} Beans). Sweep or refund funds first.`);
+            throw new Error(tr('This project cannot be deleted while its balance is {amount}. Bring it to 0 first.', { amount: signedBeans(acc.balance_c) }));
         }
 
         // Shred the Project — and tombstone it so mirrors propagate the delete.

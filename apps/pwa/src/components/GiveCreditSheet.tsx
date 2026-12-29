@@ -16,7 +16,7 @@
  * in two lines (what was given, then "Their credit line is now …"), and Next opens the next person in the list.
  */
 import { useId, useRef, useState } from 'react';
-import { INVITE_ADDS_WORDS, beans, formatHundredths, raiseVouchFor, t, vouchFor, vouchMaxFor } from '@beanpool/core';
+import { INVITE_ADDS_WORDS, beans, formatHundredths, raiseVouchFor, t, vouchFor, vouchMaxFor, beansAmount } from '@beanpool/core';
 import { getMyVouching, vouchForMember, type MyVouching } from '../lib/api';
 import {
     CREDIT_LIST_WORDS as W, getCreditPerson, raiseKnownFloor, refusalText, type CreditPerson,
@@ -90,7 +90,7 @@ export function GiveCreditSheet({ person, myVouching, knownFloor_c, full, onClos
             const fresh = (await getCreditPerson(person.memberPubkey)).person;
             onChanged(fresh);
             setDone({
-                said: isRaise ? t(W.raisedVouch, { name, total: formatHundredths(res.total) }) : t(W.vouched, { amount: formatHundredths(preset), name }),
+                said: isRaise ? t(W.raisedVouch, { name, total: beansAmount(res.total) }) : t(W.vouched, { amount: beansAmount(preset), name }),
                 line: lineAfter(fresh),
             });
             // The budget read again, handed up so the list's budget line and the next person's sheet start from it.
@@ -112,7 +112,7 @@ export function GiveCreditSheet({ person, myVouching, knownFloor_c, full, onClos
             const out = await raiseKnownFloor(person.memberPubkey, raiseTarget);
             const fresh = (await getCreditPerson(person.memberPubkey)).person;
             onChanged(fresh);
-            setDone({ said: t(W.raised, { name, amount: formatHundredths(out.knownFloor_c) }), line: lineAfter(fresh) });
+            setDone({ said: t(W.raised, { name, amount: beansAmount(out.knownFloor_c) }), line: lineAfter(fresh) });
             setTarget(Math.min(fresh.parts?.cap_c ?? cap, (fresh.parts?.known_c ?? out.knownFloor_c) + STEP_C));
         } catch (e) {
             setRefusal({ text: refusalOf(e, t('Could not raise the known floor.')), code: (e as { code?: string })?.code });
@@ -207,7 +207,7 @@ export function GiveCreditSheet({ person, myVouching, knownFloor_c, full, onClos
                             data-testid="give-confirm-button"
                         >
                             {t(W.confirmTitle, { name })}
-                            <span className="block text-xs font-medium text-nature-600 dark:text-nature-300">{t(W.confirmAdds, { floor: formatHundredths(knownFloor_c) })}</span>
+                            <span className="block text-xs font-medium text-nature-600 dark:text-nature-300">{t(W.confirmAdds, { floor: beansAmount(knownFloor_c) })}</span>
                         </button>
                         {doneInApp && (
                             <p id={`${titleId}-app`} className="m-0 mt-2 rounded-xl bg-bp-chip-info-tint px-3 py-2 text-[13px] leading-relaxed text-bp-chip-info-ink break-words" data-testid="give-confirm-note">

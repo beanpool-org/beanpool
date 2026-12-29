@@ -4,7 +4,7 @@
  * and 100-step stepper, raise or lower), Budget history, and See who they brought in.
  */
 import { useEffect, useState, useRef } from 'react';
-import { formatDate, t, tn, formatHistoryLine, voucherCardHeadline, VOUCH_PRESET_WORDS, formatHundredths, beans, wholeBeansOf, VOUCHER_BUDGET_MIN, VOUCHER_BUDGET_MAX, VOUCHER_BUDGET_STEP } from '@beanpool/core';
+import { formatDate, t, tn, formatHistoryLine, voucherCardHeadline, VOUCH_PRESET_WORDS, formatHundredths, beans, wholeBeansOf, VOUCHER_BUDGET_MIN, VOUCHER_BUDGET_MAX, VOUCHER_BUDGET_STEP, beansAmount } from '@beanpool/core';
 import { getVoucherCard, setVoucherBudget, stopVoucher, type VoucherCardData } from '../lib/api';
 import { useDialogFocus } from './dialog-focus';
 
@@ -334,8 +334,8 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                                 </div>
                                                 <div className="text-text-muted mt-0.5">
                                                     {p.raised
-                                                        ? t('{amount} Beans (raised) · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })
-                                                        : t('{amount} Beans · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })}
+                                                        ? t('{amount} (raised) · {source}', { amount: beansAmount(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })
+                                                        : t('{amount} · {source}', { amount: beansAmount(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })}
                                                 </div>
                                             </div>
                                             <div className="text-right">

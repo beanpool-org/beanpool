@@ -19,7 +19,7 @@
  * nobody here. Each notice is kept inside the change's own transaction (keepNotice never throws) and told live and as a
  * push of kind community.notice once it has committed (engine/vouchers.ts tellVoucherNotice), as the voucher notices are.
  */
-import { word, wordsFor, formatHundredths } from '@beanpool/core';
+import { word, wordsFor, beansAmount } from '@beanpool/core';
 import { getMember, memberKnownGrant, confirmationDialOn, isConfirmed } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import { keepNotice } from './kept-notices.js';
@@ -36,15 +36,14 @@ export const CREDIT_NOTICE_WORDS = {
     notTakenBack: word('Beans you already spent are not taken back. If you owe more than your credit now allows, your spending pauses until you are back within it.'),
 } as const;
 
-const B = (c: number) => formatHundredths(c, 'en');
 const confirmed = (name: string) => tr('@{name} confirmed you on the names list.', { name });
 const workOff = (name: string) => tr('@{name} confirmed you on the names list to work off the debt still open on your entry. Until it is paid, your known floor is 0 Beans and every Bean you receive above 0 goes to the Commons.', { name });
 const revoked = (name: string) => tr('@{name} revoked your confirmation on the names list, so it gives you no credit now.', { name });
-const spendUpTo = (amount: number) => tr('You can now spend up to {amount} Beans.', { amount: B(amount) });
-const raised = (name: string, amount: number) => tr('@{name} raised your known floor to {amount} Beans.', { name, amount: B(amount) });
-const lowered = (name: string, amount: number) => tr('@{name} lowered your known floor to {amount} Beans.', { name, amount: B(amount) });
-const setTo = (name: string, amount: number) => tr('@{name} set your known floor to {amount} Beans.', { name, amount: B(amount) });
-const backToCommunity = (name: string, amount: number) => tr('@{name} set your known floor back to this community’s, {amount} Beans.', { name, amount: B(amount) });
+const spendUpTo = (amount: number) => tr('You can now spend up to {amount}.', { amount: beansAmount(amount) });
+const raised = (name: string, amount: number) => tr('@{name} raised your known floor to {amount}.', { name, amount: beansAmount(amount) });
+const lowered = (name: string, amount: number) => tr('@{name} lowered your known floor to {amount}.', { name, amount: beansAmount(amount) });
+const setTo = (name: string, amount: number) => tr('@{name} set your known floor to {amount}.', { name, amount: beansAmount(amount) });
+const backToCommunity = (name: string, amount: number) => tr('@{name} set your known floor back to this community’s, {amount}.', { name, amount: beansAmount(amount) });
 const froze = (name: string) => tr('@{name} froze your known floor, so it gives you no credit for now.', { name });
 const unfroze = (name: string) => tr('@{name} unfroze your known floor.', { name });
 

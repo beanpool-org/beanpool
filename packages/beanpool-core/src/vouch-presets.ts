@@ -20,6 +20,7 @@
 
 import { t, word } from './words.js';
 import { beans, formatHundredths, isHundredths, HUNDREDTHS_PER_BEAN, type Hundredths } from './hundredths.js';
+import { signedBeans } from './money-words.js';
 
 export const VOUCH_PRESETS: readonly Hundredths[] = [beans(25), beans(50), beans(75), beans(100)];
 export type VouchPreset = Hundredths;
@@ -108,7 +109,6 @@ export const VOUCH_PRESET_WORDS = {
     notEnough: word('Not enough budget left'),
     noneLeft: word('No budget left. Ask an owner for more.'),
     notAVoucher: word('You aren’t a voucher here, so you can’t vouch for anyone. An owner or the credit committee makes vouchers.'),
-    beans: word('{amount} Beans'),
     noOfflineVouch: word('You can’t vouch on an offline ticket. Choose None to make one, or try again when you’re connected.'),
     vouchFor: word('Vouch for @{name}'),
     raiseVouchFor: word('Raise vouch for @{name}'),
@@ -179,7 +179,6 @@ export const vouchPresets = {
     raiseTo: VOUCH_PRESET_WORDS.raiseTo,
     noneLeft: VOUCH_PRESET_WORDS.noneLeft,
     notAVoucher: VOUCH_PRESET_WORDS.notAVoucher,
-    beans: VOUCH_PRESET_WORDS.beans,
     noOfflineVouch: VOUCH_PRESET_WORDS.noOfflineVouch,
 } as const;
 
@@ -289,7 +288,7 @@ export function formatHistoryLine(h: HistoryLineLike): string {
                 ? t(VOUCH_PRESET_WORDS.stopBy, { amount: absAmount, name })
                 : t(VOUCH_PRESET_WORDS.stop, { amount: absAmount });
         default:
-            return t(VOUCH_PRESET_WORDS.beans, { amount: `${h.amount_c >= 0 ? '+' : '−'}${absAmount}` });
+            return signedBeans(h.amount_c);
     }
 }
 

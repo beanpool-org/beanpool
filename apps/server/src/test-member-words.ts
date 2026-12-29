@@ -110,6 +110,10 @@ async function testWayOut(): Promise<void> {
             '/api/admin/refused': [400, { error: POLL_CLOSED }],
             '/api/text': [400, POLL_CLOSED],
             '/api/valued': [400, { error: 'A post can have at most 6 photos' }],
+            '/api/amount-one': [409, { error: 'You can use 1 Bean of it.' }],
+            '/api/amount-thousands': [409, { error: 'You can use 1,500 Beans of it.' }],
+            '/api/amount-half': [409, { error: 'You can use 2.50 Beans of it.' }],
+            '/api/amount-name': [409, { error: 'Only 1 Bean can remove this' }],
             '/api/count-one': [400, { error: 'You have 1 active trade in progress.' }],
             '/api/count-many': [400, { error: 'You have 3 active trades in progress.' }],
             '/api/decimal': [400, { error: 'You hold 2.5 Beans: you can pay the Commons only what you hold.' }],
@@ -192,6 +196,20 @@ async function testWayOut(): Promise<void> {
             "the operator's routes stay English (/api/local/…, /api/admin/…)");
         const plain = await get('/api/text', 'fr');
         assert(plain.status === 400 && plain.text === POLL_CLOSED, 'a body that is not a JSON object is left alone');
+
+        // A whole amount read back out of the English ("1 Bean", "1,500 Beans") is written with core's word for that many,
+        // in the language's own forms; a name that looks like one is left as the member wrote it.
+        useCatalogsForTests('uk', {
+            server: { 'You can use {n} of it.': 'Вам доступно {n} з цього.', 'Only {who} can remove this': 'Це може прибрати лише {who}' },
+            core: { '{n} Bean|{n} Beans': { one: '{n} біб', few: '{n} боби', many: '{n} бобів', other: '{n} боба' } },
+        });
+        const amounts: string[] = [];
+        for (const p of ['/api/amount-one', '/api/amount-thousands', '/api/amount-half', '/api/amount-name']) amounts.push((await get(p, 'uk')).body?.error);
+        assert(amounts[0] === 'Вам доступно 1 біб з цього.', `one Bean in a refusal is the language's one (${amounts[0]})`);
+        assert(/^Вам доступно 1\s?500 бобів з цього\.$/.test(amounts[1]) && amounts[2] === 'Вам доступно 2,50 боба з цього.',
+            `and every other amount its own form and figure (${amounts[1]} / ${amounts[2]})`);
+        assert(amounts[3] === 'Це може прибрати лише 1 Bean', `a name is left as it was written (${amounts[3]})`);
+        useCatalogsForTests('uk', null);
 
         // A sentence with values in it: found by the catalog's sentence it fits, its values written into the translation.
         const valued = await get('/api/valued', 'fr');

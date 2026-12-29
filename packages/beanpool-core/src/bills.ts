@@ -19,7 +19,7 @@
 import { t, tn } from './words.js';
 import { feeOf, formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { BUSY_CODE, busyWords } from './busy-answer.js';
-import { marketFeeRate } from './money-words.js';
+import { marketFeeRate, beansAmount } from './money-words.js';
 import { standingChangeId } from './standing-deal.js';
 import { blockCountLine } from './member-report.js';
 import { offerLadder } from './credit-standing.js';
@@ -119,27 +119,27 @@ export const billLines = {
     sendButton: () => t('Send bill'),
     // The sender's list (§4.2): one line per bill, by where it is. "Not paid" for a declined one too.
     sentNotPaid: (name: string, whatFor: string, amount_c: Hundredths, sentOn: string) =>
-        t('{name} · {whatFor} · {n} Beans · sent {date} · not paid', { name, whatFor, n: n2(amount_c), date: sentOn }),
+        t('{name} · {whatFor} · {n} · sent {date} · not paid', { name, whatFor, n: beansAmount(amount_c), date: sentOn }),
     sentPaid: (name: string, whatFor: string, amount_c: Hundredths, paidOn: string) =>
-        t('{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received', { name, whatFor, n: n2(amount_c), date: paidOn, net: n2(billNetOf(amount_c)) }),
+        t('{name} · {whatFor} · {n} · paid {date} · {net} received', { name, whatFor, n: beansAmount(amount_c), date: paidOn, net: beansAmount(billNetOf(amount_c)) }),
     sentExpired: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t('{name} · {whatFor} · {n} Beans · expired, not paid', { name, whatFor, n: n2(amount_c) }),
+        t('{name} · {whatFor} · {n} · expired, not paid', { name, whatFor, n: beansAmount(amount_c) }),
     sentWithdrawn: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t('{name} · {whatFor} · {n} Beans · withdrawn', { name, whatFor, n: n2(amount_c) }),
+        t('{name} · {whatFor} · {n} · withdrawn', { name, whatFor, n: beansAmount(amount_c) }),
     // A bill that went with an invite nobody has joined with yet (slice B3): no payer to name.
     sentAwaitingJoin: (whatFor: string, amount_c: Hundredths) =>
-        t('With an invite · {whatFor} · {n} Beans · waiting for them to join', { whatFor, n: n2(amount_c) }),
+        t('With an invite · {whatFor} · {n} · waiting for them to join', { whatFor, n: beansAmount(amount_c) }),
     withdraw: () => t('Withdraw'),
 
     // Receiving and paying (§4.3)
     billFrom: (name: string) => t('📃 Bill from {name}', { name }),
-    amountBeans: (amount_c: Hundredths) => t('{n} Beans', { n: n2(amount_c) }),
+    amountBeans: (amount_c: Hundredths) => beansAmount(amount_c),
     aboutListing: (title: string) => t('About: {title} ›', { title }),
     sentWaits: (sentOn: string, until: string) => t('Sent {date} · waits until {until}', { date: sentOn, until }),
-    pay: (amount_c: Hundredths) => t('Pay {n} Beans', { n: n2(amount_c) }),
+    pay: (amount_c: Hundredths) => t('Pay {n}', { n: beansAmount(amount_c) }),
     decline: () => t('Decline'),
     message: (name: string) => t('Message {name}', { name }),
-    payConfirmTitle: (name: string, amount_c: Hundredths) => t('Pay {name} {n} Beans?', { name, n: n2(amount_c) }),
+    payConfirmTitle: (name: string, amount_c: Hundredths) => t('Pay {name} {n}?', { name, n: beansAmount(amount_c) }),
     payConfirmBody: () => t("It goes now and can't be undone."),
     payConfirmYes: () => t('Pay'),
     declined: (name: string) => t("Declined. {name} isn't told.", { name }),
@@ -150,22 +150,22 @@ export const billLines = {
     postOffer: () => t('Post an Offer'),
 
     // The five money lines (§4.3): billMoneyLine picks one.
-    holds: (held_c: Hundredths, after_c: Hundredths) => t('You have {held} Beans. After this: {after}.', { held: n2(held_c), after: n2(after_c) }),
-    onCredit: (below_c: Hundredths, line_c: Hundredths) => t('This takes you to {below} Beans below zero. Your line goes to {line}.', { below: n2(below_c), line: n2(line_c) }),
+    holds: (held_c: Hundredths, after_c: Hundredths) => t('You have {held}. After this: {after}.', { held: beansAmount(held_c), after: n2(after_c) }),
+    onCredit: (below_c: Hundredths, line_c: Hundredths) => t('This takes you to {below} below zero. Your line goes to {line}.', { below: beansAmount(below_c), line: n2(line_c) }),
     openLine: () => t('Post an Offer to open your credit line, then you can pay this.'),
     firstBillHeldOnly: (held_c: Hundredths, until: string) =>
         t('A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.', { held: n2(held_c), date: until }),
     nothingToPay: (amount_c: Hundredths, until: string) =>
-        t('You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.', { n: n2(amount_c), date: until }),
+        t('You need {n} to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.', { n: beansAmount(amount_c), date: until }),
 
     // Bell, notices and the Ledger (§4.4)
     noticeTitle: () => t('📃 Bill'),
     arrived: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t('{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.', { name, whatFor, n: n2(amount_c) }),
+        t('{name} sent you a bill: {whatFor} · {n}. You choose whether to pay.', { name, whatFor, n: beansAmount(amount_c) }),
     needsKnown: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t('Bill from {name}: {whatFor} · {n} Beans', { name, whatFor, n: n2(amount_c) }),
+        t('Bill from {name}: {whatFor} · {n}', { name, whatFor, n: beansAmount(amount_c) }),
     needsStranger: (name: string, whatFor: string, amount_c: Hundredths) =>
-        t("Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans", { name, whatFor, n: n2(amount_c) }),
+        t("Bill from {name}, who you haven't dealt with: {whatFor} · {n}", { name, whatFor, n: beansAmount(amount_c) }),
     /** The ledger row's memo, both sides (the apps add "to" or "from" the other as every Ledger row does). */
     memo: (whatFor: string) => t('Bill · {whatFor}', { whatFor }),
     paidToSender: (name: string, whatFor: string, amount_c: Hundredths) =>
@@ -206,7 +206,7 @@ export const billLines = {
     noneToPay: () => t('No bills are waiting for you.'),
     noneSent: () => t("You haven't sent a bill."),
     readFailed: () => t("Your bills couldn't be read just now. Check your connection and try again."),
-    paid: (name: string, amount_c: Hundredths) => t('Paid: {n} Beans to {name}.', { n: n2(amount_c), name }),
+    paid: (name: string, amount_c: Hundredths) => t('Paid: {n} to {name}.', { n: beansAmount(amount_c), name }),
     payConfirmCancel: () => t('Cancel'),
     close: () => t('Close'),
     // A lost answer (billAnswerLost) never says nothing happened: it may have gone through, and the same press finds out.
@@ -552,7 +552,7 @@ export const inviteBillLines = {
      */
     answerLost: () => t("No answer came back, so it isn't known whether the invite was made. Try the same bill again when you're online: if it was made, you'll get that invite, not a second one. A bill can't go with an offline ticket."),
     /** What the invite carries (core inviteCarries): "bill 60 Beans". */
-    carries: (amount_c: Hundredths) => t('bill {n} Beans', { n: n2(amount_c) }),
+    carries: (amount_c: Hundredths) => t('bill {n}', { n: beansAmount(amount_c) }),
 };
 
 /**

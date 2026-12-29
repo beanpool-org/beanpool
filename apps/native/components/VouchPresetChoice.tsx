@@ -13,7 +13,7 @@
  */
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { formatHundredths, t, vouchPresetsFor, raiseTargetsFor, vouchPresets, wholeBeansOf } from '@beanpool/core';
+import { formatHundredths, t, vouchPresetsFor, raiseTargetsFor, vouchPresets, wholeBeansOf, beansAmount } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 
 export interface VouchPresetChoiceProps {
@@ -106,7 +106,7 @@ export function VouchPresetChoice({ value, onChange, budgetLeft, budgetTotal, ra
             return {
                 amount: p,
                 label: formatHundredths(p),
-                ariaLabel: t(vouchPresets.beans, { amount: formatHundredths(p) }),
+                ariaLabel: beansAmount(p),
                 disabled: notEnoughBudget,
                 why: notEnoughBudget ? t(vouchPresets.notEnough) : undefined,
             };

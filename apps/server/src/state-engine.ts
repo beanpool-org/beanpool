@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE, personAccountSql } from '@beanpool/core';
+import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE, personAccountSql, beansAmount } from '@beanpool/core';
 import type { TrustStats, TierInfo, GenesisInviteType, TierName, AudienceScope, PushNoticeKind, TourRecord, UnreadAnswer, BillView, ItemTakeUpIn, AddressListFields } from '@beanpool/core';
 import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, isLang, standingLines, type Lang } from '@beanpool/core';
 import { notifyReachCount, type NotifyReach, type NotifyReachRow } from '@beanpool/core';
@@ -3968,12 +3968,12 @@ export function usableFloorIfShared(publicKey: string): number {
 function noneUpSentence(publicKey: string): string {
     const m = db.prepare('SELECT is_treasury, callsign FROM members WHERE public_key = ?').get(publicKey) as { is_treasury?: number; callsign?: string } | undefined;
     if (m?.is_treasury) {
-        const n = formatHundredths(Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1)), 'en');
-        return tr("{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.", { name: m.callsign?.trim() ?? '', n });
+        const n = beansAmount(Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1)));
+        return tr("{name}'s credit line opens while it has an Offer up. Post one for {name} to use {n} of it.", { name: m.callsign?.trim() ?? '', n });
     }
     const { otherAllowance } = engine.getMemberTrustProfile(db, publicKey, 0);
-    const n = formatHundredths(Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1)), 'en');
-    return tr('Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.', { n });
+    const n = beansAmount(Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1)));
+    return tr('Credit you earned by trading is open while you have an Offer up. Post one, and you can use {n} of it.', { n });
 }
 
 /**
@@ -6401,7 +6401,7 @@ export function payToCommons(memberPubkey: string, amount: unknown, debtId?: unk
     // rollback and a ledger rebuild.
     const raw = ledger.getAccount(memberPubkey).balance_c;
     if (raw - beans < 0) {
-        throw Object.assign(new Error(tr('You hold {held} Beans: you can pay the Commons only what you hold.', { held: formatHundredths(Math.max(0, raw), 'en') })), { status: 409 });
+        throw Object.assign(new Error(tr('You hold {held}: you can pay the Commons only what you hold.', { held: beansAmount(Math.max(0, raw)) })), { status: 409 });
     }
     const answer = conservingTransaction(() => {
         const t = moveToCommons(memberPubkey, beans, PAID_TO_COMMONS_MEMO, { allowMemberDebit: true, authSigner: memberPubkey });

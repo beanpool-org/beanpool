@@ -333,7 +333,7 @@ describe('the panel, the Stop confirm and the live Needs you line (design §3, a
     it('short: the payer is warned with the day the grace ends, the payee is told it is not paid yet; both get Stop now', () => {
         const p = standingPanel(short(), 'marty', day)!;
         const q = standingPanel(short(), 'rob', day)!;
-        expect([p.status, p.warning, p.stopLabel, p.graceEndsAt]).toEqual(["⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Dec or it ends", true, 'Stop now', '2026-12-24T20:00:00.000Z']);
+        expect([p.status, p.warning, p.stopLabel, p.graceEndsAt]).toEqual(["⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Dec or it ends", true, 'Stop now', '2026-12-24T20:00:00.000Z']);
         expect([q.status, q.warning, q.stopLabel, q.stop]).toEqual(["This month isn't paid yet · we'll keep trying until 24 Dec", false, 'Stop now', true]);
     });
 
@@ -346,7 +346,7 @@ describe('the panel, the Stop confirm and the live Needs you line (design §3, a
         expect(standingStopConfirm(tx(), 'marty', day)).toEqual({ title: 'Stop after this month?', body: "You've paid for this month; Rob keeps it; nothing more is paid.", yes: 'Stop it', no: 'Keep it' });
         expect(standingStopConfirm(tx(), 'rob', day).body).toBe('Nothing more will be paid to you after 9 Dec.');
         const p = standingStopConfirm(short(), 'marty', day);
-        expect([p.title, p.body]).toEqual(['Stop it now?', "It ends now. This month's 50 Beans aren't paid and won't be; nothing is owed through the app for the days since 9 Dec. Talk to Rob about it."]);
+        expect([p.title, p.body]).toEqual(['Stop it now?', "It ends now. This month's payment of 50 Beans won't be made; nothing is owed through the app for the days since 9 Dec. Talk to Rob about it."]);
         expect(standingStopConfirm(short(), 'rob', day).body).toBe("It ends now. This month's 50 Beans won't come; nothing is owed through the app for the days since 9 Dec.");
     });
 
@@ -384,7 +384,7 @@ describe('the panel, the Stop confirm and the live Needs you line (design §3, a
         for (const w of payeeWords) expect(w).not.toMatch(/short|balance|you have|\b30\b/i);
         // Only the payer's own warning ahead names how short they are.
         expect(standingLines.shortAheadNotice('Vehicle Storage', 5000, 'Rob', '9 Dec', 3000))
-            .toBe("Vehicle Storage: 50 Beans go to Rob on 9 Dec and you're 30 short. Earn or receive Beans by then, or stop the standing deal.");
+            .toBe("Vehicle Storage: Rob is due 50 Beans on 9 Dec and you're 30 short. Earn or receive Beans by then, or stop the standing deal.");
     });
 
     it('one entry per short standing deal, oldest due first, whatever rows of it are read', () => {
@@ -403,7 +403,7 @@ describe('the words', () => {
         expect(standingLines.forPeriods('month', 1)).toBe('For 1 month');
         expect(standingLines.forPeriods('month', 6)).toBe('For 6 months');
         expect(standingLines.paidNow('month', 5000, 'Rob', '9 Nov', '9 Dec'))
-            .toBe('50 Beans go to Rob now for the first month (9 Nov – 9 Dec), then 50 at the start of each month, until one of you stops it.');
+            .toBe('Rob gets 50 Beans now for the first month (9 Nov – 9 Dec), then 50 Beans at the start of each month, until one of you stops it.');
         expect(standingLines.agree(5000)).toBe('Agree and pay 50 Beans');
         expect(standingLines.duePayer('month', 'Vehicle Storage', 5000, 'Rob', '24 Dec'))
             .toBe("Vehicle Storage: this month's 50 Beans couldn't be paid to Rob today. Earn or receive Beans by 24 Dec, or it ends. Rob has been told.");

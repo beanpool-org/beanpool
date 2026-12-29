@@ -24,7 +24,7 @@ import { randomBytes } from '@noble/hashes/utils.js';
 import { audienceOf, signedRequestBytes, toBase64, type Signer } from './request-signing.js';
 import { t, tn } from './words.js';
 import { formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
-import { ledgerPeerName } from './money-words.js';
+import { ledgerPeerName, beansAmount } from './money-words.js';
 import { isPriceUnit } from './price-units.js';
 
 /** The two periods a standing deal runs by. */
@@ -319,8 +319,8 @@ export const standingLines = {
     // Taking it up (design §3)
     takeUpTitle: () => t('Take this up?'),
     takeUpSummary: (unit: StandingPeriodUnit, title: string, beans: number, name: string) => (unit === 'month'
-        ? t('{title} · {n} Beans a month · from {name}', { title, n: n2(beans), name })
-        : t('{title} · {n} Beans a week · from {name}', { title, n: n2(beans), name })),
+        ? t('{title} · {n} a month · from {name}', { title, n: beansAmount(beans), name })
+        : t('{title} · {n} a week · from {name}', { title, n: beansAmount(beans), name })),
     howLong: () => t('How long?'),
     untilStopped: () => t('Until one of us stops it'),
     forPeriods: (unit: StandingPeriodUnit, k: number) => (unit === 'month'
@@ -331,31 +331,31 @@ export const standingLines = {
     startOn: (date: string) => t('On {date}', { date }),
     startAhead: () => t('Up to 30 days ahead'),
     paidNow: (unit: StandingPeriodUnit, beans: number, name: string, from: string, to: string) => (unit === 'month'
-        ? t('{n} Beans go to {name} now for the first month ({from} – {to}), then {n} at the start of each month, until one of you stops it.', { n: n2(beans), name, from, to })
-        : t('{n} Beans go to {name} now for the first week ({from} – {to}), then {n} at the start of each week, until one of you stops it.', { n: n2(beans), name, from, to })),
+        ? t('{name} gets {n} now for the first month ({from} – {to}), then {n} at the start of each month, until one of you stops it.', { n: beansAmount(beans), name, from, to })
+        : t('{name} gets {n} now for the first week ({from} – {to}), then {n} at the start of each week, until one of you stops it.', { n: beansAmount(beans), name, from, to })),
     howItRuns: (unit: StandingPeriodUnit) => (unit === 'month'
         ? t('You can stop it any time. A month already paid stays paid.')
         : t('You can stop it any time. A week already paid stays paid.')),
     shortAhead: (unit: StandingPeriodUnit) => (unit === 'month'
         ? t("If you're short when a month is due, you'll be told a few days before.")
         : t("If you're short when a week is due, you'll be told the day before.")),
-    agree: (beans: number) => t('Agree and pay {n} Beans', { n: n2(beans) }),
+    agree: (beans: number) => t('Agree and pay {n}', { n: beansAmount(beans) }),
     /** Agree is disabled when the payer's usable room can't pay the first period (design §3: never a button that fails). */
-    noRoom: (beans: number, room: number) => t('You need {n} Beans of room; you have {room}', { n: n2(beans), room: n2(Math.max(0, room)) }),
+    noRoom: (beans: number, room: number) => t('You need {n} of room; you have {room}', { n: beansAmount(beans), room: n2(Math.max(0, room)) }),
 
     // The deal card while it runs (design §3)
     since: (unit: StandingPeriodUnit, date: string, beans: number) => (unit === 'month'
-        ? t('🔁 Standing deal since {date} · {n} Beans a month', { date, n: n2(beans) })
-        : t('🔁 Standing deal since {date} · {n} Beans a week', { date, n: n2(beans) })),
+        ? t('🔁 Standing deal since {date} · {n} a month', { date, n: beansAmount(beans) })
+        : t('🔁 Standing deal since {date} · {n} a week', { date, n: beansAmount(beans) })),
     paidPayer: (unit: StandingPeriodUnit, beans: number, name: string, paidOn: string, nextOn: string) => (unit === 'month'
         ? t("This month's {n} went to {name} on {paid} · the next {n} go on {next}", { n: n2(beans), name, paid: paidOn, next: nextOn })
         : t("This week's {n} went to {name} on {paid} · the next {n} go on {next}", { n: n2(beans), name, paid: paidOn, next: nextOn })),
     paidPayee: (unit: StandingPeriodUnit, name: string, beans: number, paidOn: string, nextOn: string) => (unit === 'month'
-        ? t("{name}'s standing deal · {n} Beans a month · paid for this month on {paid} · next on {next}", { name, n: n2(beans), paid: paidOn, next: nextOn })
-        : t("{name}'s standing deal · {n} Beans a week · paid for this week on {paid} · next on {next}", { name, n: n2(beans), paid: paidOn, next: nextOn })),
+        ? t("{name}'s standing deal · {n} a month · paid for this month on {paid} · next on {next}", { name, n: beansAmount(beans), paid: paidOn, next: nextOn })
+        : t("{name}'s standing deal · {n} a week · paid for this week on {paid} · next on {next}", { name, n: beansAmount(beans), paid: paidOn, next: nextOn })),
     shortPayer: (unit: StandingPeriodUnit, beans: number, date: string) => (unit === 'month'
-        ? t("⚠️ This month's {n} Beans couldn't be paid · {n} needed by {date} or it ends", { n: n2(beans), date })
-        : t("⚠️ This week's {n} Beans couldn't be paid · {n} needed by {date} or it ends", { n: n2(beans), date })),
+        ? t("⚠️ This month's {n} couldn't be paid · {n} needed by {date} or it ends", { n: beansAmount(beans), date })
+        : t("⚠️ This week's {n} couldn't be paid · {n} needed by {date} or it ends", { n: beansAmount(beans), date })),
     shortPayee: (unit: StandingPeriodUnit, date: string) => (unit === 'month'
         ? t("This month isn't paid yet · we'll keep trying until {date}", { date })
         : t("This week isn't paid yet · we'll keep trying until {date}", { date })),
@@ -380,11 +380,11 @@ export const standingLines = {
     stopConfirmPayee: (date: string) => t('Nothing more will be paid to you after {date}.', { date }),
     stopNowConfirm: () => t('Stop it now?'),
     stopNowConfirmPayer: (unit: StandingPeriodUnit, beans: number, name: string, date: string) => (unit === 'month'
-        ? t("It ends now. This month's {n} Beans aren't paid and won't be; nothing is owed through the app for the days since {date}. Talk to {name} about it.", { n: n2(beans), name, date })
-        : t("It ends now. This week's {n} Beans aren't paid and won't be; nothing is owed through the app for the days since {date}. Talk to {name} about it.", { n: n2(beans), name, date })),
+        ? t("It ends now. This month's payment of {n} won't be made; nothing is owed through the app for the days since {date}. Talk to {name} about it.", { n: beansAmount(beans), name, date })
+        : t("It ends now. This week's payment of {n} won't be made; nothing is owed through the app for the days since {date}. Talk to {name} about it.", { n: beansAmount(beans), name, date })),
     stopNowConfirmPayee: (unit: StandingPeriodUnit, beans: number, date: string) => (unit === 'month'
-        ? t("It ends now. This month's {n} Beans won't come; nothing is owed through the app for the days since {date}.", { n: n2(beans), date })
-        : t("It ends now. This week's {n} Beans won't come; nothing is owed through the app for the days since {date}.", { n: n2(beans), date })),
+        ? t("It ends now. This month's {n} won't come; nothing is owed through the app for the days since {date}.", { n: beansAmount(beans), date })
+        : t("It ends now. This week's {n} won't come; nothing is owed through the app for the days since {date}.", { n: beansAmount(beans), date })),
 
     // Refusals
     keeperPayee: () => t("A standing deal can't pay a keeper of the enterprise that pays it. Pay each job as a deal."),
@@ -398,28 +398,28 @@ export const standingLines = {
     // What happened, as a notice (a push and a bell row; amendment §2)
     noticeTitle: () => t('🔁 Standing deal'),
     shortAheadNotice: (title: string, beans: number, name: string, date: string, short: number) =>
-        t("{title}: {n} Beans go to {name} on {date} and you're {short} short. Earn or receive Beans by then, or stop the standing deal.", { title, n: n2(beans), name, date, short: n2(short) }),
+        t("{title}: {name} is due {n} on {date} and you're {short} short. Earn or receive Beans by then, or stop the standing deal.", { title, n: beansAmount(beans), name, date, short: n2(short) }),
     duePayer: (unit: StandingPeriodUnit, title: string, beans: number, name: string, until: string) => (unit === 'month'
-        ? t("{title}: this month's {n} Beans couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.", { title, n: n2(beans), name, date: until })
-        : t("{title}: this week's {n} Beans couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.", { title, n: n2(beans), name, date: until })),
+        ? t("{title}: this month's {n} couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.", { title, n: beansAmount(beans), name, date: until })
+        : t("{title}: this week's {n} couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.", { title, n: beansAmount(beans), name, date: until })),
     duePayee: (unit: StandingPeriodUnit, name: string, beans: number, title: string, until: string) => (unit === 'month'
-        ? t("{name}'s {n} Beans for this month of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.", { name, n: n2(beans), title, date: until })
-        : t("{name}'s {n} Beans for this week of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.", { name, n: n2(beans), title, date: until })),
+        ? t("{name}'s {n} for this month of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.", { name, n: beansAmount(beans), title, date: until })
+        : t("{name}'s {n} for this week of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.", { name, n: beansAmount(beans), title, date: until })),
     halfwayPayer: (title: string, beans: number, days: number, until: string) =>
-        tn(days, '{title}: {beans} Beans {n} day overdue. Earn or receive Beans by {date}, or it ends.', '{title}: {beans} Beans {n} days overdue. Earn or receive Beans by {date}, or it ends.', { title, beans: n2(beans), date: until }),
+        tn(days, '{title}: {beans} {n} day overdue. Earn or receive Beans by {date}, or it ends.', '{title}: {beans} {n} days overdue. Earn or receive Beans by {date}, or it ends.', { title, beans: beansAmount(beans), date: until }),
     halfwayPayee: (name: string, beans: number, title: string, days: number, until: string) =>
-        tn(days, "{name}'s {beans} Beans for {title} are {n} day overdue. We keep trying until {date}; you can stop it now.", "{name}'s {beans} Beans for {title} are {n} days overdue. We keep trying until {date}; you can stop it now.", { name, beans: n2(beans), title, date: until }),
+        tn(days, "{name}'s payment of {beans} for {title} is {n} day overdue. We keep trying until {date}; you can stop it now.", "{name}'s payment of {beans} for {title} is {n} days overdue. We keep trying until {date}; you can stop it now.", { name, beans: beansAmount(beans), title, date: until }),
     dayBeforePayer: (title: string, beans: number, name: string, until: string) =>
-        t('{title} ends on {date} unless {n} Beans reach {name} by then.', { title, n: n2(beans), name, date: until }),
+        t('{title} ends on {date} unless {name} gets {n} by then.', { title, n: beansAmount(beans), name, date: until }),
     dayBeforePayee: (unit: StandingPeriodUnit, name: string, title: string, beans: number, until: string) => (unit === 'month'
-        ? t("{name}'s {title} ends on {date} unless this month's {n} Beans arrive by then.", { name, title, n: n2(beans), date: until })
-        : t("{name}'s {title} ends on {date} unless this week's {n} Beans arrive by then.", { name, title, n: n2(beans), date: until })),
+        ? t("{name}'s {title} ends on {date} unless this month's payment of {n} arrives by then.", { name, title, n: beansAmount(beans), date: until })
+        : t("{name}'s {title} ends on {date} unless this week's payment of {n} arrives by then.", { name, title, n: beansAmount(beans), date: until })),
     coveredPayer: (unit: StandingPeriodUnit, title: string, beans: number, name: string) => (unit === 'month'
-        ? t("{title}: this month's {n} Beans have gone to {name}.", { title, n: n2(beans), name })
-        : t("{title}: this week's {n} Beans have gone to {name}.", { title, n: n2(beans), name })),
+        ? t("{title}: {name} got this month's {n}.", { title, n: beansAmount(beans), name })
+        : t("{title}: {name} got this week's {n}.", { title, n: beansAmount(beans), name })),
     coveredPayee: (unit: StandingPeriodUnit, name: string, beans: number, title: string) => (unit === 'month'
-        ? t("{name}'s {n} Beans for this month of {title} came in.", { name, n: n2(beans), title })
-        : t("{name}'s {n} Beans for this week of {title} came in.", { name, n: n2(beans), title })),
+        ? t("{name}'s {n} for this month of {title} came in.", { name, n: beansAmount(beans), title })
+        : t("{name}'s {n} for this week of {title} came in.", { name, n: beansAmount(beans), title })),
     endedShortPayer: (unit: StandingPeriodUnit, title: string, name: string) => (unit === 'month'
         ? t("{title} ended: this month's Beans couldn't be paid. Nothing more will be taken. Talk to {name} about it.", { title, name })
         : t("{title} ended: this week's Beans couldn't be paid. Nothing more will be taken. Talk to {name} about it.", { title, name })),
@@ -427,14 +427,14 @@ export const standingLines = {
         ? t("{name}'s {title} ended: this month's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.", { name, title, date })
         : t("{name}'s {title} ended: this week's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.", { name, title, date })),
     stoppedInGraceByPayer: (unit: StandingPeriodUnit, name: string, title: string, beans: number, date: string) => (unit === 'month'
-        ? t("{name} stopped {title}. This month's {n} Beans weren't paid; nothing is owed through the app for the days since {date}.", { name, title, n: n2(beans), date })
-        : t("{name} stopped {title}. This week's {n} Beans weren't paid; nothing is owed through the app for the days since {date}.", { name, title, n: n2(beans), date })),
+        ? t("{name} stopped {title}. This month's payment of {n} was never made; nothing is owed through the app for the days since {date}.", { name, title, n: beansAmount(beans), date })
+        : t("{name} stopped {title}. This week's payment of {n} was never made; nothing is owed through the app for the days since {date}.", { name, title, n: beansAmount(beans), date })),
     stoppedInGraceByPayee: (unit: StandingPeriodUnit, name: string, title: string, beans: number) => (unit === 'month'
-        ? t("{name} stopped {title}. This month's {n} Beans aren't taken; nothing is owed through the app. Talk to {name} about it.", { name, title, n: n2(beans) })
-        : t("{name} stopped {title}. This week's {n} Beans aren't taken; nothing is owed through the app. Talk to {name} about it.", { name, title, n: n2(beans) })),
+        ? t("{name} stopped {title}. This month's payment of {n} won't be taken; nothing is owed through the app. Talk to {name} about it.", { name, title, n: beansAmount(beans) })
+        : t("{name} stopped {title}. This week's payment of {n} won't be taken; nothing is owed through the app. Talk to {name} about it.", { name, title, n: beansAmount(beans) })),
     paidIn: (unit: StandingPeriodUnit, beans: number, title: string, name: string, n: number) => (unit === 'month'
-        ? t('{beans} Beans for {title} came in from {name} · month {n}', { beans: n2(beans), title, name, n })
-        : t('{beans} Beans for {title} came in from {name} · week {n}', { beans: n2(beans), title, name, n })),
+        ? t('{beans} for {title} came in from {name} · month {n}', { beans: beansAmount(beans), title, name, n })
+        : t('{beans} for {title} came in from {name} · week {n}', { beans: beansAmount(beans), title, name, n })),
     stoppedBy: (unit: StandingPeriodUnit, name: string, title: string, date: string) => (unit === 'month'
         ? t('{name} stopped the standing deal for {title}. This month is paid; it ends on {date} and nothing more is paid.', { name, title, date })
         : t('{name} stopped the standing deal for {title}. This week is paid; it ends on {date} and nothing more is paid.', { name, title, date })),
@@ -454,11 +454,11 @@ export const standingLines = {
 
     // The record in the deal's chat: one SYSTEM line both sides read, so said of both by name (amendment §2)
     chatDue: (unit: StandingPeriodUnit, payer: string, beans: number, title: string, until: string) => (unit === 'month'
-        ? t("{name}'s {n} Beans for this month of {title} couldn't be paid when due. We keep trying until {date}, then it ends.", { name: payer, n: n2(beans), title, date: until })
-        : t("{name}'s {n} Beans for this week of {title} couldn't be paid when due. We keep trying until {date}, then it ends.", { name: payer, n: n2(beans), title, date: until })),
+        ? t("{name}'s {n} for this month of {title} couldn't be paid when due. We keep trying until {date}, then it ends.", { name: payer, n: beansAmount(beans), title, date: until })
+        : t("{name}'s {n} for this week of {title} couldn't be paid when due. We keep trying until {date}, then it ends.", { name: payer, n: beansAmount(beans), title, date: until })),
     chatCovered: (unit: StandingPeriodUnit, payer: string, beans: number, title: string, payee: string) => (unit === 'month'
-        ? t("{name}'s {n} Beans for this month of {title} have gone to {payee}.", { name: payer, n: n2(beans), title, payee })
-        : t("{name}'s {n} Beans for this week of {title} have gone to {payee}.", { name: payer, n: n2(beans), title, payee })),
+        ? t("{payee} got {name}'s {n} for this month of {title}.", { name: payer, n: beansAmount(beans), title, payee })
+        : t("{payee} got {name}'s {n} for this week of {title}.", { name: payer, n: beansAmount(beans), title, payee })),
     chatEndedShort: (unit: StandingPeriodUnit, title: string, date: string) => (unit === 'month'
         ? t("{title} ended: this month's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.", { title, date })
         : t("{title} ended: this week's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.", { title, date })),
@@ -478,16 +478,16 @@ export const standingLines = {
     // The payer's sheet
     askTitle: () => t('Ask to pay less?'),
     askAbout: (unit: StandingPeriodUnit, title: string, from: string, beans: number) => (unit === 'month'
-        ? t('{title} · the month from {date} · {n} Beans', { title, date: from, n: n2(beans) })
-        : t('{title} · the week from {date} · {n} Beans', { title, date: from, n: n2(beans) })),
-    choiceHalf: (beans: number) => t('{n} Beans (half)', { n: n2(beans) }),
+        ? t('{title} · the month from {date} · {n}', { title, date: from, n: beansAmount(beans) })
+        : t('{title} · the week from {date} · {n}', { title, date: from, n: beansAmount(beans) })),
+    choiceHalf: (beans: number) => t('{n} (half)', { n: beansAmount(beans) }),
     choiceNone: () => t('0 Beans'),
     choiceOther: () => t('Another amount'),
     /** Nothing changes until the payee says yes (never "he" or "she": the app doesn't know a member's pronouns). */
     askUntilYes: (name: string, beans: number, date: string) =>
-        t('{name} has to say yes. Until then nothing changes: the full {n} Beans go on {date} if you have them.', { name, n: n2(beans), date }),
+        t('{name} has to say yes. Until then nothing changes: you still pay the full {n} on {date} if you have enough.', { name, n: beansAmount(beans), date }),
     askUntilYesShort: (name: string, beans: number, until: string) =>
-        t('{name} has to say yes. Until then nothing changes: we keep trying for the full {n} Beans until {date}.', { name, n: n2(beans), date: until }),
+        t('{name} has to say yes. Until then nothing changes: we keep trying for the full {n} until {date}.', { name, n: beansAmount(beans), date: until }),
     askCountsAsPaid: (unit: StandingPeriodUnit, name: string) => (unit === 'month'
         ? t('If {name} says yes, that month counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.', { name })
         : t('If {name} says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.', { name })),
@@ -497,77 +497,77 @@ export const standingLines = {
     answerAbout: (unit: StandingPeriodUnit, title: string, from: string) => (unit === 'month'
         ? t('{title} · the month from {date}', { title, date: from })
         : t('{title} · the week from {date}', { title, date: from })),
-    answerInstead: (beans: number, now: number) => t('{n} Beans instead of {price}', { n: n2(beans), price: n2(now) }),
+    answerInstead: (beans: number, now: number) => t('{n} instead of {price}', { n: beansAmount(beans), price: n2(now) }),
     answerCountsAsPaid: (unit: StandingPeriodUnit, price: number) => (unit === 'month'
-        ? t('If you say yes, that month counts as paid in full here: nothing more is owed through the app for it. The month after is {n} Beans again.', { n: n2(price) })
-        : t('If you say yes, that week counts as paid in full here: nothing more is owed through the app for it. The week after is {n} Beans again.', { n: n2(price) })),
-    answerYes: (beans: number) => t('Yes, {n} Beans', { n: n2(beans) }),
+        ? t('If you say yes, that month counts as paid in full here: nothing more is owed through the app for it. The month after is {n} again.', { n: beansAmount(price) })
+        : t('If you say yes, that week counts as paid in full here: nothing more is owed through the app for it. The week after is {n} again.', { n: beansAmount(price) })),
+    answerYes: (beans: number) => t('Yes, {n}', { n: beansAmount(beans) }),
     answerNo: (now: number) => t('No, keep {n}', { n: n2(now) }),
     // The payee lowering alone
     lowerTitle: (unit: StandingPeriodUnit, short: boolean) => (unit === 'month'
         ? (short ? t('Lower this month?') : t('Lower next month?'))
         : (short ? t('Lower this week?') : t('Lower next week?'))),
     lowerCountsAsPaid: (unit: StandingPeriodUnit, name: string, now: number, from: string, price: number) => (unit === 'month'
-        ? t('{name} pays this instead of {now} Beans for the month from {date}, and that month counts as paid in full here. You can lower it again, not raise it back. The month after is {n} Beans again.', { name, now: n2(now), date: from, n: n2(price) })
-        : t('{name} pays this instead of {now} Beans for the week from {date}, and that week counts as paid in full here. You can lower it again, not raise it back. The week after is {n} Beans again.', { name, now: n2(now), date: from, n: n2(price) })),
-    lowerButton: (beans: number) => t('Lower to {n} Beans', { n: n2(beans) }),
+        ? t('{name} pays this instead of {now} for the month from {date}, and that month counts as paid in full here. You can lower it again, not raise it back. The month after is {n} again.', { name, now: beansAmount(now), date: from, n: beansAmount(price) })
+        : t('{name} pays this instead of {now} for the week from {date}, and that week counts as paid in full here. You can lower it again, not raise it back. The week after is {n} again.', { name, now: beansAmount(now), date: from, n: beansAmount(price) })),
+    lowerButton: (beans: number) => t('Lower to {n}', { n: beansAmount(beans) }),
     /** The lowering's button while no amount is chosen yet (an empty or refused "Another amount"): no figure nobody chose. */
     lowerButtonNone: () => t('Lower to … Beans'),
     // The card while an ask is open (its own line, under the status: the status stays true, as an ask changes nothing)
     askOpenPayer: (unit: StandingPeriodUnit, beans: number, from: string, name: string) => (unit === 'month'
-        ? t('You asked to pay {n} Beans for the month from {date} · waiting for {name}', { n: n2(beans), date: from, name })
-        : t('You asked to pay {n} Beans for the week from {date} · waiting for {name}', { n: n2(beans), date: from, name })),
+        ? t('You asked to pay {n} for the month from {date} · waiting for {name}', { n: beansAmount(beans), date: from, name })
+        : t('You asked to pay {n} for the week from {date} · waiting for {name}', { n: beansAmount(beans), date: from, name })),
     askOpenPayee: (unit: StandingPeriodUnit, name: string, beans: number, from: string) => (unit === 'month'
-        ? t('⚠️ {name} asks to pay {n} Beans for the month from {date}', { name, n: n2(beans), date: from })
-        : t('⚠️ {name} asks to pay {n} Beans for the week from {date}', { name, n: n2(beans), date: from })),
+        ? t('⚠️ {name} asks to pay {n} for the month from {date}', { name, n: beansAmount(beans), date: from })
+        : t('⚠️ {name} asks to pay {n} for the week from {date}', { name, n: beansAmount(beans), date: from })),
     takeBack: () => t('Take it back'),
     answer: () => t('Answer'),
     // The card's status with a period lowered: the one last paid (`paid`), the one due next (`due`), or both
     nextLoweredPayer: (unit: StandingPeriodUnit, beans: number, name: string, paidOn: string, due: number, nextOn: string) => (unit === 'month'
-        ? t("This month's {n} went to {name} on {paid} · next month is {due} Beans by agreement, on {next}", { n: n2(beans), name, paid: paidOn, due: n2(due), next: nextOn })
-        : t("This week's {n} went to {name} on {paid} · next week is {due} Beans by agreement, on {next}", { n: n2(beans), name, paid: paidOn, due: n2(due), next: nextOn })),
+        ? t("This month's {n} went to {name} on {paid} · next month is {due} by agreement, on {next}", { n: n2(beans), name, paid: paidOn, due: beansAmount(due), next: nextOn })
+        : t("This week's {n} went to {name} on {paid} · next week is {due} by agreement, on {next}", { n: n2(beans), name, paid: paidOn, due: beansAmount(due), next: nextOn })),
     nextLoweredPayee: (unit: StandingPeriodUnit, name: string, beans: number, paidOn: string, due: number, nextOn: string) => (unit === 'month'
-        ? t("{name}'s standing deal · {n} Beans a month · paid for this month on {paid} · next month is {due} Beans by agreement, on {next}", { name, n: n2(beans), paid: paidOn, due: n2(due), next: nextOn })
-        : t("{name}'s standing deal · {n} Beans a week · paid for this week on {paid} · next week is {due} Beans by agreement, on {next}", { name, n: n2(beans), paid: paidOn, due: n2(due), next: nextOn })),
+        ? t("{name}'s standing deal · {n} a month · paid for this month on {paid} · next month is {due} by agreement, on {next}", { name, n: beansAmount(beans), paid: paidOn, due: beansAmount(due), next: nextOn })
+        : t("{name}'s standing deal · {n} a week · paid for this week on {paid} · next week is {due} by agreement, on {next}", { name, n: beansAmount(beans), paid: paidOn, due: beansAmount(due), next: nextOn })),
     paidLoweredPayer: (unit: StandingPeriodUnit, paid: number, name: string, paidOn: string, price: number, nextOn: string) => (unit === 'month'
         ? t("This month's {m} went to {name} on {paid} (by agreement, not {n}) · the next {n} go on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), next: nextOn })
         : t("This week's {m} went to {name} on {paid} (by agreement, not {n}) · the next {n} go on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), next: nextOn })),
     paidLoweredPayee: (unit: StandingPeriodUnit, name: string, price: number, paidOn: string, paid: number, nextOn: string) => (unit === 'month'
-        ? t("{name}'s standing deal · {n} Beans a month · paid for this month on {paid}: {m} by agreement · next {n} on {next}", { name, n: n2(price), paid: paidOn, m: n2(paid), next: nextOn })
-        : t("{name}'s standing deal · {n} Beans a week · paid for this week on {paid}: {m} by agreement · next {n} on {next}", { name, n: n2(price), paid: paidOn, m: n2(paid), next: nextOn })),
+        ? t("{name}'s standing deal · {n} a month · paid for this month on {paid}: {m} by agreement · next {n} on {next}", { name, n: beansAmount(price), paid: paidOn, m: n2(paid), next: nextOn })
+        : t("{name}'s standing deal · {n} a week · paid for this week on {paid}: {m} by agreement · next {n} on {next}", { name, n: beansAmount(price), paid: paidOn, m: n2(paid), next: nextOn })),
     paidZero: (unit: StandingPeriodUnit, price: number, nextOn: string) => (unit === 'month'
         ? t('This month is 0 Beans by agreement · the next {n} go on {next}', { n: n2(price), next: nextOn })
         : t('This week is 0 Beans by agreement · the next {n} go on {next}', { n: n2(price), next: nextOn })),
     bothLoweredPayer: (unit: StandingPeriodUnit, paid: number, name: string, paidOn: string, price: number, due: number, nextOn: string) => (unit === 'month'
-        ? t("This month's {m} went to {name} on {paid} (by agreement, not {n}) · next month is {due} Beans by agreement, on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), due: n2(due), next: nextOn })
-        : t("This week's {m} went to {name} on {paid} (by agreement, not {n}) · next week is {due} Beans by agreement, on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), due: n2(due), next: nextOn })),
+        ? t("This month's {m} went to {name} on {paid} (by agreement, not {n}) · next month is {due} by agreement, on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), due: beansAmount(due), next: nextOn })
+        : t("This week's {m} went to {name} on {paid} (by agreement, not {n}) · next week is {due} by agreement, on {next}", { m: n2(paid), name, paid: paidOn, n: n2(price), due: beansAmount(due), next: nextOn })),
     bothLoweredPayee: (unit: StandingPeriodUnit, name: string, price: number, paidOn: string, paid: number, due: number, nextOn: string) => (unit === 'month'
-        ? t("{name}'s standing deal · {n} Beans a month · paid for this month on {paid}: {m} by agreement · next month is {due} Beans by agreement, on {next}", { name, n: n2(price), paid: paidOn, m: n2(paid), due: n2(due), next: nextOn })
-        : t("{name}'s standing deal · {n} Beans a week · paid for this week on {paid}: {m} by agreement · next week is {due} Beans by agreement, on {next}", { name, n: n2(price), paid: paidOn, m: n2(paid), due: n2(due), next: nextOn })),
+        ? t("{name}'s standing deal · {n} a month · paid for this month on {paid}: {m} by agreement · next month is {due} by agreement, on {next}", { name, n: beansAmount(price), paid: paidOn, m: n2(paid), due: beansAmount(due), next: nextOn })
+        : t("{name}'s standing deal · {n} a week · paid for this week on {paid}: {m} by agreement · next week is {due} by agreement, on {next}", { name, n: beansAmount(price), paid: paidOn, m: n2(paid), due: beansAmount(due), next: nextOn })),
     zeroNextLowered: (unit: StandingPeriodUnit, due: number, nextOn: string) => (unit === 'month'
-        ? t('This month is 0 Beans by agreement · next month is {due} Beans by agreement, on {next}', { due: n2(due), next: nextOn })
-        : t('This week is 0 Beans by agreement · next week is {due} Beans by agreement, on {next}', { due: n2(due), next: nextOn })),
+        ? t('This month is 0 Beans by agreement · next month is {due} by agreement, on {next}', { due: beansAmount(due), next: nextOn })
+        : t('This week is 0 Beans by agreement · next week is {due} by agreement, on {next}', { due: beansAmount(due), next: nextOn })),
     /** The take-up screen's line under "If you're short…". */
     takeUpAskLower: (unit: StandingPeriodUnit, name: string) => (unit === 'month'
         ? t('Short one month? You can ask {name} to lower it.', { name })
         : t('Short one week? You can ask {name} to lower it.', { name })),
     /** The Ledger's memo of a lowered period (a period of 0 has no Ledger row). */
     memoLowered: (unit: StandingPeriodUnit, title: string, n: number, beans: number, price: number) => (unit === 'month'
-        ? t('Standing deal · {title} · month {n} · {m} of {price} Beans by agreement', { title, n, m: n2(beans), price: n2(price) })
-        : t('Standing deal · {title} · week {n} · {m} of {price} Beans by agreement', { title, n, m: n2(beans), price: n2(price) })),
+        ? t('Standing deal · {title} · month {n} · {m} of {price} by agreement', { title, n, m: n2(beans), price: beansAmount(price) })
+        : t('Standing deal · {title} · week {n} · {m} of {price} by agreement', { title, n, m: n2(beans), price: beansAmount(price) })),
     // The bell, the pushes and the record (§3.3): the payee's Needs you row is the same words as their push
     askedNotice: (unit: StandingPeriodUnit, name: string, beans: number, now: number, from: string, title: string) => (unit === 'month'
-        ? t('{name} asks to pay {n} Beans, not {now}, for the month from {date} of {title}.', { name, n: n2(beans), now: n2(now), date: from, title })
-        : t('{name} asks to pay {n} Beans, not {now}, for the week from {date} of {title}.', { name, n: n2(beans), now: n2(now), date: from, title })),
+        ? t('{name} asks to pay {n}, not {now}, for the month from {date} of {title}.', { name, n: beansAmount(beans), now: n2(now), date: from, title })
+        : t('{name} asks to pay {n}, not {now}, for the week from {date} of {title}.', { name, n: beansAmount(beans), now: n2(now), date: from, title })),
     saidYes: (unit: StandingPeriodUnit, name: string, from: string, title: string, beans: number, now: number) => (unit === 'month'
-        ? t('{name} said yes: the month from {date} of {title} is {n} Beans, not {now}. It counts as paid in full here.', { name, date: from, title, n: n2(beans), now: n2(now) })
-        : t('{name} said yes: the week from {date} of {title} is {n} Beans, not {now}. It counts as paid in full here.', { name, date: from, title, n: n2(beans), now: n2(now) })),
+        ? t('{name} said yes: the month from {date} of {title} is {n}, not {now}. It counts as paid in full here.', { name, date: from, title, n: beansAmount(beans), now: n2(now) })
+        : t('{name} said yes: the week from {date} of {title} is {n}, not {now}. It counts as paid in full here.', { name, date: from, title, n: beansAmount(beans), now: n2(now) })),
     saidNo: (unit: StandingPeriodUnit, name: string, from: string, title: string, now: number) => (unit === 'month'
-        ? t('{name} said no: the month from {date} of {title} stays {n} Beans.', { name, date: from, title, n: n2(now) })
-        : t('{name} said no: the week from {date} of {title} stays {n} Beans.', { name, date: from, title, n: n2(now) })),
+        ? t('{name} said no: the month from {date} of {title} stays {n}.', { name, date: from, title, n: beansAmount(now) })
+        : t('{name} said no: the week from {date} of {title} stays {n}.', { name, date: from, title, n: beansAmount(now) })),
     loweredBy: (unit: StandingPeriodUnit, name: string, from: string, title: string, beans: number) => (unit === 'month'
-        ? t('{name} lowered the month from {date} of {title} to {n} Beans. It counts as paid in full here.', { name, date: from, title, n: n2(beans) })
-        : t('{name} lowered the week from {date} of {title} to {n} Beans. It counts as paid in full here.', { name, date: from, title, n: n2(beans) })),
+        ? t('{name} lowered the month from {date} of {title} to {n}. It counts as paid in full here.', { name, date: from, title, n: beansAmount(beans) })
+        : t('{name} lowered the week from {date} of {title} to {n}. It counts as paid in full here.', { name, date: from, title, n: beansAmount(beans) })),
     askLapsed: (unit: StandingPeriodUnit, from: string) => (unit === 'month'
         ? t("Your ask to pay less for the month from {date} wasn't answered in time.", { date: from })
         : t("Your ask to pay less for the week from {date} wasn't answered in time.", { date: from })),
@@ -1184,20 +1184,20 @@ export function standingNeedsLine(tx: StandingDealRow, me: string, now: number, 
     if (!payer && tx.sellerPublicKey !== me) return null;
     const title = tx.postTitle || t('A standing deal');
     // The unpaid period's own amount: lowered to 100, it is 100 overdue, not the price (DESIGN-getting-paid-fable §3.3).
-    const beans = n2(standingDueAmount(tx));
+    const beans = beansAmount(standingDueAmount(tx));
     const until = day(short.graceEndsAt);
     const days = Math.max(0, Math.floor((now - Date.parse(short.dueAt)) / 86_400_000));
     let label: string;
     if (payer) {
         label = days < 1
-            ? t('{title}: {beans} Beans due today · until {date}', { title, beans, date: until })
-            : tn(days, '{title}: {beans} Beans {n} day overdue · until {date}', '{title}: {beans} Beans {n} days overdue · until {date}', { title, beans, date: until });
+            ? t('{title}: {beans} due today · until {date}', { title, beans, date: until })
+            : tn(days, '{title}: {beans} {n} day overdue · until {date}', '{title}: {beans} {n} days overdue · until {date}', { title, beans, date: until });
     } else {
         const name = ledgerPeerName({ name: tx.buyerCallsign });
         label = days < 1
-            ? t("{name}'s {beans} Beans for {title}: due today · we try until {date} · you can stop it now", { name, beans, title, date: until })
-            : tn(days, "{name}'s {beans} Beans for {title}: {n} day overdue · we try until {date} · you can stop it now",
-                "{name}'s {beans} Beans for {title}: {n} days overdue · we try until {date} · you can stop it now", { name, beans, title, date: until });
+            ? t("{name}'s {beans} for {title}: due today · we try until {date} · you can stop it now", { name, beans, title, date: until })
+            : tn(days, "{name}'s {beans} for {title}: {n} day overdue · we try until {date} · you can stop it now",
+                "{name}'s {beans} for {title}: {n} days overdue · we try until {date} · you can stop it now", { name, beans, title, date: until });
     }
     return { kind: 'short', role: payer ? 'payer' : 'payee', label, accent: payer, standingId: tx.standingId!, txId: tx.id ?? null, postId: tx.postId ?? null };
 }

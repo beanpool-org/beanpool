@@ -510,7 +510,7 @@
   "See an example ledger": "Beispiel-Hauptbuch ansehen",
   "Hide this card": "Diese Karte ausblenden",
   "Hide this card: Your Beans": "Diese Karte ausblenden: Deine Bohnen",
-  "{amount} Beans from the pool: {what}.": "{amount} Bohnen aus dem Pool: {what}.",
+  "{amount} from the pool: {what}.": "{amount} aus dem Pool: {what}.",
   "Members reach this community by its server's number, {ip}. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address.": "Mitglieder erreichen diese Community über die Servernummer {ip}. Wenn sich der Server oder seine Nummer ändert, muss jedes Mitglied die neue eingeben. Ein Name folgt der Community: Einstellungen → Öffentliche Adresse.",
   "A community": "Eine Community",
   "Less than 1 km away": "Weniger als 1 km entfernt",
@@ -3108,13 +3108,13 @@
     "other": "Für die Saison pausiert. Kredit bei {n} Bohnen gehalten."
   },
   "Listings are paused and cannot be bought right now.": "Angebote sind pausiert und können derzeit nicht gekauft werden.",
-  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "one": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Mitwirkenden und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen.",
-    "other": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Mitwirkende und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen."
+  "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+    "one": "Die Abwicklung gibt {amount} an das Gemeingut zurück, entlässt {n} Mitwirkenden und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen.",
+    "other": "Die Abwicklung gibt {amount} an das Gemeingut zurück, entlässt {n} Mitwirkende und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen."
   },
-  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "one": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Verwalter und schließt {name} dauerhaft. Jeder Verwalter kann dies in den nächsten 7 Tagen stoppen.",
-    "other": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Verwalter und schließt {name} dauerhaft. Jeder Verwalter kann dies in den nächsten 7 Tagen stoppen."
+  "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+    "one": "Die Abwicklung gibt {amount} an das Gemeingut zurück, entlässt {n} Verwalter und schließt {name} dauerhaft. Jeder Verwalter kann dies in den nächsten 7 Tagen stoppen.",
+    "other": "Die Abwicklung gibt {amount} an das Gemeingut zurück, entlässt {n} Verwalter und schließt {name} dauerhaft. Jeder Verwalter kann dies in den nächsten 7 Tagen stoppen."
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "Ein Projekt im Defizit ({amount}) kann nicht abgewickelt werden. Schulden müssen zuerst beglichen oder erlassen werden.",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "Ein Betrieb im Defizit ({amount}) kann nicht abgewickelt werden. Schulden müssen zuerst beglichen oder erlassen werden.",
@@ -5979,8 +5979,8 @@
   "Your community didn’t keep the copy, so this isn’t on yet. Try again.": "Deine Community hat die Kopie nicht aufbewahrt, daher ist dies noch nicht eingeschaltet. Versuche es erneut.",
   "Your community keeps no copies of members' accounts, so no sign-in was linked. Your 12 words are your way back there.": "Deine Community bewahrt keine Kopien der Konten ihrer Mitglieder auf, daher wurde keine Anmeldung verknüpft. Dort sind deine 12 Wörter dein Weg zurück.",
   "Your community keeps the new copy. BeanPool's key vault didn't answer, so its copy is still there: remove it from Where your account can be brought back from.": "Deine Community bewahrt die neue Kopie auf. Der Schlüsseltresor von BeanPool hat nicht geantwortet, daher ist seine Kopie noch da: Entferne sie unter „Wo dein Konto wiederhergestellt werden kann“.",
-  "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.": "Der Preisleitfaden deiner Community nennt für so etwas etwa {beans} Bohnen pro Tag. Kostenlos ist auch in Ordnung.",
-  "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.": "Der Preisleitfaden deiner Community nennt für so etwas etwa {beans} Bohnen pro Woche. Kostenlos ist auch in Ordnung.",
+  "Your community's price guide says about {beans} a day for something like this. Free is fine too.": "Der Preisleitfaden deiner Community nennt für so etwas etwa {beans} pro Tag. Kostenlos ist auch in Ordnung.",
+  "Your community's price guide says about {beans} a week for something like this. Free is fine too.": "Der Preisleitfaden deiner Community nennt für so etwas etwa {beans} pro Woche. Kostenlos ist auch in Ordnung.",
   "Your enterprise is in the Commons.": "Dein Betrieb ist im Gemeingut.",
   "Your first message goes to {name} as a request. You can write more once they accept.": "Deine erste Nachricht geht als Anfrage an {name}. Du kannst mehr schreiben, sobald die Person annimmt.",
   "Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n{name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.": "Dein Schlüssel und deine 12 Wörter sind mit dir gekommen, ebenso dein Name. Deine Beiträge, Chats und Tausche bleiben in der jeweiligen Community.\n\n{name} bewahrt keine Kopien der Konten ihrer Mitglieder auf, daher sind deine 12 Wörter dort dein Weg zurück. Eine Kopie, die du früher in einer anderen Community angelegt hast, gehört weiterhin dir.",
@@ -6193,10 +6193,10 @@
   "Held {amount} on {invites} not used yet": "{amount} auf {invites} reserviert, die noch nicht genutzt wurden",
   "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.": "Einladungslinks sind einmalig nutzbar und 30 Tage gültig. Wenn du offline bist, wird stattdessen ein Offline-Ticket generiert.",
   "Offline": "Offline",
-  "Raised vouch for @{name} to {total} Beans.": "Bürgschaft für @{name} auf {total} Bohnen erhöht.",
-  "Vouched {amount} Beans for @{name}.": "{amount} Bohnen für @{name} verbürgt.",
+  "Raised vouch for @{name} to {total}.": "Bürgschaft für @{name} auf {total} erhöht.",
+  "Vouched {amount} for @{name}.": "{amount} für @{name} verbürgt.",
   "Vouched {amount} to {people} who joined": "{amount} für {people} verbürgt, die beigetreten sind",
-  "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.": "Du hast bereits {prior} Bohnen für @{name} verbürgt. Du kannst auf bis zu {max} Bohnen erhöhen.",
+  "You already vouched {prior} for @{name}. You can raise it up to {max}.": "Du hast bereits {prior} für @{name} verbürgt. Du kannst auf bis zu {max} erhöhen.",
   "{left} of {total} left": "{left} von {total} übrig",
   "✓ Given!": "✓ Weitergegeben!",
   "+{amount} back, budget stopped, {date}": "+{amount} zurück, Budget gestoppt, {date}",
@@ -6212,7 +6212,7 @@
   "BeanPool, when vouchers started": "BeanPool, als die Bürgen eingeführt wurden",
   "Budget changed by {actor}, {date}": "Budget geändert von {actor}, {date}",
   "Budget history ›": "Budgetverlauf ›",
-  "Budget set to {level} Beans.": "Budget auf {level} Bohnen festgelegt.",
+  "Budget set to {level}.": "Budget auf {level} festgelegt.",
   "Budget stopped by {actor}, {date}": "Budget gestoppt von {actor}, {date}",
   "Budget stopped.": "Budget gestoppt.",
   "Decrease budget by 100": "Budget um 100 verringern",
@@ -6227,7 +6227,7 @@
     "one": "Einladungen mit Bürgschaft verschickt: {n}",
     "other": "Einladungen mit Bürgschaft verschickt: {n}"
   },
-  "Made @{callsign} a voucher with a budget of {amount} Beans.": "@{callsign} zum Bürgen ernannt, mit einem Budget von {amount} Bohnen.",
+  "Made @{callsign} a voucher with a budget of {amount}.": "@{callsign} zum Bürgen ernannt, mit einem Budget von {amount}.",
   "Make @{callsign} a voucher?": "@{callsign} zum Bürgen ernennen?",
   "@{member} is a voucher already.": "@{member} ist bereits Bürge.",
   "@{member} isn’t confirmed on this list yet, so there is no voucher to make.": "@{member} ist auf dieser Liste noch nicht bestätigt, daher gibt es keinen Bürgen zu ernennen.",
@@ -6249,7 +6249,7 @@
   "Set budget to {level}": "Budget auf {level} festlegen",
   "Stop @{name} from vouching? Their budget ends. The credit lines they gave stay with the people they gave them to.": "Soll @{name} nicht mehr bürgen dürfen? Das Budget der Person endet. Die Kreditrahmen, die die Person vergeben hat, verbleiben bei den jeweiligen Personen.",
   "Stop vouching": "Nicht mehr bürgen",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Die Person erhält ein Budget von {amount} Bohnen, um für die Personen zu bürgen, die sie einlädt, jeweils bis zu 100. Jeder Eigentümer und Admin kann dies im Protokoll der bekannten Untergrenze sehen.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.": "Die Person erhält ein Budget von {amount}, um für die Personen zu bürgen, die sie einlädt, jeweils bis zu 100. Jeder Eigentümer und Admin kann dies im Protokoll der bekannten Untergrenze sehen.",
   "Trading: {others} with others · {inside} inside only": "Handel: {others} mit anderen · {inside} nur intern",
   "VOUCHERS": "BÜRGEN",
   "Voucher": "Bürge",
@@ -6304,7 +6304,7 @@
   "Sealed on this phone under the list’s key: the community’s server and the invite link never hold the name.": "Auf diesem Telefon mit dem Schlüssel der Liste versiegelt: Der Server der Community und der Einladungslink enthalten den Namen nie.",
   "The name is on the names list, but the invite wasn’t made: {why} Their entry stays: open the names list and use Invite this person on it.": "Der Name steht auf der Namensliste, aber die Einladung wurde nicht erstellt: {why} Der Eintrag bleibt: Öffne die Namensliste und nutze dort Diese Person einladen.",
   "The ticket could not be made.": "Das Ticket konnte nicht erstellt werden.",
-  "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.": "Die Person erhält ein Budget von {amount} Bohnen, um für die Personen zu bürgen, die sie einlädt, jeweils bis zu 100, ab dem Tag ihres Beitritts.",
+  "They get a budget of {amount} to vouch for the people they invite, up to 100 each, from the day they join.": "Die Person erhält ein Budget von {amount}, um für die Personen zu bürgen, die sie einlädt, jeweils bis zu 100, ab dem Tag ihres Beitritts.",
   "Tick “Add them to the names list” first: a voucher made with an invite comes with their entry.": "Hake zuerst „Zur Namensliste hinzufügen“ an: Ein Bürge, der mit einer Einladung ernannt wird, kommt mit dem Eintrag der Person.",
   "Type their real name first.": "Gib zuerst den echten Namen ein.",
   "{name} is on the list already (added by {by}, and a member is confirmed against it).": "{name} steht schon auf der Liste (hinzugefügt von {by}, und ein Mitglied ist für den Eintrag bestätigt).",
@@ -6702,7 +6702,7 @@
   "Add a contact": "Kontakt hinzufügen",
   "Add a few words (the writer reads them)": "Füge ein paar Worte hinzu (die verfassende Person liest sie)",
   "Add a person by hand.": "Eine Person von Hand hinzufügen.",
-  "Adds the known floor: {amount} Beans": "Fügt die bekannte Untergrenze hinzu: {amount} Bohnen",
+  "Adds the known floor: {amount}": "Fügt die bekannte Untergrenze hinzu: {amount}",
   "All topics": "Alle Themen",
   "Android phone": "Android-Handy",
   "Answered. It won't be added to Learn.": "Beantwortet. Es wird nicht zu Lernen hinzugefügt.",
@@ -6881,7 +6881,7 @@
   "Raise the amount": "Betrag erhöhen",
   "Raise their known floor": "Bekannte Untergrenze anheben",
   "Raise to {amount}": "Auf {amount} erhöhen",
-  "Raised the known floor for @{name} to {amount} Beans.": "Bekannte Untergrenze für @{name} auf {amount} Bohnen angehoben.",
+  "Raised the known floor for @{name} to {amount}.": "Bekannte Untergrenze für @{name} auf {amount} angehoben.",
   "Remove everyone": "Alle entfernen",
   "Remove from contacts": "Aus Kontakten entfernen",
   "Remove your {n} contact from every device and every community's copy? You can't undo this. Save a copy as a file first if you might want them.|Remove all {n} contacts from every device and every community's copy? You can't undo this. Save a copy as a file first if you might want them.": {

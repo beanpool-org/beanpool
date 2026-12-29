@@ -104,7 +104,7 @@ describe('standingTakeUpLines: the take-up screen (design §3)', () => {
         const l = standingTakeUpLines({ unit: 'month', beans: 5000, title: 'Vehicle Storage', payeeName: 'Rob', startsAt: NOW, periods: 6 }, day);
         expect(l.title).toBe('Take this up?');
         expect(l.summary).toBe('Vehicle Storage · 50 Beans a month · from Rob');
-        expect(l.paidNow).toBe('50 Beans go to Rob now for the first month (9 Nov – 9 Dec), then 50 at the start of each month, until one of you stops it.');
+        expect(l.paidNow).toBe('Rob gets 50 Beans now for the first month (9 Nov – 9 Dec), then 50 Beans at the start of each month, until one of you stops it.');
         expect(l.forPeriods).toBe('For 6 months');
         expect(l.agree).toBe('Agree and pay 50 Beans');
         expect(l.howItRuns).toBe('You can stop it any time. A month already paid stays paid.');
@@ -114,7 +114,7 @@ describe('standingTakeUpLines: the take-up screen (design §3)', () => {
         const l = standingTakeUpLines({ unit: 'week', beans: 1250, title: 'Eggs', payeeName: 'Ann', startsAt: NOW + 2 * 86_400_000, periods: 1 }, day);
         expect(l.forPeriods).toBe('For 1 week');
         expect(l.startOn).toBe('On 11 Nov');
-        expect(l.paidNow).toBe('12.50 Beans go to Ann now for the first week (11 Nov – 18 Nov), then 12.50 at the start of each week, until one of you stops it.');
+        expect(l.paidNow).toBe('Ann gets 12.50 Beans now for the first week (11 Nov – 18 Nov), then 12.50 Beans at the start of each week, until one of you stops it.');
         expect(l.shortAhead).toBe("If you're short when a week is due, you'll be told the day before.");
     });
     it("Agree is never a button that fails: short of the first period's room, a plain line says so (design §3)", () => {

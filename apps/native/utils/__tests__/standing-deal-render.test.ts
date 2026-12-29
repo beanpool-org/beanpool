@@ -72,7 +72,7 @@ describe('Take this up? (§2.2)', () => {
         await show(createElement(StandingTakeUp, { unit: 'month', beans_c: 5000, title: 'Vehicle Storage', payeeName: 'Rob', busy: false, onCancel: vi.fn(), onAgree, now: NOW }));
         expect(host.textContent).toContain('Take this up?');
         expect(host.textContent).toContain('Vehicle Storage · 50 Beans a month · from Rob');
-        expect(byId('standing-held-now')!.textContent).toBe('50 Beans go to Rob now for the first month (9 Nov – 9 Dec), then 50 at the start of each month, until one of you stops it.');
+        expect(byId('standing-held-now')!.textContent).toBe('Rob gets 50 Beans now for the first month (9 Nov – 9 Dec), then 50 Beans at the start of each month, until one of you stops it.');
         expect(byId('standing-agree')!.textContent).toBe('Agree and pay 50 Beans');
         await tap(byId('standing-agree'));
         expect(onAgree).toHaveBeenCalledWith({ periods: null, startsAt: NOW });
@@ -100,7 +100,7 @@ describe('Take this up? (§2.2)', () => {
         await tap(button('A day later'));
         expect(byId('standing-start-on')!.textContent).toBe('On 11 Nov');
         // 12.50 Beans a week (1250 hundredths), written as every figure is: two decimals when not whole ("12.5" before).
-        expect(byId('standing-held-now')!.textContent).toBe('12.50 Beans go to Ann now for the first week (11 Nov – 18 Nov), then 12.50 at the start of each week, until one of you stops it.');
+        expect(byId('standing-held-now')!.textContent).toBe('Ann gets 12.50 Beans now for the first week (11 Nov – 18 Nov), then 12.50 Beans at the start of each week, until one of you stops it.');
         await tap(byId('standing-agree'));
         expect(onAgree).toHaveBeenCalledWith({ periods: 5, startsAt: NOW + 2 * 86_400_000 });
     });
@@ -141,7 +141,7 @@ describe('the panel, each phase and each side', () => {
     const matrix: Array<[string, Record<string, unknown>, string, string, string, boolean]> = [
         ['paid', {}, PAYER, "This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec", 'Stop…', false],
         ['paid', {}, PAYEE, "Marty's standing deal · 50 Beans a month · paid for this month on 9 Nov · next on 9 Dec", 'Stop…', false],
-        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends", 'Stop now', true],
+        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends", 'Stop now', true],
         ['short', SHORT, PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov", 'Stop now', false],
     ];
     for (const [phase, over, side, status, stopWords, warning] of matrix) {
@@ -171,7 +171,7 @@ describe('the panel, each phase and each side', () => {
     });
     it('short: the Stop question says it ends now, in each side\'s words (amendment §1)', async () => {
         const words: Array<[string, string]> = [
-            [PAYER, "It ends now. This month's 50 Beans aren't paid and won't be; nothing is owed through the app for the days since 9 Nov. Talk to Rob about it."],
+            [PAYER, "It ends now. This month's payment of 50 Beans won't be made; nothing is owed through the app for the days since 9 Nov. Talk to Rob about it."],
             [PAYEE, "It ends now. This month's 50 Beans won't come; nothing is owed through the app for the days since 9 Nov."],
         ];
         for (const [side, said] of words) {

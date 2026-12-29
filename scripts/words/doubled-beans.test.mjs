@@ -293,7 +293,7 @@ const PATTERNS = Object.fromEntries(Object.entries(STEM).map(([lang, stem]) => {
     const unspaced = UNSPACED.has(lang);
     // Not where the word belongs to the figure before it: "of {n} Beans, {net}".
     const before = `(?<!\\}\\s*)(?<!\\p{L})\\p{L}{0,3}?${stem}${unspaced ? '(?:子)?[のは]?\\s*' : '[\\p{L}\\p{M}]*[ \\u00a0]+'}${MARK}`;
-    const after = `${MARK}${unspaced ? '(?:の)?\\s*(?:颗|顆)?\\s*' : '[ \\u00a0]+(?:ال|ma)?'}${stem}`;
+    const after = `${MARK}${unspaced ? `(?:の)?\\s*(?:[颗顆]|${stem})` : `[ \\u00a0]+(?:ال|ma)?${stem}`}`;
     return [lang, { twice: new RegExp(`${before}|${after}`, 'iu'), word: new RegExp(stem, 'iu') }];
 }));
 const KOREAN_WORD = new RegExp(`${MARK} 콩(\\S+)`, 'gu');
@@ -449,6 +449,8 @@ test('the check sees a second word for Beans beside an amount, and each Korean e
     for (const [lang, form] of [
         ['sw', 'Maharagwe {amount} yamehamishwa'], ['ko', '보관된 콩은 {amount}'], ['de', '{amount} Bohnen wurden übertragen'],
         ['ru', 'Бобов {amount} переведено'], ['ja', '{amount}の豆'], ['zh-Hans', '豆子{amount}'],
+        // The counter alone is a second word too: "50 顆豆子 顆" (review of #3583).
+        ['zh-Hant', '支付 {amount} 顆'], ['zh-Hans', '支付{amount}颗'],
     ]) assert.deepEqual(faultsAt(lang, PAID, form, 'amount', ['40']).filter((w) => w === TWICE), [TWICE], `${lang} ${form}`);
     const ending = (written, rest) => faultsAt('ko', PAID, `{amount}${rest}`, 'amount', written && [written]).length > 0;
     for (const rest of ['으로', '(으)로', '을', '을(를)', '이 있어요', '이(가)', '은', '과', '개', '이었어요']) assert.ok(ending('콩 40개', rest), `콩 40개${rest}`);

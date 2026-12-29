@@ -65,7 +65,7 @@ describe('InvitePage: a bill with the invite (B3)', () => {
         await openFold();
         fireEvent.change(screen.getByTestId('invite-bill-what-for'), { target: { value: 'Power, October' } });
         fireEvent.change(screen.getByTestId('invite-bill-beans'), { target: { value: '60' } });
-        expect(screen.getByTestId('invite-bill-receive')).toHaveTextContent('You receive 59.10 of 60 Beans: 1.5% goes to the community.');
+        expect(screen.getByTestId('invite-bill-receive')).toHaveTextContent('You receive 59.10 of 60 Beans: 1.5% goes to the Commons.');
         fireEvent.click(screen.getByRole('button', { name: /Generate/ }));
         await waitFor(() => expect(generateInvite).toHaveBeenCalledTimes(1));
         const [pk, forWhom, vouch, bill] = vi.mocked(generateInvite).mock.calls[0];

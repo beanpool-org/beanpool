@@ -17,7 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { cancelDealQuestion } from '@beanpool/core';
+import { beansAmount, cancelDealQuestion } from '@beanpool/core';
 import * as api from '../lib/api';
 import { getProfileStatus, describeMissing } from '../lib/profile-status';
 import { EVENT_WINDOWS } from '../lib/events';
@@ -479,8 +479,8 @@ describe('the Market in the pseudo-locale', () => {
             await settle();
             fireEvent.click(screen.getByText(xx('🤝 Accept Offer')));
             await screen.findByText(xx('Accept this Offer?'));
-            expect(screen.getByText(xx('{n} 🫘 available').replace('{n}', String(capacity.allowance)))).toBeInTheDocument();
-            const commission = screen.queryByText(xx('Commission for the community — {n} 🫘').replace('{n}', '20.3'));
+            expect(screen.getByText(xx('{n} available').replace('{n}', beansAmount(capacity.allowance)))).toBeInTheDocument();
+            const commission = screen.queryByText(xx('Commission for the community — {n}').replace('{n}', beansAmount(2030)));
             if (commission) {
                 fireEvent.click(commission);
                 await screen.findByRole('status');

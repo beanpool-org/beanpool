@@ -255,7 +255,7 @@ describe('ProjectsPage regression: Project Detail scroll container & pledge form
         expect(pledgeButton).toBeInTheDocument();
 
         // Verify Amount input is wide enough for placeholder and 4-digit value (#790)
-        const amountInput = screen.getByPlaceholderText('Amount (🫘)');
+        const amountInput = screen.getByPlaceholderText('Amount (Beans)');
         expect(amountInput).toBeInTheDocument();
         expect(amountInput.className).toContain('w-32');
         expect(amountInput.className).toContain('min-w-[7.5rem]');

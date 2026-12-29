@@ -2718,7 +2718,7 @@
   "⏰ Reminders need notifications on.": "⏰ 리마인더를 받으려면 알림을 켜야 해요.",
   "Hear if it changes.": "바뀌면 알림 받기.",
   "You'll hear if it changes.": "바뀌면 알려 드릴게요.",
-  "You have {amount} here now. Keep a way back in, so they don't go with a lost phone.": "지금 여기에 {amount}이(가) 있어요. 휴대폰을 잃어버려도 함께 사라지지 않도록 돌아올 방법을 남겨 두세요.",
+  "You have {amount} here now. Keep a way back in, so they don't go with a lost phone.": "지금 여기에 {amount}가 있어요. 휴대폰을 잃어버려도 함께 사라지지 않도록 돌아올 방법을 남겨 두세요.",
   "No way back in yet.": "아직 돌아올 방법이 없어요.",
   "Keep one": "남겨 두기",
   "If this phone is lost, this is how you get back in.": "이 휴대폰을 잃어버리면 이렇게 다시 들어올 수 있어요.",
@@ -2736,7 +2736,7 @@
   "Your browser will ask you to confirm.": "브라우저에서 확인을 요청합니다.",
   "Later": "나중에",
   "If this browser forgets your account, this is how you get back in.": "이 브라우저가 계정을 잊어버리면 이렇게 다시 들어올 수 있어요.",
-  "You have {amount} here now. Keep a way back in, so they don't go if this browser forgets your account.": "지금 여기에 {amount}이(가) 있어요. 이 브라우저가 계정을 잊어버려도 함께 사라지지 않도록 돌아올 방법을 남겨 두세요.",
+  "You have {amount} here now. Keep a way back in, so they don't go if this browser forgets your account.": "지금 여기에 {amount}가 있어요. 이 브라우저가 계정을 잊어버려도 함께 사라지지 않도록 돌아올 방법을 남겨 두세요.",
   "You have {n} offer up.|You have {n} offers up.": {
     "other": "올린 제안이 {n}개 있어요."
   },
@@ -2932,7 +2932,7 @@
   "About (optional)": "관련 항목 (선택)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} 님이 지급할지 직접 선택해요. 자동으로 빠져나가지 않아요.",
   "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
-    "other": "{n} 콩 중 {net} 콩을 받아요: {rate}는 공유지로 가요."
+    "other": "{n} 콩 중 {net}를 받아요: {rate}는 공유지로 가요."
   },
   "Send bill": "청구서 보내기",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} 콩 · {date} 발송 · 미지급",

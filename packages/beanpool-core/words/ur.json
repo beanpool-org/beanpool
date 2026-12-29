@@ -3074,8 +3074,8 @@
   "About (optional)": "متعلق (اختیاری)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} فیصلہ کریں گے کہ ادائیگی کرنی ہے یا نہیں۔ کچھ بھی خود بخود نہیں کاٹا جاتا۔",
   "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
-    "one": "آپ کو {n} میں سے {net} پھلی ملتی ہے: {rate} کامنز کو جاتا ہے۔",
-    "other": "آپ کو {n} میں سے {net} پھلیاں ملتی ہیں: {rate} کامنز کو جاتا ہے۔"
+    "one": "آپ کو {n} میں سے {net} ملتی ہے: {rate} کامنز کو جاتا ہے۔",
+    "other": "آپ کو {n} میں سے {net} ملتی ہیں: {rate} کامنز کو جاتا ہے۔"
   },
   "Send bill": "بل بھیجیں",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} پھلیاں · {date} کو بھیجا گیا · ادا نہیں ہوا",

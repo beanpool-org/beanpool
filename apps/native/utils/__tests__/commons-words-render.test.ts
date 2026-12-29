@@ -946,7 +946,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
             expect(span.getAttribute('data-shrink'), label).toBe('1');
             expect(widthOf(longestWord(span.textContent!), 13 * SCALE) * minScale(span), span.textContent!).toBeLessThanOrEqual(half);
         }
-        const stepper = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith(pseudoLocalise('Votes: {count} (Cost: {n} voice voice credits)').slice(0, 5)))!;
+        const stepper = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith(pseudoLocalise('Votes: {count} (Cost: {n} voice credits)').slice(0, 5)))!;
         expect(stepper.getAttribute('data-shrink')).toBe('1');
         await click(byLabel(pseudoLocalise('Decisions History')), 'History');
         expect(button('Executed')!.parentElement!.getAttribute('data-wrap')).toBe('wrap');

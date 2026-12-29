@@ -6784,7 +6784,7 @@
   "Vouching budget: {left} of {level} left": "Бюджет поруки: залишилося {left} із {level}",
   "Pay back now": "Сплатити зараз",
   "Give Beans you hold to your community’s shared pot, or pay back a debt with a code from an admin.": "Передайте боби, які маєте, до спільної скарбнички вашої спільноти або погасіть борг за кодом від адміністратора.",
-  "You’re working off a debt to the Commons: {left} left of {amount}. Every Bean you receive above 0 goes to the Commons until it is cleared. You can also pay some or all of it yourself: it comes off at once.": "Ви відпрацьовуєте борг перед Спільним: борг: {amount}, залишок: {left}. Кожен боб, який ви отримуєте понад 0, іде до Спільного, доки борг не буде погашено. Ви також можете сплатити частину або все самі: це віднімається одразу.",
+  "You’re working off a debt to the Commons: {left} left of {amount}. Every Bean you receive above 0 goes to the Commons until it is cleared. You can also pay some or all of it yourself: it comes off at once.": "Ви відпрацьовуєте борг перед Спільним ({amount}), залишок: {left}. Кожен боб, який ви отримуєте понад 0, іде до Спільного, доки борг не буде погашено. Ви також можете сплатити частину або все самі: це віднімається одразу.",
   "Lock the credit line at zero": "Заблокувати кредитну лінію на нулі",
   "Restore the credit line (simple majority)": "Відновити кредитну лінію (проста більшість)",
   "Help run this project. You can back it with your earned trading standing to expand its credit line.": "Допоможіть керувати цим проєктом. Ви можете підтримати його своєю заробленою торговою репутацією, щоб розширити його кредитну лінію.",

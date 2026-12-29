@@ -3153,7 +3153,7 @@
   "{name} suggested a fix to \"{title}\". Check it in Learn.": "{name} пропонує правку до «{title}». Перевірте її в розділі «Навчання».",
   "Lower to … Beans": "Знизити до … бобів",
   "Withdraw": "Відкликати",
-  "Lower to {n}": "Нова сума: {n}",
+  "Lower to {n}": "Встановити {n}",
   "Close": "Закрити",
   "Try again": "Спробувати знову",
   "Invite not made": "Запрошення не створено",
@@ -3572,10 +3572,10 @@
   "Waiting on you: this period isn't paid yet": "Чекає на вас: цей період ще не сплачено",
   "This period isn't paid yet": "Цей період ще не сплачено",
   "{n} kilo at {price} a kilo comes to {total}.|{n} kilos at {price} a kilo comes to {total}.": {
-    "one": "{n} кілограм по {price} за кілограм — разом {total}.",
-    "few": "{n} кілограми по {price} за кілограм — разом {total}.",
-    "many": "{n} кілограмів по {price} за кілограм — разом {total}.",
-    "other": "{n} кілограма по {price} за кілограм — разом {total}."
+    "one": "{n} кг, ціна за кг: {price} — разом {total}.",
+    "few": "{n} кг, ціна за кг: {price} — разом {total}.",
+    "many": "{n} кг, ціна за кг: {price} — разом {total}.",
+    "other": "{n} кг, ціна за кг: {price} — разом {total}."
   },
   "Buy for {enterprise}": "Купити для {enterprise}",
   "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
@@ -4072,7 +4072,7 @@
   "It ends now. This week's payment of {n} won't be made; nothing is owed through the app for the days since {date}. Talk to {name} about it.": "Це завершується зараз. Платіж {n} за цей тиждень не здійснено й не буде здійснено; за дні з {date} через застосунок ніхто нічого не винен. Поговоріть про це з {name}.",
   "It ends now. This month's {n} won't come; nothing is owed through the app for the days since {date}.": "Це завершується зараз. Платіж {n} за цей місяць не надійде; за дні з {date} через застосунок ніхто нічого не винен.",
   "It ends now. This week's {n} won't come; nothing is owed through the app for the days since {date}.": "Це завершується зараз. Платіж {n} за цей тиждень не надійде; за дні з {date} через застосунок ніхто нічого не винен.",
-  "{title}: {name} is due {n} on {date} and you're {short} short. Earn or receive Beans by then, or stop the standing deal.": "{title}: {n} підуть до {name} {date}, і вам бракує {short}. Заробіть чи отримайте боби до того часу або зупиніть регулярну угоду.",
+  "{title}: {name} is due {n} on {date} and you're {short} short. Earn or receive Beans by then, or stop the standing deal.": "{title}: платіж {n} для {name} піде {date}, і вам бракує {short}. Заробіть чи отримайте боби до того часу або зупиніть регулярну угоду.",
   "{title}: this month's {n} couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.": "{title}: сьогодні не вдалося здійснити для {name} платіж {n} за цей місяць. Заробіть чи отримайте боби до {date}, інакше угода завершиться. {name} повідомлено.",
   "{title}: this week's {n} couldn't be paid to {name} today. Earn or receive Beans by {date}, or it ends. {name} has been told.": "{title}: сьогодні не вдалося здійснити для {name} платіж {n} за цей тиждень. Заробіть чи отримайте боби до {date}, інакше угода завершиться. {name} повідомлено.",
   "{name}'s {n} for this month of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.": "Платіж {n} від {name} за цей місяць ({title}) сьогодні не вдалося здійснити. Ми пробуватимемо до {date}. Ви можете зупинити це зараз.",
@@ -4167,8 +4167,8 @@
   "{name}'s standing deal · {n} a week · paid for this week on {paid} · next week is {due} by agreement, on {next}": "Регулярна угода з {name} · {n} на тиждень · за цей тиждень сплачено {paid} · наступного тижня {due} за домовленістю, {next}",
   "This month's {m} went to {name} on {paid} (by agreement, not {n}) · the next {n} go on {next}": "{m} за цей місяць пішли до {name} {paid} (за домовленістю, замість {n}) · наступні {n} підуть {next}",
   "This week's {m} went to {name} on {paid} (by agreement, not {n}) · the next {n} go on {next}": "{m} за цей тиждень пішли до {name} {paid} (за домовленістю, замість {n}) · наступні {n} підуть {next}",
-  "{name}'s standing deal · {n} a month · paid for this month on {paid}: {m} by agreement · next {n} on {next}": "Регулярна угода з {name} · {n} на місяць · за цей місяць сплачено {paid}: {m} за домовленістю · наступні {n} — {next}",
-  "{name}'s standing deal · {n} a week · paid for this week on {paid}: {m} by agreement · next {n} on {next}": "Регулярна угода з {name} · {n} на тиждень · за цей тиждень сплачено {paid}: {m} за домовленістю · наступні {n} — {next}",
+  "{name}'s standing deal · {n} a month · paid for this month on {paid}: {m} by agreement · next {n} on {next}": "Регулярна угода з {name} · {n} на місяць · за цей місяць сплачено {paid}: {m} за домовленістю · наступний платіж {n} — {next}",
+  "{name}'s standing deal · {n} a week · paid for this week on {paid}: {m} by agreement · next {n} on {next}": "Регулярна угода з {name} · {n} на тиждень · за цей тиждень сплачено {paid}: {m} за домовленістю · наступний платіж {n} — {next}",
   "This month is 0 Beans by agreement · the next {n} go on {next}": "Цього місяця 0 бобів за домовленістю · наступні {n} підуть {next}",
   "This week is 0 Beans by agreement · the next {n} go on {next}": "Цього тижня 0 бобів за домовленістю · наступні {n} підуть {next}",
   "This month's {m} went to {name} on {paid} (by agreement, not {n}) · next month is {due} by agreement, on {next}": "{m} за цей місяць пішли до {name} {paid} (за домовленістю, замість {n}) · наступного місяця {due} за домовленістю, {next}",

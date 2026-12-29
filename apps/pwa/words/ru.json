@@ -4490,7 +4490,7 @@
   "Vouching budget: {left} of {level} left": "Бюджет для поручительства: осталось {left} из {level}",
   "Pay back now": "Вернуть долг сейчас",
   "Give Beans you hold to your community’s shared pot, or pay back a debt with a code from an admin.": "Отдайте бобы, которые у вас есть, в общий фонд вашего сообщества или погасите долг по коду от администратора.",
-  "You’re working off a debt to the Commons: {left} left of {amount}. Every Bean you receive above 0 goes to the Commons until it is cleared. You can also pay some or all of it yourself: it comes off at once.": "Вы погашаете долг перед Общими проектами: долг: {amount}, остаток: {left}. Каждый боб, который вы получаете сверх 0, идёт в Общие проекты, пока долг не будет погашен. Вы также можете погасить часть или всё сами: оно списывается сразу.",
+  "You’re working off a debt to the Commons: {left} left of {amount}. Every Bean you receive above 0 goes to the Commons until it is cleared. You can also pay some or all of it yourself: it comes off at once.": "Вы погашаете долг перед Общими проектами ({amount}), остаток: {left}. Каждый боб, который вы получаете сверх 0, идёт в Общие проекты, пока долг не будет погашен. Вы также можете погасить часть или всё сами: оно списывается сразу.",
   "Lock the credit line at zero": "Зафиксировать кредитную линию на нуле",
   "Restore the credit line (simple majority)": "Восстановление кредитной линии (простое большинство)",
   "Help run this project. You can back it with your earned trading standing to expand its credit line.": "Помогите развитию этого проекта. Вы можете поддержать его своим заработанным рейтингом, чтобы расширить его кредитную линию.",

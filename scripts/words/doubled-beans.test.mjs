@@ -402,6 +402,17 @@ test('in every catalog, an amount brings its word and a figure keeps the sentenc
     assert.deepEqual(HANDED_IN.filter((row) => !asked.includes(row)), [], 'no longer asked: take its line out');
 });
 
+test('no translation has a doubled comma, as a sentence recast around its amount can leave ("40 бобов,, пока": review of #3585)', () => {
+    const doubled = /,\s*,|،\s*،|、\s*、|，\s*，/u;
+    assert.ok(doubled.test('{n},, пока'));
+    const folders = new Set(PACKAGES.map((p) => p.words).filter(Boolean));
+    const found = [...folders].flatMap((folder) => Object.keys(STEM).filter((lang) => fs.existsSync(path.join(ROOT, folder, `${lang}.json`)))
+        .flatMap((lang) => Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, folder, `${lang}.json`), 'utf8')))
+            .flatMap((form) => typeof form === 'string' ? [form] : Object.values(form))
+            .filter((form) => doubled.test(form)).map((form) => `${folder}/${lang}: ${form}`)));
+    assert.deepEqual(found, []);
+});
+
 test('what a call hands a sentence is read from what it returns, never from a name', () => {
     const kinds = (source) => read([['a.tsx', source]]).filter((f) => f.english.startsWith('Paid ') && f.name === 'amount').map((f) => [...f.kinds]);
     for (const [how, source, expected] of [

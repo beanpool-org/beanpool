@@ -971,7 +971,7 @@
   },
   "@{name} can’t be given part of a credit line right now.": "@{name} зараз не може отримати частину кредитної лінії.",
   "@{name} has three vouches.": "@{name} має три поруки.",
-  "@{name} has {held} held on invites not used yet, so their budget can’t go below that.": "У @{name} є {held}, зарезервованих на ще не використані запрошення, тому їхній бюджет не може бути нижчим за це.",
+  "@{name} has {held} held on invites not used yet, so their budget can’t go below that.": "У @{name} є резерв на ще не використані запрошення: {held}, тому бюджет не може бути нижчим за цю суму.",
   "@{name} is a voucher already.": "@{name} вже є поручителем.",
   "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} нижче нуля: може допомогти подарунок кредитної лінії або Рішення.",
   "@{name} isn’t a voucher.": "@{name} не є поручителем.",

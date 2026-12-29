@@ -333,7 +333,7 @@ describe('the panel, the Stop confirm and the live Needs you line (design §3, a
     it('short: the payer is warned with the day the grace ends, the payee is told it is not paid yet; both get Stop now', () => {
         const p = standingPanel(short(), 'marty', day)!;
         const q = standingPanel(short(), 'rob', day)!;
-        expect([p.status, p.warning, p.stopLabel, p.graceEndsAt]).toEqual(["⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Dec or it ends", true, 'Stop now', '2026-12-24T20:00:00.000Z']);
+        expect([p.status, p.warning, p.stopLabel, p.graceEndsAt]).toEqual(["⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Dec or it ends", true, 'Stop now', '2026-12-24T20:00:00.000Z']);
         expect([q.status, q.warning, q.stopLabel, q.stop]).toEqual(["This month isn't paid yet · we'll keep trying until 24 Dec", false, 'Stop now', true]);
     });
 

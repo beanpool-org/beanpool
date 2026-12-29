@@ -227,7 +227,7 @@ export function sampleDecisions(): DecisionWithTally[] {
         id: d.id,
         authorPubkey: 'sample-member-neighbour',
         title: d.question,
-        description: t('{amount} from the pool: {what}.', { amount: beansAmount(beans(d.fromPool)), what: S.projects[0].what }),
+        description: t('{amount} from the pool: {what}.', { amount: beansAmount(d.fromPool * 100), what: S.projects[0].what }),
         touches: d.touches,
         effect: d.effect,
         subject: d.subject,

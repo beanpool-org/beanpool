@@ -135,10 +135,6 @@ export const PHONE_ALLOWED = new Map([
         "if (opening.credits === null) draft.postCredits = '';",
     ]],
     ['apps/native/tools/list-sheet.tsx', ['const beans = Math.max(0, Math.min(MAX_BEANS, Math.floor(Number(draft.credits) || 0)));']],
-    ['apps/native/tools/things/thing.tsx', [
-        `: hint.priceType === 'daily' ? t("Your community's price guide says about {beans} Beans a day for something like this. F`,
-        `: hint.priceType === 'weekly' ? t("Your community's price guide says about {beans} Beans a week for something like this.`,
-    ]],
 ]);
 
 /** Every .ts/.tsx file under `dir` (relative to ROOT), its tests aside. */

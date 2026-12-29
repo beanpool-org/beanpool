@@ -3844,7 +3844,7 @@
   "{name} said yes: the month from {date} of {title} is {n}, not {now}. It counts as paid in full here.": "{name} alikubali: mwezi kuanzia {date} wa {title} ni {n}, si {now}. Unahesabika umelipwa kikamilifu hapa.",
   "{name} said yes: the week from {date} of {title} is {n}, not {now}. It counts as paid in full here.": "{name} alikubali: wiki kuanzia {date} ya {title} ni {n}, si {now}. Inahesabika imelipwa kikamilifu hapa.",
   "{name} said no: the month from {date} of {title} stays {n}.": "{name} alikataa: mwezi kuanzia {date} wa {title} unabaki {n}.",
-  "{name} said no: the week from {date} of {title} stays {n}.": "{name} alikataa: wiki kuanzia {date} ya {title} unabaki {n}.",
+  "{name} said no: the week from {date} of {title} stays {n}.": "{name} alikataa: wiki kuanzia {date} ya {title} inabaki {n}.",
   "{name} lowered the month from {date} of {title} to {n}. It counts as paid in full here.": "{name} alipunguza mwezi kuanzia {date} wa {title} hadi {n}. Unahesabika umelipwa kikamilifu hapa.",
   "{name} lowered the week from {date} of {title} to {n}. It counts as paid in full here.": "{name} alipunguza wiki kuanzia {date} ya {title} hadi {n}. Inahesabika imelipwa kikamilifu hapa.",
   "Your ask to pay less for the month from {date} wasn't answered in time.": "Ombi lako la kulipa kiasi pungufu kwa mwezi kuanzia {date} halikujibiwa kwa wakati.",

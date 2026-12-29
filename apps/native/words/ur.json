@@ -3434,12 +3434,12 @@
   },
   "Listings are paused and cannot be bought right now.": "لسٹنگز موقوف ہیں اور فی الحال خریدی نہیں جا سکتیں۔",
   "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "one": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
-    "other": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
+    "one": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
+    "other": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
   },
   "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "one": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
-    "other": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
+    "one": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
+    "other": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
   },
   "Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.": "خسارے میں موجود منصوبے ({amount}) کو ختم نہیں کیا جا سکتا۔ قرض پہلے ادا یا معاف کیا جانا چاہیے۔",
   "Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.": "خسارے میں موجود انٹرپرائز ({amount}) کو ختم نہیں کیا جا سکتا۔ قرض پہلے ادا یا معاف کیا جانا چاہیے۔",

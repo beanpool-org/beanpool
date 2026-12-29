@@ -22,7 +22,7 @@ import {
     isShopClosedRefusal, offersToLink, openDealsByPost, removeThing, setListed, shedFits, shedFullLine, shopClosedLine, t,
     takeOutOfShop, thingCategory,
     thingConditionName, thingListDraft, thingState, thingStateLine, tn,
-    type ThingsDoc, type ThingsScreenProps, type ToolOwnOffer, type ToolPostStatus, type ToolPriceHint, beansAmount,
+    type ThingsDoc, type ThingsScreenProps, type ToolOwnOffer, type ToolPostStatus, type ToolPriceHint, priceHintAmount,
 } from '@beanpool/core';
 import { ToolButton, ToolChips, ToolEmpty, ToolField, ToolInput, ToolLive, ToolNote, ToolPhoto, ToolRow, ToolSection } from '../ui';
 import { BUTTONS, keep, useDeals } from './parts';
@@ -259,8 +259,8 @@ export function ThingScreen({ host, params }: ThingsScreenProps) {
     });
 
     const hintLine = !beans || !hint || state !== 'shelf' ? null
-        : hint.priceType === 'daily' ? t("Your community's price guide says about {beans} a day for something like this. Free is fine too.", { beans: beansAmount(Math.round(hint.credits * 100)) })
-            : hint.priceType === 'weekly' ? t("Your community's price guide says about {beans} a week for something like this. Free is fine too.", { beans: beansAmount(Math.round(hint.credits * 100)) })
+        : hint.priceType === 'daily' ? t("Your community's price guide says about {beans} a day for something like this. Free is fine too.", { beans: priceHintAmount(hint) })
+            : hint.priceType === 'weekly' ? t("Your community's price guide says about {beans} a week for something like this. Free is fine too.", { beans: priceHintAmount(hint) })
                 : null;
     const backChips = [
         { id: 'none', label: t('No date') },

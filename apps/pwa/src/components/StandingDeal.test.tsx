@@ -90,7 +90,7 @@ describe('the panel, each phase and each side', () => {
     const matrix: Array<[string, Partial<MarketplaceTransaction>, string, string, string, boolean]> = [
         ['paid', {}, PAYER, "This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec", 'Stop…', false],
         ['paid', {}, PAYEE, "Marty's standing deal · 50 Beans a month · paid for this month on 9 Nov · next on 9 Dec", 'Stop…', false],
-        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends", 'Stop now', true],
+        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends", 'Stop now', true],
         ['short', SHORT, PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov", 'Stop now', false],
     ];
     for (const [phase, over, side, status, stopWords, warning] of matrix) {
@@ -148,7 +148,7 @@ describe('Your deals: one card per standing deal', () => {
             transactions={[row({ id: 'tx-paid' }), row({ id: 'tx-short', ...SHORT, standingId: 'sd-2' })]} onNavigateToPost={onNavigateToPost} />);
         expect(screen.getByTestId('standing-chip-tx-paid').textContent).toBe('🔁 STANDING');
         expect(screen.getByTestId('deal-state-tx-paid').textContent).toBe("This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec");
-        expect(screen.getByTestId('deal-state-tx-short').textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+        expect(screen.getByTestId('deal-state-tx-short').textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends");
         expect(screen.getByTestId('deal-state-tx-short').getAttribute('role')).toBe('alert');
         fireEvent.click(screen.getByTestId('deal-card-tx-short'));
         expect(onNavigateToPost).toHaveBeenCalledWith('post-1', 'tx-short');

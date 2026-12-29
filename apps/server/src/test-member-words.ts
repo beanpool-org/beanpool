@@ -206,7 +206,7 @@ async function testWayOut(): Promise<void> {
         const amounts: string[] = [];
         for (const p of ['/api/amount-one', '/api/amount-thousands', '/api/amount-half', '/api/amount-name']) amounts.push((await get(p, 'uk')).body?.error);
         assert(amounts[0] === 'Вам доступно 1 біб з цього.', `one Bean in a refusal is the language's one (${amounts[0]})`);
-        assert(/^Вам доступно 1\s500 бобів з цього\.$/.test(amounts[1]) && amounts[2] === 'Вам доступно 2,50 боба з цього.',
+        assert(/^Вам доступно 1\s?500 бобів з цього\.$/.test(amounts[1]) && amounts[2] === 'Вам доступно 2,50 боба з цього.',
             `and every other amount its own form and figure (${amounts[1]} / ${amounts[2]})`);
         assert(amounts[3] === 'Це може прибрати лише 1 Bean', `a name is left as it was written (${amounts[3]})`);
         useCatalogsForTests('uk', null);

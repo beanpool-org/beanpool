@@ -469,7 +469,7 @@ async function main(): Promise<void> {
     // moves. The keeper reads the enterprise's own sentence: its line is its keepers' pledges, never credit earned by
     // trading (DESIGN-credit-unlock-offer-fable.md §1.1, §2.1; review of #3424).
     const orchardWords = await refused('Orchard stall, with no Offer of its own and no room, takes up a bag', kim, orchard, each(plums, 1, 20), {
-        status: 400, error: /^FLOOR_LOCKED:0:\d+:0:\d+: Orchard stall's credit line opens while it has an Offer up\. Post one for Orchard stall, to use [\d,.]+ Beans? of it\.$/,
+        status: 400, error: /^FLOOR_LOCKED:0:\d+:0:\d+: Orchard stall's credit line opens while it has an Offer up\. Post one for Orchard stall to use [\d,.]+ Beans? of it\.$/,
     });
     assert(!/earned by trading/.test(String(orchardWords.body?.error)), `an enterprise never reads the sentence about credit earned by trading (${orchardWords.body?.error})`);
     pauseEnterprise(hilltop, kim.pk);

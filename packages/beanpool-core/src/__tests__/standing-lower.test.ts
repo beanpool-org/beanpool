@@ -143,7 +143,7 @@ describe('the card with a period lowered (design §3.2, both apps from standingP
     it('a lowered week paid: what went, by agreement, and the next at the price', () => {
         const tx = row({ amount_c: 10000, periodNo: 2, completedAt: '2026-11-18T08:00:00.000Z', standingNextDueAt: '2026-11-25T08:00:00.000Z' });
         expect(standingPanel(tx, 'kim', day)!.status).toBe("This week's 100 went to Rob on 18 Nov (by agreement, not 200) · the next 200 go on 25 Nov");
-        expect(standingPanel(tx, 'rob', day)!.status).toBe("Kim's standing deal · 200 Beans a week · paid for this week on 18 Nov: 100 by agreement · next 200 on 25 Nov");
+        expect(standingPanel(tx, 'rob', day)!.status).toBe("Kim's standing deal · 200 Beans a week · paid for this week on 18 Nov: 100 by agreement · next 200 Beans on 25 Nov");
     });
 
     it('a week at 0: the same words for both sides', () => {
@@ -183,12 +183,12 @@ describe('the card with a period lowered (design §3.2, both apps from standingP
 
     it("short and lowered: the warning, the Needs you line and Stop now name the week's own amount, not the price", () => {
         const tx = short({ standingDueBeans_c: 10000 });
-        expect(standingPanel(tx, 'kim', day)!.status).toBe("⚠️ This week's 100 Beans couldn't be paid · 100 needed by 21 Nov or it ends");
+        expect(standingPanel(tx, 'kim', day)!.status).toBe("⚠️ This week's 100 Beans couldn't be paid · 100 Beans needed by 21 Nov or it ends");
         const lines = standingNeedsLines([tx], 'kim', Date.parse('2026-11-19T09:00:00.000Z'), day);
         expect(lines.map(l => l.label)).toEqual(["Room at Rob's: 100 Beans 1 day overdue · until 21 Nov"]);
         expect(standingStopConfirm(tx, 'kim', day).body).toContain("This week's 100 Beans aren't paid");
         // Unlowered, as before.
-        expect(standingPanel(short(), 'kim', day)!.status).toBe("⚠️ This week's 200 Beans couldn't be paid · 200 needed by 21 Nov or it ends");
+        expect(standingPanel(short(), 'kim', day)!.status).toBe("⚠️ This week's 200 Beans couldn't be paid · 200 Beans needed by 21 Nov or it ends");
     });
 });
 

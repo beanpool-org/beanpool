@@ -141,7 +141,7 @@ describe('the panel, each phase and each side', () => {
     const matrix: Array<[string, Record<string, unknown>, string, string, string, boolean]> = [
         ['paid', {}, PAYER, "This month's 50 went to Rob on 9 Nov · the next 50 go on 9 Dec", 'Stop…', false],
         ['paid', {}, PAYEE, "Marty's standing deal · 50 Beans a month · paid for this month on 9 Nov · next on 9 Dec", 'Stop…', false],
-        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends", 'Stop now', true],
+        ['short', SHORT, PAYER, "⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends", 'Stop now', true],
         ['short', SHORT, PAYEE, "This month isn't paid yet · we'll keep trying until 24 Nov", 'Stop now', false],
     ];
     for (const [phase, over, side, status, stopWords, warning] of matrix) {

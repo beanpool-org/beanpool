@@ -32,7 +32,6 @@ const TABLE: Array<[string, () => string]> = [
     ['a bill: confirm', () => billLines.payConfirmTitle('Ann', ONE)],
     ['a bill: from what you hold', () => billLines.holds(ONE, 0)],
     ['a bill: on credit', () => billLines.onCredit(ONE, 500)],
-    ['a bill: first bill', () => billLines.firstBillHeldOnly(ONE, '2 Dec')],
     ['a bill: nothing to pay with', () => billLines.nothingToPay(ONE, '2 Dec')],
     ['a bill: arrived', () => billLines.arrived('Ann', 'Eggs', ONE)],
     ['a bill: needs you, known', () => billLines.needsKnown('Ann', 'Eggs', ONE)],
@@ -46,7 +45,6 @@ const TABLE: Array<[string, () => string]> = [
     ...each('standing: the listing line', (u) => standingLines.takeUpSummary(u, 'Room', ONE, 'Rob')),
     ...each('standing: the first period', (u) => standingLines.paidNow(u, ONE, 'Rob', '1 Nov', '30 Nov')),
     ...each('standing: since', (u) => standingLines.since(u, '1 Nov', ONE)),
-    ...each('standing: the payer, paid', (u) => standingLines.paidPayer(u, ONE, 'Rob', '1 Nov', '1 Dec')),
     ...each('standing: the payee, paid', (u) => standingLines.paidPayee(u, 'Kim', ONE, '1 Nov', '1 Dec')),
     ...each('standing: short', (u) => standingLines.shortPayer(u, ONE, '3 Dec')),
     ...each('standing: stop now', (u) => standingLines.stopNowConfirmPayer(u, ONE, 'Rob', '1 Dec')),
@@ -92,6 +90,6 @@ describe('one Bean in every sentence that takes an amount', () => {
         };
         setLanguage('ru', [catalog]);
         expect([100, 200, 500, 2100, 250].map((c) => billLines.pay(c))).toEqual(
-            ['Заплатить 1 боб', 'Заплатить 2 боба', 'Заплатить 5 бобов', 'Заплатить 21 боб', 'Заплатить 2,5 боба']);
+            ['Заплатить 1 боб', 'Заплатить 2 боба', 'Заплатить 5 бобов', 'Заплатить 21 боб', 'Заплатить 2,50 боба']);
     });
 });

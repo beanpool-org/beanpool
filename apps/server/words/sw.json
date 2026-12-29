@@ -965,7 +965,7 @@
   "You’re using the credit line someone gave you, so none of it is free to give now.": "Unatumia kikomo cha mkopo ulichopewa na mtu, kwa hivyo hakuna sehemu iliyo wazi ya kutoa sasa.",
   "You can give up to {max} of your credit line at once here.": "Unaweza kutoa hadi {max} ya kikomo chako cha mkopo kwa mara moja hapa.",
   "You hold {room} of credit line someone gave you, so you can’t give {amount}.": "Una {room} ya kikomo cha mkopo ulichopewa na mtu, kwa hivyo huwezi kutoa {amount}.",
-  "You’re using part of your credit line, so you can give {free} of it at most now.": "Unatumia sehemu ya kikomo chako cha mkopo, kwa hivyo unaweza kutoa angalau {free} tu sasa.",
+  "You’re using part of your credit line, so you can give {free} of it at most now.": "Unatumia sehemu ya kikomo chako cha mkopo, kwa hivyo unaweza kutoa {free} tu kwa kiwango cha juu sasa.",
   "@{name} can’t be given part of a credit line right now.": "@{name} hawezi kupewa sehemu ya kikomo cha mkopo sasa hivi.",
   "This gift would take @{name}’s credit line past the most this community allows ({cap}), so it can’t be given.": "Zawadi hii itafanya kikomo cha mkopo cha @{name} kizidi kiwango cha juu kinachoruhusiwa na jumuiya hii ({cap}), kwa hivyo haiwezi kutolewa.",
   "You aren’t a voucher here, so you can’t vouch for anyone. An owner or the credit committee makes vouchers.": "Wewe si mdhamini hapa, kwa hivyo huwezi kumdhamini mtu yeyote. Mmiliki au kamati ya mikopo huteua wadhamini.",

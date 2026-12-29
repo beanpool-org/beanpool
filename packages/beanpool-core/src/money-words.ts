@@ -14,7 +14,7 @@
  * composes none. Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
 import { formatCount, formatNumber, t, tn, word, wordn, type WordKey } from './words.js';
-import { FEE_DEN, FEE_NUM, dealAmountFor, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
+import { FEE_DEN, FEE_NUM, dealAmountFor, feeOf, formatHundredths, isHundredths, isMoveAmount, quantityHundredths, type Hundredths } from './hundredths.js';
 import type { ParsedAmount } from './amount-input.js';
 import { priceUnitTakesQuantity } from './price-units.js';
 import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, tierIndexForCredit, type TierName } from './protocol.js';
@@ -74,6 +74,11 @@ export function marketFeeRate(): string {
 
 /** The hour's rough rate in whole Beans (protocol REFERENCE_RATE): 40. */
 const hourBeans = (): number => Math.round(PROTOCOL_CONSTANTS.REFERENCE_RATE / 100);
+
+/** The price guide's figure, which the node names in Beans, as an amount: "about 12 Beans a day". */
+export function priceHintAmount(hint: { credits: number }): string {
+    return beansAmount(quantityHundredths(hint.credits));
+}
 
 // ── A feel for size (§2.10) ──────────────────────────────────────────────────────────────────────────────────────
 

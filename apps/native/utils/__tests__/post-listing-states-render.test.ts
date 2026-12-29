@@ -470,7 +470,7 @@ for (const theme of ['light', 'dark'] as const) {
         it("the same payer short of the month now due: the banner with the grace's end, Stop now, and no Release", async () => {
             node.mine = [standing(SHORT)];
             await open(listing(storage));
-            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends");
             expect(buttons()).toContain('Stop now');
             expect(host.textContent).not.toContain('✅ Release Beans');
         });
@@ -480,7 +480,7 @@ for (const theme of ['light', 'dark'] as const) {
         it('finding 5: the payer short on a repeatable monthly Offer (still on the board): the banner, and no Accept under it', async () => {
             node.mine = [standing(SHORT)];
             await open(listing(repeatable));
-            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 Beans needed by 24 Nov or it ends");
             expect(buttons()).not.toContain('🤝 Accept Offer');
             expect(host.querySelector('[data-testid="post-take-up-area"]')).toBeNull();
         });

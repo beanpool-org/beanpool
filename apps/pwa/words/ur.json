@@ -2363,12 +2363,12 @@
   "Wind-up initiated. 7-day grace period has begun.": "ختم کرنے کا عمل شروع ہو گیا۔ 7 دن کی رعایتی مدت شروع ہو چکی ہے۔",
   "Winding Up": "ختم کرنے کا عمل جاری ہے",
   "Winding up returns {amount} to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
-    "one": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
-    "other": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
+    "one": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
+    "other": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
   },
   "Winding up returns {amount} to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
-    "one": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
-    "other": "ختم کرنے سے کامنز کو {amount} واپس مل جاتی ہیں، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
+    "one": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
+    "other": "ختم کرنے سے کامنز کو {amount} کی رقم واپس مل جاتی ہے، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
   },
   "Winding up — posting new listings is disabled.": "ختم کرنے کا عمل جاری ہے — نئی لسٹنگز پوسٹ کرنا غیر فعال ہے۔",
   "With\u0004ledger column": "کس کے ساتھ",

@@ -274,7 +274,7 @@ async function main(): Promise<void> {
         `an admin can't count a payment made for the debt a second time (${show(short)})`);
     transfer('genesis', rob2.pk, hc(50), 'Rob again earns more', 'direct', true);
     const over = await call('POST', rob2, '/api/commons/pay', { amount_c: hc(50.01), debtId: robDebt[0].id });
-    assert(over.status === 409 && over.body?.error === 'Only 50 Beans are left on that debt. Pay 50 Beans to settle it.' && balanceRow(rob2) === 50,
+    assert(over.status === 409 && over.body?.error === 'That debt has only 50 Beans left on it. Pay 50 Beans to settle it.' && balanceRow(rob2) === 50,
         `more than the 50 left is refused, and nothing moves (${show(over)})`);
     const whole = await call('POST', rob2, '/api/commons/pay', { amount_c: hc(50), debtId: robDebt[0].id });
     const memberSettles = await call('POST', rob2, `/api/names/debts/${robDebt[0].id}/settle`, { transactionId: whole.body?.transactionId });
@@ -685,7 +685,7 @@ async function main(): Promise<void> {
     const louCommons = getCommonsBalanceExact();
     const staleId = hex(16);
     const stale = await call('POST', lou, '/api/commons/pay', { amount_c: hc(300), debtId: louDebt.id, requestId: staleId });
-    assert(stale.status === 409 && /^Only 200 Beans are left on that debt\./.test(stale.body?.error ?? '') && balanceRow(lou) === 560 && getCommonsBalanceExact() === louCommons,
+    assert(stale.status === 409 && /^That debt has only 200 Beans left on it\./.test(stale.body?.error ?? '') && balanceRow(lou) === 560 && getCommonsBalanceExact() === louCommons,
         `the link's 300 is refused in plain words with the true 200 left, and nothing moves (${show(stale)}; ${balanceRow(lou)})`);
     const staleRow = db.prepare('SELECT 1 FROM money_requests WHERE payer_pubkey = ? AND request_id = ?').get(lou.pk, staleId);
     const staleAgain = await call('POST', lou, '/api/commons/pay', { amount_c: hc(300), debtId: louDebt.id, requestId: staleId });
@@ -770,7 +770,7 @@ async function main(): Promise<void> {
     assert(part1.status === 200 && part1.body?.left_c === hc(300) && part1.body?.leftAfter_c === hc(150) && part1.body?.settled === false && recordOf(quinDebt.id).repaid === 150 && recordOf(quinDebt.id).status === 'open',
         `150 on a 300-Bean debt counts at once: 150 left (${show(part1)})`);
     const raeOver = await call('POST', rae, '/api/commons/pay', { amount_c: hc(200), debtId: quinDebt.id, requestId: hex(16) });
-    assert(raeOver.status === 409 && raeOver.body?.error === 'Only 150 Beans are left on that debt. Pay 150 Beans to settle it.' && balanceRow(rae) === 850,
+    assert(raeOver.status === 409 && raeOver.body?.error === 'That debt has only 150 Beans left on it. Pay 150 Beans to settle it.' && balanceRow(rae) === 850,
         `200 is more than the 150 left: refused, nothing moves (${show(raeOver)})`);
     const part2 = await call('POST', rae, '/api/commons/pay', { amount_c: hc(150), debtId: quinDebt.id, requestId: hex(16) });
     assert(part2.status === 200 && part2.body?.left_c === hc(150) && part2.body?.settled === true && recordOf(quinDebt.id).status === 'settled' && recordOf(quinDebt.id).settle_ref === part2.body?.transactionId

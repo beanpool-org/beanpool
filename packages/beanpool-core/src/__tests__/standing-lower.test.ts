@@ -227,7 +227,7 @@ describe('the words of §3, a week twin and a month twin each', () => {
         expect(standingLines.askTitle()).toBe('Ask to pay less?');
         expect(standingLines.askAbout('week', "Room at Rob's", '18 Nov', 20000)).toBe("Room at Rob's · the week from 18 Nov · 200 Beans");
         expect(standingLines.askAbout('month', "Room at Rob's", '18 Nov', 20000)).toBe("Room at Rob's · the month from 18 Nov · 200 Beans");
-        expect(standingLines.askUntilYes('Rob', 20000, '18 Nov')).toBe('Rob has to say yes. Until then nothing changes: the full 200 Beans go on 18 Nov if you have them.');
+        expect(standingLines.askUntilYes('Rob', 20000, '18 Nov')).toBe('Rob has to say yes. Until then nothing changes: you still pay the full 200 Beans on 18 Nov if you have enough.');
         expect(standingLines.askUntilYesShort('Rob', 20000, '21 Nov')).toBe('Rob has to say yes. Until then nothing changes: we keep trying for the full 200 Beans until 21 Nov.');
         expect(standingLines.askCountsAsPaid('week', 'Rob')).toBe('If Rob says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.');
         expect(standingLines.askCountsAsPaid('month', 'Rob')).toBe('If Rob says yes, that month counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.');

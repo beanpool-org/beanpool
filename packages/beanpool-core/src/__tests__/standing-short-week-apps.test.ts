@@ -114,7 +114,7 @@ describe('the three sheets, word for word (design §3.2)', () => {
         expect(s.choices.map(c => [c.beans_c, c.label])).toEqual([[10000, '100 Beans (half)'], [0, '0 Beans']]);
         expect(s.otherLabel).toBe('Another amount');
         expect(s.lines).toEqual([
-            'Rob has to say yes. Until then nothing changes: the full 200 Beans go on 18 Nov if you have them.',
+            'Rob has to say yes. Until then nothing changes: you still pay the full 200 Beans on 18 Nov if you have enough.',
             'If Rob says yes, that week counts as paid in full here. Anything else you two agree is between you; BeanPool keeps no record of it.',
         ]);
         expect(s.go(10000)).toBe('Ask Rob');

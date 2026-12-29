@@ -126,11 +126,11 @@ describe('RepaymentCard', () => {
         window.history.replaceState(null, '', `/?payback=${CODE}&amount=300`);
         try {
             debts.getMyRepayment.mockResolvedValue(null);
-            debts.payTheCommons.mockRejectedValueOnce(Object.assign(new Error('Only 200 Beans are left on that debt. Pay 200 Beans to settle it.'), { status: 409 }));
+            debts.payTheCommons.mockRejectedValueOnce(Object.assign(new Error('That debt has only 200 Beans left on it. Pay 200 Beans to settle it.'), { status: 409 }));
             debts.payTheCommons.mockResolvedValueOnce({ transactionId: 'tx-200', amount_c: 20000, left_c: 20000, leftAfter_c: 0, settled: true });
             render(<Card />);
             fireEvent.click(screen.getByRole('button', { name: 'Pay the Commons' }));
-            expect(await screen.findByRole('alert')).toHaveTextContent('Only 200 Beans are left on that debt. Pay 200 Beans to settle it.');
+            expect(await screen.findByRole('alert')).toHaveTextContent('That debt has only 200 Beans left on it. Pay 200 Beans to settle it.');
             expect(screen.getByRole('button', { name: 'Pay the Commons' })).toBeInTheDocument();
             fireEvent.change(screen.getByLabelText(/BEANS/), { target: { value: '200' } });
             fireEvent.click(screen.getByRole('button', { name: 'Pay the Commons' }));

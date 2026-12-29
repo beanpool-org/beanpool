@@ -34,7 +34,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import type Koa from 'koa';
 import {
-    CONTEXT_SEPARATOR, LANGUAGE_HEADER, PLURAL_SEPARATOR, normaliseLang, wordsFor,
+    CONTEXT_SEPARATOR, LANGUAGE_HEADER, PLURAL_SEPARATOR, keepSign, normaliseLang, wordsFor,
     type Catalog, type Lang, type WordKey, type WordValues, type Words,
 } from '@beanpool/core';
 import { isOperatorPath } from './routes/member-error-text.js';
@@ -153,17 +153,28 @@ function sentenceTemplates(catalog: Catalog | null): SentenceTemplate[] {
     return out.sort((a, b) => b.fixed - a.fixed);
 }
 
+/** A whole amount as core's beansAmount() and signedBeans() write it in English: "1 Bean", "+1,500 Beans", "−0.50 Beans". */
+const ENGLISH_AMOUNT = /^([+−-]?)((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?) (Beans?)$/;
+
 /**
  * A value read back out of the English, as the language writes it: a plain number in its own decimal mark and digits,
- * with the decimals it was written with ("12.50" stays two places), anything else as it came.
+ * with the decimals it was written with ("12.50" stays two places); a whole amount (the number and the word) with core's
+ * word for that many Beans (`amounts`); anything else as it came.
  */
-function valueIn(words: Words, text: string): string {
+function valueIn(words: Words, amounts: Words, name: string, text: string): string {
     const number = /^-?(?:0|[1-9]\d*)(?:\.(\d+))?$/.exec(text);
-    return number ? words.formatNumber(Number(text), number[1]?.length ?? 0) : text;
+    if (number) return words.formatNumber(Number(text), number[1]?.length ?? 0);
+    // A name or a title is the member's own words, whatever it looks like.
+    const amount = name === 'name' || name === 'title' || name === 'who' ? null : ENGLISH_AMOUNT.exec(text);
+    if (!amount) return text;
+    const [, sign, written, decimals] = amount;
+    const value = Number(written.replace(/,/g, ''));
+    const figure = `${sign}${amounts.formatNumber(value, decimals?.length ?? 0)}`;
+    return keepSign(figure, amounts.tn(value, '{n} Bean', '{n} Beans', { n: figure }));
 }
 
 /** One sentence of a refusal in `words`' language: as a whole sentence, or as one with values in it. */
-function translatedSentence(text: string, words: Words, templates: SentenceTemplate[]): string {
+function translatedSentence(text: string, words: Words, templates: SentenceTemplate[], amounts: Words): string {
     // Looked up as it came: words:check saw the sentence where it was marked, word('…').
     const whole = words.t(text as WordKey);
     if (whole !== text) return whole;
@@ -178,7 +189,7 @@ function translatedSentence(text: string, words: Words, templates: SentenceTempl
             read[name] = found[i + 1];
         });
         if (!fits) continue;
-        const values: WordValues = Object.fromEntries(Object.entries(read).map(([name, v]) => [name, valueIn(words, v)]));
+        const values: WordValues = Object.fromEntries(Object.entries(read).map(([name, v]) => [name, valueIn(words, amounts, name, v)]));
         if (template.count) {
             // The count picks the language's form; it is written as the English wrote it, in the language's digits.
             if (!/^\d+$/.test(read.n ?? '')) continue;
@@ -213,8 +224,8 @@ function mostSentencesIn(catalog: Catalog | null): number {
  * the catalog's longest sentence, so the tries grow with the text, never with its square (a value of several sentences
  * inside a run past that leaves the whole as it came).
  */
-function translatedText(text: string, words: Words, templates: SentenceTemplate[], mostSentences: number): string {
-    const whole = translatedSentence(text, words, templates);
+function translatedText(text: string, words: Words, templates: SentenceTemplate[], mostSentences: number, amounts: Words): string {
+    const whole = translatedSentence(text, words, templates, amounts);
     if (whole !== text) return whole;
     // split() with a group: the sentences at the even places, the space between them at the odd ones.
     const pieces = text.split(BETWEEN_SENTENCES);
@@ -228,7 +239,7 @@ function translatedText(text: string, words: Words, templates: SentenceTemplate[
         for (; to >= from; to--) {
             if (from === 0 && to === sentences.length - 1) continue; // the whole: tried above
             const english = run(from, to);
-            translated = translatedSentence(english, words, templates);
+            translated = translatedSentence(english, words, templates, amounts);
             if (translated !== english) break;
         }
         if (to < from) return text;
@@ -245,14 +256,14 @@ const CODE_BEFORE_SENTENCE = /^([A-Z][A-Z_]{2,}(?::[^\s:]+)*:\s*)(?=\S)/;
  * A refusal's `error` or `message` in its language: a code before its sentence stays as it came, and a refusal longer
  * than any the catalog could hold is not read at all.
  */
-function translatedRefusal(text: string, { refusals: words, templates, mostSentences }: BuiltWords): string {
+function translatedRefusal(text: string, { all, refusals: words, templates, mostSentences }: BuiltWords): string {
     if (text.length > LONGEST_REFUSAL_READ) return text;
-    const said = translatedText(text, words, templates, mostSentences);
+    const said = translatedText(text, words, templates, mostSentences, all);
     if (said !== text) return said;
     const code = CODE_BEFORE_SENTENCE.exec(text);
     if (!code) return text;
     const sentence = text.slice(code[1].length);
-    const translated = translatedText(sentence, words, templates, mostSentences);
+    const translated = translatedText(sentence, words, templates, mostSentences, all);
     return translated === sentence ? text : `${code[1]}${translated}`;
 }
 

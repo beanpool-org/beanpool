@@ -51,7 +51,7 @@
 // name the project; the leader's counts the backers and the Beans and names nobody. The leader's end date moved in that week
 // (POST /api/crowdfund/projects/update) tells the backers too (noticeEndDateMoved), each once a day at most.
 
-import { formatHundredths, isPastDeadline, isPledgeReturnDue, pledgeReturnAt, wordsFor, type PushNoticeKind } from '@beanpool/core';
+import { beansAmount, formatHundredths, isPastDeadline, isPledgeReturnDue, pledgeReturnAt, wordsFor, type PushNoticeKind } from '@beanpool/core';
 import { db, getCrowdfundProject } from '../db/db.js';
 import { getNodeRole } from '../config/node-role.js';
 import { getProfileSwitches } from '../config/node-profile.js';
@@ -218,9 +218,9 @@ function returnOne(hooks: UnfundedPledgeHooks, s: UnfundedProjectDue & { ok: tru
     const backerBody = tr('"{project}" didn\'t reach its goal by its end date, so the Beans you pledged to it went back to you.', { project });
     const leaderTitle = tr('Pledges went back to their backers');
     const leaderBody = trn(s.returns.length,
-        '"{project}" didn\'t reach its goal by its end date, so the pledge of its {n} backer went back to them: {amount} Beans.',
-        '"{project}" didn\'t reach its goal by its end date, so the pledges of its {n} backers went back to them: {amount} Beans in all.',
-        { project, amount: beans(total) });
+        '"{project}" didn\'t reach its goal by its end date, so the pledge of its {n} backer went back to them: {amount}.',
+        '"{project}" didn\'t reach its goal by its end date, so the pledges of its {n} backers went back to them: {amount} in all.',
+        { project, amount: beansAmount(total) });
 
     let told: Notice[] = [];
     try {

@@ -551,7 +551,7 @@ const pantryUntouched = (jonNow: number) => getCommonsBalanceExact() === pantryB
     && balanceOf(ned) === 0 && balanceOf(jon) === jonNow && balanceOf(pantryEscrow) === hc(8) && escrowRows(pantryEscrow).length === 0
     && !!db.prepare('SELECT 1 FROM projects WHERE id = ?').get(pantry) && sumBalances() === pantryBefore.sum;
 const oneHundredth = refusal(() => deleteCrowdfundProject(pantry, lou));
-check(nedRemoved === null && oneHundredth !== null && /project enterprise with non-zero balance/.test(oneHundredth),
+check(nedRemoved === null && oneHundredth !== null && /cannot be deleted while its balance is/.test(oneHundredth),
     `one hundredth on the pantry's own account is not dust: its cancel is refused before anything moves (${nedRemoved ?? oneHundredth ?? 'it was cancelled'})`);
 check(pantryUntouched(pantryBefore.jon), `and nothing moved: the Commons as it was, the escrow still 8 (${beansOf(balanceOf(pantryEscrow))}), the pantry still there`);
 moveHundredths(-1);

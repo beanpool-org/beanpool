@@ -35,9 +35,15 @@ import { LOST_ANSWER_WORDS } from '@beanpool/core';
 vi.mock('leaflet.markercluster', () => ({}));
 /** A map that keeps its listeners, so a tap and a location answer reach them as Leaflet's would. */
 const maps = vi.hoisted(() => [] as Array<{ fire: (name: string, e?: unknown) => void }>);
+/** The markers on the map now, by where they stand: the form's preview pin, as these pages have no posts. */
+const markers = vi.hoisted(() => new Map<object, number[]>());
 vi.mock('leaflet', () => {
     const group = () => ({ clearLayers: vi.fn(), addLayer: vi.fn(), addTo: vi.fn().mockReturnThis(), on: vi.fn(), getVisibleParent: vi.fn() });
     const shape = () => ({ addTo: vi.fn().mockReturnThis(), setLatLng: vi.fn(), setRadius: vi.fn(), remove: vi.fn(), on: vi.fn(), getBounds: vi.fn() });
+    const marker = (at: number[]) => {
+        const m = { ...shape(), addTo: () => { markers.set(m, at); return m; }, setLatLng: (to: number[]) => { if (markers.has(m)) markers.set(m, to); }, remove: () => { markers.delete(m); } };
+        return m;
+    };
     return {
         default: {
             map: vi.fn(() => {
@@ -57,7 +63,7 @@ vi.mock('leaflet', () => {
             tileLayer: () => ({ addTo: vi.fn() }),
             control: { attribution: () => ({ addAttribution: vi.fn().mockReturnThis(), addTo: vi.fn() }) },
             divIcon: (o: unknown) => o, point: (x: number, y: number) => ({ x, y }),
-            marker: shape, circle: shape, markerClusterGroup: group, layerGroup: group,
+            marker, circle: shape, markerClusterGroup: group, layerGroup: group,
         },
     };
 });
@@ -80,6 +86,7 @@ beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
     maps.length = 0;
+    markers.clear();
     resetCommunityInfoOnce();
     vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ profile: 'local', features: { beans: true, onlineEvents: true, perItem: true } } as any);
     vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
@@ -760,6 +767,8 @@ describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
     let page!: ReturnType<typeof render>;
     const at = (id: string) => form().querySelector<HTMLInputElement>(`#${id}`)!;
     const located = () => !!within(form()).queryByText('✓ Location set');
+    /** The form says it has a place, and the map shows that one place; or neither. */
+    const holds = (place: number[] | null, what?: string) => expect([located(), [...markers.values()]], what).toEqual([!!place, place ? [place] : []]);
     const door = async (kind?: Kind) => {
         await act(async () => { page.rerender(<MapPage identity={ME} />); });
         await act(async () => { page.rerender(<MapPage identity={ME} openNewPost initialPostType={kind} />); });
@@ -780,7 +789,7 @@ describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
     /** The kept Offer waiting outside the form as the event is written. */
     type Kept = 'nothing kept' | 'an Offer kept with no pin' | 'an Offer kept with its own pin';
     type Next = [next: string, kind: Kind, go: () => Promise<void>, whose: "the event's" | "the Offer's own" | 'none'];
-    const CLOSED = (go: () => Promise<void>) => async () => { await CLOSE(); await go(); };
+    const CLOSED = (go: () => Promise<void>) => async () => { await CLOSE(); expect([...markers.values()], 'put away: off the map').toEqual([]); await go(); };
     const WITH_NONE: Next[] = [
         ['✕, + and Offer', 'offer', CLOSED(async () => { await plus(); await toKind('offer'); }), 'none'],
         ['✕, + and Need', 'need', CLOSED(async () => { await plus(); await toKind('need'); }), 'none'],
@@ -829,17 +838,17 @@ describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
         await dropPin(EVENTS_PIN[0], EVENTS_PIN[1]);
         await go();
         expect(submit(), 'a form, not the chooser').toBeTruthy();
-        expect(located()).toBe(whose !== 'none');
+        const place = whose === 'none' ? null : whose === "the event's" ? EVENTS_PIN : A;
+        holds(place);
         // The event keeps its pin, whatever the form was meanwhile.
         if (kind !== 'event') {
             await toKind('event');
-            expect(located(), 'the event still has its own').toBe(true);
+            holds(EVENTS_PIN, 'the event still has its own');
             await toKind(kind);
-            expect(located()).toBe(whose !== 'none');
+            holds(place);
         }
-        const place = whose === "the event's" ? EVENTS_PIN : A;
-        expect(await sent(kind)).toEqual(whose === 'none' ? [] : [[kind, ...place]]);
-        if (whose !== 'none') return;
+        expect(await sent(kind)).toEqual(place ? [[kind, ...place]] : []);
+        if (place) return;
         await toKind('event');
         expect(await sent('event')).toEqual([['event', ...EVENTS_PIN]]);
     });
@@ -862,7 +871,7 @@ describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
         await fill(kind, 'Lemons', false);
         await dropPin(A[0], A[1]);
         const now = await go(kind);
-        expect(located()).toBe(!!place);
+        holds(place);
         expect(await sent(now)).toEqual(place ? [[now, ...place]] : []);
     });
 
@@ -884,7 +893,8 @@ describe("WHOSE PIN: an event's never reaches an Offer or a Need", () => {
         await choose('Choir');
         await dropPin(EVENTS_PIN[0], EVENTS_PIN[1]);
         await go();
-        expect([whoSees(), located()]).toEqual([who, its === 'kept']);
+        expect(whoSees()).toBe(who);
+        holds(its === 'kept' ? EVENTS_PIN : null);
         if (kind === 'event') expect(at('event-start').value).toBe(its === 'kept' ? '2090-01-01T10:00' : '');
         expect(await sent(kind)).toEqual(its === 'kept' ? [[kind, ...EVENTS_PIN]] : []);
     });

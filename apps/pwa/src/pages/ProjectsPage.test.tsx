@@ -980,6 +980,10 @@ describe('Commons → Tools (the Tool shed on the web, T1.3)', () => {
         const row = await screen.findByTestId('commons-tools-row');
         expect(row).toHaveTextContent('Tools');
         expect(row).toHaveTextContent('Things you can do on your own');
+        // Longer in other languages: up to two lines on a small phone, never cut to one.
+        const state = within(row).getByText('Things you can do on your own');
+        expect(state).toHaveClass('line-clamp-2', 'break-words');
+        expect(state).not.toHaveClass('truncate', 'block');
         fireEvent.click(row);
         expect(onNavigate).toHaveBeenCalledWith('tools');
     });
